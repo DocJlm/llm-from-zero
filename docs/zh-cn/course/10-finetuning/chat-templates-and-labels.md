@@ -17,6 +17,7 @@ prerequisites:
     link: /zh-cn/course/06-transformer/decoder-block
 related:
   - model-qwen3
+  - model-smollm
   - lab-llama-supervision
   - course-sequence-packing
 goals:
@@ -24,6 +25,15 @@ goals:
   - 手算一次shift后的回答目标，区分可见性和loss计分规则
   - 检查模板版本、生成前缀、截断和打包是否改变了训练问题
 sources:
+  - title: SmolLM3-3B · 两版聊天模板的前版
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/a07cc9a04f16550a088caea529712d1d335b0ac1/chat_template.jinja
+    version: a07cc9a0，助手头与正文标记范围
+  - title: SmolLM3-3B · 两版聊天模板的后版
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/chat_template.jinja
+    version: fcdab600，2026-12-27 核对一轮和两轮对话的编号与标签
+  - title: Transformers · 从字符区间生成助手标签
+    url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/tokenization_utils_base.py#L1692
+    version: 4.57.6，核对 apply_chat_template 中标注词元的循环
   - title: Transformers Chat templates
     url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/chat_templating.md
     version: 4.57.6固定提交；文档全文及apply_chat_template相关函数
@@ -41,6 +51,7 @@ sources:
 <script setup>
 import ChatLabelsLab from '../../../.vitepress/theme/components/ChatLabelsLab.vue'
 import AnswerBoundaries from '../../../.vitepress/theme/components/AnswerBoundaries.vue'
+import AssistantTargets from '../../../.vitepress/theme/components/AssistantTargets.vue'
 </script>
 
 # 一段对话怎样变成训练样本：角色、模板与回答标签
@@ -379,6 +390,62 @@ print(len(encoded["input_ids"]), sum(encoded["assistant_masks"]))
 直接用 `apply_chat_template(tokenize=True)` 通常更容易保持模板和特殊token处理一致。如果先渲染成字符串再分词，要按模板协议设置 `add_special_tokens=False`；否则某些分词器会再加一次BOS。本章的小字表例子能实际产生两个BOS，Qwen这个版本则没有同样的自动BOS设置，不能假称每个分词器都会重复。
 
 若换一版模板后多出几个编号，先别急着改截断长度。借[两版模板的对照](/zh-cn/papers/hunyuan-hy3#_4-从两版模板读出可核验的行为)找第一个不同的位置，核清哪些字来自用户、哪些由程序补上、哪些属于要预测的答案。
+
+## 编号一个没变，计分位置为什么少了七个？ {#assistant-span}
+
+设想你接手两份训练数据。第一份把助手的十个位置交给损失函数，第二份只交三个。你把两段文字从头比到尾，连换行都一样。再把分词器输出的 27 个编号逐个相减，差也全是零。还漏查了什么？
+
+看 SmolLM3 指令版的[前版模板](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/a07cc9a04f16550a088caea529712d1d335b0ac1/chat_template.jinja#L75)和[后版模板](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/chat_template.jinja#L75)。同样是给 `2+2?` 回答 `4`，模板还要替助手写好角色、换行和结束标记。关闭思考时，它还写入一对内容为空的思考标记。
+
+先用下面的练习。**只切换前版和后版**，留意“全段”和“计分”哪一个变了。再点一格，看用哪一格的输出预测它。前 17 格是系统消息和问题，下面从位置 17 开始列。起标记与止标记围住空的思考区。
+
+<AssistantTargets />
+
+这里把模板标为助手回答的每一格都作为目标。前版从角色开头就开始标。后版先写好角色开头的三格，再写好空思考区的四格，最后才开始标。**差的七格还在输入里**，预测数字 4 时依然能用它们。变化在模板源码中一对 `{% generation %}` 和 `{% endgeneration %}` 的位置。这两个标签标出范围，本身不占输入编号。
+
+打开思考开关再比一次。例子中的回答仍然只写了 4，模板不再替它补那四格。两版全段都变为 23 格，计分位置从前版的 6 个变到后版的 3 个。这里观察的是对已有回答的排版，没有让模型生成回答。
+
+<details class="check-question"><summary>后版的三个目标里，哪一个最容易被误删？</summary>
+
+关闭思考时，位置 24、25、26 分别是数字 4、消息结束符和换行。用位置 23 的输出预测 4。这个分词器把结束符和补齐符都设成了编号 128012。按编号一律去掉补齐位置，会连第 25 格的结束符一起去掉。这里没有做任何补齐，用真实的有效位置和模板给出的范围就够了。
+
+</details>
+
+想自己对一次，可以在安装了 Transformers 4.57.6 的环境运行下面的代码。首次运行需联网取分词器文件，不取模型权重。第一条消息用这个模板约定的 `/system_override` 固定开头，避免当天日期改变长度。两次共用同一个分词器，只替换模板。
+
+```python
+from urllib.request import urlopen
+from transformers import PreTrainedTokenizerFast
+
+repo = "HuggingFaceTB/SmolLM3-3B"
+before = "a07cc9a04f16550a088caea529712d1d335b0ac1"
+after = "fcdab600285a1a9288ed2b08a38e2499bb9cca79"
+tok = PreTrainedTokenizerFast.from_pretrained(repo, revision=after)
+messages = [
+    {"role": "system", "content": "/system_override Short answer."},
+    {"role": "user", "content": "2+2?"},
+    {"role": "assistant", "content": "4"},
+]
+
+def inspect_labels(revision):
+    url = f"https://huggingface.co/{repo}/resolve/{revision}/chat_template.jinja"
+    with urlopen(url, timeout=30) as response:
+        template = response.read().decode("utf-8")
+    batch = tok.apply_chat_template(
+        messages, chat_template=template, enable_thinking=False,
+        add_generation_prompt=False, tokenize=True, return_dict=True,
+        return_assistant_tokens_mask=True,
+    )
+    selected = [i for i, flag in enumerate(batch["assistant_masks"]) if flag]
+    return batch["input_ids"], selected
+
+old_ids, old_targets = inspect_labels(before)
+new_ids, new_targets = inspect_labels(after)
+assert old_ids == new_ids
+print(len(new_ids), len(old_targets), new_targets)  # 27 10 [24, 25, 26]
+```
+
+这里的计分方式由我们指定。模板能标出哪些位置，不能证明原作者训练时一定照此计算损失。还可以去[模型专题](../../models/smollm#switches)查另一种情况，看看同一份模型配置为什么会有两种缓存行为。
 
 ## 正要回答，和已经回答完，是两种输入
 

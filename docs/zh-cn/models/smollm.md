@@ -10,7 +10,7 @@ versions:
   - SmolLM，135M / 360M / 1.7B，含Instruct v0.1与v0.2
   - SmolLM2，135M / 360M / 1.7B，含SFT与16k分支
   - SmolLM3，3B Base与双模式指令模型
-sourceChecked: 2026-09-19
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-model-parameters-training
     title: 模型、参数与训练
@@ -21,10 +21,24 @@ prerequisites:
 related:
   - lab-count-model-parameters
   - paper-smollm-training
+  - course-inference-kv-cache
+  - course-chat-templates-labels
   - model-smolvlm
   - model-pythia
   - resource-memory-ledger
 sources:
+  - title: SmolLM3-3B · 指令版模型配置
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/config.json
+    version: fcdab600，与 a07cc9a0 的配置逐字节相同。本次复核限于第三代的配置、模板与缓存行为
+  - title: SmolLM3-3B · 指令版生成配置
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/generation_config.json
+    version: fcdab600，结合 Transformers 4.57.6 的加载流程核对
+  - title: SmolLM3-3B-Base · 模型配置
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base/blob/d78a42f79198603e614095753484a04c10c2b940/config.json
+    version: d78a42f7，层间隔与默认缓存开关
+  - title: Transformers · SmolLM3 注意力与缓存
+    url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/smollm3/modeling_smollm3.py#L147
+    version: 4.57.6，旋转开关、缓存更新和输出，另做四层随机模型对照
   - title: SmolLM2-135M · 配置和权重文件
     url: https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2
     version: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2，2026-12-09 复核 1 份文件头。
@@ -168,9 +182,9 @@ $$
 (a,b)\mapsto(a\cos\theta-b\sin\theta,\ a\sin\theta+b\cos\theta).
 $$
 
-位置不同，旋转角度不同；点积因此能反映相对位置。SmolLM3 每四层有一层不做这种旋转，称为 **NoPE** 层。其余三层仍使用 RoPE。NoPE 层依然计算 Q、K、V，依然遵守因果掩码，也依然需要 KV 缓存。
+位置不同，旋转角度不同，点积因此能反映相对位置。SmolLM3 每四层有一层不做这种旋转，称为 **NoPE** 层。其余三层仍使用 RoPE。NoPE 层依然计算 Q、K、V，遵守因果掩码。开启缓存时，它也要保存键和值。
 
-所以它不等于“模型不知道顺序”，也不意味着 KV 内存减少四分之一。其目的是在位置关系和内容关系之间做设计取舍，实际效果要看长上下文评测。实现支持滑动窗口注意力，不代表这个发布配置使用了滑动窗口；这里核对的配置关闭了它。
+有个字段很容易读反。指令版配置中的 `no_rope_layers` 以 `1, 1, 1, 0` 为一组，重复九次。[注意力代码](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/smollm3/modeling_smollm3.py#L147)把每个值直接赋给 `use_rope`，所以 1 才做旋转，0 跳过。接下来另一个判断看有没有传来缓存。36 层中 27 层做旋转，启用普通动态缓存时仍有 36 层保存键和值。这里核对的配置也没有启用滑动窗口。
 
 ### 同一张词表，输入输出共用
 
@@ -234,7 +248,7 @@ SmolLM3 训练到 64k，再用 YaRN 调整位置编码以外推到 128k。三个
 
 **第一本：权重。** 每个 BF16 参数用 2 字节。GB 按十进制 $10^9$ 字节，GiB 按 $2^{30}$ 字节；下面统一用 GiB。
 
-**第二本：推理过程。** 自回归生成会保存前文各层的键和值，称为 KV cache。普通未量化缓存可估为：
+**第二本算推理过程。** 自回归生成时，可以保存前文各层的键和值，称为 KV cache。启用普通未量化缓存时，按以下公式估算有效内容。
 
 $$
 M_{\mathrm{KV}}=2LBSH_{\mathrm{KV}}d_hb.
@@ -267,6 +281,19 @@ $$
 | 多卡 | 更长序列、全量训练、较高吞吐 | 权重/梯度怎样分片、通信和有效token batch，而非把单卡显存简单相加 |
 
 LoRA 只训练附加的低秩矩阵，减少可训练参数及其梯度、优化器状态；它仍然要加载基础模型，并保留反向计算所需内容。QLoRA 再压缩基础权重，也不是把整次训练所有张量都变成4位。有关各项内存的拆分见[显存账本](../resources/memory-ledger)。
+
+### 同一份模型，缓存到底开没开？ {#switches}
+
+你查到指令版 [config.json](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/config.json) 里的 `use_cache` 是 `false`，同事却在生成时读出了缓存。先请他把调用的那一行也贴出来。
+
+在 Transformers 4.57.6 里，可以沿两条路查。
+
+- **直接算一次** `model(input_ids)`。没有传入旧缓存，也没有另开缓存时，指令版的模型配置默认关闭缓存。[Base 版配置](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base/blob/d78a42f79198603e614095753484a04c10c2b940/config.json)同一项是 `true`。
+- **连续生成** `model.generate(input_ids)`。加载检查点时还会查找 [generation_config.json](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/generation_config.json)。这份指令版文件没有写 `use_cache`。[生成配置类](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/configuration_utils.py#L348)给缺省项填入 `True`，[生成循环](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/utils.py#L2563)再把它传给前向计算。如果只用模型配置新建模型，没有另外加载生成配置，结果可能不同。
+
+复现实验时可以先打印 `model.config.use_cache` 和 `model.generation_config.use_cache`，再把这次调用用的开关写明。想确认是否真的复用了前文，记录每次送进模型的长度。看[四个输入、三个输出的对照](../course/13-inference-deployment/kv-cache#four-plus-three)，两种运行最后拿到同一串编号，中途做的工作却不一样。
+
+同一模型的训练样本也有类似的核对办法。把 [SmolLM3 的两版聊天模板](../course/10-finetuning/chat-templates-and-labels#assistant-span)互换，输入编号可以完全相同，参与计分的位置却从十个变成三个。
 
 ### 先拿一个文件检查算式 {#weight-files}
 

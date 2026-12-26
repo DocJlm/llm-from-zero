@@ -518,7 +518,7 @@
       "SmolLM2，135M / 360M / 1.7B，含SFT与16k分支",
       "SmolLM3，3B Base与双模式指令模型"
     ],
-    "sourceChecked": "2026-09-19T00:00:00.000Z",
+    "sourceChecked": "2026-12-27T00:00:00.000Z",
     "prerequisites": [
       {
         "id": "course-model-parameters-training",
@@ -534,11 +534,33 @@
     "related": [
       "lab-count-model-parameters",
       "paper-smollm-training",
+      "course-inference-kv-cache",
+      "course-chat-templates-labels",
       "model-smolvlm",
       "model-pythia",
       "resource-memory-ledger"
     ],
     "sources": [
+      {
+        "title": "SmolLM3-3B · 指令版模型配置",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/config.json",
+        "version": "fcdab600，与 a07cc9a0 的配置逐字节相同。本次复核限于第三代的配置、模板与缓存行为"
+      },
+      {
+        "title": "SmolLM3-3B · 指令版生成配置",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/generation_config.json",
+        "version": "fcdab600，结合 Transformers 4.57.6 的加载流程核对"
+      },
+      {
+        "title": "SmolLM3-3B-Base · 模型配置",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base/blob/d78a42f79198603e614095753484a04c10c2b940/config.json",
+        "version": "d78a42f7，层间隔与默认缓存开关"
+      },
+      {
+        "title": "Transformers · SmolLM3 注意力与缓存",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/smollm3/modeling_smollm3.py#L147",
+        "version": "4.57.6，旋转开关、缓存更新和输出，另做四层随机模型对照"
+      },
       {
         "title": "SmolLM2-135M · 配置和权重文件",
         "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
@@ -22786,6 +22808,7 @@
     ],
     "related": [
       "model-qwen3",
+      "model-smollm",
       "lab-llama-supervision",
       "course-sequence-packing"
     ],
@@ -22795,6 +22818,21 @@
       "检查模板版本、生成前缀、截断和打包是否改变了训练问题"
     ],
     "sources": [
+      {
+        "title": "SmolLM3-3B · 两版聊天模板的前版",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/a07cc9a04f16550a088caea529712d1d335b0ac1/chat_template.jinja",
+        "version": "a07cc9a0，助手头与正文标记范围"
+      },
+      {
+        "title": "SmolLM3-3B · 两版聊天模板的后版",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/fcdab600285a1a9288ed2b08a38e2499bb9cca79/chat_template.jinja",
+        "version": "fcdab600，2026-12-27 核对一轮和两轮对话的编号与标签"
+      },
+      {
+        "title": "Transformers · 从字符区间生成助手标签",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/tokenization_utils_base.py#L1692",
+        "version": "4.57.6，核对 apply_chat_template 中标注词元的循环"
+      },
       {
         "title": "Transformers Chat templates",
         "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/chat_templating.md",
@@ -25272,6 +25310,7 @@
     ],
     "related": [
       "model-chatglm-glm4",
+      "model-smollm",
       "paper-chatglm",
       "lab-chatglm-context-budget",
       "course-inference-cache-allocation",
@@ -25289,6 +25328,11 @@
       "从保存的原始数组读取形状与误差，区分机制证据与任务质量"
     ],
     "sources": [
+      {
+        "title": "Transformers · SmolLM3 动态缓存",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/smollm3/modeling_smollm3.py#L377",
+        "version": "4.57.6，缩小配置对比整段前向、动态缓存与三次生成"
+      },
       {
         "title": "Transformers cache explanation",
         "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/cache_explanation.md",

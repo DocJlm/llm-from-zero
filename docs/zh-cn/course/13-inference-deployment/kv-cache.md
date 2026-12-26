@@ -17,6 +17,7 @@ prerequisites:
     link: /zh-cn/course/09-modern-architectures/rotary-and-long-context
 related:
   - model-chatglm-glm4
+  - model-smollm
   - paper-chatglm
   - lab-chatglm-context-budget
   - course-inference-cache-allocation
@@ -32,6 +33,9 @@ goals:
   - 判断修改提示、权重和位置规则后，哪些缓存仍然有效
   - 从保存的原始数组读取形状与误差，区分机制证据与任务质量
 sources:
+  - title: Transformers · SmolLM3 动态缓存
+    url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/smollm3/modeling_smollm3.py#L377
+    version: 4.57.6，缩小配置对比整段前向、动态缓存与三次生成
   - title: Transformers cache explanation
     url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/cache_explanation.md
     version: v4.57.6，固定提交
@@ -302,6 +306,28 @@ T_{\mathrm{processed}}=P+g-1,\qquad g\ge1.
 $$
 
 如果刚选出的token触发EOS或长度停止，程序可能直接结束，不再为了给它建立KV多做一次前向。缓存接续时必须知道边界，不能看见输出ID有 $P+g$ 个，就以为缓存也有那么长。
+
+### 输入四个，再生成三个，为什么只存六个？ {#four-plus-three}
+
+给一个四层小模型输入四个编号 `3, 5, 7, 11`。每次从最后一格的输出中选得分最高的编号，连续选三个。先猜第三次调用时要输入几个编号，再看记录。
+
+| 调用 | 使用动态缓存，送入几个 | 关闭缓存，送入几个 | 此次选出后，整段有几个 | 动态缓存每层存了几个位置 |
+| --- | ---: | ---: | ---: | ---: |
+| 第一次 | 4 | 4 | 5 | 4 |
+| 第二次 | 1 | 5 | 6 | 5 |
+| 第三次 | 1 | 6 | 7 | 6 |
+
+第一次读完四个位置，已经能选出第五个编号。第二次才把第五个编号送进去，第三次送第六个。**第七个刚被选出来，还没被读进去。** 如果还想继续，下一次要把它送进去。重新把七个全交给已经存了六个位置的缓存，会把前文重复算入。
+
+再用形状验一次。这个缩小的 SmolLM3 每层有四个查询头，共用一个 KV 头。每个头宽 8，每个数用 4 字节。对一条序列，第三次调用后，每层 K 和 V 各有 `[1, 1, 6, 8]` 四个维度，依次是序列条数、KV 头数、位置数和每头宽度。四层实际存下的数组内容合计 $2\times4\times1\times6\times1\times8\times4=1536$ 字节。再送入第七个编号，合计 1792 字节。
+
+<details class="check-question"><summary>第四层没做位置旋转，能再减掉 384 字节吗？</summary>
+
+四层中只有前三层旋转查询与键。第四层仍然要读到前六个位置的键和值。实际逐层查看缓存，每层都有这两份数组，每层 384 字节。可以对照[模型配置中的两个开关](../../models/smollm#switches)，分别判断是否旋转、是否保存。
+
+</details>
+
+这里用随机初始化的 CPU 小模型，固定相同参数，关闭采样。两种生成方式选出的三个编号相同。另把长度从 4 增到 7，逐次比较增量计算和整段重算在最后一格给出的全部 64 个分数，最大绝对差小于 $10^{-6}$。输入位置合计由 15 降到 6，只能说明少算了哪些位置。速度还要实测，1536 字节也只算留下来的键和值。
 
 ## 6．到固定版本的代码里找这几个动作
 
