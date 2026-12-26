@@ -26,6 +26,12 @@ goals:
   - 根据真实证据提出下一项检查，而不是凭算子排名承诺加速
 code: labs/67-training-profiling/run_lab.py
 sources:
+  - title: nanochat 梯度累积时的吞吐计数修订
+    url: https://github.com/karpathy/nanochat/commit/dfc88334b61a3acaf3ec3e61d415d160214f07e9
+    version: 对照第一父版本 eb11bb0 和合并版本 dfc8833，核对两份训练脚本的批量计算、计时与日志，单独复算速率表达式
+  - title: nanochat 训练脚本中的批量和两条计时样例
+    url: https://github.com/karpathy/nanochat/blob/dfc88334b61a3acaf3ec3e61d415d160214f07e9/run1000.sh#L52-L62
+    version: 采用脚本注释中保留的显示值，未据此推断训练所用提交或实际费用
   - title: Datawhale，Hello-GPU 两阶段归约的两次启动
     url: https://github.com/datawhalechina/hello-gpu/blob/9abf09618682c9c65ad5dfe288ceb9fa06a8e315/code/part2-kernels/chapter9/reduction_hip.hip#L244-L251
     version: 固定提交 9abf096，核对第九章 HIP 源码的两处同名启动与跟踪汇总。未复测速度。
@@ -152,6 +158,45 @@ $$
 这也不是把每次的token/s取算术平均。假设两次都处理8个目标，分别耗时10与30毫秒，每次速度为800与约266.67目标/秒；算术平均约533.33，而两次一起完成16个目标用了0.04秒，合并速度是400目标/秒。算术平均给这两次速度相同权重，合并速度按它们实际消耗的时间算整段工作。
 
 本章真实结果会分别保存每次的时间、每次速度的中位数、合并速度，不把几个名字混成“平均token/s”。
+
+### 显示的吞吐变成四倍，训练真的变快了吗？ {#count-whole-update}
+
+两个人拿到**同一次更新**的记录。小林算出每秒 256 个位置，小周算出每秒 1,024 个位置。用的都是同一只计时器。先看这道练习给出的条件。
+
+两张卡各有一个模型副本。每轮每张卡读 4 条序列，每条 8 个位置，全都参与计算。显存有限，连续做 4 轮前向和反向，把梯度累积起来，才更新一次参数。**从第一轮开始到更新结束，合计 0.25 秒。**
+
+先数一数这 0.25 秒里，两张卡一共处理了多少个位置。
+
+| 数到哪里 | 怎么算 | 位置数 |
+| --- | --- | ---: |
+| 一张卡的一轮 | 4 条 × 每条 8 个位置 | 32 |
+| 两张卡合起来的一轮 | 2 × 32 | 64 |
+| 整次更新 | 4 轮 × 64 | 256 |
+
+小林用一轮的 64 除以 0.25。小周用四轮的 256 除以 0.25。计时器包住四轮，所以小周算出的 **1,024 个位置/秒** 才能描述这段工作。把 0.25 秒乘回去，应该能找回两张卡合计处理的 256 个位置。
+
+```python
+per_round = 2 * 4 * 8
+rounds = 4
+seconds = 0.25
+print(int(per_round / seconds))
+print(int(per_round * rounds / seconds))
+```
+
+把 `rounds` 改成 1，再运行一次。两行都会打印 256。只用不累积的例子测试，很容易让计数错误留在程序里。练习里固定了耗时，为的是看清分子变化。真改训练配置时，要重新计时。
+
+**这类问题在真实项目里出现过。** 看 nanochat 的[批量计算](https://github.com/karpathy/nanochat/blob/dfc88334b61a3acaf3ec3e61d415d160214f07e9/scripts/base_train.py#L98-L105)和[训练循环](https://github.com/karpathy/nanochat/blob/dfc88334b61a3acaf3ec3e61d415d160214f07e9/scripts/base_train.py#L263-L303)。先找到 `t0` 和 `t1`。中间有一个按 `grad_accum_steps` 重复的循环，循环结束后还要做优化器更新。再看[修订前后的两行差异](https://github.com/karpathy/nanochat/commit/dfc88334b61a3acaf3ec3e61d415d160214f07e9)。预训练与中间训练的速率都从一轮的数量改成了整次更新的数量。计时范围没有变。
+
+拿[作者留在脚本里的一个例子](https://github.com/karpathy/nanochat/blob/dfc88334b61a3acaf3ec3e61d415d160214f07e9/run1000.sh#L52-L62)反查。每轮 131,072 个位置，每次更新 524,288 个位置。显示速度是每秒 83,385 个，显示时间是 1,571.88 毫秒。换成秒再相乘，得到约 131,071，接近一轮。按整次更新量除以显示时间，约为每秒 33.35 万个位置。这是根据显示值复算的近似数，无法从中还原取整前的精确速率。
+
+<details class="check-question">
+<summary>已经有每秒的整数了，直接乘累积轮数行不行？</summary>
+
+试试每轮 5 个位置，累积 3 轮，合计用时 0.75 秒。先用 5 除以 0.75 再取整数，得到 6。把 6 乘 3 只能得到 18。用 15 除以 0.75 才得到 20。日志里的速率和毫秒数都可能已经舍去一部分精度。保存原始计数和计时值，最后一步再取整。
+
+</details>
+
+还有两个前提。两张卡必须在处理各自的数据，不能把两张卡合作计算的同一批输入重复算两遍。要报告有效目标吞吐，还得逐轮数出真正参与损失的目标。最后一轮不满时，按实际数量相加。可以接着查[实验里怎样用十次计时核对有效目标](#updates-and-targets)。
 
 ## 3. 10毫秒为什么能加出21毫秒
 

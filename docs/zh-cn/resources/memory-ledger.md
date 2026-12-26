@@ -217,6 +217,8 @@ ZeRO 按阶段减少这些重复保存的状态：第一阶段分优化器状态
 
 **占用放得下、训练时间可接受、模型能学会任务，是三次不同的检查。** 这张账本解决第一项的一部分。
 
+要从小实验估整次训练时长，先做一次反算。用日志里的每秒位置数乘以这次更新的秒数，结果能对上整次更新处理的位置数吗？如果只对得上一轮微批，去看[梯度累积时容易漏掉的计数](../course/12-training-systems/training-profiling#count-whole-update)。要从时长估费用，还要分清[设备秒和墙钟时间](../course/12-training-systems/training-plan-and-recovery#device-seconds)。
+
 ### 432 字节的权重，更新时到底多出了什么？ {#one-update-storage}
 
 接下来用一张足够小的账单检查自己的算法。模型只有三件可训练的东西：一个 $6\times4$ 的词嵌入矩阵、一个 $6\times4$ 的输出矩阵、六个偏置。每个数字占 8 字节，合计 $(24+24+6)\times8=432$ 字节。四行输入、学习率和初始参数全部固定，先后换用无动量 SGD 和 AdamW，各更新一次。[下载单次更新实验包](/labs/update-memory/update-memory.zip)
