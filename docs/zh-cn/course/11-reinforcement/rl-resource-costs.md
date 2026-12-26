@@ -33,6 +33,12 @@ sources:
   - title: verl Rollout Correction
     url: https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/algo/rollout_corr.md
     version: 固定commit，采用1—121行的训练/生成分布差异
+  - title: Datawhale Happy-LLM 第八章及配套脚本
+    url: https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.md
+    version: 固定 commit 1e0b3a1，核对 GRPO 和 OPD 示例命令、采样与更新循环，CC BY-NC-SA 4.0
+  - title: Python asyncio 的并发任务和事件
+    url: https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather
+    version: Python 3.13 文档中的 gather 与 Event 行为
 goals:
   - 分清actor、old、reference、critic和奖励职责与物理权重副本
   - 按实际回答长度计算生成、评分、训练与保存的工作量
@@ -40,6 +46,10 @@ goals:
   - 比较同步与异步的等待、资源和策略陈旧代价
   - 把数组下限、运行可行性和实测吞吐分开报告
 ---
+
+<script setup>
+import BatchVersions from '../../../.vitepress/theme/components/BatchVersions.vue'
+</script>
 
 # 强化学习训练的算力花在哪里
 
@@ -458,11 +468,66 @@ $$
 
 这是一份布局假设，没有宣称任何框架默认如此。如果actor优化器也卸到CPU，修改对应行；如果生成端只是暂停而没有释放KV，也必须把它留在更新行。先讲清这些条件，才能解释为什么同一个模型在两个脚本里内存差别很大。
 
-## 9. 异步省掉等待，却会带来旧策略的数据
+## 9. 同时采样，会用到旧版本吗？ {#_9-异步省掉等待-却会带来旧策略的数据}
 
-同步训练的概念简单：用版本$v$生成本轮数据，按既定次数更新，得到$v+1$，再发下一轮。最后几条长回答可能让整个批次等待，但回答来源比较容易追踪。
+把第 17 版学习助手交给两名同学。甲让它推导一道题，乙只要一个数字。两人都发出了问题，乙先拿到回答。这时训练器手里只有半批数据，它会不会立刻更新参数？
 
-如果生成和训练各有设备，可以让训练器更新上一批时，生成器继续工作。中间放一个队列，先完成的回答入队，训练器收够所需数据就取走。这样叫异步，并不是“概率和参数的版本关系已经不重要”。
+**先看代码在哪一步等人。** 如果要等甲、乙两份都回来，才拿第 17 版做第一次更新，两份回答就都赶上了自己的版本。乙虽然等了甲一阵子，等待期间权重一次也没改。这里并发的是同一批里的两道题。
+
+<details class="check-question">
+<summary>用 Python 让乙一定先交卷，看看结果列表里谁排第一</summary>
+
+把下面的代码存为 `order.py`，运行 `python order.py`。我们用整数当版本号，用一个信号约定交卷顺序。这个小程序只演示收集结果和更新计数的先后。
+
+```python
+import asyncio
+
+
+async def one_batch():
+    version = 17
+    ready = asyncio.Event()
+    finished = []
+
+    async def answer(name, snapshot):
+        if name == "甲":
+            await ready.wait()
+        finished.append(name)
+        if name == "乙":
+            ready.set()
+        return name, snapshot
+
+    results = await asyncio.gather(answer("甲", version), answer("乙", version))
+    print("完成顺序", finished)
+    print("收齐的结果", results)
+    assert finished == ["乙", "甲"]
+    assert results == [("甲", 17), ("乙", 17)]
+    version += 1
+    print("更新后", version)
+
+
+asyncio.run(one_batch())
+```
+
+甲在 `wait()` 处等信号，乙把自己的名字写进完成记录后才发信号。于是完成记录先乙后甲。两项都成功时，`gather` 按传入的顺序交回结果，所以列表第一项仍是甲。两项都带着 17，最后一行才出现 18。
+
+试着只交换 `gather` 里的两个参数，再交换第二个断言里两项的位置。完成顺序会变吗？信号已经发出时，后来执行的 `wait()` 可以直接通过。另一个边界是任务报错。默认情况下，头一个传出的异常会交给等待者，其他任务可能还在跑。失败时需要单独决定如何收尾。[事件的等待与置位](https://docs.python.org/3.13/library/asyncio-sync.html#asyncio.Event) · [收集并发任务的结果](https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather)
+
+</details>
+
+### 比较两条命令，先数各要交多少份
+
+在 Datawhale 的 Happy-LLM 第八章里，找到文件名带 `async` 的例子。先别开秒表，算一算两边各自要生成多少份回答。表中每份最多生成 512 个 token，两种写法都只走一步。
+
+| 示例 | 同步命令的题数 × 每题份数 | 异步命令的题数 × 每题份数 |
+|---|---:|---:|
+| [每题成组打分的 GRPO](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.md#L491-L509) | 1 × 4 = 4 | 4 × 4 = 16 |
+| [学生作答、教师评分的 OPD](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.md#L1012-L1032) | 1 × 1 = 1 | 4 × 2 = 8 |
+
+第一行右边请求 16 份，最多新写 8192 个 token。实际可能提前结束。打开[成组采样的循环](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter8/grpo/02-demo-async.py#L476-L555)，能看到它先等各题回来，还会跳过整组优势为零的题。有数据可训练时，它等待这步更新完成才进入下一步。要测并发的影响，先让两边用同一批题、同样的分组和采样设置，再分别记下实际生成量和用于更新的份数。
+
+第二行教师给学生已经写出的序列打分，不能再算八份独立的教师回答。[学生采样器的刷新条件](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter8/opd/02-demo-async.py#L389-L441)值得单看。若采样器保存取出时的权重，每两步才重新取一次，第二步就可能继续用第 17 版，而训练器已经升到 18。要观察这种情况，得让第一步真的更新，再看第二步。表里的一步示例看不到它。
+
+另一种安排是让生成器趁训练器还在更新第一批，先用手里的权重开始第二批。两批工作重叠了。即使每批开头都去取最新权重，第二批也可能取早了。用[下面的五批时间线](#batch-versions)就能找到这个瞬间。
 
 官方verl的异步文档将生成端、队列、训练端和同步器分开，也明确记录陈旧样本、部分轨迹跨度与闲置率。这里只采用这组职责和风险，不将其特定集群的加速结果外推到本章CPU或单卡条件。[固定版本异步设计](https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/advance/fully_async.md#L63)
 
@@ -525,6 +590,20 @@ $$
 墙钟加速为$160/112=10/7$，约1.43倍。可是按设备整段保留计算，前者是$4\times160=640$ GPU秒，后者是$8\times112=896$ GPU秒，增加40%。等待时间缩短与租用资源节省，可能朝不同方向变化。
 
 这里的GPU秒指保留的设备数乘时间，不等于每块GPU真正忙于算子的秒数，也不是已知电费。真实运行还要计同步、数据传输、长尾和两组设备性能；将原来的8卡拆成4卡加4卡时，每个阶段本身也可能更慢。不能既享受“每阶段8卡的速度”，又按“总共只用8卡”算两条同时工作的流水线。
+
+### 每一批拿到的是哪一版？ {#batch-versions}
+
+先在纸上写下第 2 批的两个版本号。一个看它**开始生成**的时刻，另一个看它**轮到更新、还没动手**的时刻。用更新前的版本号减去采样时的版本号。比如取到第 17 版，等到训练时已有第 18 版，就差 1 版。
+
+从第 17 版开始，每批固定用同一份权重生成和评分，共 20 秒。训练器按批号顺序一次更新一批，每完成一次才发布一个新版本。碰上两个动作在同一秒发生，先发布再取权重。取权重不花时间，待训练的批次都能放进队列。“每 2 批”表示第 1、3、5 批开始时取当时的最新版，其余批次沿用上一次取到的权重。
+
+<BatchVersions />
+
+1. **重置后看第 2 批。** 第 20 秒，它取到的最新版还是 17。第 32 秒，第 1 批的更新完成。第 40 秒，第 2 批一到就能训练，等了 0 秒，版本仍差 1。问题出在开工时取早了。
+2. **只选“更新后再生成”。** 五批都能对上版本。再改成“每 2 批”，第 2、4 批各差 1 版。这次哪里都没抢跑，原因是复用了权重。
+3. **重置后把更新调到 20 秒，再调到 28 秒。** 前者在第 40 秒刚好发布第 18 版，第 3 批能取到它。后者要到第 48 秒才发布，第 3 批只能拿到 17。再看第 5 批，从第 100 秒准备好到第 132 秒轮到它，排了 32 秒。
+
+[六项校对任务的排队实验](/zh-cn/labs/tool-queues#queue-demo)也能看到准备好和真正开始之间的距离。回到模型训练，还要多记一件事，任务在排队前已经用哪一版权重写完了回答。
 
 ### 规则奖励也有账单
 
