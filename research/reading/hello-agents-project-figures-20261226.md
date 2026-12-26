@@ -16,8 +16,10 @@
 
 ## 位置、内容和出处分别计数
 
-[第 74 表](hello-agents-project-figures-20261226.jsonl)补 44 个位置，按字节对应 42 份内容，含 32 份 PNG、4 份 JPEG、5 份 SVG 和 1 份 ICO。九份项目说明对回 23 处引用。另有 21 个位置未在原表登记直接引用，覆盖 19 份不同内容，按独立图形或画面观察。读图侧重可见结构、示例过程与结果，未逐字核长拼图、窗口外文字或遮盖内容，没有使用图中的医疗或投资建议，也未运行截图中的命令。
+[本轮逐图记录](hello-agents-project-figures-20261226.jsonl)复核 44 个位置，按字节对应 42 份内容，含 32 份 PNG、4 份 JPEG、5 份 SVG 和 1 份 ICO。九份项目说明对回 23 处引用。另有 21 个位置未在原表登记直接引用，覆盖 19 份不同内容，按独立图形或画面观察。读图侧重可见结构、示例过程与结果，未逐字核长拼图、窗口外文字或遮盖内容，没有使用图中的医疗或投资建议，也未运行截图中的命令。
 
-[检查程序](hello-agents-project-figures-20261226.py)从仓库外的固定资料读图片和说明，建表文件来自项目的 .references 缓存。沿用[第 72 表的渲染环境](hello-agents-context-20261226.md)，另用同一 Playwright CLI 入口作为本表程序的唯一参数生成一次符号预览。已有两套预览时运行 `python -B -X utf8 research/reading/hello-agents-project-figures-20261226.py` 即可复核。[结果清单](../manifests/hello-agents-project-figures-20261226.json)连续两次一致。来源 [README](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0，未据此推定画面内所有标志和素材的单独权利，原图均留在仓库外。
+[检查程序](hello-agents-project-figures-20261226.py)从仓库外的固定资料读图片和说明，建表文件来自项目的 .references 缓存。沿用[上轮图像复核的渲染环境](hello-agents-context-20261226.md)，另用同一 Playwright CLI 入口作为本表程序的唯一参数生成一次符号预览。已有两套预览时运行 `python -B -X utf8 research/reading/hello-agents-project-figures-20261226.py` 即可复核。[结果清单](../manifests/hello-agents-project-figures-20261226.json)连续两次一致。来源 [README](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0，未据此推定画面内所有标志和素材的单独权利，原图均留在仓库外。
 
-累计 2,089 个媒体位置，余 17 个。保留既有正文状态，未把界面截图当作实际使用产品的记录。
+这 44 个位置已经登记过。保留既有正文状态，未把界面截图当作实际使用产品的记录。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。

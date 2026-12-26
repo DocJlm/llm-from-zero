@@ -29,7 +29,7 @@ S67 里工具体确实返回了一次，应用接收计数却是零。两个计�
 
 ## 范围与复核
 
-[第 72 表](hello-agents-context-20261226.jsonl)沿用媒体原表的行号，补充扩展章 02、04 至 09 共 44 个位置。核 43 处直接引用。另一个位置 2255 在同一目录，透明背景下部分文字看不清，改在白底重看，左边是临时笔记与记忆的区分。未为它补造正文引用。对照[原表和结果](../manifests/hello-agents-context-20261226.json)，累计 2,014 个位置，剩 92 个。只补主要图文、连线、可辨数字与相邻说明，未核背景小字和截屏以外的信息。七篇既有正文状态不变。
+[本轮逐图记录](hello-agents-context-20261226.jsonl)沿用媒体原表的行号，补充扩展章 02、04 至 09 共 44 个位置。核 43 处直接引用。另一个位置 2255 在同一目录，透明背景下部分文字看不清，改在白底重看，左边是临时笔记与记忆的区分。未为它补造正文引用。对照[原表和结果](../manifests/hello-agents-context-20261226.json)，这 44 个位置均为复核。只补主要图文、连线、可辨数字与相邻说明，未核背景小字和截屏以外的信息。七篇既有正文状态不变。
 
 [通用检查](systems_figure_checks_20261226.py)使用仓库外固定资料。首次复查时把本机 Playwright CLI 的 JavaScript 入口作为唯一参数运行此脚本，生成独立预览目录 `llm-from-zero/.references/hello-agents-views-20261226`。通过空白页读取内嵌图像，拦截页面网络请求。已有本次预览时直接在项目根目录运行[本表程序](hello-agents-context-20261226.py)。Python 3.13.7，Lab93 要求 jsonschema 4.26.0。
 
@@ -39,3 +39,5 @@ python -B -X utf8 research/reading/hello-agents-context-20261226.py
 ```
 
 [上游项目说明](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。原图、预览和上游文件均未提交。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。

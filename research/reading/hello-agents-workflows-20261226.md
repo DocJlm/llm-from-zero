@@ -36,11 +36,13 @@
 
 ## 复查
 
-[检查程序](hello-agents-workflows-20261226.py)沿用 [第 69 表](all-in-rag-setup-20261226.md)和本机仓库外的固定缓存。首次试用了两套环境，一套缺少图像解码库，另一套有一项依赖版本和包内要求不一致。最终用 Python 3.13.7，优先从现有项目虚拟环境读取五项固定依赖，Pillow 12.0.0 仅用于解码核对。以下在项目根目录的新 PowerShell 会话内运行。
+[检查程序](hello-agents-workflows-20261226.py)沿用 [上轮图像复核](all-in-rag-setup-20261226.md)和本机仓库外的固定缓存。首次试用了两套环境，一套缺少图像解码库，另一套有一项依赖版本和包内要求不一致。最终用 Python 3.13.7，优先从现有项目虚拟环境读取五项固定依赖，Pillow 12.0.0 仅用于解码核对。以下在项目根目录的新 PowerShell 会话内运行。
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path -LiteralPath '.venv/Lib/site-packages').ProviderPath
 python -B -X utf8 research/reading/hello-agents-workflows-20261226.py
 ```
 
-[上游说明](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。上游图未收入教材，不把第三方平台画面当作当前功能、额度或实验表现的依据。第 70 份补表使这组媒体累计到 1,944 个位置，余 hello-agents 161 个、llm-cookbook 1 个。
+[上游说明](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。上游图未收入教材，不把第三方平台画面当作当前功能、额度或实验表现的依据。本批 75 个位置均已在原媒体表登记，不增加通读数。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。

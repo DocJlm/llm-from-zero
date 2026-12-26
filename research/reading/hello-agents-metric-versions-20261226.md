@@ -39,8 +39,10 @@
 
 ## 阅读与可复核范围
 
-[第 73 表](hello-agents-metric-versions-20261226.jsonl)记录[扩展章第十课](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra10-Agent自进化.md)的 16 个位置和第十二课的 15 个位置。原表 2317 为离线渲染的 SVG。另核第十课分项合计、[全参对照表](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra12-旅行助手后训练实战.md#L240-L250)的七个差值以及[外部参照](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra12-旅行助手后训练实战.md#L389-L405)的五对数值。外部模型评估版本不同，未作为统一排名。图表均为上游示例，未训练模型或调用外部服务进行评测。
+[本轮逐图记录](hello-agents-metric-versions-20261226.jsonl)记录[扩展章第十课](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra10-Agent自进化.md)的 16 个位置和第十二课的 15 个位置。原表 2317 为离线渲染的 SVG。另核第十课分项合计、[全参对照表](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra12-旅行助手后训练实战.md#L240-L250)的七个差值以及[外部参照](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Extra-Chapter/Extra12-旅行助手后训练实战.md#L389-L405)的五对数值。外部模型评估版本不同，未作为统一排名。图表均为上游示例，未训练模型或调用外部服务进行评测。
 
-[程序](hello-agents-metric-versions-20261226.py)接[第 72 表](hello-agents-context-20261226.md)。固定目录、文件标识、长度、摘要和复算结果在[清单](../manifests/hello-agents-metric-versions-20261226.json)。本轮读了上述评分条件、指标汇总和比较记录的对应部分，未通读外部项目。上游通过 GitHub 公开的提交、树和文件对象接口读取，源码只存仓库外。复查使用本地应用数据目录中 `llm-from-zero/.references/trip-evaluation-20261226` 的 heads.json、tree.json 和按文件对象号保存的原件，并沿用前一表的课程与预览目录。执行 `python -B -X utf8 research/reading/hello-agents-metric-versions-20261226.py`。两次清单相同。
+[程序](hello-agents-metric-versions-20261226.py)接[上轮图像复核](hello-agents-context-20261226.md)。固定目录、文件标识、长度、摘要和复算结果在[清单](../manifests/hello-agents-metric-versions-20261226.json)。本轮读了上述评分条件、指标汇总和比较记录的对应部分，未通读外部项目。上游通过 GitHub 公开的提交、树和文件对象接口读取，源码只存仓库外。复查使用本地应用数据目录中 `llm-from-zero/.references/trip-evaluation-20261226` 的 heads.json、tree.json 和按文件对象号保存的原件，并沿用前一表的课程与预览目录。执行 `python -B -X utf8 research/reading/hello-agents-metric-versions-20261226.py`。两次清单相同。
 
-Datawhale [项目说明](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。未在所查旅行助手项目固定文件树中定位到独立 LICENSE 文件，未复制其源码和图片。累计 2,045 个媒体位置，余 61 个。
+Datawhale [项目说明](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。未在所查旅行助手项目固定文件树中定位到独立 LICENSE 文件，未复制其源码和图片。本次复查的 31 个位置已经登记过。相邻提交的字段比较补充[原有的包含关系检查](hello-agents-travel-20261214.md)。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。

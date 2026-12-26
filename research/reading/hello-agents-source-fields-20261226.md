@@ -34,6 +34,8 @@
 
 [安装说明第 7 行](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/Additional-Chapter/N8N_INSTALL_GUIDE.md#L7)里，方括号内的说明文字看起来像一个文件名，尾数却和圆括号里的实际目标不同。用说明文字去找文件会漏掉这张下载菜单图。其余六张的说明与文件主名相同。按文档目录逐一解析引用，七处均能对回固定资料。后面的空白工作区、触发器清单与执行结果是不同阶段，未因看见按钮就计为已部署。
 
-[第 71 表](hello-agents-source-fields-20261226.jsonl)记录 26 处新观察。[固定输入与输出](../manifests/hello-agents-source-fields-20261226.json)保存映射和九份算例。扩展章 26 幅图中 7 幅已在前一表登记，现有 19 幅补齐，逐一将文件尾号对回图注数字。其余操作截图按等比缩览核关键位置，未逐字读背景小字。带临时参数的链接和配置值没有转录或访问，未播放图中的视频。
+[本轮逐图记录](hello-agents-source-fields-20261226.jsonl)记录 26 处复查观察。[固定输入与输出](../manifests/hello-agents-source-fields-20261226.json)保存映射和九份算例。扩展章 26 幅图中 7 幅已在前一表登记，现有 19 幅补齐，逐一将文件尾号对回图注数字。其余操作截图按等比缩览核关键位置，未逐字读背景小字。带临时参数的链接和配置值没有转录或访问，未播放图中的视频。
 
-使用与[上轮](hello-agents-workflows-20261226.md)相同的仓库外资料，在根目录执行 `python -B -X utf8 research/reading/hello-agents-source-fields-20261226.py`。上游 [README](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。未复制上游图片。此组媒体累计 1,970 个位置，余 136 个，未增加正文通读数。
+使用与[上轮](hello-agents-workflows-20261226.md)相同的仓库外资料，在根目录执行 `python -B -X utf8 research/reading/hello-agents-source-fields-20261226.py`。上游 [README](https://github.com/datawhalechina/hello-agents/blob/b4aca1af44b7a492b4bfdec5aa100d556c65db54/README.md)标 CC BY-NC-SA 4.0。未复制上游图片。这 26 个位置与原媒体表重叠，未增加正文通读数。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。

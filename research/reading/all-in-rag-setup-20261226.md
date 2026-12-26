@@ -25,4 +25,6 @@
 
 [程序](all-in-rag-setup-20261226.py)读取本地应用数据目录下 `llm-from-zero/.references` 中的固定原件和八份文档。首次在仓库根目录运行 `python -B -X utf8 research/reading/all-in-rag-setup-20261226.py <playwright-cli.js 的路径>` 渲染三图。已有本次渲染目录时省去最后一个参数重核原件与记录。本次先单独执行程序内的渲染函数，再执行检查。来源 README 标 CC BY-NC-SA 4.0，图像与上游缓存均留在仓库外。
 
-接续[第 68 表](all-in-rag-food-20261214.md)，第 69 表使这一组补充记录累计到 1,869 个位置，剩余 237 个，其中 hello-agents 236 个，llm-cookbook 1 个。这里没有增加教程通读数，也没有把相同对象的旧记录自动升级。
+这次从[原第 68 表](all-in-rag-food-20261214.md)另起复查。原第 69、70 表已经登记这 60 个位置。这里没有增加教程通读数，也没有把相同对象的旧记录自动升级。
+
+统计范围见[六批复查与原 79 表的逐行对照](systems-media-repeat-20261226.md)。本批清单的 progress 从原第 68 表起算，只用于还原复查过程。
