@@ -47,7 +47,7 @@ watch([selected, rate, preset], () => {
     </div>
     <p class="frame-samples">{{ samples }} 个采样点，每秒 {{ hz }} 个。每窗 {{ windowSize }} 点，每步 {{ hop }} 点。</p>
     <p class="frame-totals" aria-live="polite">完整声学帧 {{ frames }} 个，尾部剩 {{ tail }} 点，预留输入位置 {{ positions }} 个。</p>
-    <label>查看第 {{ group }} 个输入位置<input v-model.number="group" type="range" min="1" :max="positions" :disabled="positions===1"></label>
+    <label>查看第 {{ group }} 个输入位置<input :key="positions" v-model.number="group" type="range" min="1" :max="positions" :disabled="positions===1"></label>
     <div class="frame-buttons">
       <button type="button" @click="group=positions">查看最后一组</button>
     </div>
