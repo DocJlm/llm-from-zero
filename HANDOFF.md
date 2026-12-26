@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 单独核对提交联系方式
+
+[邮箱检查及本机分支](research/first-edition-review/edition-private-email-20261226-trial.md)固定原件至 e7d1a4669。上轮增量目录旁的 edition-author-20261226 保存扫描结果。其下 identity-9wuids20/review.git 的 edition 分支为 24f80ba3b，借用下文 receiver.git 的对象。可达提交使用 GitHub 隐私邮箱，作者名、时间、时区与说明保留。未改动原库，不能直接公开工作目录。上一轮站点输入一致，原部署回执不能给新提交放行。
+
 ## 2026-12-26 核验工具已经进入本机增量副本
 
 [九次提交的增量回放和读者检查](research/first-edition-review/rehearsal-update-20261226.md)取私有版本至 18314a69d，读者输入仍与 5413a61bc 相同。新工作目录在 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/increment-ci5ly2bl。其中 receiver.git 的 trial 分支为 8741b158b，依赖先前 candidate-rrkxgl69/candidate.git 的对象，不能单独迁移。reader 里 7492 个文件仅供取样，node_modules 为目录连接。render-final 和 package 均为本机预演。新脚本、汇总与本条交接在 18314a69d 之后，未计入该候选。
