@@ -37,6 +37,7 @@ sources:
 
 <script setup>
 import ByteMergeLab from '../../../.vitepress/theme/components/ByteMergeLab.vue'
+import AnimalPrefixes from '../../../.vitepress/theme/components/AnimalPrefixes.vue'
 </script>
 
 # 怎样把文字变成编号：自己做一个 BPE 分词器
@@ -237,6 +238,36 @@ python -X utf8 labs/20-text-tokenization/roundtrip.py --case control
 ::: details 两个 tokenizer.json 的文件大小不同，怎样判断它们能否读同一份编号？
 这份作业的主目录配置是 3,822,009 字节，消融目录的配置是 3,571,373 字节。统一 CRLF 与 LF，并对齐末尾换行后，两份文件逐字节相同。解析后，50,257 个词项的编号、50,074 条有序合并规则和前后处理配置也完全一致。这里可以确认两份原件等价。一般情形下，仅看词表长度或两份文件恰好能解码某一句话，都不足以证明同一编号始终有相同含义。[消融目录的固定原件](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/Assignment1_Ablations/tokenizer.json)
 :::
+
+## 模型还能分清狗和狼吗 {#dog-wolf-prefix}
+
+先玩一次猜标签。第一题写“狗”，请在后面补一个空格和 A。第二题写“狼”，请补一个空格和 B。两题出现的机会相同。你当然分得清这两个字，可模型只收到分词器给的编号。我们每次只给它一道题，起始位置相同，不告诉它这是第几题。
+
+用[这份固定的作业分词器](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/tokenizer.json)试一试。两个字的 UTF-8 字节分别是 `E7 8B 97` 和 `E7 8B BC`。规范化之后它们仍是两个不同的字。问题出在最后一个字节，`97` 和 `BC` 对应的基础符号都不在这份词表里，都换成未知编号 1。再算上补在开头的空格，两题都得到 `149、141、161、1`。
+
+下面把可选答案限为 A 和 B。你决定给 A 多少概率，剩下的给 B。先把滑块拖到最右边，再试试给两个字前面都加“小”，最后改成“加不同的字”。留意要到哪一步才有第二个滑块。面板里的编号来自实际编码，概率由你指定。
+
+<AnimalPrefixes />
+
+**只有一个滑块时，往哪边拖，平均答对概率都是 50%。** 如果给 A 八成概率，第一题答对的概率是八成，第二题就是两成。换成“小狗”和“小狼”，两题的编号仍然相同。只有换成“小狗”和“灰狼”，开头的“小”和“灰”才给了两条不同的线索。此时可以分别选对，但最后那个字缺失的字节仍没有回来。
+
+<details class="check-question"><summary>平均答对概率不变，为什么“各给一半”的损失更小？</summary>
+
+给 A 的概率记为 $p$，两题正确答案的概率分别是 $p$ 和 $1-p$。按每题等权，平均对数损失是
+
+$$
+-\frac{\ln p+\ln(1-p)}{2}=-\frac12\ln\bigl(p(1-p)\bigr).
+$$
+
+给八成和两成时，两数相乘是 0.16。各给一半时乘积是 0.25，已经最大，因为 $p(1-p)=1/4-(p-1/2)^2$。所以此时损失最小，约为 0.693。若对其中一个正确答案给出零概率，损失趋于正无穷。这是只允许两个答案的练习，完整词表上的模型还可以把概率分给其他候选。
+
+</details>
+
+<details class="check-question"><summary>把正确答案一起放进训练文件，模型能偷看吗？</summary>
+
+`狗 A` 后面再加结束符，实际保存的是 `149、141、161、1、371、4`。`狼 B` 只把 371 换成 306。要预测的是第五个编号，模型在第四个位置只能利用前四个编号。用一个随机初始化的小型因果模型检查，先把随机丢弃率设为零，互换第五个编号后，前四个位置的分数都没变。下一节会把[输入和标签逐格对齐](./next-token-objective)。
+
+</details>
 
 ## 特殊 token 和普通文字要分开
 
