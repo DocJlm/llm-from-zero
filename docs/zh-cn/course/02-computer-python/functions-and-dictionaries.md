@@ -199,6 +199,53 @@ print(separate)
 
 </details>
 
+### 同一个人做了两次，为什么只剩一次成绩？ {#group-attempts}
+
+小林第一次答对 8 道，第二次答对 10 道。你想按姓名查成绩。先别运行，猜一下这个程序会打印几个分数。
+
+```python
+records = [
+    {"id": "r001", "learner": "小林", "correct": 8},
+    {"id": "r002", "learner": "小林", "correct": 10},
+]
+
+by_name = {}
+for record in records:
+    name = record["learner"]
+    by_name[name] = record["correct"]
+
+print(by_name["小林"])
+```
+
+只会打印 `10`。第二次写入时，字典里已经有“小林”这个键，原来的 `8` 就被替换了。原列表里的两条记录仍在。把上面两条记录交换位置再跑一次，屏幕上就只剩 `8`。程序保留的是**最后读到的值**，它甚至没有比较过分数。
+
+<details>
+<summary>怎样用一个名字查到两次记录？</summary>
+
+保留上面的 `records` 列表，把从 `by_name = {}` 开始的部分换成下面这几行。
+
+```python
+by_name = {}
+for record in records:
+    name = record["learner"]
+    if name not in by_name:
+        by_name[name] = []
+    by_name[name].append(record)
+
+for record in by_name["小林"]:
+    print(record["id"], record["correct"])
+```
+
+按原顺序运行，两行分别是 `r001 8` 和 `r002 10`。第一次遇到小林时，先给他一个空列表。第二次遇到他时，跳过建列表那一行，接着往已有列表里放。试着把 `append` 那一行再向右缩进四个空格，让它归到 `if` 里面。这次会漏掉哪一条？
+
+只剩第一条。第二次条件不成立，追加也被跳过了。
+
+</details>
+
+这个小例子只有一个叫小林的人。遇到重名同学，要给每个人一个学员编号。**按人查**时，一个学员编号可以对应多次练习。**按次查**时，同一个记录编号又出现了，就先停下来核对。后面写校验函数时会用到这条约定。
+
+同样的问题还会出现在训练记录中。学到[第 1706 课的设备用量表](/zh-cn/course/17-independent-research/linking-results-runs-and-resources#allocation-keys)时，可以再看一次分组字段选错的代价。
+
 ## 不想抄第二遍，就给这段计算取个名字
 
 比如两次都需要算还差多少题：

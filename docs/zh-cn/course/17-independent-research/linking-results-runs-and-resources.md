@@ -366,6 +366,50 @@ planned-extension没有开始，程序把它单列为计划，不加入已观察
 
 </details>
 
+### 6.6 表里有五行 GPU-A，用量怎么消失了？ {#allocation-keys}
+
+回到 6.1 的原表。A、B、C、C-next 和计划中的扩展都使用 GPU-A 这个类别名。有人想加快查询，先按设备类别建了一个字典。结果程序没有报错，已观察用量里却找不到 GPU-A。
+
+下载 [Lab120 完整练习包](/labs/120-research-records/research-records-v1.zip)，解压后进入 `labs/120-research-records`，应当能看见 `record_packet_v1.py`。把下面的代码保存为同目录的 `check_groups.py`，运行 `python -B -X utf8 check_groups.py`。只读作者设计的时间表，不需要 GPU。
+
+```python
+from pathlib import Path
+from record_packet_v1 import loads, resource_summary
+
+table = loads(Path("author-resources-v1.json").read_bytes())
+rows = table["segments"]
+by_kind = {}
+for row in rows:
+    by_kind[row["device_class"]] = row
+
+print(len(rows), len(by_kind))
+print(by_kind["GPU-A"]["attempt"])
+short = dict(table, segments=list(by_kind.values()))
+print("GPU-A" in resource_summary(short)["per_device_class"])
+full = resource_summary(table)
+print(full["per_device_class"]["GPU-A"]["known_device_seconds"])
+```
+
+按原表顺序，四行输出依次是 `7 3`、`planned-extension`、`False`、`480`。原来七行被压成了三行，每个设备类别只留下最后一行。GPU-A 最后留下的是计划，计算器按规则把它单列。于是缩短后的表里，连“至少 480 设备秒”这条信息都丢了。
+
+<details>
+<summary>换个顺序，为什么有时能算完，有时会报错？</summary>
+
+只把循环头换成 `for row in reversed(rows):`，先想一想谁会留下。现在最后读到的 GPU-A 记录是 A，程序能算出一个数。把第三个 `print` 改为 `print(resource_summary(short)["per_device_class"]["GPU-A"])`，会看到 240 设备秒，恰好是 A 自己的占用。它无法从 A 这一行推断还有别的尝试。
+
+再恢复原程序，紧接着 `rows = table["segments"]` 插入下面两行。第一行复制外层列表，第二行交换最后两项，原文件不动。
+
+```python
+rows = rows.copy()
+rows[-2], rows[-1] = rows[-1], rows[-2]
+```
+
+这回 C-next 留下了，C 却被覆盖了。C-next 的 `resumes_attempt` 还指向 C，程序找不到恢复起点，会在第三个 `print` 处报错。两次都丢了记录，只有这一次留下了能揭示缺失的线索。
+
+</details>
+
+稳妥的做法是把完整列表交给 `resource_summary`。如果还要按设备类别查原始分配，按[第 204 课的分组方法](/zh-cn/course/02-computer-python/functions-and-dictionaries#group-attempts)给每类保留一个列表。分配编号 `id` 另做唯一性校验。只在覆盖后检查字典里的键是否唯一，已经来不及了。
+
 ## 7 交出一份可以核对的包
 
 ### 7.1 先固定交付范围，再列清单
