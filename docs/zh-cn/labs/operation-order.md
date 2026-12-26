@@ -48,7 +48,7 @@ import MinistralTable from '../../.vitepress/theme/components/MinistralTable.vue
 
 ## 下载后复算
 
-解压后进入 `operation-order-v1` 目录。第一条命令运行行为测试，第二条核对随包参考结果，最后两条在新的 `my-run` 目录生成并独立核验全部数据。[下载工序卡 CPU 包，约 785 KiB](/labs/operation-order/operation-order-v1.zip)
+[下载工序卡 CPU 包](/labs/operation-order/operation-order-v1.zip)，解压后进入 `operation-order-v1` 目录。第一条命令运行行为测试，第二条核对随包参考结果，最后两条在新的 `my-run` 目录生成并独立核验全部数据。
 
 ```sh
 python -B -X utf8 test_contracts.py

@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 按需下载和实验包大小
+
+第 208 课加了[小副本实测](research/first-edition-review/selected-labs-20261226.md)。只用新建的临时仓库做 set、add 与收起后的离线恢复。原制作目录仍保持自己的按需检出规则，别把第 208 课的选择套到制作目录上。
+
+[实验包的两种大小](research/first-edition-review/zip-space-20261226.md)使用和下载校验表一致的 SHA-256。换包以后，在 `npm run catalog` 后复核并更新 `python -B -X utf8 scripts/experiment-notices.py --write`，一并检查 docs/.vitepress/zip-sizes.json。该表不含历史包。已有 200 个现用包的全量读流对照。预演输入为 122afc846。三页的单位文案修订晚于这次分包，完整发布前仍要用最终输入统一复核。
+
+新的临时预演脚本在 research/first-edition-review/temporary-pages.py，只适用于本地复查。结束后释放站点、截图、日志，仅留下核验记录。若需核对公开候选的代码路径和整理后的历史，仍按上一条的方案生成候选和接收报告。未公开。
+
 ## 2026-12-26 公开候选中的旧地址和阅读焦点
 
 [五次仓库链接修订](research/first-edition-review/repository-targets-20261226.md)的预演输入为私有原件 925136b45，对应本机候选 3093b5ed0。仓库内部引用以后在实际候选中按 Git 历史核对。为读者整理过的历史与作者仓库不共享旧提交号，即使两端能找到逐字相同的文件，也不要从作者库直接复制带旧提交号的网址。研究台账中的原件号继续保留。新发布准备程序的本机记录包含 repository 一项，旧的检查结果仍按原程序解释。

@@ -48,7 +48,7 @@ sources:
 
 ### 下载结果，先查一对亮暗图 {#unified-reader}
 
-[下载四任务实测包](/labs/unified-results/unified-results.zip)（约 42 MB）。解压后打开含有 `labs`、`docs` 和 `research` 的目录。在这里打开终端，运行下面这条命令。只用 Python 3.10 或更新版本的标准库。
+[下载四任务实测包](/labs/unified-results/unified-results.zip)。解压后打开含有 `labs`、`docs` 和 `research` 的目录。在这里打开终端，运行下面这条命令。只用 Python 3.10 或更新版本的标准库。
 
 ~~~powershell
 python -B -X utf8 labs/113-unified-multimodal/check_outputs.py
