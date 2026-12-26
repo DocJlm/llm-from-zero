@@ -30,11 +30,11 @@ sources:
     url: https://github.com/datawhalechina/hello-gpu/blob/9abf09618682c9c65ad5dfe288ceb9fa06a8e315/code/part2-kernels/chapter9/reduction_hip.hip#L244-L251
     version: 固定提交 9abf096，核对第九章 HIP 源码的两处同名启动与跟踪汇总。未复测速度。
   - title: Lab67 首次运行报告
-    url: https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/labs/67-training-profiling/results/reference-v1/report.json
-    version: 7e83c77f3，普通计时取自两组 samples_ns，首次 trace 导出失败。
+    url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/67-training-profiling/results/reference-v1/report.json
+    version: reference-v1，文件 SHA-256 前 12 位为 260c1020baa5。首次 trace 导出失败，普通计时仍保存在 samples_ns。
   - title: 第十二编读者包独立复跑记录
-    url: https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/research/first-edition-review/part12-archives.json
-    version: 7e83c77f3，核对 Lab67 的两组计时、实验包摘要与完整性检查结果。
+    url: https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/part12-archives.json
+    version: part12-archives.json，文件 SHA-256 前 12 位为 be61fa942a9e。Lab67 的两组计时保存在 checks → 67 → shapes。
   - title: PyTorch Profiler
     url: https://docs.pytorch.org/docs/2.8/profiler.html
     version: 2.8；采用profile、schedule、record_function、events、key_averages和Chrome trace接口
@@ -437,7 +437,7 @@ with torch.profiler.profile(
 
 随书的 `reference-v1` 保留了首次导出失败时的报告，里面有普通计时和标量事件。原生 trace 在 `trace-recovery-v1` 中。第 8.6 节会说明补采额外做了多少次更新。
 
-可以只读JSON查看数据，下面这段标准库代码不会导入模型或重新更新参数：
+在解压后能看见 `labs` 的目录，把下面的代码保存为 `read_times.py`，运行 `python -X utf8 read_times.py`。先看输出的第一行，T4 的第一个样本应为 1.9394 毫秒。报告保存的是纳秒，除以一百万才是毫秒。
 
 ~~~python
 import json
@@ -480,7 +480,7 @@ T8: 1.5082, 1.3621, 1.7710, 1.5139, 1.4596,
 
 <TrainingRates />
 
-两份数据来自不同的运行。首次计时取自实验包里的 `reference-v1`。另一份来自[解压读者包后重新运行的记录](https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/research/first-edition-review/part12-archives.json)，在 `checks` 下找到 `67`，再读 `shapes` 里的两组 `samples_ns`。这次复跑单独完成了 30 次更新。图中两次都只取每种长度的 10 次普通计时，预热、诊断和保存用时都没加进来。
+两份数据来自不同的运行。首次计时取自实验包里的 `reference-v1`。另一份来自[解压读者包后重新运行的记录](https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/part12-archives.json)，在 `checks` 下找到 `67`，再读 `shapes` 里的两组 `samples_ns`。这次复跑单独完成了 30 次更新。图中两次都只取每种长度的 10 次普通计时，预热、诊断和保存用时都没加进来。
 
 复跑时，T4 做完十次更新花了 28.8226 毫秒，T8 用了 34.0416 毫秒，多花约 18.1%。但每次 T4 有 $2\times4=8$ 个目标，T8 有 $2\times8=16$ 个。把问题拆成两步就能解释两图的差别。
 

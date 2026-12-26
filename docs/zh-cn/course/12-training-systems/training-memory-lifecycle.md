@@ -210,7 +210,7 @@ Lab66 的 weight decay 为0，且每步实际都计算了梯度。这个算例�
 
 ### 先读已有结果，不必重跑
 
-在仓库根目录，用标准库读取报告即可：
+打开实验包里能看见 `labs` 的那一层，把下面的代码保存为 `read_memory.py`，运行 `python -X utf8 read_memory.py`。如果用的是教材仓库，就在根目录做同样的操作。
 
 ```python
 import json
@@ -223,7 +223,9 @@ for row in report["phase_snapshots"]:
     print(row["update"], row["phase"], row["category_logical_bytes"])
 ```
 
-这段代码没有导入 Torch，也不执行模型。若要亲自生成一份记录，使用仓库固定实验环境，从根目录运行；输出目录必须是新的：
+先比较输出中以 `1 optimizer_step` 和 `1 zero_grad` 开头的两行。前一行的 `gradients` 占 15,488 字节，下一行找不到这一项了。再找 `optimizer_moments`，两行都写着 30,976。清掉本轮梯度，优化器仍要留着跨轮使用的状态。这两行统计的是列出来的张量，进程占用的内存未必跟着下降 15,488 字节。
+
+读已有结果只用 Python 标准库。要亲自生成记录，请在仓库指定的实验环境中从根目录运行下面的命令，给它一个还不存在的输出目录。
 
 ```bash
 python -B -X utf8 labs/66-training-execution/observe.py --output labs/66-training-execution/results/my-observation
@@ -240,7 +242,7 @@ python -B -X utf8 labs/66-training-execution/observe.py --output labs/66-trainin
 
 **保存槽**可以理解为反向节点留下的一条“之后从这里取数据”的记录。两个槽可能引用同一份底层数据；不能把槽数当新分配的数组数。
 
-[Lab66 的观察记录](https://github.com/DocJlm/llm-from-zero/blob/51bbc925240b0de7bc78da83962c459085e0bac1/labs/66-training-execution/results/reference-v1/observed.json)中，保存槽由覆盖模型和交叉熵前向构图的 hook 记录。pack 把 `tensor.detach()` 交给 autograd 保存，报告收集器只保存普通元信息和这个packed包装对象的弱引用。弱引用允许稍后询问“这个对象还在吗”，不会仅仅因为记录它，就让它一直活着。这种pack返回方式符合2.8官方接口。[saved_tensors_hooks合同](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L238-L319)
+[Lab66 的观察记录 observed.json](https://github.com/DocJlm/llm-from-zero/blob/main/labs/66-training-execution/results/reference-v1/observed.json)中，保存槽由覆盖模型和交叉熵前向构图的 hook 记录。pack 把 `tensor.detach()` 交给 autograd 保存，报告收集器只保存普通元信息和这个packed包装对象的弱引用。弱引用允许稍后询问“这个对象还在吗”，不会仅仅因为记录它，就让它一直活着。这种pack返回方式符合2.8官方接口。[saved_tensors_hooks合同](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L238-L319)
 
 观察臂两步各登记63个保存槽。第一次前向结束时63个packed包装仍可访问；第一次反向后这63个包装的弱引用均已失效。这只说明**观察器不能再通过这些包装访问数据**。权重、输入或别的Tensor可能还持有同一storage，不能把63次失效翻译成“释放了63份激活”，更不能翻译成释放了多少GPU显存。
 

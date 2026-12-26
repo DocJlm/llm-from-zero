@@ -4,10 +4,12 @@ from hashlib import sha1, sha256
 from importlib import import_module
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
+from urllib.parse import unquote, urlsplit
 
-from site_release import ASSETS, ROOT, anchors, archive_name, contract, digest, inspect_site, need, public_tag, safe_name
+from site_release import ASSETS, REPO, ROOT, anchors, archive_name, contract, digest, inspect_site, need, public_tag, safe_name
 
 sys.path.insert(0, str(ROOT/"research/first-edition-review"))
 payload = import_module("pages-payload")
@@ -65,6 +67,46 @@ def verify_public(commit, stage, pages, release, history):
                 release=len(moved),historical=len(archived))
 
 
+def repository_targets(urls, commit):
+    """Resolve linked files and directories against the actual release history."""
+    base = f"https://github.com/{REPO}/"
+    refs, targets = set(), {}
+    for url in sorted(urls):
+        if not url.startswith(base):
+            continue
+        route = urlsplit(url).path[len("/" + REPO + "/"):]
+        action, _, tail = route.partition("/")
+        if action not in {"blob", "tree", "edit"}:
+            continue
+        ref, _, encoded = tail.partition("/")
+        path = unquote(encoded, errors="strict")
+        need(path and "\\" not in path and all(s not in {"", ".", ".."} for s in path.split("/"))
+             and not any(ord(c) < 32 for c in path), "Invalid repository path: " + url)
+        if ref == "main":
+            ref = commit
+        else:
+            need(re.fullmatch("[0-9a-f]{40}", ref), "Unknown repository revision: " + url)
+            refs.add(ref)
+        targets[(action, ref, path)] = "tree" if action == "tree" else "blob"
+    for ref in sorted(refs):
+        result = subprocess.run(["git", "merge-base", "--is-ancestor", ref, commit],
+                                cwd=ROOT, capture_output=True)
+        need(result.returncode == 0, "Revision outside release history: " + ref)
+    entries = []
+    if targets:
+        keys = sorted(targets)
+        query = "".join(f"{ref}:{path}\n" for _, ref, path in keys)
+        results = subprocess.check_output(
+            ["git", "cat-file", "--batch-check=%(objecttype) %(objectname)"],
+            input=query.encode(), cwd=ROOT).decode().splitlines()
+        for key, value in zip(keys, results, strict=True):
+            need(re.fullmatch(targets[key] + " [a-f0-9]{40}", value),
+                 "Incorrect repository target: " + "/".join(key))
+            entries.append([*key, value])
+    raw = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).encode()
+    return dict(routes=len(entries), fixed_revisions=sorted(refs), sha256=sha256(raw).hexdigest())
+
+
 def inspect_stage(stage, commit):
     """Rescan the staged files without creating a tarball or changing the stage."""
     need(__debug__, "Do not disable Python assertions")
@@ -97,6 +139,7 @@ def inspect_stage(stage, commit):
             urls.update(anchors(f.read_bytes()))
     need(len({p.casefold() for p in files}) == len(files), "Case collision")
     site = inspect_site(files,urls,tag,spec)
+    targets = repository_targets(urls, commit)
     assets = {f.relative_to(stage/"release").as_posix():(f.stat().st_size,digest(f))
               for f in payload.enumerate_files(stage/"release")}
     need(assets == {k:(r["bytes"],r["sha256"]) for k,r in spec["release"].items()}, "Wrong staged assets")
@@ -111,7 +154,7 @@ def inspect_stage(stage, commit):
     need(trees["release"]["bytes"] == manifest["releaseBytes"], "Unexpected release size")
     stamp = digest(stage/"manifest.json")
     inventory = dict(commit=commit, tag=tag, rehearsal=rehearsal, uploaded=False, git_objects=objects, public=public,
-                     manifest_sha256=stamp, trees=trees, site=site, excluded=ignored,
+                     manifest_sha256=stamp, trees=trees, site=site, excluded=ignored, repository=targets,
                      tree_deployed=tree(files), package=name, driver=digest(Path(__file__)),
                      consumer=digest(ROOT/"publishing/site_release.py"), packer=digest(Path(payload.__file__)))
     return inventory, files

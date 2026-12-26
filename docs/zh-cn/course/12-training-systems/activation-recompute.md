@@ -378,7 +378,7 @@ python -B -X utf8 labs/68-activation-recompute/run_lab.py --output labs/68-activ
 
 入口拒绝覆盖已有目录，不下载模型。它将固定来源、初态和两路的原始Tensor证据一同保存。`report.json`记实际完成数、阶段事件、F观察、检查与成功文件身份；`run-start.json`只是启动时状态，不能代替结束报告。
 
-可以先按下面方式读已有的JSON；这段标准库代码不导入Torch、不重新训练。把目录改成已经存在的那份结果：
+在解压后能看见 `labs` 的目录，把下面的代码保存为 `read_recompute.py`，运行 `python -X utf8 read_recompute.py`。这一步只读已有报告。先看第一行，随书记录开头是 `complete True`。再看最后八行，逐项核对检查名和结果。
 
 ```python
 import json
@@ -403,7 +403,7 @@ for check in report["checks"]:
 
 ### 这次实际保留下来的证据
 
-随书[参考报告](https://github.com/DocJlm/llm-from-zero/blob/51bbc925240b0de7bc78da83962c459085e0bac1/labs/68-activation-recompute/results/reference-v1/report.json)完整结束，8类检查全部通过。实际两次原前向、两次loss、两次backward、两次更新，共16次有效目标呈现，没有额外的更新后验证前向。
+随书[参考报告 report.json](https://github.com/DocJlm/llm-from-zero/blob/main/labs/68-activation-recompute/results/reference-v1/report.json)完整结束，8类检查全部通过。实际两次原前向、两次loss、两次backward、两次更新，共16次有效目标呈现，没有额外的更新后验证前向。
 
 两条路径的logits和loss、全部29个参数梯度，以及一步后的参数、optimizer与buffer比较组，最大绝对差都为0。报告中的逐Tensor精确相等检查也通过；两路都确实改变了参数，每个参与更新对象的Adam计数都到了1。CPU随机状态和buffer在本次规定边界保持一致。
 

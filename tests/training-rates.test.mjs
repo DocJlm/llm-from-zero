@@ -11,6 +11,24 @@ const series = JSON.parse(bytes('docs/.vitepress/theme/data/training-rates.json'
 const main = JSON.parse(reference)
 const replay = review.checks['67']
 
+test('lab 66 to 68 readers link to versioned files that match the checked reports', () => {
+  const manifest = JSON.parse(bytes('research/first-edition-review/part12-bundle.json'))
+  const prefix = 'https://github.com/DocJlm/llm-from-zero/blob/main/'
+  for (const [lesson, file, count, expected] of [
+    ['training-memory-lifecycle', 'labs/66-training-execution/results/reference-v1/observed.json', 1],
+    ['training-profiling', 'labs/67-training-profiling/results/reference-v1/report.json', 2],
+    ['training-profiling', 'research/first-edition-review/part12-archives.json', 2,
+      'be61fa942a9e955e7b760bcaa002fc9cdea8e93aa043c0daec528f4d53ca9bbf'],
+    ['activation-recompute', 'labs/68-activation-recompute/results/reference-v1/report.json', 1]
+  ]) {
+    const source = bytes('docs/zh-cn/course/12-training-systems/' + lesson + '.md').toString('utf8')
+    const sha = createHash('sha256').update(bytes(file)).digest('hex')
+    assert.equal(sha, expected ?? manifest.members[file])
+    assert.equal(source.split(prefix + file).length - 1, count)
+    if (lesson === 'training-profiling') assert.ok(source.includes(sha.slice(0, 12)))
+  }
+})
+
 test('the forty CPU observations retain run, shape and original order', () => {
   assert.equal(main.status, 'failed')
   assert.equal(replay.reference_report_sha256, createHash('sha256').update(reference).digest('hex'))
