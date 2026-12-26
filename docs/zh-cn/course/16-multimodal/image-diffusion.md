@@ -2179,6 +2179,46 @@ C的DDIM默认裁剪干净预测后仍保留原噪声估计，与B2的重推约�
 
 打开最近邻表。对样本 0，两种 DDIM 图逐像素比较时都最接近第一批训练图的第 07416 行。把每块 8×8 像素平均后，DDIM 100 步图改为最接近第五批的第 03512 行，50 步图则选中第二批的第 08003 行。十二张图中有七张在换尺度后换了最近邻；用一个距离很小的例子来判断模型是否记住训练图，会把对“相似”的定义也带进结论。
 
+#### 为什么同一个 799，文件却对不上？ {#which-state}
+
+选“样本 0”“799”“网络输入”。看中间的 DDIM 100 步。你想找屏幕上这张图对应的数组。打开记录，发现有两行都写了 799。
+
+| 调用前的时间 `t` | 要走到的时间 `target` | 这行末尾保存的是哪一步的结果 |
+| ---: | ---: | --- |
+| 809 | 799 | 到达 799，下一次调用会用它 |
+| 799 | 789 | 从 799 再走一步，已经到了 789 |
+
+在这个实验里，`state_799` 是送进网络前的数组，`trace.json` 每行的 `state_sha256` 在更新后才计算。要找谁**写出了**这个输入，就找 `target` 为 799 的行。三条路线步长不同。切到 799 时，DDPM 从 800 过来，另两条分别从 809 和 819 过来。
+
+只读已有结果，用 Python 和 NumPy 就够了。解压上面的复跑包，在同时看得到 `START.txt`、`labs` 和 `research` 的目录新建 `read_step.py`，填入下面的代码，运行 `python read_step.py`。先猜哪一行会显示 `True`。
+
+```python
+import json
+from hashlib import sha256
+from pathlib import Path
+
+import numpy as np
+
+base = Path("research/first-edition-review/part16-c-native/samples")
+folder = base / "C02-ddim100" / "slot-00"
+rows = json.loads((folder / "trace.json").read_bytes())
+with np.load(folder / "states.npz", allow_pickle=False) as arrays:
+    digest = sha256(arrays["state_799"].tobytes()).hexdigest()
+
+for row in rows:
+    if 799 in (row["t"], row["target"]):
+        print(row["t"], row["target"], row["state_sha256"] == digest)
+```
+
+<details class="check-question">
+<summary>核对两行输出，再想一想起点和终点</summary>
+
+先看到 `809 799 True`，再看到 `799 789 False`。第一张噪声图还没有上一步，找 `report.json` 里的 `initial_sha256`。最后一行的 `target` 用 −1 表示结束，摘要对应 `final`。这里没有再调用一次时间为 −1 的网络。若选“预测的干净图”，看的是本次调用给出的 `clean_799`，也要换数组。
+
+</details>
+
+还有一个容易复算出不同答案的地方。选“样本 1”，比较两张 DDIM 终图。先把浮点输出换到 0 到 1 的显示范围再算平均绝对差，约为 **0.00973**。若从保存的 PNG 读回整数，先把颜色值转成有符号整数再相减，绝对差之和为 7639。除以 `32 × 32 × 3 × 255` 得 **0.00975**。每个颜色分量保存时已经取过整。两次用的是同一对样本，比较发生在取整前后两个位置。
+
 ### 8.11 从二进制图片到从零训练，不跳过数据身份
 
 CIFAR所选二进制格式每条3073字节：1字节类别，随后是红、绿、蓝各1024像素。先组成3×32×32数组，再把uint8转float32并映射到[-1,1]；直接在无符号整数上做减法会引入另一个问题。标签仅用于资料核查，不进入无条件网络。

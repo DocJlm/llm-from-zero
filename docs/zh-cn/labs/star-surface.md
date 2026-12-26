@@ -207,7 +207,11 @@ IoU是交集除以并集，MAE是绝对误差平均。只在深度接近的像�
 
 ## 6. 下载后先跑六步
 
-[下载练习代码、诊断数据与证据包](/labs/154-star-surface/star-surface-workflow-v1.zip)，解压后进入154-star-surface目录。包保留两份原创微型推理权重，不含训练检查点及依赖环境；完整成员与省略清单在PACKAGE_MANIFEST.json。入口以本页和RUN_GUIDE为准；包内历史记录按各批制作时点保留。另可查看[运行指南](/labs/154-star-surface/RUN_GUIDE.md.txt)、[原始合同](/labs/154-star-surface/CONTRACT_V1.md.txt)、[当前运行补充](/labs/154-star-surface/AMENDMENTS_03.md.txt)和[资源SHA256](/labs/154-star-surface/SHA256SUMS.txt)。
+[下载练习代码、诊断数据与证据包](/labs/154-star-surface/star-surface-workflow-v1.zip)，解压后进入 `154-star-surface` 目录。先找 `run_cli.py`，再看它旁边有没有 `configs` 和 `data-diagnostic-v1`。三者都在眼前，就从这里打开终端，按本页命令操作。用随包的诊断数据可以直接从训练开始。
+
+包内 `RUN_GUIDE.md` 的命令从完整仓库根目录出发，所以脚本、数据和输出都写了 `labs/154-star-surface/`。例如仓库里的 `labs/154-star-surface/run_cli.py` 就是你现在看到的 `run_cli.py`。在解压目录里照抄长路径会多找两层。若要跟着指南另建数据，请同时对齐脚本和所有参数的相对路径。
+
+包里有两份原创微型推理权重。训练检查点由下面的训练命令新建，安装依赖也需要自己准备。完整成员与省略清单见 `PACKAGE_MANIFEST.json`。另可查看[运行指南](/labs/154-star-surface/RUN_GUIDE.md.txt)、[原始合同](/labs/154-star-surface/CONTRACT_V1.md.txt)、[当前运行补充](/labs/154-star-surface/AMENDMENTS_03.md.txt)和[资源SHA256](/labs/154-star-surface/SHA256SUMS.txt)。
 
 如果要把里面的资产包单独拿出来看，请同时保留外层的 `PACKAGE_README.md` 和 `BOOK-LICENSE.txt`。后者提到的来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。
 
@@ -228,6 +232,28 @@ python -B run_cli.py evaluate --data data-diagnostic-v1 --weights my-shared/best
 ```
 
 第一条只处理一个物体，分母仍是全部4个；第二条校验已完成文件并继续。输入、权重、源码、分辨率、块大小、设备和split不能在中途换掉。只有完整且校验一致的评分可复用；未完成尝试保留，另开编号，不把残缺文件当成功。
+
+### 为什么两次都是 0/4，还要再看一眼？ {#same-score}
+
+做完第一条评分命令，先打开 `my-test/summary.json`。记下 `complete` 和四个 `records` 里的 `status`，再执行第二条命令，看同一个文件里发生了什么变化。
+
+下面是共享场、种子 17、分辨率 16 的一次短诊断。每个物体都要在两种照明下分别预测，再合起来评分。
+
+| 这次做了什么 | 已处理物体 | 这次启动的预测进程 | 四个物体的状态 | 联合成功 |
+| --- | ---: | ---: | --- | ---: |
+| 先做一个 | 1 | 2 | 1 个没有表面，3 个待做 | 0/4 |
+| 继续做剩下的 | 4 | 6 | 4 个都没有表面 | 0/4 |
+
+第一行的三个 `missing` 还没轮到。第二行的 `complete` 为真，四条都写着 `no_surface`。在采样网格上没有找到所需的过零位置，提不出可评分的表面。材质误差只有在能测量的物体上才求平均，所以这次的 `material_error_observed_mean` 是 `null`。把它写成 0 会让人误以为颜色完全正确。
+
+<details class="check-question">
+<summary>为什么恢复比较看第 6 步，评分却可能用第 3 步？</summary>
+
+打开 `my-shared/selection.json`。这次验证集选中第 3 步，所以评分读的 `best-model.pt` 对应第 3 步。看 `parameter_sha256`，它应与评分汇总里的同名字段一致。恢复比较检查的是连续跑到第 6 步和中途接着跑到第 6 步的完整状态。一个用来选出参加测试的模型，一个用来验证训练能否接续。
+
+</details>
+
+想再查一次队列有没有重复计算，可以看 `my-test/queue.json` 的 `next_index`。这次从 1 走到了 4，已完成的第一份记录没有重写。若把后一次评分分辨率改成 32，却仍指向同一个 `my-test`，程序会报 `Queue identity changed`。要比较分辨率，请换一个新目录并从头评完四个物体。
 
 ## 7. CPU至多GPU怎样保持同一实验
 
