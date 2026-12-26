@@ -1,5 +1,7 @@
 # base-llm 测试版 PDF：最终阅读范围
 
+2026-12-26 更新。[全书绘图边界与第 413 页的算例](base-crop-zero-20261226.md)给出 13 个候选页的逐处观察，另见[截图原件](base-image-evidence-20261212.md)和[手写笔记的补充来源](base-notes-example-20261214.md)。保留 PDF 自身的局限和历史范围。
+
 固定来源：datawhalechina/base-llm，提交 b46efecd456cde9b3b0a572d289996dd106a1425；`base-llm测试版.pdf`，600物理页（封面之后页脚1—599）。PDF正文与同仓Markdown/源码的阅读范围分开记录，不重复新增路径计数。
 
 ## 实际完成
