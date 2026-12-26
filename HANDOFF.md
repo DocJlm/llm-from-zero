@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 历史校验值的用途
+
+[Lab94 与三个站点相关目录的对照](research/first-edition-review/history-projection-20261226-references.md)只针对原 3dbac38fa 与本机副本 3512d94d0。七次运行保留原状态，已逐个验证 4160 个清单成员和 250 个工作进程会话。副本明细表 history-projection-20261226-lab94.json 在下文 candidate-rrkxgl69 目录，仓库中的同名文件是含表摘要的汇总。另核 docs、scripts 和 tests 三个目录命中的 33 处记录。Lab144、145 两份运行说明中的来源值对应原件，若采用此版本需关联副本值。尚有其他实验与研究目录、后续提交增量和外部阅读范围待核。读者预演仍为 5413a61bc，未改变远端历史或站点状态。
+
 ## 2026-12-26 两节练习和窄屏校验
 
 最新读者输入为 5413a61bc，[第二编环境课和第五编分词课的复核](research/first-edition-review/animal-prefixes-20261226.md)包含依赖导出、实际分词与小模型前向、60 组版面复测、556 个页面的标题搜索、全站链接、浏览器和本地传输。724 项 Node 测试通过。项目外预演目录为 LOCALAPPDATA 下 llm-from-zero/previews/animal-prefixes-grid-20261226，初版换行对照为同级 animal-prefixes-20261226。基线为下文的 sample-boundary-slider-20261226。课程没有新增语音。
