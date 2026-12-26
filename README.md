@@ -35,6 +35,7 @@ python labs/01-one-parameter/train.py --steps 5 --rate 0.1 --input 3
 | `docs/.vitepress` | VitePress / Vue 网站配置与交互组件 |
 | `labs` | 教学代码、配置和已保存的实验产物 |
 | [`publishing`](publishing/README.md) | 本地分包复核、手动发布说明和地址检查 |
+| [`research/verify-records`](research/verify-records/README.md) | 对照执行摘要核验实验 144、145 的下载包与运行记录，也可按路径和摘要检查单个文件 |
 | `research/manifests` | 来源版本与文件清单 |
 | `research/reading` | 阅读范围、技术笔记、草稿与验收证据 |
 | `research/implementation-log.md` | 制作进度与实际验证范围 |
