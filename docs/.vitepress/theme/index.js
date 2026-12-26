@@ -101,6 +101,7 @@ export default {
     app.component('TokenExplorer', defineAsyncComponent(() => import('./components/TokenExplorer.vue')))
     app.component('AssistantRequestWalkthrough', defineAsyncComponent(() => import('./components/AssistantRequestWalkthrough.vue')))
     app.component('ImageInputWalkthrough', defineAsyncComponent(() => import('./components/ImageInputWalkthrough.vue')))
+    app.component('ImageAxisFlip', defineAsyncComponent(() => import('./components/ImageAxisFlip.vue')))
     app.component('VisualSequenceWalkthrough', defineAsyncComponent(() => import('./components/VisualSequenceWalkthrough.vue')))
     app.component('ImageTextAlignment', defineAsyncComponent(() => import('./components/ImageTextAlignment.vue')))
     app.component('VisualLanguageConnectors', defineAsyncComponent(() => import('./components/VisualLanguageConnectors.vue')))
