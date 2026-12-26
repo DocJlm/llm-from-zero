@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 修订后分包核验
+
+[两次生成结果](research/first-edition-review/group-records-site-20261226.md)记录 f8541a4ae 的修订。只对第 1706 课改短了操作。720 项 Node 测试和 19 项发布检查通过，556 个标题均可在本地生产索引首位命中。从两份实际 ZIP 重放资源表例子，网页与 29 个附件通过本机回环传输，重读 6,258 个还原文件。未公开。仍需核资料缺口、分发依据、历史和上线。六组 Hydro 与调试文章的最新核对见[课表记录](research/reading/p2s-schedule-20261226.md)，Huihui 记录在[音频核对](research/first-edition-review/huihui-distribution.md)。
+
 ## 2026-12-26 窄屏操作修订
 
 [首次整站核验](research/first-edition-review/group-records-site-20261226.md)仅对应 7a8241c3e。320 像素下第 1706 课的替换表达式中途换行，已改成分两步只删指定字符。[两个读者包](research/first-edition-review/group-records-20261226.md)按新操作复跑。新文字的页面检查另记。

@@ -10,7 +10,8 @@ from part17_reader_zip import HERE, ROOT, digest, read, write
 study = import_module('group-records-20261226')
 prior = import_module('evidence-slots-site-20261215')
 http = prior.http
-REV = '7a8241c3ea145fe5f6f6f8f1115b5d9faf17f4ef'
+FIRST = '7a8241c3ea145fe5f6f6f8f1115b5d9faf17f4ef'
+REV = 'f8541a4aefd6211a806b55b6ff68cf79f9980845'
 PAGES = [study.BEGIN,study.ADVANCED]
 IDS = ['group-attempts','allocation-keys']
 EXPECTED = ['先取五条再筛','H08_group_first_then_cutoff','两组直方图','只换第三名','Figure.delaxes']
@@ -59,7 +60,7 @@ def browser(out,cli):
                                   package=digest(f),code=digest(HERE/'group-records-20261226.json'),report=report))
 
 
-def verify(old,out,log):
+def verify(old,mid,out,log):
     stage, build=prior.stage(out)
     original, baseline=prior.stage(old)
     assert baseline['source']==prior.REV and build['source']==REV
@@ -77,6 +78,19 @@ def verify(old,out,log):
     for i,name in enumerate(diff):
         section=prior.main_body(roots[1]/name).decode()
         assert section.count('id="'+IDS[i]+'"')==1 and route(1-i) in section
+    middle, first_build=prior.stage(mid)
+    assert first_build['source']==FIRST
+    before=middle/'pages'
+    assert {p.relative_to(before).as_posix() for p in (before/'zh-cn').rglob('*.html')}==groups[1]
+    changed=[p for p in sorted(groups[1]) if prior.main_body(before/p)!=prior.main_body(roots[1]/p)]
+    assert changed==[diff[1]],changed
+    early=read(mid/'groups-ui.json')
+    assert early['revision']==FIRST and early['script']==ui['script']
+    for visit in early['report']['visits']:
+        assert all(digest(mid/f)==h for f,h in visit['shots'].items())
+    initial=prior.main_body(before/diff[1]).decode()
+    assert 'print(resource_summary(short)' in initial and '第二步，在第三个' not in initial
+    assert 'print(resource_summary(short)' not in section and '第二步，在第三个' in section
     search=read(out/'rehearsal-search.json')
     assert search['before']['manifest']==baseline['manifest'] and search['current']['manifest']==build['manifest']
     assert search['script']==digest(HERE/'compare-rehearsal-search.mjs')
@@ -118,7 +132,9 @@ def verify(old,out,log):
     tests={k:int(v) for k,v in re.findall(r'^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$',
                                             log.read_text(encoding='utf8'),re.M)}
     assert tests=={'tests':720,'pass':720,'fail':0,'cancelled':0,'skipped':0,'todo':0}
-    result=dict(script=digest(Path(__file__)),build=build,tests=tests,changed=diff,archive_count=len(checked),
+    first=dict(source=FIRST,manifest=first_build['manifest'],changed_after=changed,
+               browser=digest(mid/'groups-ui.json'),shots=[r['shots'] for r in early['report']['visits']])
+    result=dict(script=digest(Path(__file__)),build=build,tests=tests,changed=diff,archive_count=len(checked),first=first,
                 transfer=transfer,search=search,titles=titles,ui=ui)
     write(Path(__file__).with_suffix('.json'),result)
     print(diff,transfer['read_back'],len(search['deltas']),titles['exceptions'])
