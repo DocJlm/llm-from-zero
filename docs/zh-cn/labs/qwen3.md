@@ -21,6 +21,9 @@ related:
   - resource-memory-ledger
   - lab-mimo-evidence
 sources:
+  - title: Qwen4 两套分词示例
+    version: c93e56b8，第 50–85、178–214 行。2026 年 12 月 27 日补核词表、编号及两种精度的分片，原有日期对应首发 Qwen3 实验。
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README-tokenizer.md
   - title: Qwen3 Technical Report
     url: https://arxiv.org/pdf/2505.09388v1
     version: v1；第3页结构、第13页评分、第20–21页蒸馏对照
@@ -247,6 +250,61 @@ python -X utf8 labs/24-qwen3/template_probe.py --tokenizer-dir "你的本地文�
 脚本先核文件SHA，再以`local_files_only=True`加载，缓存缺失就报错，不自动联网。输出默认、硬False、软/no_think与旧历史四组序列化结果。
 
 你会看到硬False补空think段，软指令原样留在正文，旧assistant思考被去掉而答案保留。这证明模板按固定规则处理输入；它不证明模型会正确解题或总是遵守指令。更复杂的同轮工具保留行为见[模型专题](../models/qwen3)。
+
+### 两串编号还原出同一段文字，能接着用旧缓存吗？ {#qwen4-pieces}
+
+先看[Qwen4 分词说明](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README-tokenizer.md)里的两段**发布方示例**。用户真的在句尾打出了一个空格和 `<think>`。把空格临时画成「␠」，对照两份示例里这一小段的切法。
+
+| 位置 | 从左到右的片段 | 编号 |
+| --- | --- | --- |
+| 参考实现里的用户文字 | `␠<`、`think`、`>` | 361、26003、29 |
+| 兼容实现里的用户文字 | `␠`、`<th`、`ink`、`>` | 220、13314、741、29 |
+| 两份示例里助手开头的控制标记 | `<think>` | 248068 |
+
+[编码程序](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/encoding_qwen4.py#L309-L345)把各段文字连起来显示时，只拼接字符。生成编号时还要逐段看能否识别特殊项。把两段示例的编号逐个查表，前 27 个和末尾 6 个相同，中间一份用了 3 个，另一份用了 4 个。完整序列分别有 36 和 37 个编号，拼回去的文字却完全一样。
+
+<details class="check-question"><summary>只比较屏幕上的文字，能确认这两次送给模型的输入相同吗？</summary>
+
+不能。两份输入从第 28 个编号起就分开了。即使使用同一个模型，也不能直接把一整份输入算好的历史状态拿给另一份续用。要复用共同前缀，还需核对实际编号、位置、模型版本和缓存实现。只凭这两组编号也推不出哪一份回答会更好。
+
+</details>
+
+再看反方向。两份 Qwen4 发布包的 `tiktoken.model` 大小分别为 4,827,458 和 4,579,414 字节。每份有 248,044 行，一份用回车加换行，另一份只用换行。统一换行后，两份文件逐字节相同。这次差异发生在词表文件的存法上。它和前面同一段文字如何切分，是两项可以分别核查的事。[特殊编号与普通文字](../course/05-text-language/tokenizers-and-bpe#qwen4-segments)
+
+## Qwen4 的 FP8 版为什么比一半还大？ {#qwen4-scales}
+
+先来试一个更小的例子。四个数原来各占两字节，共八字节。把前三个各改成一字节，最后一个仍占两字节。光是这四个数就要五字节。如果前三个数还共用一个两字节的比例尺，总计七字节。换了低精度，省下多少还得看改了哪些数。
+
+用[两代 35B-A3B 对照图](../models/qwen-hybrid-state#same-label)里的 Qwen4 再算一次。这里另取 Qwen4 的分片记录，和上面首发 Qwen3 算式的输入分开。以下数字来自[原版索引](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json)和 [FP8 版索引](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/96ea0a8503cae69ab63ba4710bce595e50d2998e/model.safetensors.index.json)对应的各 33 份文件头。按名字单列比例尺，避免重复计算。
+
+| FP8 版的存储项 | 元素数 | 每项字节 |
+| --- | ---: | ---: |
+| 8 位浮点数 | 53,498,019,840 | 1 |
+| 保持 BF16 的数，不含比例尺 | 3,325,241,968 | 2 |
+| 64 位整数 | 35 | 8 |
+| FP32 比例尺 | 2,015,232 | 4 |
+| 短词组表的 BF16 比例尺 | 1 | 2 |
+
+把下面的代码存为 `storage_check.py`，运行 `python storage_check.py`。只用标准库，不会下载文件。先猜一猜，少算最后一行会差几个字节？
+
+```python
+original = 113_646_523_896
+values = 53_498_019_840 + 3_325_241_968 * 2 + 35 * 8
+scales = 2_015_232 * 4 + 1 * 2
+packed = values + scales
+print(packed, packed - original // 2)
+print(packed + 9_215_280)
+```
+
+第一行应得到 `60156564986 3333303038`。再把 33 个分片的长度字段和文件头加上，第二行是 `60165780266`。这里没有算索引文件、配置和分词器。可以在对照图里展开原始字节数，找对应的两项。
+
+<details class="check-question"><summary>差额里的 35 个整数，应该每个补回 4 字节还是 7 字节？</summary>
+
+你拿来比较的是原版张量字节数的一半。每个整数原来 8 字节，在这个基准里已经算了 4 字节，补回 4 字节即可。只有先假定每个元素一律占 1 字节时，才需要补回 7 字节。
+
+把保留 BF16 的 3,325,241,968 个数每个补 1 字节，再加上 35 × 4 和 8,060,930 字节的比例尺，正好得到 3,333,303,038。若漏掉最后那一个 BF16 比例尺，会少两个字节。两种结果换成 GB 再保留三位小数，肉眼看不出差别。
+
+</details>
 
 ## 排错和扩展
 

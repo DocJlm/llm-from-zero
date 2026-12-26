@@ -1,13 +1,13 @@
 ---
 id: model-qwen-hybrid-state
-title: Qwen3.5 到 3.8，停在半句时要带走什么
-description: 手算一次门控状态更新，用四个真实门张量续算同一段输入，再比较七份发布配置中的稠密、稀疏和视觉分支。
+title: Qwen3.5 到 Qwen4，停在半句时要带走什么
+description: 用四个真实门张量续算一段输入，再从两代 35B-A3B 的分片里找出短词组查找表，算清两份权重为何相差四十多 GB。
 kind: model
 part: 混合架构与推理状态
 family: Qwen
-versions: ["Qwen3.5-0.8B、35B-A3B、397B-A17B", "Qwen3.6-35B-A3B", "Qwen3.8-27B、Flash-Next、2.4T-A95B"]
+versions: ["Qwen3.5-0.8B、35B-A3B、397B-A17B", "Qwen3.6-35B-A3B", "Qwen3.8-27B、Flash-Next、2.4T-A95B", "Qwen4-35B-A3B、FP8"]
 order: 392
-sourceChecked: 2026-12-11
+sourceChecked: 2026-12-27
 code: labs/24-qwen3/carry_state.py
 prerequisites:
   - id: course-linear-attention-state
@@ -15,6 +15,15 @@ prerequisites:
     link: /zh-cn/course/09-modern-architectures/linear-attention-and-state
 related: [model-qwen3, paper-qwen3, lab-qwen3, course-inference-kv-cache, model-deepseek-shared-history]
 sources:
+  - title: Qwen4-35B-A3B 模型卡与权重分片
+    version: c93e56b8，核读版本说明、架构、分词及 33 份文件头。旧七版沿用 12 月 11 日核查范围，另复查 3.5 同型号。
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md
+  - title: Qwen4-35B-A3B-FP8 量化配置
+    version: 96ea0a85，另核 33 份文件头中的类型、形状、区间及比例尺
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/96ea0a8503cae69ab63ba4710bce595e50d2998e/config.json
+  - title: Qwen3.5-35B-A3B 权重索引
+    version: 2508b243，比较 14 个分片的头部记录
+    url: https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/model.safetensors.index.json
   - title: Qwen3.5-0.8B 模型卡
     version: 2fc06364，24 层排列与原生上下文
     url: https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/README.md
@@ -29,7 +38,11 @@ sources:
     url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md
 ---
 
-# Qwen3.5 到 3.8，停在半句时要带走什么
+<script setup>
+import QwenStorage from '../../.vitepress/theme/components/QwenStorage.vue'
+</script>
+
+# Qwen3.5 到 Qwen4，停在半句时要带走什么
 
 模型读完“甲借给乙”，要等下一批输入才知道借的是什么。普通注意力层可以留下前文的键和值；Qwen 的一些层把读过的信息写进一张固定形状的数表。恢复到一半时，这两类历史都得按层交还。先看这张数表里只有一个格子的情形。
 
@@ -89,3 +102,44 @@ Flash-Next 很容易读错。配置把每第四个槽位仍写作 `full_attentio
 一个请求有许多层和许多头，Delta 层各存各的状态，还有短卷积历史。普通注意力层另外存键值。只把最后一层的一个矩阵交给下次调用，恢复不了整个模型。
 
 </details>
+
+## 同叫 35B-A3B，为什么多了四十多 GB？ {#same-label}
+
+你已经保存了 Qwen3.5-35B-A3B 的全部分片，给 Qwen4-35B-A3B 也留出同样大的空间。两个名字都写着 35B，打开配置都能数到 40 层，每层都有 256 个路由专家，每个位置从中选 8 个。磁盘空间够吗？
+
+先分清三件事。**35B** 是卡片对模型规模的一种概括，**A3B** 指一个词元大约激活的参数规模。下载时却得把这份检查点交付的张量都算进去，连这一轮没选到的专家也要保存。这里 B 指十亿，GB 指十亿字节。
+
+这次用[同型号的 3.5 发布版](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md#L52-L72)和 [Qwen4 发布版](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L38-L68)逐项对照。Qwen4 这份检查点沿用了上面 Flash-Next 的层序，每三层门控 Delta 接一层稀疏注意力。主干里从零编号的 3、7 一直到 39 层有索引器。每块 4 个位置，512 块的选择预算对应 2,048 个位置。配置里的位置上限则是 1,048,576。**能给多长的输入编号**与**一次选择多少历史块**回答的是两个问题。前面七份配置的 262,144 不能照搬到这里。
+
+还有一项要回到“甲借给乙”来看。假设先把它分成「甲」「借」「给」「乙」四个词元。读到「乙」时，除了单独查「乙」，还可以拿最近两个词元「给乙」、三个词元「借给乙」去查表。这样一段连续的词元叫 **n 元组（n-gram）**。实际分词要看分词器，这里用单字方便手算。
+
+模型卡把二元、三元组的嵌入表另列在 35B 之外。这张表在不同请求间共用。上面算的递推状态要跟着请求走。若分两批读，在「给」后切开，还得有办法在下一批找到前面的「借」「给」，才构得出跨过切点的三元组。
+
+<QwenStorage />
+
+### 一张表能解释多少差额？ {#table-parts}
+
+在 [Qwen4 分片索引](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json)中查 `ngram_embedding.shard_`，编号从 0 到 127。这 128 块是表的分块，装在 33 个权重文件中的一部分。每块的形状都是 1,250,028 行、128 列。每个 BF16 数值占 2 字节。
+
+$$
+128\times1{,}250{,}028\times128\times 2
+=40{,}960{,}917{,}504\ \text{字节}
+$$
+
+前两份全部张量相差 41,742,868,888 字节。表占差额的 **98.1%**。切到“扣除查找表”，还差 781,951,384 字节。这个减法只用来查差额。删掉这些表会破坏模型，不能这样制作小版本。
+
+为什么这张表没有把答案写成“需要再买 41 GB 显存”？文件记录了有多少数、怎样保存。运行时把表放在哪个设备、一次取几行、哪些设备各放一份，取决于实现。要判断能否运行，还要加上[推理缓存和临时空间](../resources/memory-ledger#qwen-storage)。这些分片没有告诉我们训练语料配比，也不能单独证明增加查找表提高了多少分。
+
+<details class="check-question"><summary>FP8 每个数用一字节，为什么文件没缩到一半？</summary>
+
+先只看张量。Qwen4 发布版的一半约为 56.823 GB。[FP8 版](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/96ea0a8503cae69ab63ba4710bce595e50d2998e/config.json)实际约为 60.157 GB。部分张量保留了 BF16，那些数仍占两个字节。量化还要记录把低精度数值换回原来尺度的比例尺。按[分片复算练习](../labs/qwen3#qwen4-scales)逐项相加，可以查到多出的 3,333,303,038 字节。算整个文件时，两边还要另加各自的文件头。
+
+</details>
+
+### 更新了三个文件，哪些权重变了？ {#mtp-files}
+
+发布说明说，12 月 7 日更新了多词元预测（Multi-Token Prediction，MTP）模块。它让模型在预测下一个词元之外，还能提出后续位置的候选。这里先核文件，无须跑生成。
+
+对照[更新前](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/model.safetensors.index.json)与[更新后](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json)的索引，名称和位置都没变。33 个分片里只有第 31、32、33 片在仓库登记的文件摘要变了。三片的文件头也逐字节相同。文件头告诉你张量叫什么、存在哪里、形状多大。**具体的值变了，形状可以不变。**
+
+第 31 片里有 8 个以 `mtp.` 开头的张量，还有 166 个别的张量。只看整片的摘要，无法指出哪一个数被改过。[主干权重不变](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#L9-L14)来自发布方说明。模型卡把 MTP 另列为 2B，索引中按 `mtp.` 名称找到的 31 项合计 858,624,768 个存储元素。仅凭前缀不能解释这两个口径的差异。若要测提速，还需固定输入、采样和服务环境，再量生成时间。

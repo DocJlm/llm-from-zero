@@ -1742,6 +1742,11 @@
     ],
     "sources": [
       {
+        "title": "Qwen4 两套分词示例",
+        "version": "c93e56b8，第 50–85、178–214 行。2026 年 12 月 27 日补核词表、编号及两种精度的分片，原有日期对应首发 Qwen3 实验。",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README-tokenizer.md"
+      },
+      {
         "title": "Qwen3 Technical Report",
         "url": "https://arxiv.org/pdf/2505.09388v1",
         "version": "v1；第3页结构、第13页评分、第20–21页蒸馏对照"
@@ -19234,18 +19239,19 @@
   },
   {
     "id": "model-qwen-hybrid-state",
-    "title": "Qwen3.5 到 3.8，停在半句时要带走什么",
-    "description": "手算一次门控状态更新，用四个真实门张量续算同一段输入，再比较七份发布配置中的稠密、稀疏和视觉分支。",
+    "title": "Qwen3.5 到 Qwen4，停在半句时要带走什么",
+    "description": "用四个真实门张量续算一段输入，再从两代 35B-A3B 的分片里找出短词组查找表，算清两份权重为何相差四十多 GB。",
     "kind": "model",
     "part": "混合架构与推理状态",
     "family": "Qwen",
     "versions": [
       "Qwen3.5-0.8B、35B-A3B、397B-A17B",
       "Qwen3.6-35B-A3B",
-      "Qwen3.8-27B、Flash-Next、2.4T-A95B"
+      "Qwen3.8-27B、Flash-Next、2.4T-A95B",
+      "Qwen4-35B-A3B、FP8"
     ],
     "order": 392,
-    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "sourceChecked": "2026-12-27T00:00:00.000Z",
     "code": "labs/24-qwen3/carry_state.py",
     "prerequisites": [
       {
@@ -19262,6 +19268,21 @@
       "model-deepseek-shared-history"
     ],
     "sources": [
+      {
+        "title": "Qwen4-35B-A3B 模型卡与权重分片",
+        "version": "c93e56b8，核读版本说明、架构、分词及 33 份文件头。旧七版沿用 12 月 11 日核查范围，另复查 3.5 同型号。",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
+      },
+      {
+        "title": "Qwen4-35B-A3B-FP8 量化配置",
+        "version": "96ea0a85，另核 33 份文件头中的类型、形状、区间及比例尺",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/96ea0a8503cae69ab63ba4710bce595e50d2998e/config.json"
+      },
+      {
+        "title": "Qwen3.5-35B-A3B 权重索引",
+        "version": "2508b243，比较 14 个分片的头部记录",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/model.safetensors.index.json"
+      },
       {
         "title": "Qwen3.5-0.8B 模型卡",
         "version": "2fc06364，24 层排列与原生上下文",
