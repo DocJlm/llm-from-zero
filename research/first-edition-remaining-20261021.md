@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 读者版的五份清单与评分边界
+
+[零分与空值](first-edition-review/zero-recall-20261227.md)覆盖第 204、504、1510 课，临时分包到 d44075ac5。整理版历史接回维护提交 d90966d6a 时加入 Lab91 和 Lab92 的[五份文件同步](first-edition-review/reader_lab92_chain.md)，得到本机候选 fd090ac3f。新增的常规回归和验收记录需随其后的增量纳入。再核[六章笔记](reading/p2s-expressions-20261227.md)与[第四章流程图](reading/p2s-branches-20261227.md)，外部作业原件仍按现有边界记录。未公开发布。
+
 ## 2026-12-27 从同一份下载回到课堂步骤
 
 [24 包指定步骤](first-edition-review/reader-runs-20261227.md)已有对应记录。私有输入 f4b246ed6 的[整站分包](first-edition-review/reader-runs-20261227-site.md)与后续四档版式复测分开记录。正式统一候选需要包括最终版式。[入门课随堂练习](reading/p2s-conditions-20261227.md)有讲义与学员笔记的对应，未据此增加外部作业原题的阅读数，未对外发布。

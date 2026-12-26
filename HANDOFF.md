@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 零分、缺失和读者版 Lab91 到 Lab92 的摘要
+
+[三节课的代码、四题练习与复验](research/first-edition-review/zero-recall-20261227.md)对应第 204、504、1510 课。私有输入 d44075ac5 在本地分包后核 560 页、200 份包、四个新增标题和四档浏览器操作。另见[第二版课程六份笔记](research/reading/p2s-expressions-20261227.md)与[课件的四张分支图](research/reading/p2s-branches-20261227.md)。笔记图片空位和受限作业继续按实际范围保留。
+
+**以后接续候选从本条的修订版继续。** 本机隔离历史从 cc197b2e0 接到 b67282f2e 时，Lab91 报告引用的第 69 号产物仍有旧摘要。该错误仅跑 Lab92 测试无法发现。需在映射本批 d90966d6a 维护提交时同时加入[读者副本五份文件七个字段的修订](research/first-edition-review/reader_lab92_chain.md)。对应的读者候选 fd090ac3f，1814 次提交，133180 个对象，严格核验通过。不要再把未修订的候选发布，也不要给作者的历史报告套用这套替换。
+
+用原两份大包和第一份增量继续，详见[程序及运行说明](research/first-edition-review/zero-recall-20261227.md)。临时库、站点、截图和解压目录均已释放。相同版本可从两包复算。新增两项常规测试和本次记录晚于候选。当前私有工作树共 772 项 Node 测试和 22 项发布工具测试通过。正式公开仍需后续增量、统一复验和线上验证。
+
 ## 2026-12-27 二十四份下载的实际入口和两处课文
 
 [十九份补测](research/first-edition-review/reader-runs-20261227.md)加上此前五份，已有 24 份 ZIP 与对应回执的核对。范围限所列程序，未验证任意旧环境或整套训练可迁移。19 份包本轮合计 59 次调用，含 Lab154 改分辨率后必须拒绝的一次。17 份说明中的 52 条命令都已运行，另两份见[扩散轨迹与共享场恢复](research/first-edition-review/reader-runs-20261227-site.md)。只读核对可以使用 `python -B -X utf8 research/first-edition-review/reader-runs-20261227-check.py`。旧记录中的程序与新程序均按当时私有提交定位。
