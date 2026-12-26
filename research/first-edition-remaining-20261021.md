@@ -6,7 +6,7 @@
 
 | 对象 | 本轮可按文件复查的内容 | 保留范围 |
 | --- | --- | --- |
-| 课程阅读 | [29 份版本清单与 5016 个核对位置](first-edition-review/scope-paths-20261214.md)、[依赖文件和分词作业](first-edition-review/animal-prefixes-20261226.md) | [涉及登录、拒绝访问或失效的原件](reading/foundations-external-access.md)未补记。历史 PDF 的可见边界、配置附件、片段与去重记录分别保留。 |
+| 课程阅读 | [29 份版本清单与 5016 个核对位置](first-edition-review/scope-paths-20261214.md)、[依赖文件和分词作业](first-edition-review/animal-prefixes-20261226.md) | [涉及登录、拒绝访问或失效的原件](reading/foundations-external-access.md)未补记。[按入口和提交核对](reading/source-links-20261226.md)已区分原始上传、课堂链接和验证页面。历史 PDF 的可见边界、配置附件、片段与去重记录分别保留。 |
 | 家族和带读 | [GPT-2 发布与样例核对](reading/gpt2-sample-units-20261226.md)、[GPT-6.3 Astra 和 Claude 5.6 对照](reading/clustered-scores-20261226.md) | 后者为指定表和系统卡节选，未把一项评测推及整个模型，未做商业模型试跑。两份新资料已接回专题、[带读与实验](first-edition-review/repeat-trials-20261226.md)，[自动评分的比较](reading/astra-graders-20261226.md)另保留阅读范围。 |
 | 代码与体验 | [读者工具](verify-records/README.md)和[本地还原](first-edition-review/rehearsal-update-20261226.md) | [本地复核](first-edition-review/repeat-trials-20261226.md)覆盖 17 编、180 课、116 个实验页面和 199 个活动下载。资源估计、原始实跑与重复核验各按实验单独记录。 |
 | 公开文件 | [网页与附件的旧录音核查](first-edition-review/repeat-trials-20261226-recordings.json)、[提交署名](first-edition-review/edition-private-email-20261226-trial.md)、[17 个本机包](first-edition-review/edition-local-packs-20261226.md) | 分批试验基于私有原件至 e7d1a4669，[本机增量](first-edition-review/edition-trials-20261226.md)另接至 a6b3d4942，仍借用前序本机副本。所有分支、原文件、旧下载和备份目录的公开权限没有变动。 |

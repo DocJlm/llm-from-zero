@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 作业来源回查
+
+[七条地址与上传版本](research/reading/source-links-20261226.md)核对两个历史时点的六条作业响应、第七条调试入口和 LeeDL 第十份作业的三次路径变动。GitHub 记录留在 .references/leedl-source-history-20261226。仅在内存里对旧响应副本比较换行，未动原件。教材站点输入和公开状态与下一条一致。旧附件、课堂原件及外部访问的界限见[范围表](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-26 同分成绩单、两种判分与站点增量
 
 [Lab203、Claude 5.6 带读与两篇模型专题](research/first-edition-review/repeat-trials-20261226.md)已接入第 1405 课。当前读者输入为 2d6b17ef1，另有[具体问题和重大错误的阅读记录](research/reading/astra-graders-20261226.md)。本机重建 558 页，核对 199 个包、站内链接与搜索，检查三档宽度下的控件、阅读进度和收藏。讲解采用文字和交互，不再安排配音。已释放本次完整临时站点。LOCALAPPDATA 下 llm-from-zero/previews/repeat-trials-20261226 保存构建记录、五个内容页、搜索、测试日志和截图。旧的对照目录另存。
