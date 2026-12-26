@@ -1,0 +1,97 @@
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path, PurePosixPath, PureWindowsPath
+from zipfile import ZipFile
+import json
+import re
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+PUBLIC=ROOT/'docs/public'
+SOURCE=HERE/'edition-rebuild-20261226.json'
+PREVIOUS=json.loads(SOURCE.read_bytes())['literals']['review']
+CHART=PUBLIC/'labs/archive-checksums.txt'
+DIGEST={p:h for h,p in (r.split('  ',1) for r in CHART.read_text('utf8').splitlines())}
+EXTERNAL={'release/'+Path(row['path']).name:row['path'] for row in
+          json.loads((ROOT/'scripts/pages-downloads.json').read_bytes())['release']}
+assert len(EXTERNAL)==29 and len(DIGEST)==200
+
+
+def former_root():
+    # The historical prefix is part of a published run record, not an instruction to use this path.
+    record=json.loads((PUBLIC/'labs/149-index-reuse/isolation-v1/train-spec.json').read_bytes())
+    p=PureWindowsPath(record['data'])
+    assert p.is_absolute() and p.parts[-3:]==('labs','149-index-reuse','data-v1')
+    assert len(p.parts)>=5 and len(p.parents[2].parts)>1
+    return p.parents[2]
+
+
+OLD=former_root()
+
+
+def path_of(k):
+    v=EXTERNAL[k] if k.startswith('release/') else k.removeprefix('pages/')
+    assert not PurePosixPath(v).is_absolute() and '..' not in PurePosixPath(v).parts
+    return v
+
+
+def read_blob(k):
+    p=path_of(k)
+    raw=(PUBLIC/p).read_bytes()
+    if p.endswith('.zip'):
+        assert sha256(raw).hexdigest()==DIGEST[p]
+    return raw
+
+
+def spellings(path,escaped=False):
+    prefix=path.as_posix()
+    variants={prefix,prefix.replace('/','\\'),prefix.replace('/','\\\\')}
+    if escaped:
+        return {json.dumps(v,ensure_ascii=True)[1:-1].encode().lower() for v in variants}
+    return {v.encode(enc).lower() for v in variants for enc in ('utf8','utf-16le','utf-16be')}
+
+
+DIRECT=spellings(OLD)
+ESCAPED=spellings(OLD,True)
+
+
+def match(raw):
+    data=raw.lower()
+    if any(p in data for p in DIRECT):return 'literal'
+    if any(p in data for p in ESCAPED):return 'escaped'
+    return None
+
+
+def nested(raw):
+    return raw.startswith((b'PK\x03\x04',b'PK\x05\x06'))
+
+
+def fields(x,key='(root)'):
+    if isinstance(x,dict):
+        for k,v in x.items():
+            yield from fields(k,'(key)')
+            yield from fields(v,k)
+    elif isinstance(x,list):
+        for v in x:
+            yield from fields(v,key)
+    elif isinstance(x,str):
+        prefix=OLD.as_posix().lower()
+        norm=x.lower().replace('\\','/')
+        if prefix in norm:
+            yield (key if re.fullmatch('[a-zA-Z0-9_-]{1,62}',key) else '(dynamic)'),norm
+
+
+def checksum(p):
+    h=sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+
+def save(file,obj):
+    data=(json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode()
+    if file.exists():
+        assert file.read_bytes()==data,file.name
+    else:
+        with file.open('xb') as f:f.write(data)
