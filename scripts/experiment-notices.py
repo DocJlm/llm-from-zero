@@ -1,7 +1,7 @@
 """Generate the reader's offline ZIP notice index from the distributed artifacts.
 
 Run from this checkout after npm run catalog. Default: verify only. --write
-updates the three reader files. --report additionally saves dated review data.
+updates the three reader files and the site download-size table. --report additionally saves dated review data.
 No code in any inspected package is imported or executed.
 """
 from argparse import ArgumentParser
@@ -197,7 +197,9 @@ def inspect(name,expected,book,wheels):
                 inside.append(entry)
                 if PurePosixPath(key).name==ASSISTANT:
                     wheels[filename]=(files,entry)
+        regular=[item for item in z.infolist() if not item.is_dir()]
         return dict(path=name,sha256=expected,bytes=path.stat().st_size,members=len(members),kind=kind,
+                    files=len(regular),unpacked=sum(item.file_size for item in regular),
                     primary=start,also=sorted(selected-set(start)),supplement=outside,
                     evidence={s:sha(z.read(s)) for s in sorted(selected)},nested=inside)
 
@@ -300,6 +302,15 @@ def present(report):
     return ("\n".join(out)+"\n").encode("utf-8-sig")
 
 
+def size_index(report):
+    # A nested ZIP is one ordinary member of its outer container.
+    values={item["sha256"]:dict(download=item["bytes"],unpacked=item["unpacked"],files=item["files"])
+            for item in report["active"]}
+    need(len(values)==len(report["active"]), "duplicate ZIP digest")
+    return ("{\n"+",\n".join('  "' + h + '": ' + json.dumps(row)
+                             for h,row in sorted(values.items()))+"\n}\n").encode("ascii")
+
+
 def main():
     args=ArgumentParser(description=__doc__)
     args.add_argument("--write",action="store_true")
@@ -313,7 +324,13 @@ def main():
         if options.write and (not file.exists() or file.read_bytes()!=raw):
             file.write_bytes(raw)
         need(file.read_bytes()==raw,name+" differs. Review the inputs, then run with --write.")
+    size_file=ROOT/'docs/.vitepress/zip-sizes.json'
+    sizes=size_index(report)
+    if options.write and (not size_file.exists() or size_file.read_bytes()!=sizes):
+        size_file.write_bytes(sizes)
+    need(size_file.read_bytes()==sizes, "ZIP sizes changed. Review the inputs, then run with --write.")
     if options.report:
+        report["size_index_sha256"]=sha(sizes)
         report.update(driver=file_sha(Path(__file__)),outputs={name:sha(raw) for name,raw in outputs.items()})
         options.report.write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
     print(len(report["active"]),report["counts"],"history",len(report["history"]))

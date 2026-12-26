@@ -10,6 +10,7 @@ import { tokenizeSearch } from './search-tokenizer.mjs'
 import { headingLabel, renderForSearch, searchHeadingMath } from './search-markdown.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
 import { bookBuildMemory } from './book-build-memory.mjs'
+import { zipSizes } from './zip-sizes.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -36,6 +37,7 @@ export default defineConfig({
     md.use(useStaticMath)
     md.use(searchHeadingMath)
     md.use(mermaidFences)
+    md.use(zipSizes)
     const renderLink = md.renderer.rules.link_open
     md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
       const token = tokens[index]

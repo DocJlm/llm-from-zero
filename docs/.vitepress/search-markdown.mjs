@@ -1,6 +1,7 @@
 // Local search and the page outline need one copy of each expression.
 // Format it after VitePress has generated the existing anchor from the original TeX.
 const indexPass = Symbol('reading index')
+export const isSearchRender = env => Boolean(env?.[indexPass])
 
 const spoken = new Map([
   ['\\sqrt{128}', '128 的平方根'],
