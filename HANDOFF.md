@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 第五章配图与 Lab85
+
+[第 70 份媒体补表](research/reading/hello-agents-workflows-20261226.md)核 68 份不同图和 75 个位置。重放下载包里的 29 条学习记录，四条仍需人工核对，全部没有自动交付。七个扩展章位置已与第五章对回。此组剩 hello-agents 161 个位置及 llm-cookbook 1 个。历史恢复仅覆盖下文固定版本。
+
 ## 2026-12-26 私有历史恢复与目录比较
 
 [恢复和逐次回放](research/first-edition-review/history-recovery-20261226.md)固定在 f25b6793a，未含后续提交。原包和恢复副本位于本机 LOCALAPPDATA 下的 llm-from-zero/history-local-f25b6793a。对象、完整父子关系和 1,735 次原始根目录均对上。只在仓库外推算替代内容，未改写原提交，录音未移除。还需核旧摘要引用、资料和分发范围，不能直接公开原历史。
