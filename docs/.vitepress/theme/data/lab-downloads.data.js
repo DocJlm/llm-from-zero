@@ -1,5 +1,6 @@
 // Only the resources page imports this lookup. No selected file is sent to a server.
 import { readFileSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { basename } from 'node:path/posix'
 import { resolve } from 'node:path'
 import { MAX_FILE_BYTES } from '../utils/lab-downloads.mjs'
@@ -10,6 +11,7 @@ const noticeList = 'docs/public/notices/experiment-packages.txt'
 const planFile = 'scripts/pages-downloads.json'
 const catalog = 'docs/.vitepress/theme/data/catalog.json'
 const recordedPaths = 'docs/.vitepress/recorded-paths.json'
+const tensorFiles = 'docs/.vitepress/tensor-files.json'
 const read = name => readFileSync(resolve(name), 'utf8').replace(/^\uFEFF/, '').replaceAll('\r\n','\n')
 const check = (ok, message) => { if (!ok) throw new Error('Download lookup: ' + message) }
 const validHash = value => /^[0-9a-f]{64}$/.test(value)
@@ -51,6 +53,22 @@ function load() {
     const item = {name:basename(path),hash,lesson,inside:[],older:[]}
     active.set(path,item)
     packages.push(item)
+  }
+
+  const inventory = JSON.parse(read(tensorFiles))
+  check(inventory.listSHA256 === createHash('sha256').update(read(labList)).digest('hex'),
+        'rerun scripts/index-tensor-files.py --write')
+  const positive = value => Number.isSafeInteger(value) && value > 0
+  for (const [path, {hash, formats, distinct, nested}] of Object.entries(inventory.packages)) {
+    const pkg = active.get(path)
+    check(pkg && pkg.hash === hash, 'stale inventory for ' + path)
+    let total = 0
+    for (const [ext, n] of Object.entries(formats)) {
+      check(['.pt','.qpack','.bin','.safetensors'].includes(ext) && positive(n), path)
+      total += n
+    }
+    check(positive(distinct) && distinct <= total && (nested === 0 || positive(nested)) && nested <= total, path)
+    pkg.inventory = {formats, total, distinct, nested}
   }
 
   const guidance = JSON.parse(read(recordedPaths))
@@ -130,7 +148,8 @@ function load() {
 }
 
 export default {
-  watch: ['./catalog.json','../../recorded-paths.json','../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
+  watch: ['./catalog.json','../../recorded-paths.json','../../tensor-files.json',
+          '../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
           '../../../../scripts/pages-downloads.json'],
   load

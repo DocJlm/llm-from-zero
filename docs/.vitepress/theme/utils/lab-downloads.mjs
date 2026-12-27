@@ -34,6 +34,10 @@ export function recordedPath(result) {
   return isCurrent(result) ? result.pkg.recordedPath ?? null : null
 }
 
+export function tensorFiles(result) {
+  return isCurrent(result) ? result.pkg.inventory ?? null : null
+}
+
 export function noticeScope(result) {
   if (isCurrent(result)) return result.pkg.notes[0].startsWith('查来源记录') ? 'source' : 'package'
   if (result?.kind === 'member') return 'member'

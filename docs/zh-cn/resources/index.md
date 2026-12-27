@@ -145,6 +145,14 @@ const builtSite = import.meta.env.PROD
 
 同样叫“完整 CPU 包”，格子图编辑和纸船转向的包保存了程序、生成的画面与评分记录，没有模型检查点。再看 `indexpool-v1.zip`，里面确实有训练权重，来自本书用合成数据训练的小模型，不能拿去启动 GLM 服务。
 
+### 文件数和模型数为什么不同？ {#count-files}
+
+回到[核对工具](#check-lab-zip)，点「检查点包」。假如每个 `.pt` 都是一次存档，每 200 步存一次，训练到第 2,000 步就只会有 10 个。多出来的 2,880 个是什么？点进[十次验证的目录](/zh-cn/labs/unified-multimodal#ten-validation-steps)，你可以顺着一道题找到它生成的图像。
+
+再换一个问题。两份文件的内容完全相同，就能随便挑一份恢复训练吗？[拿第 3 步的两份存档做对照](/zh-cn/labs/capability-project#missing-marker)，看看程序在读取参数之前还要找什么。
+
+这里统计现用 ZIP 里以 `.pt`、`.qpack`、`.bin`、`.safetensors` 结尾的文件。内层 ZIP、wheel 和 tar 包也算。同一份内容在两个位置出现就记两处，另按完整摘要合并计数。比如学习助手的源码包里有一份 `.bin` 存的是网络响应。没有显示这组计数，也可能还有用其他格式保存的数组。要判断能不能重跑实验，继续看对应实验的输入清单。
+
 ## 网站来源与许可 {#site-credits}
 
 本书原创讲解和图示采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。阅读界面的基础样式、进度与书签功能改编自 Datawhale easy-vibe。本书重新编写课程内容，调整了导航、字号和键盘操作。[easy-vibe 来源版本](https://github.com/datawhalechina/easy-vibe/tree/130e9b75b28b524e8cc74e615fd9733a4e2b330d)

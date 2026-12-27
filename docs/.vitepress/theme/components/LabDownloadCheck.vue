@@ -5,7 +5,7 @@ import { data as downloads } from '../data/lab-downloads.data.js'
 import { data as media } from '../data/media-index.data.js'
 import { lookupMaterial } from '../utils/media-index.mjs'
 import MediaSources from './MediaSources.vue'
-import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope } from '../utils/lab-downloads.mjs'
+import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope, tensorFiles } from '../utils/lab-downloads.mjs'
 
 const mode = ref('file')
 const preview = ref('')
@@ -16,6 +16,7 @@ const samples = [
   label,
   hash: Object.keys(media.index).find(hash => media.index[hash].paths.includes(path))
 }))
+samples.push({label: '检查点包', hash: downloads.find(p => p.name === 'checkpoint-selection.zip').hash})
 const entered = ref('')
 const selected = ref('')
 const running = ref(false)
@@ -24,6 +25,7 @@ const result = shallowRef(null)
 const picker = ref(null)
 const field = ref(null)
 const example = computed(() => recordedPath(result.value))
+const files = computed(() => tensorFiles(result.value))
 const source = computed(() => result.value?.pkg || result.value?.sameName)
 const scope = computed(() => noticeScope(result.value))
 const memberLabel = computed(() => {
@@ -174,6 +176,19 @@ async function checkFile(files) {
       <MediaSources v-if="result.kind==='media'" :key="result.hash" :material="result" />
       <template v-else-if="source">
         <a class="guide" :href="withBase(source.lesson.link)">{{ source.lesson.title }}<span aria-hidden="true"> →</span></a>
+        <aside v-if="files" class="path-hint file-counts" aria-label="包内文件计数">
+          <strong>按文件后缀查到 {{ files.total }} 处</strong>
+          <dl>
+            <div v-for="(n, ext) in files.formats" :key="ext"><dt>{{ ext }}</dt><dd>{{ n }} 个</dd></div>
+          </dl>
+          <div v-if="files.nested">其中 {{ files.nested }} 处在内层压缩包里。</div>
+          <div v-if="files.distinct < files.total">把内容相同的文件只算一次，剩 {{ files.distinct }} 份。</div>
+          <div v-if="source.name === 'checkpoint-selection.zip'">10 个训练检查点，每个另存 288 份验证输出。要挑训练进度，看 train 目录。</div>
+          <div v-else-if="source.name === 'capability-project-v2.zip'">其中 unmarked.pt 故意缺少配套记录，用来检查恢复程序会不会拒绝它。</div>
+          <div v-else-if="source.name === 'assistant-workbook.zip'">内层的 n35-response.bin 保存了一份网络响应。</div>
+          <div v-else>同一种后缀可以用来保存不同的东西。判断用途还得看对应实验。</div>
+          <a href="#count-files">为什么文件数和模型数不同？</a>
+        </aside>
         <aside v-if="example" class="path-hint" aria-label="解压后的路径说明">
           <strong>报告里的目录和你的不同？</strong>
           <div class="member-path">{{ example.member }}</div>
@@ -281,6 +296,11 @@ textarea {
   font-size: .95em;
 }
 .path-hint strong, .path-hint a { display: block; }
+.file-counts dl { display: flex; flex-wrap: wrap; gap: .3em 1.2em; margin: .5em 0; }
+.file-counts dl div { display: flex; align-items: baseline; gap: .45em; flex-wrap: wrap; min-width: 0; }
+.file-counts dt { font: .94em var(--vp-font-family-mono); overflow-wrap: anywhere; }
+.file-counts dd { margin: 0; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.file-counts { overflow-wrap: anywhere; }
 .path-hint a { margin-top: .45em; width: fit-content; }
 .member-path, .field-name {
   font: .9em/1.6 var(--vp-font-family-mono);

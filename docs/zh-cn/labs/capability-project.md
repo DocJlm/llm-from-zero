@@ -98,7 +98,33 @@ python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-
 
 在这次输出的 `report.json` 里找到 `results` 下的 `base` 和 `lora-17081`。各有一个 `checkpoint_sha256`。回到包内 `labs/122-capability-project/results/cpu-stage-v1`，进入同名子目录，查看 `run.json` 中 `checkpoints` 的最后一项。把它的 `path` 接在这个子目录后，再核对那份文件的摘要。这样就能把 16 份回答追到具体的两个状态。
 
-另一个目录 `public-pipeline-checks-v1` 里也有检查点。它们属于公开流程的机制测试。我们在两份解压副本里做了对照，第二份没有带上这 17 个检查点和一批历史输出。两边仍分别完成 16 份重放，两个输出文件的内容逐字节一致。由此能确认上面这条命令没有依赖那 17 个文件。要复查公开流程本身，仍须保留相应的原件。[怎样读历史命令中的旧目录](/zh-cn/resources/#recorded-paths)
+另一个目录 `public-pipeline-checks-v1` 用来测试公开训练流程。我们在两份解压副本里做了对照，第二份去掉了这个目录里的 17 个 `.pt` 文件和一批历史输出。两边仍分别完成 16 份重放，两个输出文件的内容逐字节一致。由此能确认上面这条命令没有依赖那 17 个文件。要复查公开流程本身，仍须保留相应的原件。[怎样读历史命令中的旧目录](/zh-cn/resources/#recorded-paths)
+
+### 两份存档一模一样，为什么只有一份能交给加载器？ {#missing-marker}
+
+假设训练进程刚把参数写好就断电了。磁盘上已经有 `.pt`，下次启动时，程序怎么知道写入是否完成？这个实验约定，写完存档后再写一张小小的收据，文件名以 `.identity.json` 结尾。
+
+在主包解压后能看到 `labs` 的那一层，新建 `compare_files.py`，填入下面几行，运行 `python compare_files.py`。只用 Python 标准库，不需要安装训练环境。
+
+~~~python
+from pathlib import Path
+from hashlib import sha256
+
+folder = Path("labs/122-capability-project/results/public-pipeline-checks-v1")
+a = folder / "full-continuous/step-003.pt"
+b = folder / "unmarked.pt"
+print("内容相同", a.read_bytes() == b.read_bytes())
+for path in (a, b):
+    data = path.read_bytes()
+    marker = path.with_suffix(".identity.json")
+    print(path.name, len(data), sha256(data).hexdigest()[:12], marker.is_file())
+~~~
+
+第一行输出 `内容相同 True`。接下来两行的长度都是 324093，摘要的前 12 位都是 `ef8672ab021b`。最后一列却是一个 `True`、一个 `False`。第一行比较了完整字节。这里缩短摘要只是为了方便阅读。
+
+打开 `test_public_pipeline_v1.py`，搜 `unmarked.pt`。程序特意复制了第 3 步的存档，留下一个没有收据的例子。再看 `public_engine_v1.py` 的 `read_checkpoint`，它先打开同名收据，核对文件名、外部给出的完整摘要、长度和实际字节，才把文件交给加载器。加载后还会核对内部状态和步数。
+
+**把原收据也复制过去，改名叫 `unmarked.identity.json`，能通过吗？** 打开原收据看 `file` 字段。里面写的是 `step-003.pt`，跟新文件名对不上。实际恢复时，回到保存完好的那一步，核对独立留存的摘要，别替半途留下的文件补签收据。[回到下载包查询](/zh-cn/resources/#count-files)
 
 ### 3.1 只读保存的答卷，换三种规则核对 {#pair-reader}
 
