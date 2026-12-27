@@ -80,6 +80,7 @@ function reset() {
 :global(.dark .handbook) { --hint: #143933; }
 header, .total { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 header { margin-bottom: 12px; }
+header strong { text-wrap: balance; }
 button { min-height: 44px; border-radius: 7px; font-size: 15px; line-height: 1.35; }
 button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .reset { padding: 0 8px; white-space: nowrap; color: var(--vp-c-brand-1); }

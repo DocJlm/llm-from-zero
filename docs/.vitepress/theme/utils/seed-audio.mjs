@@ -39,6 +39,8 @@ export function lagReward(meanLag, target) {
 }
 export function adaptiveKL(gain, observedRatio) {
   number(gain, 0, 6); number(observedRatio, 0, 2)
-  const error = Math.max(-.2, Math.min(.2, observedRatio - 1)), factor = 1 + gain * error
+  // Compare at the endpoints before subtraction. In binary, .8 - 1 is slightly above -.2.
+  const error = observedRatio <= .8 ? -.2 : observedRatio >= 1.2 ? .2 : observedRatio - 1
+  const factor = 1 + gain * error
   return { error, factor, positive: factor > 0 }
 }

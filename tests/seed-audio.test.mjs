@@ -47,6 +47,19 @@ test('adaptive KL exposes zero and negative multipliers instead of silently clip
   close(adaptiveKL(6,0).factor,-.2);assert.equal(adaptiveKL(6,0).positive,false)
   close(adaptiveKL(1,2).factor,1.2);assert.equal(adaptiveKL(6,1).factor,1)
 })
+test('every gain and observed KL slider pair agrees with exact twentieths',()=>{
+  // Gain uses halves, the ratio uses tenths and the clipped error is in [-2, 2] tenths.
+  for(let halves=0;halves<=12;halves++)for(let tenths=0;tenths<=20;tenths++){
+    const ticks=20+halves*Math.max(-2,Math.min(2,tenths-10))
+    const result=adaptiveKL(halves/2,tenths/10)
+    close(result.factor,ticks/20)
+    assert.equal(result.positive,ticks>0)
+    if(ticks===0)assert.equal(result.factor,0)
+  }
+  assert.equal(adaptiveKL(5,.8).error,-.2)
+  assert.equal(adaptiveKL(5,1.2).error,.2)
+  assert.equal(adaptiveKL(5,.8+Number.EPSILON).positive,true)
+})
 test('all controls reject nonfinite, wrong-type and out-of-range values',()=>{
   for(const x of [NaN,Infinity,-1,'1',true,null,undefined]){
     assert.throws(()=>contextEvidence(x,0));assert.throws(()=>interpretationTrace(x,'stable'))
