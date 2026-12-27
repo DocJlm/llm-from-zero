@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 已收起两千余份实验文件
+
+当前处于收起状态。下次整站验证前按下一条 `open`，用完并推送后 `close`。[核对记录](research/first-edition-review/samples-author-range-20261227.md)列 220 个 ZIP 与另外 1,939 份实验资源和结果，共 1,409,313,649 字节。新[读者程序](scripts/verify-sample-origins.py)可在此状态下直接运行。旧规则、先前的临时目录清理与此次稀疏检出分开计。
+
+[29 个仓库的逐路径索引](research/reading/datawhale-scope-20261227.md)核对 544 份 Notebook 与 251 个按名称定位的练习文件，交集 31。另有[两篇文章的配套源码和 Lab25 实测](research/reading/teaching-panels-20261227.md)。[两包核对](research/first-edition-review/sample-origins-20261227.md)复算 156 个图像位置和 29 份实验声音的对应关系，没有添加讲解录音。另见[历史与分发范围](research/first-edition-review/media-history-20261227.md)。
+
+[首版余项](research/first-edition-remaining-20261021.md)列本轮后续。独立读者基线仍是 `014911708`，作者增量预查到 `565e81ea4`，包括新核对入口。上次作者网页检查在 `b43ab6a4c`。当前私有备份没有公开或部署。
+
 ## 2026-12-27 实验资源按需恢复
 
 开始整站验证、打包或直接读取大份结果前，在仓库根目录运行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`。若当前已经展开，跳过这步。检查状态用同一程序的 `check`。工作结束后先推送，在本地与远端 main 一致时用 `close` 收起。原先只收起 ZIP 的工作区也能直接 `open`，或用一次 `extend` 并入新的按需范围。全新普通检出不需要使用这个程序。

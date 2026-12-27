@@ -1,5 +1,13 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 阅读路径、两包复算和历史范围
+
+[阅读路径核对](reading/datawhale-scope-20261227.md)提供 29 个固定仓库的逐文件查询。新增[两篇文章的配套源码阅读](reading/teaching-panels-20261227.md)及 Lab25 小算例。保留[外站缺口](reading/foundations-external-access.md)、测试版裁切处和各条实际阅读范围。不能从文件数推导整书通过比例。
+
+[Lab108 模型说明与实验文件](first-edition-review/media-history-20261227.md)已取到固定版本说明并逐件核对。作者历史中 29 份实验声音还要在独立版本的网页资源、下载包及历史包中分别处理。比对结果无法确定特定合成输出的分发依据。保持排除讲解录音。新增[读者核对程序](../scripts/verify-sample-origins.py)及[使用说明](../labs/SAMPLE_ORIGINS.md)需随首页一同检查。双解释器共 28 次调用的[运行记录](first-edition-review/sample-origins-20261227.md)限于指定下载件。
+
+[独立版输入预查](first-edition-review/samples-author-range-20261227.md)从 `f9b707b29` 到 `565e81ea4`，后续还有本次记录。下轮独立历史仍从读者 `014911708` 继续，复核新增读者文件、四章算例、目录检索及查包结果。本轮没有运行新的整站预览。
+
 ## 2026-12-27 四篇模型章节已按两端实现复核
 
 [MiMo 旧版 20 份文件头](first-edition-review/mimo-distribution-20261227.md)共 259,320 字节，解决了权重目录与文件总长的差额。五版分片头相同不代表权重数值相同。GitHub 代码仓与模型卡分别列出 Apache-2.0、MIT。两端公告差异与七项提示已核。[两版源码](first-edition-review/model-calls-20261227.md)查到混元 3D 的导入与导出、可见性与重复面积阈值、H3 的顶层入口和两路更新、Music3 的交接端点与引导调用。记录范围限于对应函数和配置。
