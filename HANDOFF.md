@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 带读目录和本机空间
+
+本机保留当前制作和复查要用的文件。[旧检出](research/first-edition-review/preview-files-20261227.md)、[旧下载件](research/first-edition-review/download-copies-20261227.md)和[同路径源码副本](research/first-edition-review/preview-sources-20261227.md)三类已移除 97,866 件，文件长度合计 9,724,204,430 字节。另有 220 份实验 ZIP 共 970,727,230 字节按需取用。整站测试前执行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`，验证并推送后执行同程序的 `close`。目录切换只影响本机，远端历史和下载件保留。旧恢复库、重建输入、上游资料及未匹配项原样保留。
+
+[独立读者检查](research/first-edition-review/branches-edition-20261227.md)已从作者 `f9b707b29` 重建到读者 `014911708`，含上一轮七页修订、Lab106 和计分程序。1,893 次提交、837 项站点测试、28 项发布测试、560 页、本地收包与浏览器检查。结果在 `3cc3badf9`，另含[两版 OLMo 7B 的残差计算](research/first-edition-review/olmo-residual-20261227.md)和[带读出处检查](research/first-edition-review/paper-directory-20261227.md)。后续新增目录入口在作者 `f76497091`。
+
+[新版作者站点实测](research/first-edition-review/paper-companions-20261227.md)记录在 `075cadc05`。152 篇带读保留 152 个主入口，32 个补充入口取自正文已有来源，含分开的两篇 Flash 发布文和 ELIZA 存档。四档宽度、48 次离线筛选、840 项站点测试及 28 项发布测试通过。两个临时站点均已撤去。
+
+继续看[首版余项](research/first-edition-remaining-20261021.md)。下轮读者重建从 `f9b707b29` 后续接，检查新增出处、目录脚本、190 片检索和新测试。保留讲解录音排除规则和实验声音用途的区分。不要把本机预览视为上线。
+
 ## 2026-12-27 模型目录、文字边界和路由对照
 
 本机已将 220 份实验 ZIP 恢复按需取回。整站测试前仍执行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`。使用完并推送后执行同程序的 `close`。两轮临时预览与增量检查目录已清掉。保留原始来源和实验依据。
