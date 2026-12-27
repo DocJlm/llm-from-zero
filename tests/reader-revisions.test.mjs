@@ -54,7 +54,28 @@ test('the reader version list matches the active downloads, retaining distinct o
 test('all revised sidecars and the two warehouse download tables identify their own bytes',()=>{
   assert.equal(index.packages,sha(dir+'reader-paths-20261214.json'))
   for (const [name, record] of Object.entries(index.files)) {
-    if (!name.endsWith('.zip')) assert.equal(sha(name),record.reader,name)
+    if (name.endsWith('.zip')) continue
+    if (name !== 'scripts/pages-downloads.json') {
+      assert.equal(sha(name),record.reader,name)
+      continue
+    }
+    // The 16 path repairs predate the Lab133 chart export. Reconstruct that
+    // release table byte for byte, changing only the one later attachment.
+    const { archive } = json(dir+'plot-labels-20261227.json')
+    const matching = routes.release.filter(r => r.path === 'labs/133-index-pool/indexpool-v1.zip')
+    assert.equal(matching.length,1)
+    const [entry] = matching
+    assert.equal(archive.path,entry.path)
+    assert.equal(archive.current,entry.sha256)
+    assert.equal(archive.bytes,entry.bytes)
+    assert.equal(chart.get(entry.path),entry.sha256)
+    assert.equal(sha(publicDir+entry.path),entry.sha256)
+    assert.equal(statSync(url(publicDir+entry.path)).size,entry.bytes)
+    const previous = read(name).toString().replace(entry.sha256,archive.previous)
+      .replace('"bytes": '+entry.bytes+',','"bytes": 9043268,')
+    assert.equal(Buffer.byteLength(previous),record.bytes)
+    assert.equal(createHash('sha256').update(previous).digest('hex'),record.reader)
+    assert.equal(sha(name),'d0899014a75f54616b704cc599f6fa75b8ffee42367caafacf34b1ec6a608b67')
   }
   const folder = 'docs/public/labs/157-warehouse-route/'
   for (const version of ['v2','v3']) {
