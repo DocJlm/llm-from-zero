@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 两版成绩表与本地空间
+
+[本轮模型来源](research/first-edition-review/model-versions-20261227.md)从 103 篇专题的来源栏定位 116 个不同 arXiv 编号及 189 个提交号。三份较晚修订已查相关段落。DA3 的 DTU 姿态基线变化使“固定 Giant”与“家族逐列最优”的计数各增加一列，Cola 增补两档预算的八任务对照。[版本带读与站点检查](research/first-edition-review/model-versions-20261227-site.md)对应私有作者 fa4ea183d。此前的 [Gemini 与 Lab42](research/first-edition-review/gemini-choices-20261227-site.md)已核 1,024 种答卷、四种屏宽、七次页面状态检查。
+
+本轮按文件长度共减少本地 4,622,256,867 字节。新增按需取回 1,631 份旧版，累计 55,816 个路径。清理 922 份与已推送对象一致的旧下载，101 份对应的[历史版本](research/first-edition-review/gemini-choices-20261227-archived-downloads.json)单列提交号。新预演、浏览器截图和临时论文提取物随检验释放。独有资料、上游快照、既有环境和 Git 历史保留。沿用临时目录自动清理，避免另存整套站点。
+
+[上次统一读者版](research/first-edition-review/reader-arrows-20261227.md)仍以作者 817895a6c 为输入。本轮更新未创建公开站或发布附件。接续时保留原版本的引用，对未覆盖的来源、权利与外链原件按[余项](research/first-edition-remaining-20261021.md)核实，再在确定的统一输入上完成正式验收。
+
 ## 2026-12-27 统一读者版已经接到社团推荐练习
 
 [本轮核查](research/first-edition-review/reader-arrows-20261227.md)以作者 `817895a6c143099dc25f03e1ff936b2fc474d36f` 重建读者 `2731740f08f86be3889c5cfbb28ca3e471c522a9`。从 fc5651e40 接入十次提交，完整严格检查 133,847 个可达对象。按同一读者输入完成分包、还原、浏览器和路径检查。首次检出漏了 BGE 成绩表，已按固定摘要补回，在最终 8,575 个检出文件上通过 801 项站点测试和 28 项发布工具测试，4,205 份归档文件核验通过。含中文和空格的长目录成功解开应用检索包，三张宽表经窄屏触控复查。
