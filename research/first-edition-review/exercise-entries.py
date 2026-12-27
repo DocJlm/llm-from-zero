@@ -71,6 +71,22 @@ class Panels(HTMLParser):
         return self.panels
 
 
+def question_count(source):
+    """Count class tokens independently of order, additional classes and quote style."""
+    class Questions(HTMLParser):
+        count = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "details" and "check-question" in (dict(attrs).get("class") or "").split():
+                self.count += 1
+
+    parser = Questions()
+    for opening in re.findall(r"<details\b[^>]*>", source):
+        parser.feed(opening)
+    parser.close()
+    return parser.count
+
+
 def audit(dist):
     stats={}
     plain={}
@@ -109,7 +125,7 @@ def audit(dist):
             cursor=iter(panels)
             for title in expected:
                 assert any(row["title"]==" ".join(title.split()) for row in cursor),title
-            assert roles["question"]==source.count('<details class="check-question">')
+            assert roles["question"]==question_count(source), (slug, roles["question"], question_count(source))
             if slug==INLINE:
                 for i,ch in enumerate("一二三四五六",15):
                     match,=re.findall(r"<h3\b[^>]*>8\."+str(i)+" 练习"+ch+r"：(.*?)</h3>(.*?)(?=<h[23]\b|\Z)",main,re.S)

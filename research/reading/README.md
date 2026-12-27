@@ -1,5 +1,9 @@
 # 阅读记录如何解释
 
+## 2026-12-27 两份作业附件的后续核查
+
+在[路径表](datawhale-scope-20261227.md)中查找 diy-llm 的 requirements.txt 和 tokenizer.json 时，也要看[三次环境导出](diy-systems-20261226.md)、[编号写入和前向记录](diy-prefix-pairs-20261226.md)及[本次按文件摘要对照的结果](../first-edition-review/catalog-edition-20261227-answers.md)。原来的 partial 行号保留，逐行阅读依赖说明、按包核验哈希与程序遍历整个词表分别记录。
+
 ## 2026-12-27 从具体文件查到笔记
 
 [29 个仓库的路径核查](datawhale-scope-20261227.md)按上游版本去重，提供文件名查询。另补读[两篇文章引用的十个组件及三份语言文件](teaching-panels-20261227.md)。表中 3,957 个全文路径包括代码和配套材料。外链、图片和运行情况仍以原笔记为准。
