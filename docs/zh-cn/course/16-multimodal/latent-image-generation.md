@@ -152,6 +152,7 @@ import FirstStageReconstruction from '../../../.vitepress/theme/components/First
 import DenoisingDiagnostics from '../../../.vitepress/theme/components/DenoisingDiagnostics.vue'
 import DenoisingRepeats from '../../../.vitepress/theme/components/DenoisingRepeats.vue'
 import ConditionalDDIMResults from '../../../.vitepress/theme/components/ConditionalDDIMResults.vue'
+import DiffusionPreview from '../../../.vitepress/theme/components/DiffusionPreview.vue'
 import DDIMStepPairs from '../../../.vitepress/theme/components/DDIMStepPairs.vue'
 </script>
 
@@ -2466,6 +2467,22 @@ B把三个条件分别嵌入为32维向量，再加类型向量，让模型区�
 ![左边是一张符合请求的左上蓝方形模板，中间为第2054号实际输出，右边是评分器识别出的右下蓝方形模板](/labs/conditional-ddim/slot-2054.png)
 
 保留训练种子 101，把 VQ 的采样种子换成 22，两档引导各有 1/3,072 张既被接受又满足请求。强度 1 命中的是第 1377 槽的左下绿方形，强度 3 命中的是第 2950 槽的右下蓝圆形。总数相同，命中的起点和条件都换了。
+
+#### 把输出存成 PNG，最近模板还一样吗？ {#pixel-rounding}
+
+让 KL 路线在左上角画一个红色圆形。固定 16 步、引导强度 1 和采样种子 11。先看第 514 槽，也就是下方第三格。它离两个绿色圆形模板的距离只差约 0.000014。把浮点数转成 0 到 255 的整数以后，足够接近的两个候选就可能交换位置。
+
+<DiffusionPreview />
+
+**图没换，评分器读到的数字换了。** 例如某个通道在 0 到 1 的刻度上是 0.5，乘 255 得到 127.5，取整为 128，再除以 255 就是约 0.50196。每个通道的改动都很小，整张图与两个模板的距离却可能一增一减。第 514 槽两次最低距离都超过 0.11，远大于接受半径，所以最近模板变了，两次都没被接受。切到“并列最近”和“通过但画错”，再比较**最近、接受、符合请求**这三个判断。
+
+这里把两个实验包共有的作业只算一次。36 份不同作业，每份 24 个条件，每个条件固定取前 4 张，一共 3,456 张。分别用原始浮点输出和 PNG 读回的像素，与同一组 384 个模板逐一比较。有 14 张的唯一最近模板改变，接受与否没有一张改变。两次各有 5 张出现最近距离并列。这个结果只覆盖网页选出的前四张，整组评分仍使用 128 张的原始记录。
+
+<details><summary>为什么数组下标是 [4, 2]，槽号却是 514？</summary>
+
+这批作业按条件排好 24 组，每组保留 128 个槽。第五组从 4 × 128 = 512 开始，第三张在组内的下标是 2，相加正好是 514。条图数组只保留各组开头的四张，所以用 `first_four[4, 2]`。第 2054 槽除以 128 余 6，已经超出这四张的范围。核对时可查看[各份文件存了什么](/labs/conditional-ddim/CREDITS.txt)，再用[实验资源页](/zh-cn/resources/#preview-arrays)找回条图的位置。
+
+</details>
 
 #### 两列加起来都是一张，可以说换起点没有影响吗？ {#ddim-training-repeats}
 

@@ -59,9 +59,9 @@ const guides = {
   'labs/154-star-surface/': ['lab-star-surface', '多视角表面实验'],
   'labs/155-doorway-world/': ['lab-doorway-world', '门口场景实验'],
   'labs/chime-blocks/': ['lab-chime-blocks', '提示音分块实验'],
-  'labs/cifar-chains/': [1612, 'CIFAR 扩散采样过程'],
+  'labs/cifar-chains/': [1612, 'CIFAR 扩散采样过程', 'CREDITS.txt'],
   'labs/clock-asr-samples/': [1609, 'LibriSpeech 朗读片段与采样对照', 'CREDITS.txt'],
-  'labs/conditional-ddim/': [1613, '条件采样与中间状态'],
+  'labs/conditional-ddim/': [1613, '条件采样与中间状态', 'CREDITS.txt'],
   'labs/denoising-diagnostics/': [1613, '去噪结果诊断'],
   'labs/diffusion-oracle/': [1612, '扩散过程对照'],
   'labs/first-reconstruction/': [1613, '第一阶段重建对照'],
@@ -153,11 +153,19 @@ function load() {
       entries.push(zip)
     }
   }
+  const previews = read('docs/.vitepress/diffusion-images.json')
+  const paths = Object.entries(index).flatMap(([hash, entry]) => entry.paths
+    .filter(path => /^labs\/(?:conditional-ddim|cifar-chains)\/.+\.png$/.test(path))
+    .map(path => path + '\t' + hash + '\n'))
+  check(hex(paths.sort().join('')) === previews.inventory, 'rerun scripts/check-diffusion-images.py')
+  check(hex(readFileSync('docs/.vitepress/diffusion-scores.json')) === previews.scores, 'preview scores')
+  for (const item of previews.archives) check(active.has(item.sha256), item.name)
   return { index, routes, prefixes, descriptions: sources(index) }
 }
 
 export default {
   watch: ['./catalog.json','../../media-packs.json','../../../public/labs/archive-checksums.txt',
+    '../../diffusion-images.json','../../diffusion-scores.json','../../../public/labs/*/CREDITS.txt',
     '../../../public/labs/clock-asr-samples/samples.json','../../../public/**/*.{png,svg,wav,flac,mp4,rgb,f32}',
     '../../../../research/first-edition-review/part16-voice-record/lesson.json'],
   load

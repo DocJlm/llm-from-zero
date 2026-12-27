@@ -82,6 +82,14 @@ const builtSite = import.meta.env.PROD
 
 **查到文件后，再看它是哪类材料。** 例如同是语音实验，朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。模型合成的例子另有[声线与生成说明](/labs/generated-speech/CREDITS.txt)。请分别查原始材料、实验改动和用途。
 
+### 查不到相同的 PNG，还能找到原始数据吗？ {#preview-arrays}
+
+在[核对工具](#check-lab-zip)选“采样四连图”。点第三格的 514，先读浮点输出一栏，再读 PNG 像素一栏。为什么最接近的绿色圆形从右上角换到了右下角？打开[取整前后的两次评分](/zh-cn/course/16-multimodal/latent-image-generation#pixel-rounding)，可以复算这一步。
+
+试着展开“在实验包里找第 514 槽”。两份 ZIP 都存了同一作业的数值数组，网页把其中四张横着拼在一起才得到这份 PNG。在包内直接找一模一样的 PNG 可能一张也找不到。**找到原始数值和找到相同文件，是两种核对办法。** 参考[条图和对照图的制作说明](/labs/conditional-ddim/CREDITS.txt)。
+
+再选“扩散末图”。这一次同一文件能找到两个位置，一个记录最后一次干净图预测，另一个记录最终结果。它们共用一份像素，数组名不同。要从中间继续计算，请按[时间与步骤的对应关系](/zh-cn/course/16-multimodal/image-diffusion#which-state)选择。[模型来源和图像变换](/labs/cifar-chains/CREDITS.txt)
+
 ### 文件名一样，为什么摘要不同？ {#lab-package-revisions}
 
 两位同学各有一份 `capability-project-v2.zip`。一个人的摘要以 `4eb6e72f` 开头，另一个人以 `c3c4fe4d` 开头。先打开[实验包版本对照表](/notices/reader-versions.txt)，搜索文件名，分别对齐完整的 64 个字符。前者是第二版原包，后者是路径修订版。只看开头几个字符还不足以确认文件。

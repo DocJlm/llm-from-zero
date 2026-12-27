@@ -1,0 +1,12 @@
+Lab108 · 采样时屏幕上的小图从哪里来
+
+这 156 个 PNG 位置是本书实验从噪声开始运行采样程序后的图像记录。它们展示网络输入、对干净图像的预测和最终输出。这里没有把 CIFAR-10 训练照片当作这些图的原件。
+
+固定模型为 Google 的 google/ddpm-cifar10-32，采用仓库提交 267b167dc01f0e4e61923ea244e8b988f84deb80。
+https://huggingface.co/google/ddpm-cifar10-32/tree/267b167dc01f0e4e61923ea244e8b988f84deb80
+该模型目录标注 Apache-2.0。模型权重需从来源处另取。模型的许可标记不单独说明训练图片或每个生成结果的权利。
+CIFAR-10 的数据介绍和作者信息见 https://www.cs.toronto.edu/~kriz/cifar.html 。
+
+在图像扩散课下载 cifar-native-sampling.zip。解压后进入 research/first-edition-review/part16-c-native/samples/。每条路线和每个起点单独存放。以 ddim100-0-clean_9.png 为例，找 C02-ddim100/slot-00/states.npz 里的 clean_9。相同目录的 trace.json 列出每次更新，report.json 可核对初始数组、最终数组与输出像素的摘要。
+
+从保存的单精度数组取第一个样本，把通道移到最后。将各值除以二再加 0.5，裁到 0 和 1 之间，乘 255 后取最近整数，恰在中点时取偶数。屏幕放大、截图和 JPEG 转换均可能改变文件。文件内容相同也可能对应两个步骤，请同时记录路线、起点与数组名。

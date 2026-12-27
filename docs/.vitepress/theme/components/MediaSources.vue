@@ -1,5 +1,8 @@
 <script setup>
 import { withBase } from 'vitepress'
+import { defineAsyncComponent } from 'vue'
+import { chainRoot, galleryRoot } from '../utils/diffusion-previews.mjs'
+const DiffusionPreview = defineAsyncComponent(() => import('./DiffusionPreview.vue'))
 
 defineProps({ material: { type: Object, required: true } })
 </script>
@@ -11,6 +14,8 @@ defineProps({ material: { type: Object, required: true } })
       <strong>{{ group.topic }}</strong>
       <a class="lesson" :href="withBase(group.link)">{{ group.title }}</a>
       <a v-if="group.credit" class="credit" :href="withBase(group.credit)" download>另存来源与修改说明</a>
+      <DiffusionPreview v-if="group.paths[0].startsWith(chainRoot) || group.paths[0].startsWith(galleryRoot)"
+        :paths="group.paths" />
       <ul class="places">
         <li v-for="path in group.paths.slice(0, 3)" :key="path">
           <a :href="withBase('/'+path)" download>{{ path }}</a>

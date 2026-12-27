@@ -1,0 +1,11 @@
+Lab109 · 条件采样条图与两张对照图
+
+本书用程序绘制三种颜色、两种形状和四个位置的图形模板，另用实验模型生成输出。模板、生成结果、说明文字和误差色块用途不同。初始网络对照中的潜空间路线仍使用训练过的解码器。每组显示四张，完整评分按该组 128 个槽计算。
+
+在潜空间图像生成课下载实验包。进入解压目录的 research/first-edition-review/part16-conditional-diffusion/。每个采样作业的 sample-galleries/作业名.npz 都有 first_four 数组。按条件顺序先取一行，再选下标 0、1、2、3 中的一个。相应分数在 samples/作业名/条件编号/slots.jsonl。两个包有部分相同的作业，不能把重复记录当作独立重复试验。
+
+conditional-ddim.zip 有 24 份作业的四图数组，含四条初始网络对照。它还提供 labs/109-latent-image-generation/results/materials-first-v1/ 里的 evaluation-library.npy、evaluation-library.jsonl 和 scorer-contract.json。模板条图按每个条件的 16 个变体取前四个。slot-2054.png 展示请求模板、生成结果和最近模板。第 2054 槽在组内的下标为 6，超出了 first_four。包中附有对照图和评分，完整浮点输出另见仓库的 samples/S-VQ-101-n16-s1-r11/c2s0p0/outputs.npz，路径从上面的实验目录算起。
+
+ddim-step-pairs.zip 有 32 份作业的四图数组。slot-2210.png 对照两种步数。step-example.npz 内的 reference_uint8 和 images_chw 可重建上排三张图。下方色块按每个像素三个通道的均方根误差分档。
+
+生成条图导出时，单精度数值先转双精度，除以二再加 0.5，乘 255 后取最近整数，恰在中点时取偶数。通道移到最后，四张 32×32 的 RGB 图从左到右拼接。用显示像素重新评分只用于观察取整影响。原始评分使用尚未取整的输出。
