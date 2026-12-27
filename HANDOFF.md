@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 查卡、练习包与本地副本
+
+[第 1504 节](docs/zh-cn/course/15-applications/limited-tools.md#card-inputs)新增输入对照和单步练习。[检查记录](research/first-edition-review/card-inputs-20261227.md)对应私有作者 `92f7644deb8a5702c85e1fbade9d9b4cbac8bf44`。816 项站点测试、28 项发布工具测试通过，核 560 个页面、200 个下载包、334,396 处链接和 4 种屏宽。临时站已释放。全书尚未完成公开验收。
+
+[第五章工作流](research/reading/agent-flow-20261227.md)已补完两份 YAML 全文，[第十二章输出](research/reading/agent-predictions-20261227.md)补查运行分组和中间算式。继续按[首版余项](research/first-edition-remaining-20261021.md)处理指定外部材料、分发依据和统一读者版本。无新增讲解音频。
+
+本机增加 661 份按需取回的旧记录，累计 56,477 个路径。另清理 5,852 份已核实与远端提交对应的临时副本，保存[恢复路径](research/first-edition-review/card-inputs-20261227-copies.json)。两项合计文件长度 1,264,761,433 字节。后续按需从 Git 读取，避免常驻第二套站点。不动上游快照、原有环境和无仓库备份的检查点。
+
 ## 2026-12-27 采样四连图、离线查询与网页图片范围
 
 读者页最新预演输入为私有作者 `56c7feda60e10821b0d113d19ce83a0a0a6f8956`。[从第 514 槽比较两次评分](docs/zh-cn/course/16-multimodal/latent-image-generation.md#pixel-rounding)，[实验资源页](docs/zh-cn/resources/index.md#preview-arrays)可反查采样图的文件、数组与实际步骤。20 个重复作业合并后共 36 个作业，网页选取的 3,456 个输出中，取整前后有 14 个换了最近模板，接受判定没有变化。[原样例和修复过程](research/first-edition-review/diffusion-pixels-20261227.md)列出触控遮挡与查询请求的原因。
