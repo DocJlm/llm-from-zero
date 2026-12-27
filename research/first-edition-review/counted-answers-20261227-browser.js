@@ -75,7 +75,12 @@ async page => {
         }))
       })
       expect(inline<=1,{width,inline})
-      visit.states.push({printed,overflow,size,inline})
+      const terms=await item.locator('li').evaluateAll(rows=>rows.map(e=>{
+        const end=e.querySelector('.katex')
+        return {characters:e.textContent.trim().length,endsWithMath:!!end&&e.textContent.trimEnd().endsWith(end.textContent.trimEnd())}
+      }))
+      expect(terms.length===2&&terms.every(t=>t.endsWithMath),{width,terms})
+      visit.states.push({printed,overflow,size,inline,terms})
       const file='area-'+width+'.png'
       await p.screenshot({path:folder+'/'+file,animations:'disabled'})
       pictures.push({file,width})
