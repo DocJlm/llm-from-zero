@@ -20,6 +20,9 @@ export default defineConfig({
   // Vite copies public assets separately. Markdown attachments are not site routes.
   srcExclude: ['public/**'],
   cleanUrls: true,
+  // Examples can move unrelated chapter links into view while offline.
+  // Load those chapters when followed, independent of viewport changes.
+  router: { prefetchLinks: false },
   buildConcurrency: 8,
   vite: { plugins: [bookBuildMemory], build: { license: { fileName: 'notices/dependencies.txt' } } },
   vue: { template: { compilerOptions: { nodeTransforms: [cacheMathSpans] } } },
