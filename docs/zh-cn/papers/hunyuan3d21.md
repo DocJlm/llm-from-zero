@@ -150,7 +150,64 @@ $$
 
 仓库有一个独立辅助函数，会把两张灰度图打包为`R=255、G=粗糙度、B=金属度`；但主pipeline实际调用另一条Blender转换路径。验证辅助函数的几个像素，不足以证明主GLB已经正确绑定材质。主转换异常时返回False，而外层仍会返回OBJ路径，所以完整实验应重新打开文件，核查贴图、通道、材质绑定以及在新灯光下的表现。
 
+### 文件能打开，杯子的材质就对了吗？ {#read-back-material}
+
+假设杯体的金属度是 0.8，粗糙度是 0.2。各乘 255，得到 204 和 51。内部图把 204 放进红通道。如果直接把它当作 [glTF 的金属度粗糙度图](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material)，读取端会去蓝通道寻找金属度，红通道里的 204 就用不上了。
+
+用[实验 154](/zh-cn/labs/star-surface)的导出器做一个小三角形。按实验页准备环境，在解压后的 `154-star-surface` 目录中新建 `check_channels.py`，放入下面的代码，运行 `python check_channels.py`。这里只用三角形、固定的颜色和法线。临时目录退出时自动清掉。
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import numpy as np
+from PIL import Image
+from star3d_assets.gltf import export, load, query
+
+points = [[0, 0, 0], [1, 0, 0], [0, 1, 0]]
+faces = [[0, 1, 2]]
+
+def normal(p):
+    return np.tile([0, 0, 1], (len(p), 1))
+
+def check(folder, metal, rough):
+    def material(p):
+        return np.tile([0.5, 0.5, 0.5, metal, rough, 0], (len(p), 1))
+
+    path = export(folder, points, faces, material, normal, "channel-test")
+    asset = load(path)
+    values, _ = query(asset, np.array([0]), np.array([[1/3, 1/3, 1/3]]))
+    with Image.open(folder / "mr-0.png") as image:
+        rgb = image.getpixel((1, 1))
+    print(folder.name, rgb, np.round(values[0, 3:5], 2).tolist())
+
+with TemporaryDirectory() as tmp:
+    check(Path(tmp) / "expected", 0.8, 0.2)
+    check(Path(tmp) / "swapped", 0.2, 0.8)
+```
+
+每个点都给六个数，依次为红、绿、蓝、金属度、粗糙度、星形标记。三角形上处处相同，任选一个内部点就能检查。三个 `1/3` 表示把三个顶点等权相加，读回中心点的材质。
+
+| 导出时输入 | PNG 的红、绿、蓝 | 读回的金属度、粗糙度 |
+| --- | --- | --- |
+| 按约定填写 | 255、51、204 | 0.8、0.2 |
+| 两项填反 | 255、204、51 | 0.2、0.8 |
+
+两次都能通过文件校验。第二次从一开始就填反了，校验只能说明保存后没变。把数值和原来的杯子设计对照，才能发现这处错误。实验写出的是带独立 PNG 的 glTF，小三角形只检验这条通道约定。
+
+回到混元的导出程序。[早期实现](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dpaint/DifferentiableRenderer/mesh_utils.py#L17)载入模块时就导入 Blender 的 Python 接口 `bpy`。[后续入口](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/cb8965df64dd1b462fd77cbe86d7728e6b2e23ef/hy3dpaint/textureGenPipeline.py#L106-L109)把这项检查放到请求 GLB 时。如果只需要带贴图的 OBJ，可以给新版传 `save_glb=False`。绘制纹理仍用到网格补绘和光栅化组件。即使请求了 GLB，[转换函数](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/cb8965df64dd1b462fd77cbe86d7728e6b2e23ef/hy3dpaint/DifferentiableRenderer/mesh_utils.py#L272-L297)在导出阶段也可能返回 False，外层拿到的依旧是 OBJ 路径。要检查交付给别人的 GLB，就打开那个 GLB。
+
+### 两张图都只补一个点，为什么只留一张？ {#one-new-texel}
+
 视角选择也影响覆盖。2.1发布版有30个候选，先取六个基础方向，再按新增可见三角形面积贪心补充，增益超过全网格面积1%才继续；示例最大值设为6，便不会追加。这个指标不是UV像素面积，也不等于新增图案信息量。
+
+选好相机后，还要把各张图投到摊平的表面上，合成一张纹理。先单独看两次试验。每次只多来一个视角，都只补上一个从未画过的纹理像素。
+
+| 新视角能贡献的像素 | 已经画过的像素 | 重复比例 | 合并时怎样处理 |
+| ---: | ---: | ---: | --- |
+| 100 | 99 | 99% | 参与混合 |
+| 101 | 100 | 约 99.01% | 整张跳过 |
+
+[合并代码](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/cb8965df64dd1b462fd77cbe86d7728e6b2e23ef/hy3dpaint/DifferentiableRenderer/MeshRender.py#L1382-L1401)数的是当前视角中权重大于零的位置。重复比例**超过** 99% 才跳过，恰好相等仍然保留。第二次试验的那一个新点就这样漏掉了。如果杯把内侧的缺口只占这么一点，最后还得靠其他视角或后续补绘。
 
 两路视图会经过RealESRGAN放大、烘焙与补洞，最后保存时贴图又降采样。文件名或某一中间尺寸不能代替最终资产检查。补出的颜色与材质让文件更完整，但遮挡区并没有因此获得真实观测。
 

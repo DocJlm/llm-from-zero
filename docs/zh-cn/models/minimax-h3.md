@@ -95,6 +95,14 @@ Hailuo 2.3沿着动作、风格和表现力继续改进。H3的发布稿则明�
 
 一条视觉路径帮助理解内容，另一条保留生成所需的视觉潜在表示。固定配置的语义编码器是Qwen3-VL，H3采用`hidden_states[50]`，而不是词表输出或最后一层的任意替代品。所读实现特意拒绝把编码器截成恰好50层，因为那样取出的末层状态经过最终归一化，已不是原来训练时采用的中间状态。
 
+### 只算一个位置的词表分数，为什么还能读整句？ {#logits-and-rows}
+
+把一句话切成 6 个词元。先在草稿纸上画一张 6 行的表，每行有 5,120 个数，记录该位置读完第 50 层的状态。再画第二张表，每行给词表里的每个候选词打一个分。第二张表可以只算末行，第一张表依然有 6 行。
+
+[较早的编码代码](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/modular_pipelines/minimax_h3/encoders.py#L78-L99)直接调用内部模型，必要时手动触发把模块调到运算设备的操作。[后面的版本](https://github.com/huggingface/diffusers/blob/0fe91f0368fa636e43701120873fd4270a2e0915/src/diffusers/modular_pipelines/minimax_h3/encoders.py#L79-L90)改从外层入口调用，让挂在入口上的设备调度逻辑正常执行。它设置 `logits_to_keep=1`，限制的是第二张表。H3 拿走的仍是第一张表，6 个位置共 30,720 个数。如果只保留最后 5,120 个数，条件序列就被错误地截短了。
+
+### 画面和声音各要存多少个数
+
 视觉VAE把空间压缩16倍，潜在通道数为24；随后把相邻`2×2`位置拼成一行，因此进入Transformer的空间步长为32像素，每行有`24×4=96`个原始潜在数值。音频VAE每声道把32kHz声音压到40Hz潜在序列，每行32维。左右声道共用编码器参数，随后作为两段序列保存；“共用参数”并不等于把立体声取平均。
 
 语义视觉处理器与生成VAE的归一化也不同。读取某个`image_mean`后，不能把它无条件套到所有图像路径上。输入投影会把这些不同宽度映射到公共隐藏空间，后续共同处理。[编码配置](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/text_encoder/config.json)、[视觉VAE配置](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/vae/config.json)、[音频VAE配置](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/audio_vae/config.json)
@@ -144,6 +152,10 @@ x_{next}=r x+(1-r)(x+\sigma v).
 $$
 
 视频和音频分别对基础噪声网格施加`φ_s(u)=su/[1+(s−1)u]`，固定参数为12和3。输入20表示20个包含终点0的网格点，通常只需19次模型调用；两个调度器分别更新两种模态，并不自动变成38次调用。浮点重复点被合并时，还应查看实际网格长度。
+
+### 一次调用，分两路更新 {#joint-step-counts}
+
+可以在[去噪循环](https://github.com/huggingface/diffusers/blob/0fe91f0368fa636e43701120873fd4270a2e0915/src/diffusers/modular_pipelines/minimax_h3/denoise.py#L123-L134)旁画三列，分别记主干调用、视频更新、音频更新。一次调用返回两份预测，随后[各更新一次](https://github.com/huggingface/diffusers/blob/0fe91f0368fa636e43701120873fd4270a2e0915/src/diffusers/modular_pipelines/minimax_h3/denoise.py#L228-L242)。跑完三轮，三列分别是 3、3、3。代码把预测放进了 `cache_context`。这行能告诉你去哪里查缓存，还不足以得出哪一层跳过计算或节省了多少时间。
 
 首尾帧等条件行不随目标行一起更新。验证“条件没有改变”与验证“生成内容符合条件”是两件事：前者可以逐数核对，后者还需要观看、听辨和任务评价。[固定调度器](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/schedulers/scheduling_minimax_h3.py)
 

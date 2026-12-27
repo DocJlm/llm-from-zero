@@ -131,7 +131,20 @@ $$
 
 若将每段独立生成后直接首尾相连，边界处容易断开。固定端口使用200帧窗口、100帧步长：第一段读0至199，第二段从100开始，相邻段重复读取一部分上下文。300帧需要两个窗口；301帧则需要三个，最后一个窗口较短。[分块入口](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/modular_pipelines/minimax_music3/before_denoise.py)
 
-条件与潜在表示还要跨段传递。前一段长度为L时，取`[L−344,L−172)`这一段，共172个潜在位置，供后一段开头使用；它不是“取最后172个”。去噪期间将这段旧状态按当前时间混入，结束后再精确恢复该段旧潜在值。
+### 交接窗口，先看左右端点 {#handoff-interval}
+
+上一窗有 689 个潜在位置，编号从 0 开始。先从末尾跳过 172 个，右端点落在 517。再往前数 172 个，左端点落在 345。传给下一窗的是编号 345 到 516，写成左闭右开的区间 `[345, 517)`。相应的条件特征也要一起交接。
+
+如果把一段很短的数组送到同一段代码里呢？[保存交接片段的函数](https://github.com/huggingface/diffusers/blob/0fe91f0368fa636e43701120873fd4270a2e0915/src/diffusers/modular_pipelines/minimax_music3/denoise.py#L260-L267)会把左端点限制在零及其右侧，右端点最远只能退到左端点。用整数就能检查这个边界。
+
+```python
+for length in (172, 300, 344, 689):
+    left = max(0, length - 344)
+    right = max(left, length - 172)
+    print(length, left, right, right - left)
+```
+
+四行最后一列依次是 0、128、172、172。长度 300 是故意构造的短数组。下一窗可能还装不下这些位置。实际交接量取保存长度和下一窗条件长度的较小者。去噪期间，把这段旧状态按当前时间混入，结束后再精确恢复这段旧潜在值。
 
 波形裁切又使用另一组数字：第一段之外的窗口丢弃开头86个潜在位置对应的采样；最后一段之外的窗口丢弃末尾258个。86+258=344，目的是避免重叠声音被保留两遍。这与传递172个位置不是同一操作。[拼接实现](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/modular_pipelines/minimax_music3/decoders.py)
 
@@ -153,6 +166,8 @@ x_{i+1}=x_i+(t_{i+1}-t_i)\widehat v.
 $$
 
 所选guider会分别返回两份输入，因此每窗30步对应60次Flow主干调用；74窗则为4440次。改变CFG设置或实现批处理方式后应重新计数。不要把它与前面全局模型一次调用中处理两行CFG输入混为一谈。[去噪执行路径](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/modular_pipelines/minimax_music3/denoise.py)
+
+可以把每步看成填两张表，一张保留条件特征，另一张在相同位置填零。[内层循环](https://github.com/huggingface/diffusers/blob/0fe91f0368fa636e43701120873fd4270a2e0915/src/diffusers/modular_pipelines/minimax_music3/denoise.py#L210-L240)逐份把表交给主干，合并两份预测后才推进一次调度器。只试三步、一个窗口，就会记下 6 次预测和 3 次更新。对比 [H3 的三列记录](/zh-cn/models/minimax-h3#joint-step-counts)，两份输入分两次调用，和一次调用给出两份输出，会得到不同的计数。
 
 ## 7. 小整数很省空间，整条系统未必小
 
@@ -196,7 +211,7 @@ $$
 
 <details><summary>跨块应复制最后172个潜在位置吗？</summary>
 
-本节固定实现复制的是[L−344,L−172)，后面波形还要执行86/258两侧裁切。传递、去噪混合、最终恢复和波形裁切是四个相连但不同的步骤。
+当上一窗至少有 344 个潜在位置时，保存的是 `[L−344, L−172)`。更短的数组按上面的端点规则截取。后面还要执行 86 和 258 两侧裁切。传递、去噪混合、最终恢复和波形裁切各有用途。
 </details>
 
 <details><summary>9000帧上限能够证明模型稳定生成六分钟好歌吗？</summary>
