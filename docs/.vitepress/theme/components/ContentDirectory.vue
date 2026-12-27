@@ -33,7 +33,8 @@ const groups = computed(() => {
     : isLab.value ? findLabs(entries.value, selected.value, query.value) : entries.value
   for (const page of visible) {
     if (!isCourse.value && !isLab.value) {
-      const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl]
+      const other = (page.otherReadings || []).flatMap(item => [item.label, item.url])
+      const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl, ...other]
         .filter(Boolean).join(' ').toLocaleLowerCase()
       if (!terms.every(term => text.includes(term))) continue
     }
@@ -91,6 +92,10 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
           </a>
           <p>{{ page.description }}</p>
           <small v-if="page.originalTitle && page.originalUrl">原始资料 · <a :href="page.originalUrl" target="_blank" rel="noopener noreferrer">{{ page.originalTitle }}</a></small>
+          <small v-for="item in page.otherReadings" :key="item.url" class="other-reading">
+            <a :href="item.url" target="_blank" rel="noopener noreferrer"
+               :aria-label="item.label + ' · ' + page.title">{{ item.label }}</a>
+          </small>
           <small v-if="page.hardware">实验条件：{{ Array.isArray(page.hardware) ? page.hardware.join(' / ') : page.hardware }}</small>
         </li>
       </ol>
@@ -173,5 +178,7 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
 .directory-group a:hover { text-decoration: underline; }
 .directory-group p { color: var(--vp-c-text-2); font-size: 15px; line-height: 1.8; margin: 10px 0 0; }
 .directory-group small { display: block; color: var(--vp-c-text-2); margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.directory-group .other-reading { margin-top: 4px; }
+.other-reading a { display: inline-block; max-width: 100%; padding-block: 5px; line-height: 1.6; }
 .directory-empty { color: var(--vp-c-text-2); }
 </style>

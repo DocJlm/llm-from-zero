@@ -17,6 +17,7 @@ related: [lab-script-state, model-gpt-early, course-model-parameters-training, c
 sources:
   - title: Joseph Weizenbaum，ELIZA
     url: https://courses.cs.umbc.edu/undergraduate/CMSC471/papers/weizenbaum.eliza.1966.pdf
+    directoryLabel: "论文全文（马里兰大学巴尔的摩县分校存档，PDF）"
     version: Communications of the ACM 第 9 卷第 1 期，1966 年 1 月，第 36–45 页。第 39 页图 2 与第 44–45 页附录对读。
   - title: ELIZA Archaeology Project，版本沿革
     url: https://findingeliza.org/versions.html

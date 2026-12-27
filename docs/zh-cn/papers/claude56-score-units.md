@@ -17,6 +17,7 @@ related: [model-claude-repairs, model-gpt6-factuality, lab-repeat-trials, paper-
 sources:
   - title: Claude Opus 5.6 and Sonnet 5.6 System Card
     url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf
+    directoryLabel: "系统卡全文（PDF）"
     version: 2026-12-21，选读第 218 页、224–226 页的 8.5、8.6 节与表中两行。分配示例为原创。
   - title: Introducing Claude Opus 5.6 and Claude Sonnet 5.6
     url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6

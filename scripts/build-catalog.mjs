@@ -3,6 +3,7 @@ import { resolve, relative } from 'node:path'
 import { writeZipChecksums } from './build-zip-checksums.mjs'
 import { collectPages } from '../docs/.vitepress/content.mjs'
 import { readerSources, sourceURL } from '../docs/.vitepress/theme/utils/reader-sources.mjs'
+import { extraPaperLinks } from '../docs/.vitepress/theme/utils/paper-links.mjs'
 
 const pages = collectPages()
 const ids = new Set()
@@ -27,6 +28,7 @@ for (const page of pages) {
     throw new Error(`Missing versions in ${page.id}`)
   }
   if (page.kind === 'paper' && !sourceURL(page.originalUrl)) throw new Error('Invalid originalUrl in ' + page.id)
+  if (page.kind === 'paper') extraPaperLinks(page)
   if (page.code !== undefined) {
     if (typeof page.code !== 'string' || !page.code.startsWith('labs/')) throw new Error(`Invalid code path in ${page.id}`)
     const target = resolve(page.code)

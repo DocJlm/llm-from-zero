@@ -5,7 +5,7 @@ description: 从 Kimi K3.2 Flash 的十个子助手读到 DeepSeek 1214 的并�
 kind: paper
 part: 工具调用与任务调度
 order: 410
-originalTitle: Kimi K3.2 Flash 与 DeepSeek-V4.1-Flash-1214 发布文
+originalTitle: Kimi K3.2 Flash：我们第一个 Flash 模型
 originalUrl: https://www.kimi.com/news/kimi-k3-2-flash
 sourceChecked: 2026-12-26
 code: labs/204-tool-queues/tool_queues.py
@@ -20,6 +20,7 @@ sources:
     version: 2026-12-25，分工案例、局限与基准表的设置
   - title: DeepSeek-V4.1-Flash-1214 发布说明
     url: https://api-docs.deepseek.com/news/news261214/
+    directoryLabel: "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
     version: 2026-12-14，工具并行与端到端时间图
   - title: Dynamic Multithreaded Algorithms
     url: https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/41ba2bd0da08d73b8b211daa43a75be6_dyn_multi_alg.pdf#page=3

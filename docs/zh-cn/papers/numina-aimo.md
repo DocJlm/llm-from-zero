@@ -17,6 +17,7 @@ related: [model-mathstral, lab-candidate-selection, course-answer-verifiers]
 sources:
   - title: Numina 与 Hugging Face 作者博客
     url: https://github.com/huggingface/blog/blob/e72169858732cc03ef01c574bb62450c60175f93/winning-aimo-progress-prize.md
+    directoryLabel: "同篇博客的固定版原稿"
     version: 2024-07-11 发布，正文与八张原图
   - title: 竞赛推理 Notebook
     url: https://github.com/project-numina/aimo-progress-prize/blob/712e1abbcbcf870dccf4c6a3e7837e2967bd7d7f/kaggle-solution.ipynb
