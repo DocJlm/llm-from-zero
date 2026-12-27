@@ -7,10 +7,10 @@ part: 开放后训练与指令遵循
 order: 381
 family: Ai2 Tülu
 versions:
-  - 初代 Tülu 与 Tülu 2 的混合示范、DPO 分支
+  - 初代 Tülu、Tülu 1.1 与 Tülu 2 的混合示范和训练分支
   - Llama 3.1 Tülu 3 的 8B、70B、405B 发布件
   - Tülu 3.1 8B 的最终强化学习更新
-sourceChecked: 2026-12-10
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-direct-preference-optimization
     title: 怎样比较两份完整回答
@@ -23,9 +23,15 @@ sources:
   - title: How Far Can Camels Go?
     url: https://arxiv.org/abs/2306.04751v1
     version: 初版，第 4 页的人工与混合示范数据
+  - title: How Far Can Camels Go? 修订版
+    url: https://arxiv.org/abs/2306.04751v2
+    version: v2，第 4 页第 3.3 节，混合示范与 Tülu 1.1 的命名
   - title: Camels in a Changing Climate
     url: https://arxiv.org/abs/2311.10702v1
     version: 初版，开篇的 Llama 2、SFT 和 DPO 发布分支
+  - title: Camels in a Changing Climate 修订版
+    url: https://arxiv.org/abs/2311.10702v2
+    version: v2，第 1 页，示范微调与 DPO 的发布分支
   - title: "Tülu 3: Pushing Frontiers in Open Language Model Post-Training"
     url: https://arxiv.org/abs/2411.15124v5
     version: v5，表 6、15、23，偏好目标与基于可验证奖励的训练
@@ -42,7 +48,11 @@ sources:
 
 初代 Tülu 的实验从已经预训练的语言模型出发，比较不同来源的指令与回答。论文把人工来源的示范配在一起，再加入由 GPT 模型生成回答的数据，形成另一份混合。看这类实验时，先问“哪些技能的示范覆盖了”，然后问“换一类任务还会不会”。单看训练对话总条数，回答不了这两个问题。[初代论文，第 4 页](https://arxiv.org/pdf/2306.04751v1#page=4)
 
+如果一张表只写了“以 Llama 2 为底座”，能断定它就是 Tülu 2 吗？[初代论文修订版第 4 页](https://arxiv.org/pdf/2306.04751v2#page=4)在介绍人工示范和混合示范之后，给沿用这条配方、改以 Llama 2 为底座的版本另起了编号 **Tülu 1.1**。还得看训练时喂给模型的是哪一批示范。
+
 Tülu 2 把新的混合示范用于 Llama 2 的监督微调（SFT），又发布了在 SFT 之后做直接偏好优化（DPO）的版本。监督阶段可以从一份示范学“应该怎样接着写”；偏好阶段的一份样本则要包含同一问题的两份候选以及谁更受偏好。比较基础版、SFT 和 DPO 时，要对准同一个起点和同一套题。官方还用这份混合示范训练过 Code Llama，基座已经不同。[Tülu 2 原论文](https://arxiv.org/abs/2311.10702v1)
+
+在[第二篇报告修订版的第一页](https://arxiv.org/pdf/2311.10702v2#page=1)沿着发布顺序读，先找到 V2 混合数据，再找到用它微调的模型，最后找到接着做偏好优化的分支。看见 Tülu 2 这个名字，不能自动把最后一步算进去。
 
 ## 8B 目录里，哪个文件能接着写回执？ {#which-head-writes}
 

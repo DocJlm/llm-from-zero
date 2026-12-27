@@ -7,7 +7,7 @@ part: 语音合成与评测
 originalTitle: Voxtral TTS
 originalUrl: https://arxiv.org/abs/2603.25551v1
 order: 308
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-speech-generation-dialogue
     title: 模型怎样发出声音并参与对话
@@ -17,11 +17,16 @@ sources:
   - title: Voxtral TTS 研究报告与原表
     url: https://arxiv.org/html/2603.25551v1
     version: arXiv v1
+  - title: Voxtral TTS 修订版的生成步骤
+    url: https://arxiv.org/abs/2603.25551v2
+    version: v2，第 6 页第 2.3 节，求解方向与步长
 ---
 
 # 带读 Voxtral TTS，68.4% 是谁的选择
 
 把一句“车到了”读两遍。第一遍少读一个字，但情绪很自然；第二遍每个字都读对了，语调却很生硬。若问题是“哪段更适合播报站名”，你可能选第二段。若问题换为“哪段更像参考录音中的人”，同一位听者可能换个答案。读图 1 的两条横柱时，先把对手、任务和投票方式写下来。[图 1](https://arxiv.org/html/2603.25551v1#S0.F1)
+
+图 1 的人类选择和第 6 页的生成公式回答两个问题。想看同一帧的声学坐标怎样更新，可以先[对照两版式（5）走八步](/zh-cn/models/voxtral-tts#one-frame-eight-steps)。下面回到听评表，先弄清每一票在比较什么。
 
 ## 两条横柱分别用了哪些声音
 

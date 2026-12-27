@@ -22,6 +22,7 @@ const chart = new Map(read(publicDir+'labs/archive-checksums.txt').toString().tr
 const routes = json('scripts/pages-downloads.json')
 const workbooks = json('docs/.vitepress/application-versions.json')
 const revision = json(dir+'application-packs-20261227.json')
+const patch = json(dir+'application-query-20261227.json')
 const updated = workbooks.find(row=>row.path==='labs/application-retrieval/application-retrieval.zip')
 const originalBytes = revision.archives['application-retrieval'].previousBytes
 const current = (name,row) => name===updated.path ? {reader:updated.current,bytes:updated.bytes} : row
@@ -67,9 +68,11 @@ test('all revised sidecars and the two warehouse download tables identify their 
   for (const [name, record] of Object.entries(index.files)) {
     if (name.endsWith('.zip')) continue
     if (name==='docs/public/notices/reader-versions.txt') {
-      assert.equal(sha(name),revision.guide)
-      assert.ok(revision.update.includes(updated.current))
-      const prior = read(name).toString().replace(revision.update+'\n','')
+      assert.equal(sha(name),patch.guide)
+      assert.equal(hex(read(name).toString().replace(updated.current,patch.previous)),revision.guide)
+      assert.ok(revision.update.includes(patch.previous))
+      assert.equal(patch.update,revision.update.replace(patch.previous,updated.current))
+      const prior = read(name).toString().replace(patch.update+'\n','')
       assert.equal(Buffer.byteLength(prior),record.bytes)
       assert.equal(hex(prior),record.reader)
       continue
@@ -101,8 +104,15 @@ test('all revised sidecars and the two warehouse download tables identify their 
       ['39397294e075ba21fe2793ebe5a119c7d33ee23ad837d281d917d6c6bade002c',
        'b16c7641f170a70534c0b25f96c20a13b5b7f3ca7ab8b1c68c0c54e6f2a7f343']
     ])
-    assert.equal(sha(name),pins.get(record.reader))
-    assert.equal(sha('docs/.vitepress/application-versions.json'),revision.index)
+    assert.equal(updated.current,patch.current)
+    assert.deepEqual(updated.retired,[patch.previous])
+    const lastTable = read(name).toString().replace(updated.current,patch.previous)
+      .replace('"bytes": '+updated.bytes+',','"bytes": '+patch.previousBytes+',')
+    assert.equal(hex(lastTable),pins.get(record.reader))
+    assert.equal(sha('docs/.vitepress/application-versions.json'),patch.index)
+    const first = workbooks.map(row=>row.path===updated.path
+      ? {path:row.path,previous:row.previous,current:patch.previous,bytes:patch.previousBytes} : row)
+    assert.equal(hex(JSON.stringify(first,null,2)+'\n'),revision.index)
   }
   const folder = 'docs/public/labs/157-warehouse-route/'
   for (const version of ['v2','v3']) {

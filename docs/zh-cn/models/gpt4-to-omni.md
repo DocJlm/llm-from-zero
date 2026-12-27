@@ -9,7 +9,7 @@ family: OpenAI GPT
 versions:
   - GPT-4，2023 年技术报告 v1
   - GPT-4o，2024 年 5 月发布文与 8 月系统卡
-sourceChecked: 2026-12-10
+sourceChecked: 2026-12-27
 prerequisites:
   - id: model-gpt-early
     title: GPT 的前三步与上下文学习
@@ -25,6 +25,9 @@ sources:
   - title: GPT-4 Technical Report
     url: https://arxiv.org/abs/2303.08774v1
     version: 2023-03-15，v1，摘要与第 2、3 节
+  - title: GPT-4 Technical Report 修订版
+    url: https://arxiv.org/abs/2303.08774v6
+    version: v6，2024-03-04，第 1–3 页的输入、训练与规模外推
   - title: Hello GPT-4o
     url: https://openai.com/index/hello-gpt-4o/
     version: 2024-05-13，模型输入输出、旧语音模式、端到端训练及首发开放顺序
@@ -48,6 +51,8 @@ import ToneIntervals from '../../.vitepress/theme/components/ToneIntervals.vue'
 设想一张签到表，同一行里左格是姓名，右格是提交次数。只留下“张、李、2、3”四段文字，会丢掉谁对应哪一格。把原图连同“李交了几次？”一起提交，模型还有机会使用行列位置。GPT-4 技术报告描述的输入可以是图像与文字，输出是文字。能接收图像是接口性质；要判断它是否读对这张表，还得逐行核答案。
 
 报告把 GPT-4 描述为用下一个 token 预测进行预训练的 Transformer 类模型，后来使用人类反馈强化学习。它列出公开与获许可的数据来源类别。模型大小、硬件、总训练计算量和足以重建训练集的明细都留有空白。要读它的训练规模实验，可以拿较小模型与大模型的**相对计算量**作比较；要预订机器从头训练同款模型，这份报告给不出设备清单。[GPT-4 原报告，第 2 节](https://arxiv.org/pdf/2303.08774v1#page=2) · [两张外推图的带读](../papers/gpt4-scaling)
+
+还可以把[修订版第 2 页](https://arxiv.org/pdf/2303.08774v6#page=2)与初版放在一起。两版都给出预测下一个标记和后续人类反馈训练的线索，也都没有给出模型大小。复核时找章节标题和陈述本身。例如，紧跟人类反馈强化学习的引用在初版标作 `[34]`，修订版标作 `[40]`。
 
 ## 2024 年，语音在哪一步变成了文字？
 

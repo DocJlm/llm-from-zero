@@ -112,11 +112,15 @@ function load() {
   }
   check(packages.every(p=>p.notes),'regenerate experiment-packages.txt')
 
-  for (const {path,previous,current,bytes} of JSON.parse(read(updateFile))) {
+  for (const {path,previous,current,bytes,retired=[]} of JSON.parse(read(updateFile))) {
     const item = active.get(path)
     check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
     register(previous,path)
     item.older.push({name:item.name,hash:previous})
+    for (const hash of retired) {
+      register(hash,path)
+      item.older.push({name:item.name,hash})
+    }
   }
 
   const [, ...revisions] = read(revisionList).trimEnd().split(/\n\n(?=labs\/)/)

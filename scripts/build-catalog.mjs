@@ -56,6 +56,7 @@ function visit(id, stack = []) {
 }
 for (const id of ids) visit(id)
 mkdirSync('docs/.vitepress/theme/data', { recursive: true })
-writeFileSync('docs/.vitepress/theme/data/catalog.json', JSON.stringify(pages, null, 2) + '\n')
+// Check the downloads before writing either catalog.
 await writeZipChecksums()
+writeFileSync('docs/.vitepress/theme/data/catalog.json', JSON.stringify(pages, null, 2) + '\n')
 console.log(`Catalog: ${pages.filter(page => page.kind !== 'navigation').length} articles, ${pages.filter(page => page.kind === 'navigation').length} navigation pages; ids, related pages and prerequisite graph checked.`)

@@ -24,7 +24,21 @@ test('both previous application ZIPs resolve to the right replacement, not its c
     assert.equal(old.pkg.hash,row.current)
     assert.equal(old.renamed,false)
     assert.equal(noticeScope(old),'comparison')
+    for(const hash of row.retired ?? []){
+      const prior=find(hash,name)
+      assert.equal(prior.kind,'retired')
+      assert.equal(prior.pkg.hash,row.current)
+      assert.equal(noticeScope(prior),'comparison')
+    }
   }
+})
+
+test('the Lab86 single step still explains why the version check was skipped',()=>{
+  const page=read('docs/zh-cn/course/15-applications/limited-tools.md').toString()
+  const section=page.split('{#replay-card-inputs}')[1].split('\n### 8.2')[0]
+  for(const word of ['版本检查','暂存','try_cards.py','card-v2']) assert.ok(section.includes(word),word)
+  const first=updates.find(row=>row.path.endsWith('/application-retrieval.zip'))
+  assert.deepEqual(first.retired,['89ff2d57b988576bded83d40aaf05294a34854f112fab126f456bb5de7f945c1'])
 })
 
 test('Lab95 in the manual and the exercise introduction point to the same heading',()=>{

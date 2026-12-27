@@ -15,11 +15,19 @@ async function* zipPaths(root, folder) {
   }
 }
 
-export async function checksumText(publicDir, history) {
+export async function checksumText(publicDir, history, release = []) {
   const excluded = new Set(history.map(item => item.path))
   const paths = []
   for await (const path of zipPaths(publicDir, 'labs')) {
     if (!excluded.has(path)) paths.push(path)
+  }
+  // A sparse checkout can omit every ZIP. Never replace a valid catalog
+  // with an empty one or omit attachments required by the release plan.
+  const present = new Set(paths)
+  const missing = release.filter(item => !present.has(item.path))
+  if (missing.length) {
+    throw new Error('缺少已登记的实验包 ' + missing[0].path + ' 等 ' + missing.length +
+      ' 份，原校验表未写入。若已按需收起 ZIP，请按 HANDOFF.md 的说明恢复后重试。')
   }
   const lines = []
   for (const path of paths.sort()) {
@@ -31,8 +39,8 @@ export async function checksumText(publicDir, history) {
 }
 
 export async function writeZipChecksums() {
-  const { history } = JSON.parse(await readFile(distribution, 'utf8'))
-  const text = await checksumText(join(docs, 'public'), history)
+  const { history, release } = JSON.parse(await readFile(distribution, 'utf8'))
+  const text = await checksumText(join(docs, 'public'), history, release)
   const output = join(docs, 'public', 'labs', 'archive-checksums.txt')
   try {
     if (await readFile(output, 'utf8') === text) return

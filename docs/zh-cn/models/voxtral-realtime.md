@@ -8,7 +8,7 @@ family: Mistral / Voxtral
 versions: ["Voxtral-Mini-4B-Realtime-2602"]
 order: 304
 code: labs/170-stream-tail
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-audio-inputs
     title: 声音怎样变成模型输入
@@ -18,6 +18,9 @@ sources:
   - title: Voxtral Realtime 报告
     url: https://arxiv.org/html/2602.11298v1
     version: v1
+  - title: Voxtral Realtime 修订版
+    url: https://arxiv.org/abs/2602.11298v3
+    version: v3，2026-04-06，第 3–4 页图 2、位置频率与注意力窗口
   - title: 2602 模型发布文件
     url: https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/tree/2769294da9567371363522aac9bbcfdd19447add
     version: 固定 2769294
@@ -38,6 +41,8 @@ sources:
 ## 两份缓存怎样跟住同一段声音
 
 编码器每 20 毫秒留下一个位置，语言端每 80 毫秒留下一个。解码器前进一步，编码器已经新增四个键值位置。若两边都按“新增一个位置”更新索引，虽然时钟走的是同一段，取到的历史却会错位。报告的服务实现按四倍关系调整编码器缓存块及索引。编码器注意力窗口 750 个位置，对应 $750/50=15$ 秒；语言端保留 8192 个解码位置。每层注意力回看的范围、解码器携带的信息和一句字幕的等待时间各有不同的计算方式。[报告第 4 节](https://arxiv.org/html/2602.11298v1#S4)
+
+再把两侧的窗口都换成秒。语言端的 8,192 个位置按每秒 12.5 步折算，得到 655.36 秒。把它和编码器的 15 秒放在一起看，就知道不能说“声学编码器直接回看了十多分钟的原始波形”。[修订版第 3–4 页](https://arxiv.org/pdf/2602.11298v3#page=3)仍给出这两种频率和两个窗口。
 
 配置还提供一种把延迟要求送进网络的方法。延迟先变成一个向量，再映射为各特征通道的缩放系数。每个解码块将归一化后的状态乘以这个系数调整后的倍率，送入前馈网络。这样同一套权重可以练习多种等待长度，注意力分支的归一化不随这个乘数调整。训练以 80 毫秒为一步，从 1 至 30 步抽样；报告真正列出分数的是其中四个设置。[固定配置](https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/blob/2769294da9567371363522aac9bbcfdd19447add/params.json) · [逐项核分数](/zh-cn/papers/voxtral-realtime)
 

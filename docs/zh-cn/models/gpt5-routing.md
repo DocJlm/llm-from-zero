@@ -8,8 +8,8 @@ order: 369
 family: OpenAI GPT
 versions:
   - GPT-5 首发系统，2025 年 8 月
-  - GPT-5 System Card，arXiv v1
-sourceChecked: 2026-12-10
+  - GPT-5 System Card，arXiv v1 与 v2 的表 1
+sourceChecked: 2026-12-27
 prerequisites:
   - id: model-openai-reasoning
     title: o1 与 o3 的作答预算和工具条件
@@ -29,6 +29,9 @@ sources:
   - title: OpenAI GPT-5 System Card
     url: https://arxiv.org/abs/2601.03267v1
     version: v1，封面与 PDF 物理第 5 页，正文页码 4，表 1
+  - title: OpenAI GPT-5 System Card 修订版
+    url: https://arxiv.org/abs/2601.03267v2
+    version: v2，2026-05-01，PDF 第 5 页，正文第 4 页，表 1 与选择说明
   - title: Introducing GPT-5 for developers
     url: https://openai.com/index/introducing-gpt-5-for-developers/
     version: 2025-08-07，推理预算、CharXiv 的工具条件与可见回答篇幅
@@ -49,6 +52,8 @@ import RouteSwap from '../../.vitepress/theme/components/RouteSwap.vue'
 翻到系统卡表 1，先读两列的含义。作者把 GPT-4o 与 `gpt-5-main` 对应，把 o3 与 `gpt-5-thinking` 对应，把 o4-mini 与 `gpt-5-thinking-mini` 对应。另有 main-mini、thinking-nano 和 thinking-pro 的条目。这张表用来说明产品或能力定位的承接关系。要判断两代模型是否共享层、沿用哪个训练检查点，还需要另有权重或训练材料。
 
 同一页说明，当时的 API 可直接访问推理模型及其较小版本；ChatGPT 的 thinking-pro 使用并行测试时计算。把一次自动选择后的 ChatGPT 回答，与直接指定一个 API 模型得到的回答作比较时，应记录两边入口和可控条件。[首发系统卡网页](https://openai.com/index/gpt-5-system-card/) · [PDF 表 1，物理第 5 页](https://arxiv.org/pdf/2601.03267v1#page=5)
+
+如果 PDF 的页码和阅读器上的数字对不上，可以用“表 1”定位。[修订版](https://arxiv.org/pdf/2601.03267v2#page=5)共 63 页，初版共 61 页。这里两份文件都要打开第 5 张，页脚印的是 4。逐行对照表 1，六组新旧名称的配对都没变。
 
 ## 要求写长一点，和给更多推理预算
 

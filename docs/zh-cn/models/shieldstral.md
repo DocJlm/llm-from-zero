@@ -7,7 +7,7 @@ part: 专用分类模型与多模态评测
 family: Mistral / Shieldstral
 versions: ["Mistral Moderation 2024", "Shieldstral-1.0-3B"]
 order: 316
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-27
 code: labs/174-gallery-labels
 prerequisites:
   - id: course-evaluating-refusal-and-instruction-boundaries
@@ -18,6 +18,9 @@ sources:
   - title: Shieldstral 报告
     url: https://arxiv.org/html/2607.25857v2
     version: arXiv v2，2026-08-04
+  - title: Shieldstral 修订版
+    url: https://arxiv.org/abs/2607.25857v3
+    version: v3，2026-12-03，第 9–10 页，底座、视觉输入及训练设置
   - title: Shieldstral 模型卡与打分示例
     url: https://huggingface.co/mistralai/Shieldstral-1.0-3B/blob/003ec7e2b0bab5f0e6307edbaf186fa5822b76f5/README.md
     version: 固定 003ec7e
@@ -39,6 +42,10 @@ sources:
 ## 从图文输入走到一个分数
 
 Shieldstral 以 Ministral 3B 为底座。遇到图像时，Pixtral 视觉编码器把图像转成特征，投影后的视觉表示和文字一同送入语言模型。配置里视觉部分有 24 层，语言部分有 26 层。分类时看最后的回答位置：模型更倾向输出 yes，还是 no？文本和图文最后都能得到一个数，两种输入的识别能力要分开评测。[报告架构章节](https://arxiv.org/html/2607.25857v2#S5) · [图像位置怎样接入语言模型](/zh-cn/models/pixtral)
+
+翻到[修订版第 9 页](https://arxiv.org/pdf/2607.25857v3#page=9)，同一页出现的 Base 和 Instruct 各做了什么？Base 是训练的起点。作者从它出发练出两个检查点，P 使用公开数据，PG 还加入生成的分类数据。Instruct 则在合并阶段作为第三份检查点出现。
+
+把 0.6、0.3 和 0.1 抄在 PG、P 和 Instruct 旁边。这是报告写出的合并权重。作者用成对的球面插值合并参数。部署后读到某张图时，不能由此推出“有六成概率把这张图交给 PG”，也不能把三个独立预测的分数按这组数加权，当作合并后模型的答案。
 
 假设同一次前向计算给 yes 和 no 的原始分分别是 5 和 4。只在这两个选项中归一，“是”的分数就是 $e^5/(e^5+e^4)=1/(1+e^{-1})\approx0.731$。两个原始分都减去 4 也得到同一个数。阈值设为 0.5 时会报“是”，设为 0.75 时则报“否”。模型卡的示例用严格大于比较，恰好相等会报“否”。若要把 0.731 解释成实际命中机会，还要找同条件、有人工标签的材料做校准。[固定模型卡](https://huggingface.co/mistralai/Shieldstral-1.0-3B/blob/003ec7e2b0bab5f0e6307edbaf186fa5822b76f5/README.md) · [怎样检查概率校准](/zh-cn/course/14-evaluation-reliability/calibrating-confidence)
 

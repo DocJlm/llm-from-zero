@@ -6,6 +6,23 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { checksumText } from '../scripts/build-zip-checksums.mjs'
 
+test('a sparse tree or a same-named ZIP in another directory cannot remove a declared download', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'sparse-downloads-'))
+  try {
+    const release = [{path:'labs/one/exercise.zip'}]
+    await mkdir(join(root, 'labs', 'one'), {recursive:true})
+    const build = () => checksumText(root, [], release)
+    await assert.rejects(build, /labs\/one\/exercise\.zip/)
+    await writeFile(join(root, 'labs', 'exercise.zip'), 'other')
+    await assert.rejects(build, /原校验表未写入/)
+    await writeFile(join(root, release[0].path), 'wanted')
+    assert.equal((await build()).trim().split('\n').length,2)
+    await assert.rejects(checksumText(root, release, release), /缺少已登记/)
+  } finally {
+    await rm(root, {recursive:true,force:true})
+  }
+})
+
 test('the reader list distinguishes equal filenames by path and hashes the current bytes', async () => {
   const root = await mkdtemp(join(tmpdir(), 'book-checksums-'))
   const files = ['labs/z/same.zip', 'labs/a/same.zip', 'labs/z/old.zip', 'labs/a/notes.txt']
