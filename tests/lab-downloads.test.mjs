@@ -27,6 +27,14 @@ test('both previous application ZIPs resolve to the right replacement, not its c
   }
 })
 
+test('Lab95 in the manual and the exercise introduction point to the same heading',()=>{
+  const {fragment,lesson}=JSON.parse(read('docs/.vitepress/theme/data/course-labs.json')).find(r=>r.lab===95)
+  assert.equal(lesson,1513)
+  const chapter=read('docs/zh-cn/course/15-applications/untrusted-data-and-permissions.md').toString()
+  assert.ok(chapter.includes('](#'+fragment+')'))
+  assert.equal(chapter.split('\n').filter(line=>line.startsWith('### 8.1 ')&&line.endsWith('{#'+fragment+'}')).length,1)
+})
+
 test('every current digest leads to a guide actually linking this ZIP',()=>{
   const chart=read('docs/public/labs/archive-checksums.txt').toString().trim().split(/\r?\n/)
   assert.equal(packs.length,chart.length)

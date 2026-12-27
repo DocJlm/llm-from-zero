@@ -76,12 +76,37 @@ async page => {
       ]
       for(const [slug,...terms] of chapters){
         await p.goto(base+'zh-cn/course/15-applications/'+slug,{waitUntil:'networkidle'})
+        if(slug==='delivering-a-debuggable-assistant'){
+          const answer=main.locator('details').filter({hasText:'只有任务编号'})
+          expect(await answer.count()===1,'answer missing')
+          if(!await answer.evaluate(e=>e.open))await press(answer.locator('summary').first())
+          await answer.getByText('只有任务编号',{exact:false}).first().waitFor()
+          visit.answerOpened=await answer.evaluate(e=>e.open)
+          expect(visit.answerOpened,'answer still closed')
+        }
+        if(slug.startsWith('untrusted-data-and-permissions')){
+          const anchor=main.locator('#permission-replay')
+          await anchor.waitFor()
+          expect((await anchor.innerText()).includes('默认程序会做什么'),slug)
+        }
         const text=await main.innerText()
         expect(terms.every(t=>text.includes(t)),{width,slug,missing:terms.filter(t=>!text.includes(t))})
         const spill=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
         expect(spill<=1,{width,slug,spill})
         visit.lessons.push({slug,spill})
       }
+      await p.goto(base+'zh-cn/labs/',{waitUntil:'networkidle'})
+      const link=main.locator('a[href$="/untrusted-data-and-permissions#permission-replay"]').first()
+      await link.waitFor()
+      await press(link)
+      await p.waitForURL('**/untrusted-data-and-permissions#permission-replay')
+      await main.locator('#permission-replay').waitFor()
+      await p.waitForFunction(()=>{const el=document.getElementById('permission-replay')
+        if(!el)return false
+        const top=el.getBoundingClientRect().top
+        return top>20&&top<innerHeight/2
+      })
+      visit.fromLabDirectory=true
       visits.push(visit)
     }finally{await context.close()}
   }

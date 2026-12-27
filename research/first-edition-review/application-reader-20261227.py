@@ -49,6 +49,10 @@ def graph(work):
     assert nav['from_first']==553 and nav['courses']==180 and nav['parts']==17
     files,refs=lab.archives(site)
     assert len(files)==len(refs)==200
+    directory=qa.page_check.main_body(root/'zh-cn/labs/index.html').decode('utf8')
+    links_in_directory=set(lab.urls(directory))
+    entries=lab.expected()
+    assert len(entries)==204 and all('/llm-from-zero'+r['link'] in links_in_directory for r in entries)
     for name in names:
         assert 'katex-error' not in (root/(name+'.html')).read_text('utf8')
     sections={}
@@ -72,7 +76,7 @@ def graph(work):
     guide=root/'notices/reader-versions.txt'
     assert digest(guide)==digest(ROOT/pack.GUIDE)
     write(work/'application-links.json',dict(nav=nav,links=links,archives=len(refs),pages=len(names),
-          chapters=sections,guide=digest(guide),versions=read(ROOT/pack.INDEX),manifest=build['manifest']))
+          labEntries=len(entries),chapters=sections,guide=digest(guide),versions=read(ROOT/pack.INDEX),manifest=build['manifest']))
     print(links,nav,flush=True)
 
 
@@ -90,6 +94,7 @@ def browser(work,cli):
     assert not result['errors'] and len(result['pictures'])==4
     assert [v['width'] for v in result['visits']]==[320,390,768,1280]
     for visit in result['visits']:
+        assert visit['fromLabDirectory'] and visit['answerOpened']
         assert not visit['requests'] and len(visit['lessons'])==4
         assert [r['kind'] for r in visit['states']]==['retired','original','retired','current','current']
         assert [r['counts'] for r in visit['states']]==[0,0,0,0,1]
