@@ -48,14 +48,14 @@ const guides = {
   'labs/103-evidence/': [1607, '视觉证据对照图'],
   'labs/104-audio/': [1608, '采样与声道实验信号', 'ORIGIN.md'],
   'labs/114-evidence/': ['lab-multimodal-evidence-assistant', '证据笔记练习图', 'ORIGIN.txt'],
-  'labs/133-index-pool/': ['lab-index-pool', '索引池实验'],
-  'labs/141-av-layout/': ['lab-av-layout', '画面与声音的位置'],
-  'labs/142-music-hierarchy/': ['lab-music-hierarchy', '分层表示实验'],
-  'labs/143-reference-voice/': ['lab-reference-voice', '参考信号对照'],
-  'labs/150-faithful-cells/': ['lab-faithful-cells', '表格生成实验'],
-  'labs/151-preserve-edits/': ['lab-preserve-edits', '局部编辑实验'],
-  'labs/152-turning-boat/': ['lab-turning-boat', '转向与运动实验'],
-  'labs/153-beat-preservation/': ['lab-beat-preservation', '节拍保留实验'],
+  'labs/133-index-pool/': ['lab-index-pool', '索引池实验', 'source-notes-v1.txt'],
+  'labs/141-av-layout/': ['lab-av-layout', '画面与声音的位置', 'SOURCES-v1.txt'],
+  'labs/142-music-hierarchy/': ['lab-music-hierarchy', '分层表示实验', 'SOURCES-v1.txt'],
+  'labs/143-reference-voice/': ['lab-reference-voice', '参考信号对照', 'SOURCES-v1.txt'],
+  'labs/150-faithful-cells/': ['lab-faithful-cells', '表格生成实验', 'SOURCES.md.txt'],
+  'labs/151-preserve-edits/': ['lab-preserve-edits', '局部编辑实验', 'SOURCES.md.txt'],
+  'labs/152-turning-boat/': ['lab-turning-boat', '转向与运动实验', 'SOURCES.md.txt'],
+  'labs/153-beat-preservation/': ['lab-beat-preservation', '节拍保留实验', 'SOURCES.md.txt'],
   'labs/154-star-surface/': ['lab-star-surface', '多视角表面实验'],
   'labs/155-doorway-world/': ['lab-doorway-world', '门口场景实验'],
   'labs/chime-blocks/': ['lab-chime-blocks', '提示音分块实验'],
@@ -160,7 +160,14 @@ function load() {
   check(hex(paths.sort().join('')) === previews.inventory, 'rerun scripts/check-diffusion-images.py')
   check(hex(readFileSync('docs/.vitepress/diffusion-scores.json')) === previews.scores, 'preview scores')
   for (const item of previews.archives) check(active.has(item.sha256), item.name)
-  return { index, routes, prefixes, descriptions: sources(index) }
+  // The built-in examples work offline. Never request a URL derived from the selected digest.
+  const embedded = {}
+  for (const path of ['labs/conditional-ddim/S-KL-101-n16-s1-r11-c0s1p0.png', 'labs/cifar-chains/ddim100-0-final.png']) {
+    const raw = readFileSync(publicDir + path)
+    check(index[hex(raw)]?.paths.includes(path) && raw.length < 16384, path)
+    embedded[hex(raw)] = 'data:image/png;base64,' + raw.toString('base64')
+  }
+  return { index, routes, prefixes, embedded, descriptions: sources(index) }
 }
 
 export default {

@@ -85,6 +85,34 @@ test('每张四连图的四个选择对应原作业中四个不同槽，取整�
   assert.deepEqual([slots.size,pairs,uniqueChange,accepted,ties],[3456,3456,14,1,5])
 })
 
+test('两份内置示例随页面提供，按内容核对原图与内嵌字节', () => {
+  const samplePaths = [galleryRoot+examples[0].name,chainRoot+'ddim100-0-final.png']
+  assert.deepEqual(Object.keys(lookup.embedded).sort(),samplePaths.map(digest).sort())
+  for (const path of samplePaths) {
+    const url = lookup.embedded[digest(path)]
+    const [mime,raw] = url.split(',')
+    assert.equal(mime,'data:image/png;base64')
+    assert.ok(Buffer.from(raw,'base64').equals(readFileSync('docs/public/'+path)))
+  }
+  assert.equal(lookup.embedded[digest(galleryRoot+examples[1].name)],undefined)
+})
+
+test('八组额外的现用素材对回实验自己的来源文件', () => {
+  const selected = Object.keys(lookup.routes).filter(k=>/^labs\/(133|14[123]|15[0123])-/.test(k))
+  assert.equal(selected.length,8)
+  let positions=0
+  for (const prefix of selected) {
+    const note=lookup.routes[prefix].credit
+    assert.ok(note.startsWith('/'+prefix))
+    const content=readFileSync('docs/public'+note,'utf8')
+    assert.match(content,/原创|本书|教学|独立/)
+    const count=Object.values(lookup.index).flatMap(item=>item.paths).filter(name=>name.startsWith(prefix)).length
+    assert.ok(count>0)
+    positions+=count
+  }
+  assert.equal(positions,232)
+})
+
 test('三组免下载样例分别解释换位、并列和被接受但答错', () => {
   const [swap,tie,other]=examples.map(e=>compareTile(frame(e.name),e.tile,summary,scores))
   assert.equal(swap.slot,514)

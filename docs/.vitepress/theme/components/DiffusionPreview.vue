@@ -5,10 +5,11 @@ import summary from '../../diffusion-images.json'
 import scores from '../../diffusion-scores.json'
 import { describeFrame, compareTile, galleryRoot, examples } from '../utils/diffusion-previews.mjs'
 
-const props = defineProps({ paths: Array })
+const props = defineProps({ paths: Array, localImage: String })
 const example = ref(examples[0])
 const items = computed(() => (props.paths || [galleryRoot+example.value.name]).map(p => describeFrame(p,summary)))
 const frame = computed(() => items.value[0])
+const picture = computed(() => props.paths ? props.localImage : withBase('/'+frame.value.path))
 const suggested = examples.find(e => galleryRoot+e.name === frame.value.path)
 const tile = ref(suggested?.tile ?? 0)
 const result = computed(() => compareTile(frame.value,tile.value,summary,scores))
@@ -30,10 +31,11 @@ const named = computed(() => frame.value.archives.map(i => summary.archives[i].n
       <div class="request"><strong>请在{{ request[2] }}角画{{ request[0] }}{{ request[1] }}</strong>
         <span>{{ frame.route }} · {{ frame.job.startsWith('Z-') ? '初始去噪器 · ' : '' }}{{ frame.steps }} 步 · 引导 {{ frame.guidance }} · 采样种子 {{ frame.seed }}</span>
       </div>
+      <p v-if="!picture">只用摘要也能逐槽查分。若要同时看图，可切到“选择文件”打开手里的 PNG。</p>
       <div class="tiles" role="group" aria-label="选择输出槽">
         <button v-for="n in 4" :key="n" type="button" :aria-pressed="n-1 === tile"
           :aria-label="'检查第 ' + (frame.start+n-1) + ' 槽'" @click="tile=n-1">
-          <span class="crop" aria-hidden="true"><img :src="withBase('/'+frame.path)" alt=""
+          <span v-if="picture" class="crop" aria-hidden="true"><img class="no-viewer" :src="picture" alt=""
             :style="{ left: ((1-n)*100)+'%' }"></span>
           <b>{{ frame.start+n-1 }}</b>
         </button>
@@ -62,7 +64,7 @@ const named = computed(() => frame.value.archives.map(i => summary.archives[i].n
     </template>
     <template v-else-if="frame.kind === 'chain'">
       <div class="chain">
-        <img :src="withBase('/'+frame.path)" alt="当前采样图">
+        <img v-if="picture" class="no-viewer" :src="picture" alt="当前采样图">
         <div><strong>从图回到采样数组</strong>
           <p>起点种子 {{ frame.seed }}。在 <code>{{ named }}</code> 的 <code>research/first-edition-review/part16-c-native/samples/</code> 下查找。</p></div>
       </div>
@@ -98,7 +100,7 @@ const named = computed(() => frame.value.archives.map(i => summary.archives[i].n
 .tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
 .tiles button { min-width:0; font-variant-numeric:tabular-nums; }
 .crop { display:block; aspect-ratio:1; position:relative; overflow:hidden; margin-bottom:.25rem; }
-.diffusion-read .crop img { width:400%; max-width:none; height:100%; top:0; position:absolute; margin:0; border-radius:0; }
+.diffusion-read .crop img { width:400%; max-width:none; height:100%; top:0; position:absolute; margin:0; border-radius:0; pointer-events:none; }
 .diffusion-read img { image-rendering:pixelated; }
 .comparison { margin-top:1em; line-height:1.55; }
 .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.65rem; margin-top:.5rem; }

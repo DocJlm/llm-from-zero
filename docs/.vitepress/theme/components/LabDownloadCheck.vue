@@ -4,6 +4,7 @@ import { withBase } from 'vitepress'
 import { data as downloads } from '../data/lab-downloads.data.js'
 import { data as media } from '../data/media-index.data.js'
 import { lookupMaterial } from '../utils/media-index.mjs'
+import { galleryRoot, chainRoot } from '../utils/diffusion-previews.mjs'
 import MediaSources from './MediaSources.vue'
 import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope, tensorFiles } from '../utils/lab-downloads.mjs'
 
@@ -44,9 +45,15 @@ const titles = {
   unknown: '清单中没有这个摘要'
 }
 let sequence = 0
-onBeforeUnmount(() => { sequence++ })
+const localImage = ref('')
+function releasePreview() {
+  if (localImage.value) URL.revokeObjectURL(localImage.value)
+  localImage.value = ''
+}
+onBeforeUnmount(() => { sequence++; releasePreview() })
 
 function reset() {
+  releasePreview()
   sequence++
   preview.value = ''
   selected.value = ''
@@ -103,7 +110,15 @@ async function checkFile(files) {
       warning.value = '当前浏览器无法计算摘要。请用下方命令计算，再选择「粘贴摘要」。'
       return
     }
-    result.value = lookupMaterial(downloads,media,hash,file.name)
+    const found = lookupMaterial(downloads,media,hash,file.name)
+    if (found.kind === 'media' && found.groups.some(group => {
+      const path = group.paths[0]
+      return path.startsWith(galleryRoot) || path.startsWith(chainRoot)
+    })) {
+      // Only a known PNG can reach the image decoder. Do not use the user-provided MIME type.
+      localImage.value = URL.createObjectURL(file.slice(0, file.size, 'image/png'))
+    }
+    result.value = found
   } catch {
     if (current === sequence) warning.value = '没有读完文件。请重新选择，或改用下方命令核对。'
   } finally {
@@ -175,7 +190,8 @@ async function checkFile(files) {
       <div v-if="source && ['unknown','original','retired'].includes(result.kind)" class="digest">
         <b>现用 ZIP 的 SHA-256</b><span>{{ source.hash }}</span>
       </div>
-      <MediaSources v-if="result.kind==='media'" :key="result.hash" :material="result" />
+      <MediaSources v-if="result.kind==='media'" :key="result.hash" :material="result"
+        :local-image="localImage || media.embedded[result.hash]" />
       <template v-else-if="source">
         <a class="guide" :href="withBase(source.lesson.link)">{{ source.lesson.title }}<span aria-hidden="true"> →</span></a>
         <aside v-if="files" class="path-hint file-counts" aria-label="包内文件计数">

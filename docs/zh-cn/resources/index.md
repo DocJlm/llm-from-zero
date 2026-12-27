@@ -86,6 +86,8 @@ const builtSite = import.meta.env.PROD
 
 在[核对工具](#check-lab-zip)选“采样四连图”。点第三格的 514，先读浮点输出一栏，再读 PNG 像素一栏。为什么最接近的绿色圆形从右上角换到了右下角？打开[取整前后的两次评分](/zh-cn/course/16-multimodal/latent-image-generation#pixel-rounding)，可以复算这一步。
 
+选自己保存的条图时，浏览器直接显示你选的 PNG。只粘贴摘要也可以逐槽查分。查询时不会向网站索取对应的图片。内置示例的图片随核对工具一起载入。点击下载链接才会另取文件。
+
 试着展开“在实验包里找第 514 槽”。两份 ZIP 都存了同一作业的数值数组，网页把其中四张横着拼在一起才得到这份 PNG。在包内直接找一模一样的 PNG 可能一张也找不到。**找到原始数值和找到相同文件，是两种核对办法。** 参考[条图和对照图的制作说明](/labs/conditional-ddim/CREDITS.txt)。
 
 再选“扩散末图”。这一次同一文件能找到两个位置，一个记录最后一次干净图预测，另一个记录最终结果。它们共用一份像素，数组名不同。要从中间继续计算，请按[时间与步骤的对应关系](/zh-cn/course/16-multimodal/image-diffusion#which-state)选择。[模型来源和图像变换](/labs/cifar-chains/CREDITS.txt)

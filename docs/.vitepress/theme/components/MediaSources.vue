@@ -1,10 +1,10 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { defineAsyncComponent } from 'vue'
+import DiffusionPreview from './DiffusionPreview.vue'
 import { chainRoot, galleryRoot } from '../utils/diffusion-previews.mjs'
-const DiffusionPreview = defineAsyncComponent(() => import('./DiffusionPreview.vue'))
+// The route includes the comparison code before a reader chooses a file.
 
-defineProps({ material: { type: Object, required: true } })
+defineProps({ material: { type: Object, required: true }, localImage: String })
 </script>
 
 <template>
@@ -15,7 +15,7 @@ defineProps({ material: { type: Object, required: true } })
       <a class="lesson" :href="withBase(group.link)">{{ group.title }}</a>
       <a v-if="group.credit" class="credit" :href="withBase(group.credit)" download>另存来源与修改说明</a>
       <DiffusionPreview v-if="group.paths[0].startsWith(chainRoot) || group.paths[0].startsWith(galleryRoot)"
-        :paths="group.paths" />
+        :paths="group.paths" :local-image="localImage" />
       <ul class="places">
         <li v-for="path in group.paths.slice(0, 3)" :key="path">
           <a :href="withBase('/'+path)" download>{{ path }}</a>
