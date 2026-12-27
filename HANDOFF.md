@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 四个推荐名额能不能照顾三家社团
+
+[Lab202](docs/zh-cn/labs/graph-paths.md#edge-budget)与[融合和重排](docs/zh-cn/course/15-applications/fusion-and-reranking.md)增补建图顺序、按起点统计和往返对照。[核过的四幅上游图](research/reading/rag-arrows-20261227.md)含原 SVG 的 1,292 条边和三段内嵌动图的 300 帧缩略图。图中缩写仍按可见范围，6,055 行关系表做了数据核对，没有声称执行过上游导入或增加整篇全文阅读。
+
+[分包检查](research/first-edition-review/edge-budget-20261227-site.md)核到私有作者 eb7a3b731，801 项 Node 测试、28 项发布工具测试、560 个整页标题与 72 种界面设置通过。原 Lab202 下载包按六行命令复算。临时预览、截图和上游副本已释放。保留本机 54,185 个按需取回路径。读者库仍停在 fc5651e40，对应作者 1a202b1ae。之后九次提交已做临时文件预查，需连同本批验收记录一起整理。[首版余项](research/first-edition-remaining-20261021.md)中的外部练习原件、来源许可、近期版本及统一读者版验收仍需继续。未公开。
+
 ## 2026-12-27 同一份存档和两种恢复结果
 
 [第 3 步收据练习](docs/zh-cn/labs/capability-project.md#missing-marker)与[十个训练进度](docs/zh-cn/labs/unified-multimodal.md#ten-validation-steps)接入下载核对工具。[包内数据](research/first-edition-review/tensor-files-20261227.md)在 200 个现用包中核对四种后缀的 3,247 个文件位置。做了实际加载前的拒绝对照，另从固定种子复现了流程测试用的小模型文件。没有给不明来源或许可下结论。
