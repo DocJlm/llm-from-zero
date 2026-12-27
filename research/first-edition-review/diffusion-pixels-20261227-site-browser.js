@@ -68,10 +68,15 @@ async page => {
       const first=target.locator('.tiles img').first()
       await first.evaluate(img=>img.decode())
       info.file=await first.evaluate(img=>img.naturalWidth===128 && img.naturalHeight===32)
+      if(!baseline)check(await first.evaluate(img=>img.src.startsWith('blob:')),'expected a local file URL')
       await choose(card,'粘贴摘要')
       await card.getByRole('textbox').fill(pasted.toUpperCase())
       await choose(card,'核对摘要')
       await show(target,'第 643 槽')
+      if(!baseline){
+        check(await target.locator('img').count()===0,'hash-only result fetched an image')
+        await show(target,'只用摘要也能逐槽查分')
+      }
       await show(target,'并列，不接受')
       info.hash=true
       await choose(card,'清空')
@@ -87,6 +92,7 @@ async page => {
       await target.locator('img').first().evaluate(img=>img.decode())
       await press(target.locator('details summary'))
       await show(target,'first_four[4, 2]')
+      if(!baseline)check(await target.locator('img').first().evaluate(img=>img.src.startsWith('data:image/png;base64,')),'expected built-in PNG bytes')
       await show(target,'第 3 行')
       await p.waitForTimeout(400)
       checking=false

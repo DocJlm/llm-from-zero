@@ -1,5 +1,9 @@
 # 阅读记录如何解释
 
+## 2026-12-27 输出像素与素材说明
+
+[采样图的原数据](../first-edition-review/diffusion-pixels-20261227.md)增核 Google 模型固定目录、CIFAR-10 项目说明及两种合成声线许可调查的实际访问范围。[图片分组](../first-edition-review/png-replay-20261227.md)和[场景核验](../first-edition-review/scene-sources-20261227.md)记录计算、原件字节与程序出处，未增加外部教材通读数量。
+
 ## 2026-12-27 追到有版本的原表
 
 [Gemini 模型卡与评测说明](gemini-choices-20261227.md)对照两种转写、两种现场对话、Helium 与既有分支。另见[116 个论文编号与三篇修订](../first-edition-review/model-versions-20261227.md)。按题目核对来源范围，提取页面、匹配版本号和通读分开记录。

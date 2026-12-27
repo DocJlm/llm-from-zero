@@ -64,7 +64,7 @@ def locate(work):
     assert build['source']==PIN and not build['uploaded']
     assert build['driver']==digest(Path(owner.__file__))
     assert build['manifest']==digest(site/'manifest.json') and build['heapMiB']==5760
-    assert build['tests']==811 and build['publishing']==28
+    assert build['tests']==(811 if baseline else 813) and build['publishing']==28
     return site, build
 
 
@@ -98,6 +98,15 @@ def graph(work):
     assert len(inventory)==1046
     assert hashlib.sha256(''.join(sorted(inventory)).encode()).hexdigest()==score['inventory']
     assert all(item['sha256'] in [x[1] for x in refs.values()] for item in score['archives'])
+    if not baseline:
+        guides={'133-index-pool':'source-notes-v1.txt'}
+        guides.update({x:'SOURCES-v1.txt' for x in ['141-av-layout','142-music-hierarchy','143-reference-voice']})
+        guides.update({x:'SOURCES.md.txt' for x in ['150-faithful-cells','151-preserve-edits',
+                                                '152-turning-boat','153-beat-preservation']})
+        for scope,note in guides.items():
+            rel=Path('labs')/scope/note
+            assert digest(root/rel)==digest(ROOT/'docs/public'/rel)
+        assert '查询时不会向网站索取对应的图片' in html[GUIDE]
     out=dict(manifest=build['manifest'],html={k:digest(root/'zh-cn'/(k+'.html')) for k in html},
              links=links,nav=nav,archives=len(files),sourceCheck=digest(UPSTREAM),
              test=digest(ROOT/'tests/diffusion-previews.test.mjs'),inventory=score['inventory'])

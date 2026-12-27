@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 采样四连图、离线查询与网页图片范围
+
+读者页最新预演输入为私有作者 `56c7feda60e10821b0d113d19ce83a0a0a6f8956`。[从第 514 槽比较两次评分](docs/zh-cn/course/16-multimodal/latent-image-generation.md#pixel-rounding)，[实验资源页](docs/zh-cn/resources/index.md#preview-arrays)可反查采样图的文件、数组与实际步骤。20 个重复作业合并后共 36 个作业，网页选取的 3,456 个输出中，取整前后有 14 个换了最近模板，接受判定没有变化。[原样例和修复过程](research/first-edition-review/diffusion-pixels-20261227.md)列出触控遮挡与查询请求的原因。
+
+[当前站点验证](research/first-edition-review/diffusion-pixels-20261227-offline.json)通过 813 项 Node 测试、28 项发布工具测试，核 200 个下载包、560 个页面和 334,393 处站内链接。先打开资源页再断网，在四种宽度下测文件、摘要和示例查询，均未发 HTTP 请求。联网后再按原操作查六个槽位，没有误开看图器。两轮临时站、依赖副本及图表临时目录均已释放。此前 55,816 个按需取回路径保持原样。
+
+[网页 PNG 清单](research/first-edition-review/png-replay-20261227.md)按证据范围区分现有 1,958 个位置。另见[场景渲染](research/first-edition-review/scene-sources-20261227.md)、[包内成员](research/first-edition-review/png-members-20261227.json)与[像素抽查口径](research/first-edition-review/diffusion-pixels-20261227-cifar.json)。初版规模图和路由图与重绘图不同，两版文件均符合各自的旧摘要，课文用 v2。生成记录、位置与来源说明并不独自证明所有分发权利。
+
+此前完整读者历史仍对应作者 817895a6c。到本次站点输入的 8 次提交、75 个不同路径与 85 个文件版本已在临时副本上检查。本次验收工具更新与报告晚于该输入。继续核[外部原件、许可及统一交付](research/first-edition-remaining-20261021.md)，未公开、未部署。
+
 ## 2026-12-27 两版成绩表与本地空间
 
 [本轮模型来源](research/first-edition-review/model-versions-20261227.md)从 103 篇专题的来源栏定位 116 个不同 arXiv 编号及 189 个提交号。三份较晚修订已查相关段落。DA3 的 DTU 姿态基线变化使“固定 Giant”与“家族逐列最优”的计数各增加一列，Cola 增补两档预算的八任务对照。[版本带读与站点检查](research/first-edition-review/model-versions-20261227-site.md)对应私有作者 fa4ea183d。此前的 [Gemini 与 Lab42](research/first-edition-review/gemini-choices-20261227-site.md)已核 1,024 种答卷、四种屏宽、七次页面状态检查。
