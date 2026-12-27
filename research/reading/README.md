@@ -1,5 +1,12 @@
 # 阅读记录如何解释
 
+## 2026-12-28 从作业附件查到实际可用信息
+
+- [依赖记录](diy-recorded-edges-20261228.md)对上全部 551 条分发摘要、107 条来源关系及新增的十条边。手读文字行、结构检查和实际安装分开登记。
+- [单字对照](diy-byte-coverage-20261228.md)用两套实现逐项核 U+4E00 至 U+9FFF，解释 61 个含未知编号却在限定集合中仍能唯一确定的例子。另见[四份材料的具体范围](diy-recorded-edges-20261228.jsonl)。未把程序遍历标成逐词阅读。
+- [第五章工作流](companion-flow-20261228.md)读完两份 YAML，保留 23 段重复文本的逐行映射、分支输入与返回状态的区别。没有导入平台或调用插件。
+- [CISPO 与八题分片](../first-edition-review/cispo-groups-20261228.md)和[检索投影的维度](../first-edition-review/latent-rank-20261228.md)各复读一篇教材带读与对应实验，重放了三个实验包。两篇原始论文按实际复核的段落记录。
+
 ## 2026-12-27 两份作业附件的后续核查
 
 在[路径表](datawhale-scope-20261227.md)中查找 diy-llm 的 requirements.txt 和 tokenizer.json 时，也要看[三次环境导出](diy-systems-20261226.md)、[编号写入和前向记录](diy-prefix-pairs-20261226.md)及[本次按文件摘要对照的结果](../first-edition-review/catalog-edition-20261227-answers.md)。原来的 partial 行号保留，逐行阅读依赖说明、按包核验哈希与程序遍历整个词表分别记录。
