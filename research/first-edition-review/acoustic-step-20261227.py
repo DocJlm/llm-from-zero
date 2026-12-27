@@ -84,7 +84,7 @@ def graph(work):
                     assert chapter.read_bytes()==z.read(member)
                     attached[chapter.name]=digest(chapter)
     assert len(attached)==10
-    assert attached['limited-tools.md']==read(HERE/'application-query-20261227.json')['lesson']
+    assert attached['limited-tools.md']==read(HERE/'cache-workbook-20261227.json')['lesson']
     write(work/'step-links.json',dict(manifest=build['manifest'],nav=nav,links=links,pages=len(names),
           archives=len(refs),labEntries=len(targets),versions=inspected,chapters=attached,sources=count,catalog=digest(catalog)))
     print(links,nav,flush=True)
@@ -125,7 +125,7 @@ def search(work):
 def browser(work,cli):
     site,build=locate(work)
     book,=[r for r in import_module('application-reader-20261227').books(site) if r['label']=='application-retrieval']
-    assert len(book['retired'])==1
+    assert len(book['retired'])==2
     cfg=dict(book=book,base=f'http://127.0.0.1:{http.PORT}/llm-from-zero/',folder=work.as_posix(),pilot=False)
     program=work/'steps.js'
     program.write_text(script.read_text('utf8').replace('__CONFIG__',json.dumps(cfg)),'utf8')
@@ -136,7 +136,7 @@ def browser(work,cli):
     assert [v['width'] for v in result['visits']]==[320,390,768,1280]
     for v in result['visits']:
         assert v['fromPaper'] and v['toLab'] and not v['requests']
-        assert v['zip']==book['current'] and v['previous']==book['retired'][0]
+        assert v['previous']==book['retired'] and v['zip']==book['current']
         states=v['states']
         assert len(states)==32 and states[0]==states[-1]
         assert {(z['mode'],z['n']) for z in states}=={(a,i)for a in range(3)for i in range(9)}

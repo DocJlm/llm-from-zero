@@ -105,11 +105,14 @@ async page => {
         await ctx.setOffline(true)
         measuring=true
         await press(box.getByRole('button',{name:'粘贴摘要',exact:true}))
-        await box.locator('#zip-sha').fill(book.retired[0])
-        await press(box.getByRole('button',{name:'核对摘要',exact:true}))
-        await box.locator('.identity.retired').waitFor()
-        previous=await box.locator('.digest span').first().innerText()
-        ensure(previous===book.retired[0]&&(await box.innerText()).includes(book.current),previous)
+        previous=[]
+        for(const old of book.retired){
+          await box.locator('#zip-sha').fill(old)
+          await press(box.getByRole('button',{name:'核对摘要',exact:true}))
+          await box.locator('.identity.retired').waitFor()
+          previous.push(await box.locator('.digest span').first().innerText())
+          ensure(previous.at(-1)===old&&(await box.innerText()).includes(book.current),previous)
+        }
         await press(box.getByRole('button',{name:'选择文件',exact:true}))
         await box.locator('input[type=file]').setInputFiles(book.file)
         await box.locator('.identity.current').waitFor()
