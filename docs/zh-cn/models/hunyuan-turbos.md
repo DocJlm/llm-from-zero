@@ -6,7 +6,7 @@
   "kind": "model",
   "part": "稀疏专家与长上下文",
   "order": 143,
-  "sourceChecked": "2026-10-24",
+  "sourceChecked": "2026-12-27",
   "prerequisites": [
     {
       "id": "course-linear-attention-state",
@@ -48,9 +48,9 @@
       "version": "沿用Mamba2 v1全文及v2.2.2历史阅读；本次采用类/SSD与有界接口，不是全GPU内核复现"
     },
     {
-      "title": "官方历史发布与旧平台下线",
+      "title": "腾讯云旧公告入口（已跳转至迁移指南）",
       "url": "https://cloud.tencent.com/document/product/1729/131925",
-      "version": "范围限定所列旧语言模型与原平台；不推断所有腾讯产品状态"
+      "version": "原公告 2026-05-20，现页核对 T1 和 TurboS 参数限制，历史日期见 Lab147 的事件记录"
     }
   ],
   "family": "Hunyuan",
@@ -190,5 +190,7 @@ Lab147当前用独立解释器给训练数据打规则标签：历史、首错�
 <details><summary>6. TurboS3仓库存在，是否就证明第三代架构已公开？</summary>
 不能。固定文件仍介绍TurboS，且PDF与图像相对链接有缺失；要以实际发布物和版本身份判断。
 </details>
+
+读到历史接口名 `hunyuan-turbos-latest` 时，可对照[腾讯云迁移指南](https://cloud.tencent.com/document/product/1823/131382)中不再支持的参数，或看 [T1 专题](./hunyuan-t1#platform-dates)怎样区分模型与平台的停服安排。
 
 来源：[固定TurboS报告](https://github.com/Tencent-Hunyuan/Hunyuan-TurboS/blob/870eadc2fd55b8426fbe7cef79bebc0e998552e8/Hunyuan-Turbos_Report.pdf)、[arXiv v3](https://arxiv.org/abs/2505.15431v3)、[Mamba2固定源码](https://github.com/state-spaces/mamba/tree/e9594ce1c732d97440f0332fdc43170a2294dbfa)。[表格核算](/labs/147-state-budget/references/report-arithmetic.json)与[标量/资源计算](/labs/147-state-budget/references/state-budget-reference.json)保留各自输入和口径。

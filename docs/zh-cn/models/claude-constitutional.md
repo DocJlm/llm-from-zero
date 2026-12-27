@@ -9,7 +9,8 @@ family: Claude / Anthropic
 versions:
   - Constitutional AI研究模型（2022）
   - Claude原则说明（2023）
-sourceChecked: 2026-09-19
+  - Claude 原则文本 v1、v2（2026）
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-multiclass-softmax-cross-entropy
     title: 多分类与稳定 softmax
@@ -28,10 +29,22 @@ sources:
     version: v1，2022-12-15，34页，含附录A至E
   - title: Claude’s Constitution
     url: https://www.anthropic.com/news/claudes-constitution
-    version: 2023-05-09正文；2026-09-19核查，页面含2026-01-21更新提示
+    version: 2023-05-09 正文及 2026-01-21 更新提示
   - title: Claude system cards索引
     url: https://www.anthropic.com/system-cards
-    version: 2026-09-19入口盘点，卡片正文另行核查
+    version: 2026-12-27 核对索引及各型号入口
+  - title: Claude’s new constitution
+    url: https://www.anthropic.com/news/claude-new-constitution
+    version: 2026 年 1 月公告，生成材料的用途
+  - title: Updating Claude’s constitution
+    url: https://www.anthropic.com/news/updating-claudes-constitution
+    version: 2026-12-21 发布，v2 的两种用途与版本变化
+  - title: Claude 原则修订记录
+    url: https://github.com/anthropics/claude-constitution/blob/6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6/CHANGELOG.md
+    version: 固定在 6ac324c，第 22 至 26 行的表述更正
+  - title: Anthropic’s alignment training interventions
+    url: https://alignment.anthropic.com/training/interventions/
+    version: 2026-12-21，图 1、监督微调材料及强化学习的两段
 ---
 
 # Claude 的早期对齐研究：原则怎样变成训练信号
@@ -176,9 +189,25 @@ SL 训练使用一轮数据、1,024 条序列的 batch，学习率为预训练�
 
 ## 7. 这项研究怎样连接到 Claude 的后续材料
 
-2022 论文公开了两阶段方法和实验。2023 年[官方原则博客](https://www.anthropic.com/news/claudes-constitution)进一步说明原则来源、选择理由与训练方式，并明确原则已经更新。这里的变化提醒我们：**方法相同，不代表每次训练使用完全相同的规则**。
+### 两处“第二阶段”指的是同一段训练吗 {#different-stages}
 
-该博客如今还指向 2026 年的新原则文本。[官方 system cards 索引](https://www.anthropic.com/system-cards)则提供各产品版本的能力与评测资料入口。要研究当前某一版 Claude，应继续查对应版本的卡片、发布日期与评测设置。本篇采用的训练数字和方法证据都属于固定的 2022 研究。
+读到“第二阶段”，先把它的上一级标题补回来。[2023 年的说明](https://www.anthropic.com/news/claudes-constitution)讲的是早期 Constitutional AI。它把批评和修订放在第一阶段，借助 AI 偏好进行强化学习放在第二阶段。文章还说明，实际采用的原则已经有别于论文中的版本。
+
+[2026 年 12 月的训练说明](https://alignment.anthropic.com/training/interventions/)在图 1 里先列预训练、监督微调和强化学习，接着把**强化学习内部**又分成两段。较长的第一段更看重能力，较短的第二段更关注行为和交流。第一段的某些环境也会奖励诚实或遵守要求。这里的“第二阶段”只占强化学习框里的一部分。
+
+再看一条原则怎样进入训练。假设希望学习助手纠正错误时讲清理由。同一个目标能写进三份不同的材料。
+
+| 材料 | 用三角形面积题举例 | 训练时可以做什么 |
+| --- | --- | --- |
+| 解释原则的文档 | 一段短文讲为什么直接报 12 不容易看出错在哪一步 | 练习接着写出文档内容 |
+| 回答示范 | 学生说面积是 24，老师说明 24 是对应平行四边形的面积，三角形占一半 | 在这段对话中练习生成老师的回答 |
+| 评判记录 | 两个回答都给出 12，其中一个说明了为什么除以 2 | 把比较结果做成偏好标签，或依据评判给出奖励 |
+
+三行都是教学例子。训练说明把合成文档和示范对话都列在监督微调部分，其中对文档的训练方式又接近继续预训练。读者可以在[面积题小实验](../labs/constitutional-feedback#who-said-24)里亲手改变计分位置，看预测怎样改变。
+
+[1 月说明](https://www.anthropic.com/news/claude-new-constitution)讲了怎样从原则生成文档、对话和排序。[12 月更新](https://www.anthropic.com/news/updating-claudes-constitution)讨论 v2，并举了文档和针对性示范两种用途。[版本记录末尾](https://github.com/anthropics/claude-constitution/blob/6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6/CHANGELOG.md#L22-L26)有个影响读法的小改动，原句曾把生成训练数据和给训练数据评分并列，修订后只留下了生成。训练材料来自某份原则，并不能证明每次打分时评判模型都直接读到这份原则。要确认后一件事，还需要评分输入的证据。
+
+若想判断某一型号的实际表现，请从[系统卡索引](https://www.anthropic.com/system-cards)找到对应版本，再查任务、分母和评判方法。前面四轮修订、标签夹取和样本计数都属于 2022 年的研究。
 
 资源也要按任务区分。两个标量分数的实验能在 CPU 运行；完整 52B 研究模型需要完全不同的训练系统。仅假设权重每参数 2 字节，52B 权重就约 104GB，尚未包含梯度、优化器、激活和生成数据成本。这个条件估算不代表论文公布的实际精度或实测显存，更不代表当前 Claude 产品的参数量。
 

@@ -7,7 +7,7 @@ part: 原则反馈的缩小实验
 order: 108
 hardware: CPU；Python 3.12标准库；无需模型权重
 code: labs/22-constitutional-feedback/constitutional_feedback.py
-sourceChecked: 2026-09-19
+sourceChecked: 2026-12-27
 prerequisites:
   - id: model-claude-constitutional
     title: Claude的早期对齐研究
@@ -258,6 +258,58 @@ python -X utf8 labs/22-constitutional-feedback/constitutional_feedback.py --out 
 算术对称性只证明这份接口处理一致。真实语言模型裁判可能因为答案位置、长度或措辞而偏向 A，仍需在真实标注数据上交换顺序检查。
 
 常见排错可以从量的含义入手。把 $p$ 当 $q$ 会使梯度为零；只交换文字而不交换目标会改写标签含义；只更新一个分数却仍按两个参数的更新量解释，会差一倍。出现输出目录已存在时，换目录保存新结果，无需删除旧记录。
+
+## 9. 学生说了两遍 24，老师只纠正一次 {#who-said-24}
+
+同一道三角形面积题，聊天记录里有三次“面积是”。
+
+| 谁在说 | 原话 |
+| --- | --- |
+| 学生 | 我算出来面积是 24。 |
+| 学生 | 同桌也说面积是 24。 |
+| 老师 | 底乘高后还要除以 2，面积是 12。 |
+
+现在做一个故意记性很差的预测器。它只看得到紧挨着数字的“面积是”，每次只在 12 和 24 中二选一，看不到说话人。两种选择的起始分数都是 0。
+
+先猜一猜。如果每一行都计入损失，更新一次后，它给 12 的概率会超过一半吗？如果仍然保留三行文字，只在老师的回答位置计分呢？
+
+在刚才解压的 `labs/22-constitutional-feedback` 文件夹里，把下面的代码保存为 `count_answers.py`，运行 `python -X utf8 count_answers.py`。它复用同一目录里的 `one_update`。这里的两个分数表示下一项选 12 或 24 的倾向。我们只借用二选一的算式。
+
+```python
+from constitutional_feedback import one_update
+
+rows = [("学生", 24), ("学生", 24), ("老师", 12)]
+for name, keep in [("全算", [0, 1, 2]), ("每人一句", [0, 2]), ("只算老师", [2])]:
+    votes = [rows[i][1] == 12 for i in keep]
+    q = sum(votes) / len(votes)
+    step = one_update(0, 0, q, 0.3)
+    print(name, len(votes), f"{q:.4f}", f"{step['after']['probability_a']:.6f}")
+```
+
+<details>
+<summary>展开看三行输出和手算</summary>
+
+```text
+全算 3 0.3333 0.475021
+每人一句 2 0.5000 0.500000
+只算老师 1 1.0000 0.574443
+```
+
+Python 求和时把 `True` 算作 1，`False` 算作 0。三行都算时，12 只出现一次，所以 $q=1/3$。这里的 $q$ 来自选中位置的实际计数。模型在三个位置给出的概率相同，把三项损失相加再除以 3，就得到
+
+$$
+-\frac{1}{3}\log p - \frac{2}{3}\log (1-p).
+$$
+
+初始 $p=1/2$，选 12 的分数梯度是 $1/2-1/3=1/6$。学习率为 0.3，两个分数分别变成 $-0.05$ 和 $+0.05$，相差 $-0.1$。只算老师那句，分数差变成 $+0.3$。分母也从 3 变成了 1。
+
+再做一次排错。保持分母为 3，只把学生的两项损失置零，得到的分数差是 $+0.1$。它与只算老师时的方向相同，步幅只有三分之一。
+
+</details>
+
+这三行可以合并计算，关键在于每个位置都共用同一对分数。能看见不同上下文的模型通常会给出不同的 $p$，要逐位置计算损失。聊天训练时可以让学生的话留在输入中，只屏蔽对应位置的损失。回到[聊天模板课](../course/10-finetuning/chat-templates-and-labels#assistant-span)，找一找哪几项标签会被忽略。
+
+[Claude 训练材料的对照](../models/claude-constitutional#different-stages)解释了为什么读训练报告要分清文档和回答示范。这里的三行都是教材自拟的，不能用它们倒推真实系统给哪个位置打了标记。
 
 ## 练习与解答
 

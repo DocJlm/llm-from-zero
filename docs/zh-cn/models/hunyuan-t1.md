@@ -6,7 +6,7 @@
   "kind": "model",
   "part": "推理与后训练",
   "order": 144,
-  "sourceChecked": "2026-10-24",
+  "sourceChecked": "2026-12-27",
   "prerequisites": [
     {
       "id": "course-linear-attention-state",
@@ -48,9 +48,9 @@
       "version": "沿用Mamba2 v1全文及v2.2.2历史阅读；本次采用类/SSD与有界接口，不是全GPU内核复现"
     },
     {
-      "title": "官方历史发布与旧平台下线",
+      "title": "腾讯云旧公告入口（已跳转至迁移指南）",
       "url": "https://cloud.tencent.com/document/product/1729/131925",
-      "version": "范围限定所列旧语言模型与原平台；不推断所有腾讯产品状态"
+      "version": "原公告 2026-05-20，现页核对 T1 和 TurboS 参数限制，历史日期见 Lab147 的事件记录"
     }
   ],
   "family": "Hunyuan",
@@ -125,7 +125,13 @@ T1发布说明链接的表格包含14个任务。按固定图像逐行核对，�
 
 ## 7. 发布资料留下来，服务仍可能下线
 
-腾讯云公告列出的历史下线安排是：T1、TurboS和HY2.0等旧语言模型从2026年6月22日起停止接入，并写明原混元大模型平台于9月30日全面停服。这个结论限定于公告所列平台和版本，不扩展成“所有腾讯产品都不再有相关能力”。
+### 同一条实验记录里，哪一天对应哪个名字 {#platform-dates}
+
+如果在一份旧实验记录里看到 `hunyuan-t1-latest`，把它填进今天的平台就能重跑吗？先查清楚两件事。这个名字当时属于哪个平台？换了平台以后，同一个名字还被支持吗？
+
+腾讯云在 2026 年 5 月 20 日更新的《旧版本模型下线迁移公告》里，列了两项安排。名单内的旧版本计划从北京时间 6 月 22 日零时停止接入，原混元大模型平台计划在 9 月 30 日整体停服。前一个日期针对一批模型，后一个日期针对平台。[实验资料里的事件记录](/labs/147-state-budget/references/lineage-review.json)保留了这两个日期和当时公告的文件摘要。这里说的是公告安排，单凭这份记录无法测出服务最后一次成功响应的时刻。
+
+[原公告入口](https://cloud.tencent.com/document/product/1729/131925)复查时已转到 [TokenHub 迁移指南](https://cloud.tencent.com/document/product/1823/131382)。在“涉及范围”里可以找到 `hunyuan-t1-latest` 和 `hunyuan-turbos-latest`，两者都列在新平台不再支持的名字中。这份指南能用来核对迁移时的名称限制。若研究历史日期，请对照前面的事件记录。把请求改成另一个模型参数，就换了实验对象。
 
 因此本书继续研究这些历史方法，但不会让读者把旧README中的API入口当成当前保证可用的实验条件。Lab147使用原创数据与小模型，默认不购买服务、不租GPU。
 
@@ -159,4 +165,4 @@ Lab147的当前数据共6144题、18432模式样本，按完整世界划分；�
 不必。可以保留历史证据并设计原创可复算实验，但不能把自己的实验叫原服务复现。
 </details>
 
-来源：[T1固定发布说明](https://github.com/Tencent/llm.hunyuan.T1/tree/c5652457d8e4d8dd3003a731fa5f5c6c6a3c021e)、[正式发布事件](https://cloud.tencent.com/product/events/detail/6702)、[官方产品动态](https://cloud.tencent.com/document/product/1729/97765)、[ADP模型介绍](https://cloud.tencent.com/document/product/1759/112876)、[旧语言模型下线公告](https://cloud.tencent.com/document/product/1729/131925)。[事件与来源范围](/labs/147-state-budget/references/lineage-review.json)保留历史接口条件和仍未知的技术部分。
+来源：[T1固定发布说明](https://github.com/Tencent/llm.hunyuan.T1/tree/c5652457d8e4d8dd3003a731fa5f5c6c6a3c021e)、[正式发布事件](https://cloud.tencent.com/product/events/detail/6702)、[官方产品动态](https://cloud.tencent.com/document/product/1729/97765)、[ADP模型介绍](https://cloud.tencent.com/document/product/1759/112876)、[旧公告入口，现跳转至迁移指南](https://cloud.tencent.com/document/product/1729/131925)。[事件与来源范围](/labs/147-state-budget/references/lineage-review.json)保留历史接口条件和仍未知的技术部分。

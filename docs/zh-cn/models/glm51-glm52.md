@@ -6,7 +6,7 @@ kind: "model"
 part: "开放权重模型的现代演进"
 order: 126
 family: "GLM"
-sourceChecked: "2026-10-22"
+sourceChecked: "2026-12-27"
 versions:
   - GLM-5.1
   - GLM-5.2
@@ -35,6 +35,9 @@ sources:
   - title: "固定SGLang拒绝采样核函数"
     url: https://github.com/sgl-project/sglang/blob/bffef64776ad9003ef93415a76d016952c39a19a/python/sglang/srt/speculative/reject_sampling.py
     version: "核函数与选定调用区段静态读取"
+  - title: "SGLang 拒绝采样的后续入口"
+    url: https://github.com/sgl-project/sglang/blob/41fef804426dff5190b361ebb41a7deb5ec7844b/python/sglang/kernels/ops/speculative/reject_sampling.py
+    version: "41fef804，第 1127 至 1162 行，参数与分支条件"
 ---
 
 # GLM 5.1到5.2：多给时间之后，还要解决什么？
@@ -92,6 +95,24 @@ MTP先提出后续候选，再由目标模型验证。5.2把前一步选中的�
 作者用GLM 5.1底座和相同训练数据做七步消融：接受长度4.56→5.10→5.29→5.47。约20%的提升来自整串改动；最后TV损失这一项是5.29→5.47，约3.4%的相对提升。这个消融不是所有硬件上的延迟承诺，也不能把七步实验与Bebop三步设置直接拼成一张表。
 
 为什么TV与接受有关，见[Bebop带读](/zh-cn/papers/bebop)及[Lab132](/zh-cn/labs/bebop-rejection)。接受多几个字有机会减少目标验证次数，但缓存完整提议概率、残差采样与更复杂的kernel也要花时间。
+
+### 旧路径找不到文件，采样方法就失效了吗 {#kernel-move}
+
+如果按老教程在新版 SGLang 里找 `srt/speculative/reject_sampling.py`，可能连文件都找不到。先把两次变化分开。
+
+1. 打开[原版第 159 行](https://github.com/sgl-project/sglang/blob/bffef64776ad9003ef93415a76d016952c39a19a/python/sglang/srt/speculative/reject_sampling.py#L159)，找到接收候选词和两组概率的入口。沿[改名记录](https://github.com/sgl-project/sglang/commit/216b750c8f5b80c3875b27b198b39a09bae871a0)去 `kernels/ops/speculative`。这次移动前后都是 6,103 字节，文件内容逐字节相同。
+2. 再看[后来的同名入口](https://github.com/sgl-project/sglang/blob/41fef804426dff5190b361ebb41a7deb5ec7844b/python/sglang/kernels/ops/speculative/reject_sampling.py#L1127-L1162)。这时文件已有 38,987 字节。原来的 14 个位置参数都还在，星号后多了一个只能按名字传的开关 `block_verification`，默认关闭。
+
+看第 1157 行开始的条件。先打开开关，让目标和草稿概率都用 32 位浮点数。若批量从 127 变为 128，还会进入这个分支吗？
+
+<details>
+<summary>展开看分支选择</summary>
+
+127 满足“小于 128”，128 恰好不满足。即使批量只有 1，把其中一组概率换成 16 位浮点数也不满足条件。没有进入这个分支，只能说明程序要继续检查后面的代码。它没有告诉你哪一个词会被接受，也没有给出能快多少。词能否通过验证要回到[草稿与目标的概率](../labs/bebop-rejection)去算。
+
+</details>
+
+这里核对的是开源实现的两个特定版本。仅凭这处条件，无法确定 GLM 发布文章的服务用了哪条实现路径。
 
 ## 6. 长轨迹训练与调用协议一起变化
 
