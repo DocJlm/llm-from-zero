@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-27 [检查点与验证输出](tensor-files-20261227.md)按现用包摘要核对 3,247 个文件位置，实跑收据缺失和改名对照。[四种屏宽下的查询和跳转](tensor-files-20261227-site.md)对应作者提交 7ea56f6fd。 [NumPy 文件核查及场景复算](tensor-files-20261227-arrays.md)分开处理故意损坏的样本与有效数组。
+
 2026-12-27 [检索排序的 48 种状态及多语言分母](rank-gain-20261227-site.md)核到作者提交 42070d9d5。对照[两个实验包与 NIST 计分](../reading/rank-gain-20261227.md)和[18 种语言的题号与标注](../reading/rank-gain-20261227-miracl.md)。
 
 2026-12-27 [两版助手掩码、一次生成的输入位置](smollm-switches-20261227-site.md)对应作者提交 ceb4f79ea。逐格核标签、误删与移位，比较 32 组浏览器状态。配套[两套 Transformers 版本的 CPU 验证](../reading/smollm-switches-20261227.md)。

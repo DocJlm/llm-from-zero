@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 从预测表找到验证输出
+
+[200 个现用包与内层文件](first-edition-review/tensor-files-20261227.md)核过四种指定后缀。351 个位置能在作者目录匹配独立对象。其余 2,896 个位置分别对到验证预测、训练检查点及取件卡训练记录。来源匹配不替代许可核对，[另查 NPY 与 NPZ](first-edition-review/tensor-files-20261227-arrays.md)，16,825 个有效数组位置和一个损坏样本分列。[本地检验](first-edition-review/tensor-files-20261227-site.md)已到 7ea56f6fd，后续读者版本还需纳入此次记录并完成统一验收。
+
 ## 2026-12-27 检索计分及出版入口
 
 [评分与来源核查](reading/rank-gain-20261227.md)实跑固定 trec_eval 的采用部分、Lab92 与 Lab173。四章出版社入口可定位题名和页码。五个 Stanford 原入口仍未取得有效在线响应，三个 ACM 入口仅核元数据，继续保留已查的公开替代资料和原有阅读范围。[MIRACL 题数复算](reading/rank-gain-20261227-miracl.md)使用开发集题号和标签，未重跑论文检索。[分包检查](first-edition-review/rank-gain-20261227-site.md)已到 42070d9d5。站内歧义词的初次名次保留。下一次读者版整理需加入之后的验收记录和待核版本，正式公开与线上核对尚未执行。

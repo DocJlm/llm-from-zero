@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 同一份存档和两种恢复结果
+
+[第 3 步收据练习](docs/zh-cn/labs/capability-project.md#missing-marker)与[十个训练进度](docs/zh-cn/labs/unified-multimodal.md#ten-validation-steps)接入下载核对工具。[包内数据](research/first-edition-review/tensor-files-20261227.md)在 200 个现用包中核对四种后缀的 3,247 个文件位置。做了实际加载前的拒绝对照，另从固定种子复现了流程测试用的小模型文件。没有给不明来源或许可下结论。
+
+[本地分包验收](research/first-edition-review/tensor-files-20261227-site.md)对应私有作者提交 7ea56f6fd。798 项 Node 测试、28 项发布工具测试、560 个完整标题、四种屏宽下 36 个交互状态通过。临时站与截图已释放。确认 GitHub 私有 main 一致后，按完整路径收起 1,019 份 NPZ、100 份 PT、6 份 QPACK，共 193,342,344 字节。累计 54,185 处，文件长度合计 12,337,265,556 字节，不含 Git 对象库。保留站点构建需要的 ZIP。首轮复测发现 Lab121 动态引用四份检查点，已恢复并核对，完整两组测试再通过。另在内存中[重建并核对 536 份场景监督](research/first-edition-review/tensor-files-20261227-arrays.md)。本机规则见 `git sparse-checkout list`，需要单独输入时从相应提交读回。
+
+读者提交 fc5651e40 的作者输入仍为 1a202b1ae，之后七次提交已经过文件内容预查。下一次读者库整理还要接入本轮检查记录。继续[处理首版余项](research/first-edition-remaining-20261021.md)，包括需补查的外部材料、版本和分发许可。未公开。
+
 ## 2026-12-27 同三份资料谁领先，以及多语言检索的分母
 
 [第 1510 课](docs/zh-cn/course/15-applications/retrieval-answer-evaluation.md#same-three)新增四份资料、两张榜单和三档计分规则。对照[两个下载包与固定 NIST 程序](research/reading/rank-gain-20261227.md)，从 24 种排列找出一对前三项集合相同、改变增益后胜负互换的次序。另核[18 份题表和 18 份标注](research/reading/rank-gain-20261227-miracl.md)，补到 BGE-M3 论文带读。没有重跑模型。四个出版社章页可确认来源，五个 Stanford 与三个 ACM 入口仍按实录保留访问问题。
