@@ -10,7 +10,7 @@ versions:
   - Kimi K3固定技术报告与HF参考实现
   - Kimi K3.1 Pro模型卡与稀疏注意力配置
   - Kimi K3.2 Flash 发布说明与子助手案例
-sourceChecked: 2026-12-26
+sourceChecked: 2026-12-27
 prerequisites:
   - id: model-kimi-linear
     title: Kimi Linear：关联记忆与混合注意力
@@ -47,6 +47,9 @@ sources:
   - title: Attention Residuals
     url: https://github.com/MoonshotAI/Attention-Residuals/blob/85e22310fe5ee860b4a023de312d791de8a5a5e6/Attention_Residuals.pdf
     version: 85e2231；21页，作为深度连接方法来源
+  - title: K3 相邻内容块处理的后版代码
+    url: https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/encoding_k3.py
+    version: 0352df43，12 月 27 日增核普通文字分段和分词。K3.2 Flash 沿用 12 月 26 日记录。
 ---
 
 # Kimi K3：把长序列、深层计算和专家容量分开处理
@@ -206,6 +209,29 @@ K3从开始就联合训练语言与视觉，MoonViT-V2从头初始化，使用ne
 视觉编码后按2×2空间邻域合并；视频还有时间汇聚。固定实现中4帧一组时，视觉输出token约为原patch数的1/16，单张图片则为1/4。时间平均发生在视觉编码之后，不能理解成先把原始帧平均为一张图。视觉token进入语言序列后，模型可以在回答中使用这些信息。
 
 长上下文还需要相应数据与评测。报告清洗长文和视频，并合成必须综合分散信息的任务。支持1M输入的配置，只说明容量设置；真正能否找到信息、跨段推理或持续用工具，需要按任务验证。
+
+### 把北京拆成两块，会多出一个编号吗？ {#word-pieces}
+
+同一条消息里只有“北京”两个字。一个输入程序一次送出“北京”，另一个却把它装进相邻的两个文字块，第一块是“北”，第二块是“京”。屏幕上显示的一模一样。分词器看到的输入也一样吗？
+
+在 K3 的[前版编码函数](https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/encoding_k3.py#L479-L493)里，程序给每个文字块单独留一段。分词器先读完“北”，记下 1637，再另起一段，把“京”记作 2333。即使词表里有“北京”，这两次分词谁也没看见完整的词。[后版编码函数](https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/encoding_k3.py#L479-L502)先把相邻的文字块接起来，分词器这次就能用上 3372。
+
+下面每行都用同一份 K3 词表，只列普通文字的编号。斜线标记输入程序放的边界，实际文字里没有斜线。
+
+| 一条消息中的两块文字 | 前版逐块分词 | 后版接起来分词 |
+| --- | --- | --- |
+| 北 / 京 | 1637，2333 | 3372 |
+| note / book | 14950，3183 | 109482 |
+| 人 / 工智能 | 380，724，5076 | 17511 |
+| 大 / 模型 | 433，15662 | 433，15662 |
+
+最后一行很重要。撤去边界只是让相邻文字有机会[一起合并](../course/05-text-language/tokenizers-and-bpe)，不保证一定会少一个编号。
+
+<details class="check-question"><summary>如果把一张图片夹在“北”和“京”中间呢？</summary>
+
+后版读到图片时先交出已经攒下的“北”，再留出图片的位置，最后才处理“京”。用一个图片占位符检查，两版的文字部分都是左边 1637，右边 2333。把所有文字抽出来连成“北京”会丢掉图片的位置。这里没有把图片换算成视觉 token，也没有把消息头算进表里。
+
+</details>
 
 ## 后训练：任务、努力程度和工具环境一起变化
 

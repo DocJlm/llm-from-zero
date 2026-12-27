@@ -7,7 +7,7 @@ part: Mistral与稀疏专家
 family: "Mistral / Mixtral"
 versions: ["Mistral 7B v0.1", "Mixtral 8x7B"]
 order: 270
-sourceChecked: 2026-10-27
+sourceChecked: 2026-12-27
 code: labs/160-label-window
 prerequisites:
   - id: course-causal-attention
@@ -24,6 +24,9 @@ sources:
   - title: 早期Mixtral参考实现
     url: https://github.com/mistralai/mistral-inference/tree/eb3d6c271eedd52a30e9d2125c959b97a36d9f72
     version: 2023-12-12初始支持提交；推理实现
+  - title: 早期路由函数的原始实现
+    url: https://github.com/mistralai/mistral-inference/blob/eb3d6c271eedd52a30e9d2125c959b97a36d9f72/mistral/moe.py
+    version: eb3d6c27，12 月 27 日用两行教学输入核对 forward。论文范围沿用 10 月记录。
 ---
 
 # Mistral早期路线：少留一些便签，还是多备几组专家
@@ -73,6 +76,26 @@ Mixtral在每层的FFN位置准备八组参数。路由器根据当前token的�
 所以“8x7B”不能直接算成八个完整7B模型，也不能因为选两个就说每次只需要两个完整模型的内存。推理服务通常仍需让所有可能被选中的专家参数可用；不同token和不同层可以选到不同专家。
 
 “专家”在这里是模块名称，不是预先指定的职业。不能先给编号0命名“数学老师”，再把路由到0当成数学理解证据。Mixtral报告的分析没有发现明显按大主题划分的路由模式，还观察了局部结构和相邻位置的关系。
+
+### 落选的六组还能改变答案吗？ {#selected-denominator}
+
+读[早期路由函数](https://github.com/mistralai/mistral-inference/blob/eb3d6c271eedd52a30e9d2125c959b97a36d9f72/mistral/moe.py#L24-L34)时，盯住两步的顺序。先用 `topk` 选出两组，再对入选分数做 `softmax`。我们给这个函数接上八个很小的算例模块，只看一个输出数。
+
+假设前两组的输出分别为 8 和 4。把路由分数取指数后，第一组得到 3，第二组得到 1，其余六组各得 0.5。前两组入选，它们在分母里合起来是 4，因此结果是
+
+$$
+8\times\frac{3}{4}+4\times\frac{1}{4}=7.
+$$
+
+把六个落选者的数从 0.5 都降到 0.25。入选者没变，分母仍是 4。再把第一组和第二组的分数互换，输出变成 5。这两行都用原路由函数在 CPU 上算过，结果按整数显示。
+
+<details class="check-question"><summary>如果第一行从 4 变成了约 5.09，错在哪里？</summary>
+
+有人先让八组一起分权重，删去六组后就直接相加。这样分子仍是 28，分母却先是 7，后来是 5.5。于是先得到 4，再得到约 5.09。六个落选者的分数仍在影响答案。若先对八组归一化，选中两组以后还要除以它们的权重之和，才能恢复相同的比例。
+
+去[论文里的八选二实验](../papers/mixtral#route-two)只调一个没入选的滑块，保持它低于第二名。对照正常输出和漏掉重新归一化的输出。那里的专家给出两个数，道理和这里一样。
+
+</details>
 
 ## 6. 两种参数账，不能替代一次测速
 

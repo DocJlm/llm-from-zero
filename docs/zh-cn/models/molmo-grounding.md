@@ -10,7 +10,7 @@ versions:
   - Molmo-7B-D-0924，初代单图
   - Molmo2-8B，2025 年 12 月发布的视频与多图分支
   - Molmo3-8B，2026 年 12 月发布的几何与分割分支
-sourceChecked: 2026-12-10
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-visual-evidence-evaluation
     title: 视觉证据怎样判定
@@ -33,6 +33,9 @@ sources:
   - title: Molmo3-8B
     url: https://huggingface.co/allenai/Molmo3-8B/tree/b00d957bc9516a4483c7ee83d63718c25a53c108
     version: 固定卡片的架构、训练、几何输出与八份分片头
+  - title: Molmo3-8B 的后版模型卡与内置处理器
+    url: https://huggingface.co/allenai/Molmo3-8B/blob/41612eb8cacef77d4e635c7c4b934c659fd9e41b/README.md
+    version: 41612eb8，12 月 27 日增核加载、配置与文件清单。分片头仍按 12 月 10 日的固定版本。
 ---
 
 # Molmo 三代怎样指出一个物体
@@ -68,6 +71,16 @@ Molmo-7B-D 用 Qwen2-7B 作为语言基座，用 OpenAI CLIP 编码图像。初�
 ## 从一个点走到物体的边界 {#point-to-mask}
 
 2026 年 12 月发布的 Molmo 3 延续了视频理解，又加入几何定位与分割。以 8B 卡为例，语言侧沿用 Qwen3-8B。指点头先在图像中选一块，再选子块，最后在更细的四行四列网格中定位置。要描出整张卡片时，系统从物体内部的锚点开始，借助图像特征预测掩码，再细化边界。一个点落在卡片里，只能核实一次定位；想知道掩码有没有漏掉四角，就要逐像素比参考区域。三代还可以回答深度等几何问题，这又需要带相应真值的题目。[三代发布说明](https://allenai.org/blog/molmo3) · [模型卡的结构与训练说明](https://huggingface.co/allenai/Molmo3-8B/blob/b00d957bc9516a4483c7ee83d63718c25a53c108/README.md#technical-specifications)
+
+### 八个分片都没换，为什么示例里的加载方式变了？ {#processor-location}
+
+照着旧例子在仓库里找 `processing_molmo3.py`，换一个版本却找不到了。是漏下载了一个分片吗？
+
+先看[前版处理器配置](https://huggingface.co/allenai/Molmo3-8B/blob/b00d957bc9516a4483c7ee83d63718c25a53c108/processor_config.json)。`auto_map` 里给出了 `processing_molmo3.Molmo3Processor`，告诉加载程序去哪里找把图片和问题整理成模型输入的那段代码。再看[后版处理器配置](https://huggingface.co/allenai/Molmo3-8B/blob/41612eb8cacef77d4e635c7c4b934c659fd9e41b/processor_config.json)，这个指路的字段消失了。模型配置也去掉了同名字段。两个配置各自的其他 JSON 值没有变。
+
+[后版模型卡](https://huggingface.co/allenai/Molmo3-8B/blob/41612eb8cacef77d4e635c7c4b934c659fd9e41b/README.md#using-molmo3)把处理器和模型的实现交给 Transformers 5.26 或更新版本。原先随模型仓库提供的配置、模型和处理器三个 Python 文件都移走了。对比两次发布清单，八个权重分片的文件标识却都相同。
+
+所以排查时先记录两行，一行写检查点提交号，另一行写处理器来自哪里、软件版本是多少。要对照分割结果，还要用同一张图片检查缩放、坐标还原和掩码解码。只凭分片相同，无法保证两套处理过程给出完全相同的边界。
 
 ## 模型名字里的 8B 能告诉你要准备多大空间吗？ {#three-weights}
 

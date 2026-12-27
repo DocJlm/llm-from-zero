@@ -7,7 +7,7 @@ part: Mistral与小模型
 family: "Mistral"
 versions: ["Small 2409、3、3.1、3.2、4", "Medium 3、3.5", "Large 2402、2、3、4"]
 order: 277
-sourceChecked: 2026-10-29
+sourceChecked: 2026-12-27
 code: labs/162-revision-ledger
 prerequisites:
   - id: model-mistral-small-models
@@ -27,6 +27,15 @@ sources:
   - title: Mistral Large4发布
     url: https://mistral.ai/news/mistral-large-4/
     version: 2026-10-28可见正文与静态图快照；动态演示不作本章证据
+  - title: Large 3 Instruct 的后版聊天模板
+    url: https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/51330c9da67945183568346369a07be224e5e1b0/chat_template.jinja
+    version: 51330c9d，12 月 27 日增核日期、推理设置和助手区间。其余沿用 10 月记录。
+  - title: Medium 3.5 的后版聊天模板
+    url: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/ff62230e1c990bdf05bbf6efa1c73fefe094ebf4/chat_template.jinja
+    version: ff62230e，12 月 27 日增核日期、推理设置和助手区间。其余沿用 10 月记录。
+  - title: Small 4 的后版聊天模板
+    url: https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/chat_template.jinja
+    version: 7ecb947b，12 月 27 日增核日期、推理设置和助手区间。其余沿用 10 月记录。
 ---
 
 <script setup>
@@ -122,6 +131,30 @@ FP8或NVFP4权重也不意味着KV跟着用相同精度。量化配置可能排�
 Small4与Medium3.5把指令、推理和编码放进同一模型，现代模板将none/high写入模型设置。这里的“同权重”与Ministral3的Base/Instruct/Reasoning三个独立变体不同。更长推理可能有帮助，也会消耗输出预算；不能把high当作每题必然更准的开关。
 
 同名参数在其他版本不一定生效。固定Large3模板没有编码传入的high；将参数填入字典，并不证明模型实际收到了对应控制。工具调用也要分API消息、模板文本、token化和执行器：原生V13/V15要求应用提供tool_call_id，但ID本身不进入模型token序列，应用仍须正确匹配结果。
+
+### 同一段对话，昨天是哪天？ {#template-calendar}
+
+把模板读到的日期固定在 2024 年 3 月 1 日，问两轮。第一轮发“乘二，3”，给定回答“6”。第二轮发“加一”，给定回答“7”。先省去自定义系统消息，让模板写自己的开场白。
+
+在 Small 4、Medium 3.5 和 Large 3 这三组对照里，前版把 `{today}` 和 `{yesterday}` 原样留在开场白中。后版填入 `2024-03-01` 和 `2024-02-29`。改成 2025 年 3 月 1 日，后版的昨天就成了 2 月 28 日。两次屏幕上的提问完全一样，开场白却已经不同。比较不同日期的答卷时，应该连实际送入的开场白一起存。
+
+再让系统消息只有“只答数字”，把默认开场白换掉。固定同一个推理档位后，三款模型各自前后两版渲染出的对话文字都一样。接着只改一个设置，把 `reasoning_effort` 从 `none` 换成 `high`。
+
+| 对照的模板 | 两个档位的文本相同吗 | 后版标出的助手回答从哪里开始 |
+| --- | --- | --- |
+| Large 3 Instruct | 相同 | 第 55、75 号字符 |
+| Medium 3.5 | 不同，设置里写入所选档位 | 第 116、136 号字符 |
+| Small 4 | 不同，设置里写入所选档位 | 第 116、136 号字符 |
+
+<details class="check-question"><summary>两个答案都只有一位数，为什么每段标出五个字符？</summary>
+
+从 0 开始数。Large 3 后版的第一段是左端包含、右端不含的 `[55, 60)`。截出来是 `6</s>`，数字占一个字符，结束标记占四个。第二段 `[75, 80)` 对应 `7</s>`。前版在同一种区间检查下没有返回助手区间，给定的“6”和“7”仍写在对话里。
+
+字符位置还要经过分词才能落到训练标签上。对照[编号不变而计分位置变化的例子](../course/10-finetuning/chat-templates-and-labels#assistant-span)，想一想哪一步能决定有几个 token 计入损失。
+
+</details>
+
+这组检查只排版给定对话，没有让模型做算术。三款后版的分词配置还增加了 `response_template`，这里没有测试把模型输出解析回消息的过程。
 
 ## 10. EAGLE草稿需要额外权重，也需要验证
 
