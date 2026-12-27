@@ -53,7 +53,7 @@ SOURCE_ONLY={
 }
 # Re-check the contents and TIPS before keeping these descriptions for a replacement ZIP.
 REVIEWED_SOURCE_DIGESTS={
-    "indexpool-v1.zip":"b82b0462c55eabcfa5b024ba2d2d599a20309051006e3cc6977e48f2274983cd",
+    "indexpool-v1.zip":"ae5dd45a2c24360848978a98c07466d32feecd1f25a2f759fa480a05d2f8fa86",
     "inference-cpu-record.zip":"f971c9909e1f49d0287fbe35f9b5d20326c3f19aa2f745b654b0e9c0399797d3",
     "meta-step.zip":"96ffac9ec9c468aa5889f65e463b771df450f0d34ba0f5c2ac8eb42d7d9b14e8",
     "parallel-pairs.zip":"b0734a95f37bc2e552b6e5493b71966e58052137b9d17811c2d8d601a303500b",
