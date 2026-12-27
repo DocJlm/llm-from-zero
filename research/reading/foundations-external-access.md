@@ -1,5 +1,7 @@
 # 基础组外部入口核查
 
+2026-12-27 从课程源码的提交差异追查课后题。查了[开放课后练习](https://github.com/datawhalechina/learn-python-the-smart-way-v2/commit/1b271da8d2cd226200a584cd08517a135071b796)的首页入口、[加入作业系统](https://github.com/datawhalechina/learn-python-the-smart-way-v2/commit/3082cc62977778db95636f05373280743a7ae824)的课表和入门 Notebook 改行，以及[学习规则调整](https://github.com/datawhalechina/learn-python-the-smart-way-v2/commit/2ab12f08d6e23719fe3134db14c4f2521c24040a)的相关措辞。能确认入口和参与说明的变化，未找到六个作业编号逐一对应的题面。只核相关差异，未将学员笔记等同于指定作业。
+
 2026-12-27 补核[第十份作业的三个 Notebook、一个导出脚本与两处课表](leedl-axis-20261227.md)。课表和脚本中都有课堂编号。两份英文 Notebook 保存的三张 PNG 逐一相同，第 32 格却对图像变量作了不同处理。另从固定中文版保存的形状警告出发，用[本书小图实测](../first-edition-review/axis-inputs-20261227.md)单张与批量调用。课堂 Drive 原件仍缺，未增加 Datawhale 教程全文计数。
 
 2026-12-27 [LeeDL 入门 Notebook 与六个图床页面](leedl-linked-figures-20261227.md)对照了文件编号、相对位置及两个保存目标。第 12 格原链进入单图页，另五个由标识相近的公开页面找到，未证实原图字节相同。固定文件的挂载失败仍按实际输出记录。
