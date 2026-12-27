@@ -1,0 +1,125 @@
+"""Lab133 只读复算。用 python -B -X utf8 indexpool-positions.py indexpool-v1.zip。
+加 --json 输出按测试集顺序排列的教师位置、两张分组卡的编号与各组找回总数。
+"""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+import math
+from pathlib import Path
+from zipfile import ZipFile
+
+import torch
+
+PACKAGE = 'ae5dd45a2c24360848978a98c07466d32feecd1f25a2f759fa480a05d2f8fa86'
+ROOT = 'lab133/training-run-v1/'
+PREFIXES = [16, 32, 64, 96, 128]
+
+
+def load(z, name):
+    # 只从整包摘要一致的归档中加载指定的张量。无需解压或运行归档里的程序。
+    return torch.load(BytesIO(z.read(ROOT + name)), map_location='cpu', weights_only=True)
+
+
+def top(scores, k):
+    return torch.argsort(scores, dim=-1, descending=True, stable=True)[:, :k]
+
+
+def select(keys, queries, lengths, state):
+    # 每四个位置组成一张卡。均匀池直接取平均，学习门逐通道决定权重。
+    blocks = keys.reshape(-1, 32, 4, 32)
+    if state is None:
+        cards = blocks.mean(dim=2)
+    else:
+        logits = (keys @ state['weight']).reshape_as(blocks) + state['position']
+        cards = (logits.softmax(dim=2) * blocks).sum(dim=2)
+    scores = (queries[:, None, :] * cards).sum(-1) / math.sqrt(32)
+    allowed = torch.arange(32)[None, :] < lengths[:, None] // 4
+    return top(scores.masked_fill(~allowed, -torch.inf), 2)
+
+
+def expand(groups):
+    return (groups[:, :, None] * 4 + torch.arange(4)).reshape(-1, 8)
+
+
+def compare(ordered, teacher, lengths, ids, report, probability):
+    positions = expand(ordered)
+    assert bool((positions < lengths[:, None]).all())
+    hits = (positions[:, :, None] == teacher[:, None, :]).any(-1).sum(-1)
+    mass = probability.gather(1, positions).sum(-1)
+    assert report['sequence_ids'] == ids and report['query_count'] == len(hits) == 320
+    assert report['mean_top8_recall'] == int(hits.sum()) / (len(hits) * 8)
+    assert abs(report['mean_teacher_mass'] - float(mass.mean())) < 1e-6
+    expected = report['per_sequence_KL_recall_mass']
+    for n, (_, recall, covered) in enumerate(expected):
+        assert abs(recall * 40 - int(hits[5*n:5*n+5].sum())) < 1e-5
+        assert abs(covered - float(mass[5*n:5*n+5].mean())) < 1e-6
+    assert len(expected) == len(ids)
+    return hits
+
+
+@torch.no_grad()
+def trace(raw):
+    if sha256(raw).hexdigest() != PACKAGE:
+        raise ValueError('请使用本章当前的 indexpool-v1.zip，先核对下载摘要。')
+    torch.set_num_threads(1)
+    with ZipFile(BytesIO(raw)) as z:
+        data = load(z, 'dataset.pt')
+        report = json.loads(z.read(ROOT + 'summary.json'))
+        ids = data['test_ids']
+        assert len(set(ids.tolist())) == len(ids) == 64
+        keys = data['keys'][ids].repeat_interleave(5, dim=0)
+        queries = data['queries'][ids].reshape(-1, 32)
+        lengths = torch.tensor(PREFIXES).repeat(64)
+        scores = (queries[:, None, :] * keys).sum(-1) / math.sqrt(32)
+        scores.masked_fill_(torch.arange(128)[None, :] >= lengths[:, None], -torch.inf)
+        teacher = top(scores, 8)
+        probability = scores.softmax(dim=1)
+        panels = {'uniform': select(keys, queries, lengths, None)}
+        reports = {'uniform': report['uniform_pool_test']}
+        for run in report['runs']:
+            seed = str(run['seed'])
+            best = load(z, 'seed-' + seed + '/best-validation.pt')
+            assert run['selected_step'] == best['selected_step'] == 256
+            panels[seed] = select(keys, queries, lengths, best['model'])
+            reports[seed] = run['test']
+        assert sorted(panels) == ['133', '134', '135', 'uniform']
+
+    checks = {}
+    for name, groups in panels.items():
+        hits = compare(groups, teacher, lengths, ids.tolist(), reports[name], probability)
+        checks[name] = int(hits.sum())
+    # 下标统一从 0 开始。先按序列，再按五个前缀。组号 g 对应 4g 到 4g+3。
+    return dict(archive=PACKAGE, ids=ids.tolist(), prefixes=PREFIXES, teacher=teacher.tolist(),
+                groups={name: panel.tolist() for name, panel in panels.items()}, hits=checks)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('zip', type=Path)
+    parser.add_argument('--json', action='store_true')
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error('请保留断言，去掉 -O。')
+    result = trace(args.zip.read_bytes())
+    if args.json:
+        print(json.dumps(result, separators=(',', ':')))
+    else:
+        print('64 条序列，每条 5 次查询，每次对照 8 个位置')
+        for name, hits in result['hits'].items():
+            print(name, hits, '/ 2560 =', hits / 2560)
+        for seed in ['133', '134', '135']:
+            print('学习门', seed)
+            changes = []
+            for i, seq in enumerate(result['ids']):
+                counts = []
+                for method in ['uniform', seed]:
+                    total = 0
+                    for j in range(5*i, 5*i + 5):
+                        found = [p for p in result['teacher'][j] if p // 4 in result['groups'][method][j]]
+                        total += len(found)
+                    counts.append(total)
+                if counts[0] != counts[1]:
+                    print('序列', seq, '均匀池', counts[0], '学习门', counts[1])
+                changes.append(counts[1] - counts[0])
+            print('多找回', sum(max(x, 0) for x in changes), '少找回', -sum(min(x, 0) for x in changes))

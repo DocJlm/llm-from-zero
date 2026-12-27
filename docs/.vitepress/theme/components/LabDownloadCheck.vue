@@ -12,6 +12,8 @@ const mode = ref('file')
 const preview = ref('')
 const samples = [
   ['表格图', 'images/resolution/P1.png'],
+  ['分组检索图', 'labs/133-index-pool/gate-results.svg'],
+  ['训练损失图', 'images/training/first-lm-loss.svg'],
   ['采样四连图', 'labs/conditional-ddim/S-KL-101-n16-s1-r11-c0s1p0.png'],
   ['扩散末图', 'labs/cifar-chains/ddim100-0-final.png'],
   ['混叠信号', 'labs/104-audio/alias_3k_8k.wav']

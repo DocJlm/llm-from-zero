@@ -107,6 +107,17 @@ function sources(index) {
         '模型合成 · 预置声线 ' + sample.voice + ' · 语速参数 ' + trial.speed + '。权重的许可与输出的使用范围需分开核对。')
     }
   }
+  // Only read authored files during the build. The reader supplies a digest, never SVG to parse.
+  for (const [hash, item] of Object.entries(index)) {
+    for (const file of item.paths) {
+      if (file === 'favicon.svg' || !file.endsWith('.svg')) continue
+      const chart = readFileSync(publicDir + file, 'utf8')
+      const title = chart.match(/<title id="chart-title">([^<&]+)<\/title>/)
+      const desc = chart.match(/<desc id="chart-description">([^<&]+)<\/desc>/)
+      check(title && desc && chart.includes('<text '), 'chart description ' + file)
+      add(file, hash, title[1] + '　' + desc[1])
+    }
+  }
   return descriptions
 }
 

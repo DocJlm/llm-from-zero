@@ -82,6 +82,14 @@ const builtSite = import.meta.env.PROD
 
 **查到文件后，再看它是哪类材料。** 例如同是语音实验，朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。模型合成的例子另有[声线与生成说明](/labs/generated-speech/CREDITS.txt)。请分别查原始材料、实验改动和用途。
 
+### 图上三个 0.398，能用来核对同一份文件吗？ {#plot-labels}
+
+点[核对工具](#check-lab-zip)里的“分组检索图”。工具会显示图的说明、对应实验和含有相同 SVG 的下载包。另存[矢量图](/labs/133-index-pool/gate-results.svg)，用浏览器单独打开，可以选择图里的标签。换成[同一实验的 PNG](/labs/133-index-pool/gate-results.png)再核对，三根柱子仍然写着 0.398，文件摘要却不同。
+
+还可以反过来问，看到相同的 0.398，就能断定每次查询找回的成员相同吗？到[逐次对照](/zh-cn/labs/index-pool#same-recall)看序列 354。位置 57 和 10 换了，分数没变。查文件时要比较字节，查实验结论时要看这个数是怎样合起来的。
+
+若手头只有一张训练图，可以试试“训练损失图”。图上 0.190 对应第 200 步的训练集，5.027 对应第 60 步的验证集。把它们直接相减，既换了划分又换了检查点。[同一步的验证记录](/zh-cn/course/07-first-training/reading-training-results)可以帮你把比较条件对齐。
+
 ### 查不到相同的 PNG，还能找到原始数据吗？ {#preview-arrays}
 
 在[核对工具](#check-lab-zip)选“采样四连图”。点第三格的 514，先读浮点输出一栏，再读 PNG 像素一栏。为什么最接近的绿色圆形从右上角换到了右下角？打开[取整前后的两次评分](/zh-cn/course/16-multimodal/latent-image-generation#pixel-rounding)，可以复算这一步。

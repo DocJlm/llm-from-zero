@@ -81,6 +81,34 @@ test('aliasing and cancellation preserve the ambiguity of an observed signal', (
   }
 })
 
+test('21 份独立 SVG 各自有可读说明，旧布局与当前导出按字节区分', () => {
+  let count = 0, labels = 0
+  for (const [hash, entry] of Object.entries(media.index)) {
+    for (const path of entry.paths) {
+      if (path === 'favicon.svg' || !path.endsWith('.svg')) continue
+      const body = data(path).toString('utf8')
+      const result = select(hash, '任选的文件名.png')
+      count++
+      const lines = body.match(/<text /g)
+      assert.ok(lines.length > 0)
+      labels += lines.length
+      assert.match(body, /aria-labelledby="chart-title" aria-describedby="chart-description"/)
+      assert.doesNotMatch(body, /(?:MicrosoftYaHei|LastResortHE|STIXSizeOneSym|DejaVuSans)-|<script\b|<image\b/)
+      for (const part of result.detail.split('　')) assert.ok(body.includes('>'+part+'<'))
+      assert.equal(result.renamed, true)
+    }
+  }
+  assert.equal(count, 21)
+  assert.equal(labels, 536)
+  const pick = p => select(sha(data(p)))
+  assert.match(pick('images/gemini/routing.svg').detail, /初版布局/)
+  assert.doesNotMatch(pick('images/gemini/routing-v2.svg').detail, /初版布局/)
+  assert.match(pick('images/training/first-lm-loss.svg').detail, /5\.027.*0\.190/)
+  const gate = pick('labs/133-index-pool/gate-results.svg')
+  assert.match(gate.detail, /0\.398、0\.396、0\.398/)
+  assert.deepEqual(gate.packages.map(p => p.name), ['indexpool-v1.zip'])
+})
+
 test('distinguish recorded readings, sample-rate changes and generated voice samples', () => {
   const samples = JSON.parse(credit('labs/clock-asr-samples/samples.json')).rows
   let recordings = 0, synthetic = 0
@@ -107,5 +135,5 @@ test('distinguish recorded readings, sample-rate changes and generated voice sam
   }
   assert.equal(recordings,12)
   assert.equal(synthetic,29)
-  assert.equal(Object.keys(media.descriptions).length,41)
+  assert.equal(Object.keys(media.descriptions).length, recordings + synthetic + 21)
 })
