@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 减少重复下载件，Lab106 按文件查请求
+
+先看[旧下载件的恢复位置](research/first-edition-review/download-copies-20261227.md)。两批共清掉 58 份已由私有 main 历史保存的测试 ZIP，文件长度合计 676,427,306 字节。D 盘的 31 份逐件复读，系统盘的 27 份合并相同文件后复读 10 个对象。实验包历史未匹配的旧预览、上游资料、依赖、完整原波形及[原恢复库](research/first-edition-review/preview-files-20261227.md)保留。后续工作完成后继续释放有对应来源的临时副本。
+
+站点输入 `5602573ac`，[证据提交](research/first-edition-review/voice-replay-20261227.md)为 `a63acf28f`。核过 833 项站点测试、28 项发布工具测试、560 页、334,423 处站内链接、200 个实验包和四档宽度的断网操作。四条文件查询均可检索到新小节。新工具没有添加讲课录音，读者可用原 WAV 或课文 FLAC 在本地查同一份结果对应的请求。查看[62 组原波形与三版压缩包的比对](research/first-edition-review/voice-files-20261227.md)。
+
+临时站已撤去，本机 220 份 ZIP 已恢复按需取回。后续整站构建前仍用下文的 `open`，核对并推送后用 `close`。新提交仍应在[完整的独立读者基线](research/first-edition-review/steps-edition-20261227.md)上接续。继续[首版余项](research/first-edition-remaining-20261021.md)，私有 main 已备份，未上线。
+
 ## 2026-12-27 原则文本、计分位置和来源版本
 
 **本机在整站构建和全量测试前运行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`，使用完成并把改动推送后用 `close`。** 220 份实验压缩包平时按需取回。单项比对可从指定提交读取一个文件。普通完整检出无需调用这套工作区程序。
