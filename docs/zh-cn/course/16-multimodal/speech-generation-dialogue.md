@@ -85,6 +85,7 @@ sources:
 
 <script setup>
 import KokoroPlayback from '../../../.vitepress/theme/components/KokoroPlayback.vue'
+import VoiceTrialLookup from '../../../.vitepress/theme/components/VoiceTrialLookup.vue'
 </script>
 
 # 模型怎样发出声音并参与对话
@@ -2098,6 +2099,40 @@ GPU任务通常异步提交。主线程把工作交给GPU很快，不代表GPU�
 选一段长材料，按“播放本轮”，看到已排入的块数后再按“打断本轮”。这些块来自模型逐块生成的原始边界。例如 T11 在速度 0.8 的首个预热后请求分成五块，从请求开始约 29.14 秒后第一块可用，约 120.31 秒后全部可用，播放内容长 149.525 秒。页面先解码整份已保存的音频，把第一块排在浏览器声音时钟的 40 毫秒之后，再按采样点衔接后面的块。打断会停止本轮已排入的音源。进度条显示浏览器的时钟，无法告诉你扬声器最后一次振动的时刻。
 
 下载[语音生成与打断实验包](/labs/speech-generation/speech-generation.zip)，从 `START.txt` 进入。试听使用本书原创中英文台词和两种预置声线。模型和声线的版本见[固定 Kokoro 模型卡](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh/blob/01e7505bd6a7a2ac4975463114c3a7650a9f7218/README.md)。
+
+#### 一份 WAV 为什么能对上六次请求 {#wave-requests}
+
+假设你在实验目录里找到一份 E05 的 WAV。你想知道生成它花了多久。打开下面第一组记录，找出编号以 D02 开头的三次请求，再看 D03 的三次。这六次都用一个线程，速度参数都为 1.0。六次保存的 WAV 逐字节相同。计时从处理文字前开始，到内存里的 WAV 准备好为止，最快约 3.193 秒，最慢约 3.320 秒。只凭这份文件，你能确定播放时长是 3.950 秒，却选不出唯一的生成耗时。
+
+<VoiceTrialLookup />
+
+把课文里的 `D03-0011.flac` 放进来试试。课文选用了这一次请求来制作 FLAC。压缩后，文件的字节变了，解码出来的整数采样值全部保留。上面把三种摘要分开列出，方便你分别核对原 WAV、去掉文件头的采样数据（PCM）和课文里的 FLAC。SHA-256 在这里相当于一张由内容算出的核对单。改个文件名，结果照旧。哪怕只改文件头里的一个字节，文件摘要也可能变。
+
+再切换 E01 的“冷启动”和“预热后”。两次同样用一个线程，生成的都是 90,000 个点，播放时长都是 3.750 秒，连 PCM 的摘要也一样吗？
+
+把两串 16 位整数按位置对齐，从 0 开始数，第一处差别在位置 7,288。冷启动的值是 810，预热后是 811。全部 90,000 个位置中有 197 处不同，每处相差 1。这个差值说明两串采样数据确有区别。单凭这两次运行还无法判断差别由哪一步引起，也无法判断人耳能不能听出来。
+
+::: details 自己从实验包查出这六个编号
+
+解压刚才的实验包，在能同时看到 `labs`、`research` 和 `docs` 的目录下，把下面的代码保存为 `find_runs.py`，运行 `python find_runs.py`。这里只读包里的记录，无需下载模型。
+
+```python
+import json
+from pathlib import Path
+
+folder = Path("research/first-edition-review/part16-voice-record")
+rows = json.loads((folder / "trials.json").read_bytes())["trials"]
+done = [r for r in rows if r["status"] == "generated"]
+target = next(r for r in done if r["id"] == "D03-0011")
+print(len(rows), len(done), len({r["wav_sha256"] for r in done}))
+for row in done:
+    if row["wav_sha256"] == target["wav_sha256"]:
+        print(row["id"], round(row["pcm_ready_seconds"], 3))
+```
+
+第一行依次是 204 次请求、195 次生成、62 份内容不同的 WAV。九次 T10 在生成前就停下了，没有 WAV。课文从成功的请求中选了 29 份转成 FLAC。若要复算 E01 的逐点差值，还得拿到两份运行输出。下载包只带了其中预热后的那一份，不能从两行摘要倒推出那 197 个位置。
+
+:::
 
 ### 9.7 参考声音的准备，不能从性能账里悄悄拿掉
 
