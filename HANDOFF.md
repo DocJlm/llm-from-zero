@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 六课、库存平票与同传边界
+
+[作者版回归](research/first-edition-review/endpoints-site-20261228.md)核到 `82bd9f65a`。新收录[四节开篇课](research/first-edition-review/opening-cases-20261227.md)、[两种梯度对照](research/first-edition-review/two-gradients-20261227.md)、[库存实验的平票](research/first-edition-review/infilling-ties-20261227.md)和[同传零乘数修复](research/first-edition-review/stream-endpoints-20261227.md)。[末窗的 144 组对照](research/first-edition-review/tail-coverage-20261228.md)也已做。两轮预览已撤去，实验包按需取回。旧环境与核对资料 39 个文件压缩后少分配约 1.32 GB，独立恢复库保留。
+
+独立读者仍从作者 `062a91194`、读者 `fda6b2dd0` 接续。需带上第 901 课修复、上述增量与本次审校材料。查询旧审校笔记用[正文索引](research/first-edition-review/page-notes-20261227.md)，输入为作者 `8c338fe4a`，其中的匹配数不计为验收比例。详见[余项](research/first-edition-remaining-20261021.md)。当前没有公开或部署。
+
 ## 2026-12-27 第 901 课参数表已修复
 
 [作者站点复测](research/first-edition-review/budget-display-20261227.md)对应 `5b8bb667c`。八档宽度、两档字号下 96 个参数值均在一行内。840 项网站测试、28 项发布工具测试和搜索、站内链接复查通过。作者版和独立读者版的折叠内容校验值相差 Lab111 的六处来源摘要，已对回报告与调用栈中的七处本机路径替换。临时预览已撤去，工作区按需取回。

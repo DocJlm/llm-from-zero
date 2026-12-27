@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-28 入门课、同传与平票对照
+
+[作者版](first-edition-review/endpoints-site-20261228.md)的两轮预演已结束，新增[旧笔记索引](first-edition-review/page-notes-20261227.md)对应的六篇课程已按篇补核。索引没有直接路径或摘要的带读中，本轮已检查 fill-in-middle、clasi、seed-liveinterpret、voxtral-realtime。实验中已检查 stock-infilling、stream-tail。保留原索引时点，其余项目结合课号与原有实质性记录核查，不能直接推为未读。待接独立读者历史核表格、手册练习、库存与零乘数提示。资料来源与公开范围仍见下条和[既有声音说明](first-edition-review/voice-issues-20261227.md)。未部署，未做线上验收。
+
 ## 2026-12-27 第 901 课的作者版修复与读者版差异
 
 [参数表实测](first-edition-review/budget-display-20261227.md)从 13 组数字拆行到 16 组条件全部不拆行。核对了两份构建中折叠内容的差异及 Lab111 实验报告的来源。最近的独立读者历史仍为 `fda6b2dd0`。下一次从作者 `062a91194` 后接回这次的审校程序、课文修改与证据。重建后复核表中数字和原解答的文字，封存版本需以实际输入为准。未公开、未部署。
