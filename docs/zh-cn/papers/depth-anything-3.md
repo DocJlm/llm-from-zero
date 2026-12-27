@@ -7,7 +7,7 @@ part: Seed与空间模型
 order: 262
 originalTitle: "Depth Anything 3: Recovering the Visual Space from Any Views"
 originalUrl: https://arxiv.org/abs/2511.10647v1
-sourceChecked: 2026-10-27
+sourceChecked: 2026-12-27
 code: labs/155-doorway-world/seed-spatial-v1
 prerequisites:
   - id: model-seed-spatial
@@ -18,6 +18,9 @@ sources:
   - title: "Depth Anything 3 technical report"
     url: https://arxiv.org/abs/2511.10647v1
     version: v1，32页
+  - title: Depth Anything 3 修订表格
+    url: https://arxiv.org/abs/2511.10647v2
+    version: 2026-12-24 的 v2，增核第 14、15 页表 2、3 与姿态估计段落
   - title: "Depth Anything 3 released source"
     url: https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4
     version: 固定提交3d835ec1；采用坐标、双头、输入输出与评价范围
@@ -181,7 +184,18 @@ $$
 
 从印出的数值复算，结果约为44.3%；表3无位姿重建按各指标好坏方向计算，对应约25.1%。它们与所取arXiv摘要及正文相关数字对应，但PDF摘要和博客还有35.7%/23.6%的说法。这里只交代采用公式与来源，不猜编辑差异的原因，也不把等权平均说成汇总全部场景后的统一提升。
 
-“20个设置中18个领先”也要看型号：对所比较的五个外部基线，按列选取DA3家族最佳型号可以得到18/20，固定Giant型号为17/20。部署一个Giant不能引用家族挑优后的完整成绩。
+### 同样是 18/20，哪一个模型做到了？ {#da3-version-count}
+
+把表 2 的十个姿态指标和表 3 的十个重建指标摊开。对每一列，先从前五个外部方法里挑最好的作为对手。表 3 中 DTU 的两列是距离，越小越好，其余列越大越好。只有严格胜过对手才记一分。
+
+| 选模型的规则 | [v1 的两张表](https://arxiv.org/pdf/2511.10647v1#page=14) | [v2 的两张表](https://arxiv.org/pdf/2511.10647v2#page=14) |
+|---|---:|---:|
+| 从头到尾只用 Giant | 17/20 | 18/20 |
+| 每一列都可从家族里挑最好的一款 | 18/20 | 19/20 |
+
+只看表 2 的 DTU 组，找到右边的 AUC30 列。Giant 两版都是 99.4。第一版里，VGGT 的 99.8 压过了它。修订后，VGGT 一格变成 85.3，这一列的外部最高分成了 Pi3 的 94.8。于是 Giant 多赢了一列。四处数值变化都在这列，前面用 AUC3 算出的 44.3% 没受影响。这里比较的是两版印出的数据，无法据此推断模型又训练了一轮。
+
+再看表 3 里 DTU 有相机位姿的一列。Giant 的距离为 1.85 毫米，比 VGGT 的 1.44 毫米大。换成 Large 得到 1.23 毫米，这一列才赢。部署时如果已经定了 Giant，就不能把 Large 赢下的这一列算给它。
 
 条件输入也不是每一列必然更好。报告表7中的7Scenes F1在所列相机条件对照中从58.4变为46.0；其他表有不同设置。遇到这种例外，应查看比较输入和协议，而不是把它删掉来维持“加条件总会改善”的叙述。
 
@@ -205,4 +219,4 @@ python -B verify_saved.py outputs/my-run
 <details class="check-question"><summary>3. 为什么confidence=exp(x)+1不能直接当正确概率？</summary><p>它大于1，是损失或拟合使用的权重。即使数值落在0到1内，也仍需要概率校准证据。</p></details>
 <details class="check-question"><summary>4. Nested已给米制深度后还能再乘焦距/300吗？</summary><p>不能重复转换。应查输出所属分支和is_metric等合同，避免将已经完成的尺度转换再做一次。</p></details>
 <details class="check-question"><summary>5. 为什么不能只汇总成功完成的场景？</summary><p>失败场景被移出分母会使不稳定方法显得更好。应固定场景清单，报告失败和覆盖，另注明有效子集统计。</p></details>
-<details class="check-question"><summary>6. 每列最佳型号得到18/20，能写成Giant的18/20吗？</summary><p>不能。按所列五个外部基线逐列比较，Giant固定型号为17/20；家族挑优允许不同列来自不同型号。</p></details>
+<details class="check-question"><summary>6. 报告写着“领先 18/20”，能认定用的是 Giant 吗？</summary><p>还缺版本和选型规则。这个数既可能是 v1 逐列选家族最佳的结果，也可能是 v2 固定 Giant 的结果。再问一句 DTU 的 AUC30 用了哪张表，就能定位那一列的变化。</p></details>

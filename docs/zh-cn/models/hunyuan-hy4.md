@@ -53,7 +53,7 @@
     },
     {
       "title": "IndexCache原报告",
-      "url": "https://arxiv.org/abs/2603.12201",
+      "url": "https://arxiv.org/abs/2603.12201v1",
       "version": "沿用既有完整阅读；区分训练无关与训练感知的索引复用"
     }
   ],

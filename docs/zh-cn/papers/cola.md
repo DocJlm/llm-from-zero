@@ -2,13 +2,14 @@
 {
   "id":"paper-cola", "title":"Cola带读：先生成潜变量，怎样把文字概率算回来",
   "description":"从两个潜在路径出发，推导边缘概率、变分下界与条件估计，再核对分块生成和评测证据。",
-  "kind":"paper", "code":"labs/52-diffusion-language/cola-companion-v1", "part":"Seed与推理训练", "order":213, "sourceChecked":"2026-10-26",
+  "kind":"paper", "code":"labs/52-diffusion-language/cola-companion-v1", "part":"Seed与推理训练", "order":213, "sourceChecked":"2026-12-27",
   "originalTitle":"Continuous Latent Diffusion Language Model",
   "originalUrl":"https://arxiv.org/abs/2605.06548v1",
   "prerequisites":[{"id":"course-diffusion-language-models","title":"掩码与扩散语言模型","link":"/zh-cn/course/09-modern-architectures/diffusion-language-models"}],
   "related":["model-seed-continuous","paper-stable-diffcoder","course-inference-kv-cache"],
   "sources":[
     {"title":"Cola论文","url":"https://arxiv.org/abs/2605.06548v1","version":"v1，正文与附录99页；概率与理论采用限制见本页"},
+    {"title":"Cola 修订报告","url":"https://arxiv.org/abs/2605.06548v3","version":"2026-12-24 的 v3，增核附录 H.6 与表 9 至 13 的相关位置"},
     {"title":"官方公开实现","url":"https://github.com/ByteDance-Seed/Cola-DLM/tree/7d1daeea1455a6cb9e23ddd4f06b8a2e59e63a8c","version":"固定提交；采用架构、生成、训练入口和评分路径"},
     {"title":"发布模型配置","url":"https://huggingface.co/ByteDance-Seed/Cola-DLM/tree/c1eafdd9cfd8064aeb917d569ef70a075b353eed","version":"固定DiT与VAE配置；公开文字模型与内部图文原型分开"}
   ]
@@ -125,6 +126,20 @@ LogitNormal时间采样先抽正态数，再经sigmoid压到0与1之间。移动
 ## 7. 论文与公开成绩，分别证明到了哪里
 
 论文比较的核心主干约1.8B，但AR/LLaDA总参数约2.2B，Cola加入VAE约2.3B。VAE预训练是否完整计入比较曲线的成本仍不明确。表3在两个预算下，可学习logSNR比固定1.5的三任务均值高约0.63和0.30个百分点，不是每一项都获胜。图2每条曲线减去了自己的最大值，也不能读成绝对分数。
+
+### 把主干换成 7B，一定得分更高吗？ {#cola-compute}
+
+翻到 [v3 第 77 页表 11](https://arxiv.org/pdf/2605.06548v3#page=77)，先用纸遮住第二种预算 C2。只读 C1 那三行的最后一列。生成主干从 1B 换到 1.8B，八项任务的平均分从 22.1 升到 23.6。再换到 7B，却回落到 22.5。打开 C2 那三行，三个分数依次是 23.8、26.2 和 26.9。此时 7B 才超过了 1.8B。
+
+C1、C2 是两档训练计算量，分别为 1,000 和 2,000 EFLOPs。表中标出的规模只指生成主干。预算固定时，增大主干可能挤掉能用来学习的 token 数。作者用这个原因解释第一档的回落。只凭这里的两个预算点，还定位不了两条曲线在何处相交。
+
+<details><summary>同一份表里，1.8B 在 C2 下领先较强的对照多少分？</summary>
+
+沿这一行横着读。自回归模型得 21.6，LLaDA 得 22.1，选较高的 22.1 作对照。Cola 得 26.2，分差为 4.1。若换成 7B 同预算，分差是 26.9 减 22.6，得 4.3。这个比较固定了预算和主干规模。拿上一段两种规模的分数作差，回答的是另一个问题。
+
+</details>
+
+表 11 用八项任务，后面表 13 的注意力对照只平均三项。翻页时别把两个平均数直接相减。若在找“固定潜空间和持续更新潜空间”的实验，[v1 第 76 页](https://arxiv.org/pdf/2605.06548v1#page=76)的 H.6 移到了 [v3 第 79 页](https://arxiv.org/pdf/2605.06548v3#page=79)的 H.7。
 
 评测采用生成答案文字的协议。固定公开模板实际是LAMBADA零示例，RACE/SQuAD各1示例，其余五项各2示例；模型卡“零样本”不能覆盖这套模板。当前评分器还包含选项包含和近似匹配，须与常见选项似然评测区分。
 

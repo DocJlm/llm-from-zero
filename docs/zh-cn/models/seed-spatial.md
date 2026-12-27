@@ -7,7 +7,7 @@ part: Seed与空间模型
 family: "Seed3D / Depth Anything"
 versions: ["Seed3D 1.0", "Seed3D 2.0", "Depth Anything 3"]
 order: 260
-sourceChecked: 2026-10-27
+sourceChecked: 2026-12-27
 code: labs/155-doorway-world/seed-spatial-v1
 prerequisites:
   - id: course-image-inputs
@@ -27,6 +27,9 @@ sources:
   - title: "Depth Anything 3"
     url: https://arxiv.org/abs/2511.10647v1
     version: v1，32页
+  - title: Depth Anything 3 修订表格
+    url: https://arxiv.org/abs/2511.10647v2
+    version: 2026-12-24 的 v2，增核第 14、15 页表 2、3 与姿态估计段落
 ---
 
 # Seed空间路线：照片里的椅子，怎样变成能绕着看的物体
@@ -100,7 +103,7 @@ Seed3D1.0的PBR评价包含一行使用真实多视图图像的条件。它回�
 
 Seed3D2.0的人类偏好评价分别比较形状和带纹理资产。某个对手在形状上难以区分，不意味着带纹理时仍有同样偏好率。评审人数、题目数量和配对方式也不能从百分比反推出所有原始票数。
 
-DA3的“18/20”可以由每列最佳家族型号得到，而固定Giant型号在所比20列中严格领先17列。按列挑最好的模型形成的外包络，不是一个同时部署的模型。发布代码与报告的架构细节、默认设置和部分分数还有差异，带读会分别注明采用版本。
+有两种办法能得到 DA3 的“18/20”。按 v1 的表格，每一列都从家族中挑最好的一款，能在 20 列里赢下 18 列，固定 Giant 则赢 17 列。v2 更新了 DTU 的一列基线数据，固定 Giant 能赢 18 列，逐列挑选能赢 19 列。部署一款模型时，应该查同一版表格中的固定型号。可以照着[两张表逐列计分](/zh-cn/papers/depth-anything-3#da3-version-count)。
 
 ## 9. 把四种请求落实到实验
 

@@ -2,12 +2,13 @@
 {
   "id":"model-seed-continuous", "title":"Seed连续latent路线：先形成表示，再把表示写成文字",
   "description":"理解Cola的编码器、连续先验和解码器如何分工，并区分论文内部实验、公开配置与可复算的证据。",
-  "kind":"model", "part":"Seed与推理训练", "order":171, "sourceChecked":"2026-10-26", "family":"Seed",
+  "kind":"model", "part":"Seed与推理训练", "order":171, "sourceChecked":"2026-12-27", "family":"Seed",
   "versions":["Cola DLM 2.3B text checkpoint", "Cola unified multimodal research prototype"],
   "prerequisites":[{"id":"course-diffusion-language-models","title":"掩码与扩散语言模型","link":"/zh-cn/course/09-modern-architectures/diffusion-language-models"}],
   "related":["paper-cola","model-seed-code","paper-stable-diffcoder","course-inference-kv-cache"],
   "sources":[
     {"title":"Cola研究报告","url":"https://arxiv.org/abs/2605.06548v1","version":"v1，全文与附录；内部文字与图文实验"},
+    {"title":"Cola 修订报告","url":"https://arxiv.org/abs/2605.06548v3","version":"2026-12-24 的 v3，增核附录 H.6 与表 9 至 13 的相关位置"},
     {"title":"Cola官方仓库","url":"https://github.com/ByteDance-Seed/Cola-DLM/tree/7d1daeea1455a6cb9e23ddd4f06b8a2e59e63a8c","version":"采用公开架构、生成、模板、评分和训练入口"},
     {"title":"Cola发布配置","url":"https://huggingface.co/ByteDance-Seed/Cola-DLM/tree/c1eafdd9cfd8064aeb917d569ef70a075b353eed","version":"两份实际模型config；类默认值不代替权重配置"}
   ]
@@ -77,6 +78,8 @@ VAE后验方差改变同一句话周围latent的散布；LogitNormal的均值和
 可以先在[把空白展开成输入的实验](/zh-cn/labs/glm-blank-infilling#_2-把六个词块展开成十个输入)里数三件事，原文多长、空白有几处、展开后要处理几个位置。再回来看这里还多了几轮更新。两种方法用的中间表示不同，前一个实验只帮你练习辨认计数单位。
 
 ## 7. 成绩表里的分母和评分规则也是模型证据
+
+如果只能花固定的训练计算量，该选 1.8B 还是 7B 的生成主干？在 Cola 修订报告表 11 的两档预算里，答案会反过来。先试着[沿表格纵向比较规模，再横向比较方法](/zh-cn/papers/cola#cola-compute)。那张表是论文里的训练对照，下面核算的是公开文件中已保存的回答。
 
 一项任务答对115条，若分母是500，准确率为23%；若误写1000，就成了11.5%。本书复算固定公开的6968条既有响应，发现OBQA实际500条、Story Cloze468条，其余六项各1000条。它们不能照模型卡一句“每项1000”统一处理。
 
