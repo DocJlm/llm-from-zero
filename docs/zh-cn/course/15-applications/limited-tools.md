@@ -38,6 +38,10 @@ sources:
     version: 会议补充材料10页，附录A–G；保留工具质量、提示与底座条件
 ---
 
+<script setup>
+import CardInputs from '../../../.vitepress/theme/components/CardInputs.vue'
+</script>
+
 # 给助手一件工具，先写清怎样使用
 
 你问学习助手：“查一下C01的记录，按上面的初值和学习率算一步，再告诉我实际批大小能不能确定。”
@@ -293,6 +297,24 @@ JSON中的`true`不是这里的数值输入。Python却把`bool`设计成`int`�
 此时不必先去看看C02存不存在。先拒绝超出任务范围的卡，也能避免为了决定是否拒绝而读取不必要的资料。若本次允许的C01在存储里确实不存在，则是在通过准入后由查卡工具报告`card_not_found`；两者发生在不同层。
 
 卡号正确但版本写成`card-v2`同样不能自动切换。应用记录任务版本不符。版本号不是装饰字段，而是这次结果依据的组成部分。
+
+#### 换了卡号，为什么还显示查卡成功？ {#card-inputs}
+
+假设页面上有两个输入框。你先填 C01 和 `card-v1`，按下“查卡”，看到了 C01 的记录。光看这一次，你能分辨程序是读了两个输入框，还是一直在用开发时填好的示例值吗？
+
+下面四行各用一种办法组装提议。第一行保留两个示例值。中间两行各读一个输入框，另一项沿用示例值。最后一行读两个框。**应用手里的任务始终只允许 C01 的第一版**。改动输入框只改变想查的内容，不会改动权限。
+
+先只换卡号。猜一猜，哪两行还能查到卡？再把卡号还原，只换版本，看哪两行的提议变了。下划线标出送出的值与当前填写值不同的地方。
+
+<CardInputs />
+
+最容易漏掉的问题在第一行。你填了 C02，应用收到的仍是 C01。它按规定查到了 C01，次数加一，返回了真实记录。假如页面接着把这份记录放在“C02 的学习率”下面，即使准入、查卡和返回检查都正确，读者仍会拿到错答案。把**你填的值**和**真正送出的值**并排放好，才能定位到组装提议这一步。
+
+再把两项一起换掉。第二行和第四行都先被卡号检查拦下，单看返回码会以为两行传的版本也一样。只把卡号还原，就能看出哪行没有传版本。这也是排查此类问题时一次改一项的用处。
+
+如果产品本来就是“每天看 C01 第一版”，把卡号和版本固定下来很合理，页面也应该直接写明查哪张卡。若提供了选择框，遇到超出任务范围的选择，可以在发出提议前就提示用户。静默换回默认值会掩盖问题。
+
+表中四种不同的提议都用 Lab86 的本地查卡程序各跑过一次。页面按提议取对应记录，不调用模型。想自己重放，见[第 8 节的单步练习](#replay-card-inputs)。
 
 ### 3.3 算术正确，也可能算错了任务
 
@@ -737,6 +759,42 @@ Lab86位于`labs/86-limited-tools/`。它不下载模型，固定提议会驱动
 `-X utf8`让终端按UTF-8处理中文与数学字符。它不会改变Schema，也不是模型参数。程序退出0表示已经处理完输入场景，不能把它解释成所有场景都给出了正确答案。
 
 输入中的`raw_proposal`保存完整原文。参数里的NaN、重复成员和截断JSON都原样保留，执行器不能先帮它们修好再宣布通过。`expectations.json`是作者事先写的预期，执行程序不读取它；检查代码才用它与观察对照。
+
+#### 单步练习，自己换两个值 {#replay-card-inputs}
+
+在解压后的 `labs/86-limited-tools/` 中新建 `try_cards.py`，和 `replay.py` 放在一起。下面借用 T01 的第一张请求单。每次都重新建一个执行器，只发一张单，不会继承上一次的调用缓存。原始场景文件保持原样。
+
+```python
+import copy
+import json
+from replay import Runner, load_inputs
+
+config, rows = load_inputs()
+original = next(row for row in rows if row["scenario_id"] == "T01")
+for card in ("C01", "C02"):
+    for version in ("card-v1", "card-v2"):
+        row = copy.deepcopy(original)
+        row["steps"] = row["steps"][:1]
+        step = row["steps"][0]
+        proposal = json.loads(step["raw_proposal"])
+        proposal["arguments"] = {"card_id": card, "version": version}
+        step["raw_proposal"] = json.dumps(proposal, separators=(",", ":"))
+
+        runner = Runner(config["task.json"], config["cards.json"],
+                        config["parameters.json"], config["answer.schema.json"],
+                        row, f"{card}-{version}")
+        saved = {}
+
+        def save(index, data):
+            saved[index] = data
+            return f"memory/{index}"
+
+        result = runner.run(save)
+        event = result["events"][0]
+        print(card, version, event["code"], result["counts"]["tool_body_calls"])
+```
+
+用刚才装好依赖的 Python 在该目录运行 `python -X utf8 -B try_cards.py`。最后一列依次是 `1、0、0、0`。看第三、四行，同一个卡号错误挡住了后面的版本检查。再比较第一、二行，就能看出版本检查确实起作用。这里的 `save` 只把提议暂存在内存中。程序只查卡，没有执行计算或提交最终答案。
 
 ### 8.2 沿一个正常流程看源码
 
