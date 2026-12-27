@@ -153,6 +153,8 @@ Lab41还实际创建了这份PyTorch小模型，用`sum(p.numel() for p in model
 
 一份缩放规律作业把三个配置写成“约 70M、130M、300M”。拿第一档来算：它有 24 层，隐藏宽度为 384，每层有 6 个注意力头。词表有 50,257 项，输入词表矩阵就有 50,257 × 384 = 19,298,688 个参数。这个实现使用 128 个可学习的位置向量，另有 49,152 个参数。输出头与输入词表矩阵形状相同，两份权重独立保存。[固定配置](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/%E9%85%8D%E7%BD%AE.text) · [模型构造与计数方法](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/model.py#L36-L63)
 
+<div class="model-comparison compact-numbers">
+
 | 第一档的参数属于哪里 | 元素数 |
 | --- | ---: |
 | 输入词表矩阵 | 19,298,688 |
@@ -161,6 +163,8 @@ Lab41还实际创建了这份PyTorch小模型，用`sum(p.numel() for p in model
 | 最后一层归一化 | 384 |
 | 输出头 | 19,298,688 |
 | 合计 | **81,178,752** |
+
+</div>
 
 <details>
 <summary>源码打印“非嵌入参数”时，为什么还能数到输出头？</summary>
