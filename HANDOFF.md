@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 查卡搜索、专题和旧预演副本
+
+**本机按需取回 56,697 个路径。** 全站构建、全量站点测试或直接使用实验 ZIP 前，在根目录运行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`，完成并推送后改用 `close`。单项检查优先从 Git 取需要的文件。登记附件缺失时目录生成会中止，保留已有目录与校验表。
+
+[作者复验](research/first-edition-review/acoustic-step-20261227.md)输入 `d75ad3b2f`。829 项站点测试与 28 项发布工具测试通过。检查 560 页、204 个实验入口、200 份现用下载、334,411 处链接。用四种宽度核负速度、正速度及抵消的 27 种状态，不含音频讲解。第 1504 节两条查询都能排第一。新版检索包以 2149d6cc 开头，识别两个较早版本。双表各 3 项定向复测通过。
+
+[旧预演副本](research/first-edition-review/preview-files-20261227.md)记录已经移除的重复项、保留的差异文件和原提交。临时目录不再是完整检出。十余 GB 的旧恢复库因自动审批拒绝切换与移除，仍完整保留，另两份读者历史输入包也未动。
+
+[隔离读者历史](research/first-edition-review/application-edition-20261227.md)只到作者 `0c3f713b8`、读者 `de249894e`，有一处旧查询失败。后续按[首版余项](research/first-edition-remaining-20261021.md)重放新的正文、实验包、清单和测试。完整验收尚未通过，未公开。
+
 ## 2026-12-27 应用实验复跑与本地空间
 
 **本机在构建网站、运行全量站点测试或使用实验 ZIP 前，先从仓库根目录运行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`。** 完成使用并将修改推送后，用同一程序的 `close` 收起。只读取单个包可以直接用 Git 对象。普通完整克隆不需要这一步。不要在缺包时重建下载清单。
