@@ -58,7 +58,21 @@ def graph(work):
     assert sum(map(len,sources.values()))==5
     positions=sum(len(r['sources']) for r in now.values() if r['kind']=='model')
     assert positions==467
-    result=dict(manifest=build['manifest'],links=links,nav=nav,archives=len(refs),lessons=pages,
+    # Reuse the separately recorded HTTP results without making new network calls.
+    audit=import_module('model-source-links')
+    report=read(HERE/'model-source-links-20261227.json')
+    follow=read(HERE/'model-endpoints-20261227.json')
+    extra=read(HERE/'revised-links-20261227.json')
+    assert extra['catalog']==digest(ROOT/path) and extra['previous']==digest(HERE/'model-endpoints-20261227.json')
+    assert follow['sweep']==digest(HERE/'model-source-links-20261227.json')
+    for r in follow['retries']:
+        entry=report['records'][r['position']]
+        assert entry['url']==r['retry']['url']
+        report['records'][r['position']]=r['retry']
+    report.update(catalog_sha256=extra['catalog'],urls=452,records=report['records']+extra['new'])
+    checked=audit.verify_rendered(root,report=report)
+    assert checked==extra['rendered']
+    result=dict(sourcePositions=checked,manifest=build['manifest'],links=links,nav=nav,archives=len(refs),lessons=pages,
           additions=sources,modelReferences=positions,example=sha256(json.dumps(evidence,sort_keys=True).encode()).hexdigest(),
           numbers=evidence['observed'],catalog=digest(ROOT/path))
     write(work/'areas-graph.json',result)

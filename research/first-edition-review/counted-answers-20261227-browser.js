@@ -43,7 +43,7 @@ async page => {
       await p.waitForLoadState('networkidle')
       await main.evaluate((e,size)=>e.style.fontSize=size+'px',font)
       await inspect(label,'who-said-24')
-      const item=main.locator('details').filter({hasText:'展开看三行输出和手算'})
+      const item=main.locator('details').filter({hasText:'展开输出和手算'})
       const summary=item.locator('summary')
       expect(await item.count()===1,'solution count')
       await summary.scrollIntoViewIfNeeded()
@@ -57,9 +57,27 @@ async page => {
       expect(await item.locator('.katex').count()>0,'equation')
       const overflow=await item.evaluate(el=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
       expect(overflow<=1,{width,overflow})
-      visit.states.push({printed,overflow})
+      const formula=item.locator('.katex-display')
+      await formula.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+      const size=await formula.evaluate(el=>{
+        const visual=el.querySelector('.katex-html')
+        const {top,bottom}=el.getBoundingClientRect()
+        return {width:el.clientWidth,content:el.scrollWidth,ink:visual.scrollWidth,top,bottom}
+      })
+      expect(size.width>0&&size.content<=size.width+1&&size.ink<=size.width+1,{width,size})
+      expect(size.top>55&&size.bottom<950,{width,size})
+      const inline=await item.evaluate(el=>{
+        const edge=el.getBoundingClientRect()
+        const spans=[...el.querySelectorAll('.katex')].filter(n=>!n.closest('.katex-display'))
+        return Math.max(0,...spans.flatMap(n=>{
+          const rect=n.getBoundingClientRect()
+          return [edge.left-rect.left,rect.right-edge.right]
+        }))
+      })
+      expect(inline<=1,{width,inline})
+      visit.states.push({printed,overflow,size,inline})
       const file='area-'+width+'.png'
-      await item.screenshot({path:folder+'/'+file,animations:'disabled'})
+      await p.screenshot({path:folder+'/'+file,animations:'disabled'})
       pictures.push({file,width})
       await press(summary)
       await out.waitFor({state:'hidden'})
