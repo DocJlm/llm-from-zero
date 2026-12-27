@@ -198,6 +198,25 @@ print("显式创建的参数例外：", explicitly_requested.requires_grad)
 
 不要把 detach 当成“想改哪里就改哪里”的许可。由于它共享存储，原地修改 detached 结果可能影响原张量，甚至破坏后续反传需要的值。保存日志时可用 `tensor.detach().clone()` 或取出必要的 Python 数值，避免日志快照跟着后续修改变化。
 
+### 为什么差分算出 8，反传却给了 4？ {#hold-one-branch}
+
+上面断开一条路径后，试着再用中心差分检查。先别急着改步长。把 $x$ 从 2 改成 2.01 时，第二项用 $2^2$，还是也要换成 $2.01^2$？
+
+如果每次都重跑前向，两项都会变。即便写了 `detach()`，第二项在新的前向里也会重新算出 4.0401。要单独检查保留下来的那条反传路径，就先在原位置取出第二项的值 4，两边试算都用它。
+
+```python
+x0 = 2.0
+fixed = x0 ** 2
+
+def difference(f, h=0.01):
+    return (f(x0 + h) - f(x0 - h)) / (2 * h)
+
+print(round(difference(lambda x: x ** 2 + x ** 2), 6))
+print(round(difference(lambda x: x ** 2 + fixed), 6))
+```
+
+第一行给出 8，第二行给出 4。两次试算在 $x=2$ 时的函数值都等于 8。走出这个点，第二项能不能跟着动，决定了我们检查的是哪一个导数。这个例子里即使把步长缩小十倍，两个答案也不会靠拢。
+
 ## 把第一步回归更新真正接起来
 
 回到 [309 的四条训练记录](../03-math-ml/linear-regression-gradient-descent)：题数 `[1,2,4,5]`，分钟 `[3,5,8,11]`，起点 $w=b=0$，均方误差为 54.75。
@@ -271,7 +290,7 @@ print("指定上游贡献后的梯度：", x.grad.tolist())
 
 ### 1. 自动求导会顺便更新参数吗？
 
-上例 $w=2$，执行 `loss.backward()` 后 w 会变成多少？w.grad 是多少？
+回到开头的 $L=(3w+1)^2$。取 $w=2$，执行一次 `loss.backward()` 后 w 会变成多少？w.grad 是多少？
 
 <details>
 <summary>查看解答</summary>
