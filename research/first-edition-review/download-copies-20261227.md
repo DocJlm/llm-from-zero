@@ -20,3 +20,9 @@ r = next(x for x in rows if x["copy"] == "part16-voice-review/speech-generation.
 data = subprocess.check_output(["git", "show", r["revision"] + ":" + r["source"]])
 assert len(data) == r["bytes"] and sha256(data).hexdigest() == r["sha256"]
 ```
+
+## 另外四个预览目录
+
+[预览下载件](preview-downloads-20261227.json)来自本机应用数据下的 `llm-from-zero/previews`。本次比对时私有 main 已到 `5602573ac`。先按 Git 文件对象查找原历史，再核对相应提交和路径。删除前复算对象号、校验值和长度，拒绝链接与重解析点，最终清理 27 件本书测试下载件，文件长度合计 139,916,946 字节。与上一批合计 58 件，676,427,306 字节。部分下载目录使用文件系统压缩，文件长度不等于系统盘空闲空间的净变动。
+
+这里只清理了 `lab58-version-20261213`、`episode-stop-20261213`、`numpy-cpu-setup-20261213`、`mod7-pairing-20261212` 中符合核对条件的 ZIP。另查的 `gpt2-sample-units-20261226/first-layout.zip` 未在这条分支的实验包历史中匹配，保留原件。两批合计不含先前清过的[临时检出](preview-files-20261227.md)。
