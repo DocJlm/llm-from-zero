@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 模型目录、文字边界和路由对照
+
+本机已将 220 份实验 ZIP 恢复按需取回。整站测试前仍执行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`。使用完并推送后执行同程序的 `close`。两轮临时预览与增量检查目录已清掉。保留原始来源和实验依据。
+
+[27 处目录变动](research/first-edition-review/model-directories-20261227.md)核到 `0f64f96b9`。对照 13 处模型仓库与 14 处 GitHub 目录，后者下钻了 205 个明确文件位置。选定文件中同路径变化的 48 对，混元两组共八对另有[小张量与静态对照](research/first-edition-review/model-boundaries-20261227.md)，[其他 40 对](research/first-edition-review/remaining-model-files-20261227.md)取得并核对了内容和差异。没有将文件比对泛化为逐项通读。
+
+`233618d55` 增补 K3、Molmo3、Mixtral 与 Mistral 通用专题，以及两节主线和一篇带读。`b0138182c` 修复旧定位标签遮住新标题、窄屏表格边缘不全的问题。[末版实测](research/first-edition-review/model-branches-20261227.md)为 837 项站点测试、28 项发布工具测试、560 页、334,434 处站内链接、473 处模型来源位置。新小节的七条查询均第一，四档浏览器操作通过。第一轮缺少 `route-two` 的结果仍保留。
+
+[上次完整读者基线](research/first-edition-review/steps-edition-20261227.md)仍是作者 `ad67eb2fb` 对应读者 `3076976ec`。已预查到 `b0138182c` 的 11 次作者变化，后续记录另算。下一步按[首版余项](research/first-edition-remaining-20261021.md)接回独立读者历史和新增检查，勿从作者站点结果直接推断发布完成。
+
 ## 2026-12-27 减少重复下载件，Lab106 按文件查请求
 
 先看[旧下载件的恢复位置](research/first-edition-review/download-copies-20261227.md)。两批共清掉 58 份已由私有 main 历史保存的测试 ZIP，文件长度合计 676,427,306 字节。D 盘的 31 份逐件复读，系统盘的 27 份合并相同文件后复读 10 个对象。实验包历史未匹配的旧预览、上游资料、依赖、完整原波形及[原恢复库](research/first-edition-review/preview-files-20261227.md)保留。后续工作完成后继续释放有对应来源的临时副本。
