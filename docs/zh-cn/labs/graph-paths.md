@@ -7,13 +7,25 @@ part: 检索与应用
 order: 407
 hardware: 浏览器可直接操作，离线复算用 Python 3.10 或更新版本的标准库，测试用 sqlite3
 code: labs/202-graph-paths
-sourceChecked: 2026-12-14
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-fusion-and-reranking
     title: 找到候选以后，再检查谁真的相关
     link: /zh-cn/course/15-applications/fusion-and-reranking
 related: [course-traceable-index, course-retrieval-grounded-answers, course-retrieval-answer-evaluation, lab-notice-reranking, model-bge, paper-bge-m3]
 sources:
+  - title: Datawhale，图检索示例的关系记录
+    url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/relationships.csv
+    version: 固定提交 583a61b，按整表复算关系编号与起点加关系编号的不同取值数。
+  - title: Datawhale，图检索示例的关系图
+    url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/docs/chapter9/images/9_1_1.svg
+    version: 固定提交 583a61b，按节点中心、箭头方向和圆周核对图中连接。计数只含关系名完整显示的 SIMILAR。
+  - title: Datawhale，按分类建立相似关系
+    url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/neo4j_import.cypher#L239-L252
+    version: 固定提交 583a61b，核对候选方向与 LIMIT 所在位置。社团练习的三种顺序由本书指定。
+  - title: Neo4j，LIMIT
+    url: https://neo4j.com/docs/cypher-manual/current/clauses/limit/
+    version: Cypher Manual，LIMIT 与行序保证。
   - title: Datawhale，all-in-rag 相邻步骤的匹配条件
     url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/neo4j_import.cypher#L286-L294
     version: 固定提交 583a61b，核对 286–294 行与两份图数据。借相机的流程和互动由本书另写。
@@ -28,6 +40,7 @@ sources:
 <script setup>
 import GraphPaths from '../../.vitepress/theme/components/GraphPaths.vue'
 import RouteSteps from '../../.vitepress/theme/components/RouteSteps.vue'
+import EdgeBudget from '../../.vitepress/theme/components/EdgeBudget.vue'
 </script>
 
 # 两门课都叫入门课，怎么找对教室
@@ -108,6 +121,61 @@ import RouteSteps from '../../.vitepress/theme/components/RouteSteps.vue'
 建索引时给每张卡保留通知编号、流程编号、步号和原文位置。接下一步时，先让前两项相同，再找步号恰好多一的卡。若通知明确允许去服务台补领柜码，就把这条有出处的例外单独接上。原文没写时，不能因为两张卡步号相邻就允许换列。
 
 </details>
+
+<details>
+<summary>记录写着同一个编号，就能把第二条删掉吗？</summary>
+
+假设两个社团各自从 01 开始给通知编号。摄影社的 01 和合唱团的 01 说的是两件事。把它们放在一张表里，得先问清楚这个编号是在哪个范围内发的。
+
+试着在[这张关系表](https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/relationships.csv)里找 `R_000001`。这个关系编号出现了 33 次。全表 6,055 行，`relationshipId` 这一列只有 257 个不同取值。若每个值只保留第一行，会丢掉 5,798 条。把起点 `startNodeId` 和关系编号合在一起看，这一版才有 6,055 个不同组合。换表或更新数据以后还要重新检查。
+
+</details>
+
+## 能从 A 查到 C，为什么从 C 查不回 A？ {#edge-budget}
+
+社团目录新增了一个功能。打开摄影社 A 的页面，可以看到同属艺术类的合唱团 B 和画社 C。画社的同学点开自己那一页，却连一个推荐都看不到。管理员检查了分类，三家都填对了。问题会出在哪儿？
+
+目录给每个推荐方向存一条记录。A → C 表示从摄影社的页面能找到画社。从画社的页面找摄影社，还得存 C → A。现在有三家社团，每家可以推荐另外两家，一共六条。假设索引最多只收四条，查询时只沿已经存下的箭头往前走一步。
+
+先看序号 5 和 6 从哪里出发。保持上限为 4，改选「轮流分配」，再选「成对保留」。这三种排法都用了四条，能查到推荐的社团数、能够往返的社团对数各是多少？
+
+<EdgeBudget />
+
+按起点排，A 和 B 各用两条，轮到 C 时没名额了。A → C 和 B → C 都留下了，**有两个社团指向 C，和从 C 出发能找到谁，是两个问题**。此时把每页显示上限从一个推荐改为十个，画社仍然查不到结果。先去查建索引时留下的记录，再去调[查询时的候选数](/zh-cn/course/15-applications/fusion-and-reranking)。
+
+<details>
+<summary>把上限减到三条，能让每家都有推荐，还能沿原路返回吗？</summary>
+
+轮流分配会留下 A → B、B → C、C → A。每家都有一个去处。从 B 可以经 C 绕回 A，但少了 B → A 这条直接回程。成对保留时，三条的预算只够存一对，第三家没有推荐。最少要两对，也就是四条，才能同时照顾三家并让每条都能直接折返。
+
+如果只存一条记录、查的时候允许从两头出发，会怎样？这适合两端地位相同的关系。换成前面的“开设”，可以反向查一门课由谁开设，却不能说这门课开设了一个社团。
+
+</details>
+
+### 六条里挑四条，漏掉一家有几种挑法？ {#four-of-six}
+
+先猜，再运行下面几行。把 `AB` 看成从 A 到 B。`combinations` 每次取不同的四条，换个先后次序仍算同一种。花括号收集每条的第一个字母，相同字母只留一次。
+
+~~~python
+from itertools import combinations
+
+arrows = ["AB", "AC", "BA", "BC", "CA", "CB"]
+missing = []
+for kept in combinations(arrows, 4):
+    starts = {edge[0] for edge in kept}
+    if len(starts) < 3:
+        missing.append(kept)
+print(len(missing))
+print(missing[0])
+~~~
+
+一共 15 种，程序找出 3 种有社团查不到推荐。第一种是 `('AB', 'AC', 'BA', 'BC')`。漏掉哪一家，就必须同时舍去它发出的两条。只有两个舍去的位置，别的四条全要留下。三家各对应一种。只有在 15 种选择等可能时，才可以把 3/15 解释成漏掉一家的概率。
+
+再看[一段实际的建图脚本](https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/neo4j_import.cypher#L239-L252)。这一段比较两个节点的分类和标签，排除相同编号，把送往写入步骤的候选行限制在 1,000 行。这个数管的是这批候选的总量，没给每个起点单独留位置。脚本在这里没写排序条件。[Neo4j 对 LIMIT 的说明](https://neo4j.com/docs/cypher-manual/current/clauses/limit/)也没有承诺会选中哪几行。即便明确规定按起点和终点编号排序，排在末尾的起点仍可能拿不到名额。
+
+[配套关系图](https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/docs/chapter9/images/9_1_1.svg)里也能看到方向不对称的例子。只数关系名完整写成 `SIMILAR` 的 998 条箭头，其中 492 对能互相走回去，另有 14 条只有一个方向。算一遍，$492 \times 2 + 14 = 998$。还有两条只显示 `SIMI…`，没有计入。图里没画回程，不足以证明数据库中一定缺了这条记录。要查清原因，还得分别看建图时送去写入的行和导出这张图时选中的行。
+
+回到这道题，如果只能看一个验收数字，光报“写入四条”能发现问题吗？试着把每个起点留下的条数也列出来。按起点排得到 2、2、0，轮流分配得到 2、1、1。再检查每条的反向记录，才知道哪些推荐能够往返。
 
 ## 用 Python 和 SQL 各接一次 {#path-check}
 

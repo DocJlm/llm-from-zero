@@ -60,6 +60,8 @@ sources:
 
 再看一个只用八条记录的例子。去[摄影社找教室](/zh-cn/labs/graph-paths#one-hop-more)，按编号接线，允许多走一步。正确的上课通知还在候选里，为什么第一名却变成了报名台所在的大厅？
 
+如果推荐页一条结果都没有，先别急着增加每页显示的条数。到[三个社团的推荐目录](/zh-cn/labs/graph-paths#edge-budget)试试，六个推荐方向只能写入四个。只看写入总数，能发现有一家拿不到任何推荐吗？
+
 下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，先读 Lab90 保存的候选并集和逐对分数。若要重新给查询与段落配对打分，再按 README 准备重排模型。
 
 ## 1．先问资料有没有进入候选，再问它排第几
