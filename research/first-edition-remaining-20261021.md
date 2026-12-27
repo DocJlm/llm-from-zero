@@ -1,5 +1,14 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-28 本轮覆盖与剩余工作
+
+以[临时读者提交 44de78507](first-edition-review/reader-lessons-20261228-result.md)为准。下方历史条目中的数量、待办和临时路径只反映对应日期。当前目录为 17 编 180 课、[103 个模型专题](first-edition-review/approved-models-20261227.md)、152 篇带读、117 个实验入口、一份资源指南，另有 7 个导航等页面。204 个实验目录对应不同版本和用途，共有 200 个现用下载包。入口数、下载件数和验收进度分开记录。
+
+1. **阅读。** [固定的 29 个仓库](reading/datawhale-scope-20261227.md)中 544 个 Notebook 有逐路径分类。新增[依赖与练习配置](reading/diy-recorded-edges-20261228.md)、[分词表的边界](reading/diy-byte-coverage-20261228.md)及[六路工作流](reading/companion-flow-20261228.md)。继续按实际内容处理图像、[测试版 PDF](reading/language-base-pdf-final-scope.md)等有限可读的材料。[外部入口](reading/foundations-external-access.md)仍缺六份 Hydro 原题、一份 CSDN 调试文和课堂 Colab 原件。保留已取得的讲者材料、同题文件和学员笔记的各自范围。
+2. **正文。** [旧笔记索引](first-edition-review/page-notes-20261227.md)时点未直接命中的 6 节课已补查。62 篇带读和 24 个实验页里，上一轮已另核 4 篇和 2 页，本轮新增[MiniMax-M1 和 Lab137](first-edition-review/cispo-groups-20261228.md)、[潜在语义索引和 Lab199](first-edition-review/latent-rank-20261228.md)。其他条目按课号、旧版路径及真实检查记录逐项核对，不能从字符串检索推算通读率。发布前仍需对实际采用的一手资料、家族版本与结果边界做终审。
+3. **站点。** 旧待办里的第 901 课数字断行、手册、平票和同传零乘数已在这次独立读者站点复核。后续[两节课改字和两篇带读互链](first-edition-review/find-the-section-20261228.md)在作者侧重建索引。下一次整站需带入作者 `571c39287` 之后的变化，核对实际下载、搜索分片、链接和浏览器交互。
+4. **公开。** Lab114 讲解不随读者版交付。对 [Lab106 实验素材](first-edition-review/voice-issues-20261227.md)确定网页、现用包及历史包的公开范围。重核可达历史、发行体积和发布链路。仅在完整首版验收通过后执行既有授权的公开与部署，再核线上读者路径。当前私有，未上线。
+
 ## 2026-12-28 入门课、同传与平票对照
 
 [作者版](first-edition-review/endpoints-site-20261228.md)的两轮预演已结束，新增[旧笔记索引](first-edition-review/page-notes-20261227.md)对应的六篇课程已按篇补核。索引没有直接路径或摘要的带读中，本轮已检查 fill-in-middle、clasi、seed-liveinterpret、voxtral-realtime。实验中已检查 stock-infilling、stream-tail。保留原索引时点，其余项目结合课号与原有实质性记录核查，不能直接推为未读。待接独立读者历史核表格、手册练习、库存与零乘数提示。资料来源与公开范围仍见下条和[既有声音说明](first-edition-review/voice-issues-20261227.md)。未部署，未做线上验收。

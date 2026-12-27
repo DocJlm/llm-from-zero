@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 独立读者已接到作者 571c39287，四页后续改动另有记录
+
+[独立读者核对](research/first-edition-review/reader-lessons-20261228-result.md)从读者 `fda6b2dd0` 到 `44de78507`，对应私有作者 `571c39287`。临时库、临时站点已撤去。1,916 次提交、844 项站点测试、28 项发布测试。下次从这对提交接回增量，包含 `0bf9ef448` 起的阅读及审校材料、本轮记录和[两课及两篇带读](research/first-edition-review/find-the-section-20261228.md)。后四页已重建搜索索引和复算例题，尚未回到下一份读者整站里。重新检查继承的分片计数和两条跨页链接，以实际构建为准。
+
+[本机空间](research/first-edition-review/loose-copies-20261228.md)记录增量收包和校验。日常继续按需取文件，不需要为阅读或小改动展开所有实验包。仓库仍私有，尚未部署。见[首版余项](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-28 六课、库存平票与同传边界
 
 [作者版回归](research/first-edition-review/endpoints-site-20261228.md)核到 `82bd9f65a`。新收录[四节开篇课](research/first-edition-review/opening-cases-20261227.md)、[两种梯度对照](research/first-edition-review/two-gradients-20261227.md)、[库存实验的平票](research/first-edition-review/infilling-ties-20261227.md)和[同传零乘数修复](research/first-edition-review/stream-endpoints-20261227.md)。[末窗的 144 组对照](research/first-edition-review/tail-coverage-20261228.md)也已做。两轮预览已撤去，实验包按需取回。旧环境与核对资料 39 个文件压缩后少分配约 1.32 GB，独立恢复库保留。

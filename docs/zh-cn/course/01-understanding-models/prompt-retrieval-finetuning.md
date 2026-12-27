@@ -143,7 +143,7 @@ import HandbookContext from '../../../.vitepress/theme/components/HandbookContex
 
 在这里的基本应用中，更新手册只需要更新外部资料，并保证检索系统能找到新版本；回答模型可以保持同一套参数。[Transformers 的 RAG 概述](https://huggingface.co/docs/transformers/model_doc/rag)介绍了利用外部资料补充参数中知识的思路。最初的 RAG 研究还涉及可训练的检索器与生成器；不能把它概括成“任何 RAG 系统永远都不训练”。本节讲的是一个不更新回答模型参数的最小应用流程。
 
-### 查到了新版，模型怎么只看到了旧版？ {#handbook-budget}
+### 查到了新版却装不下，和漏掉 v2 有什么区别？ {#handbook-budget}
 
 沿用刚才算出的 50 个资料位置。假设 v1 占 24 格、v2 占 32 格、报名说明占 14 格。每格算一个 token，标题和分隔符已经算在里面。三个长度是为练习指定的，实际做应用时要用相应分词器数。
 

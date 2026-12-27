@@ -52,6 +52,8 @@ import SpeechWeights from '../../.vitepress/theme/components/SpeechWeights.vue'
 
 再把丙组改成两份。A 还是 6 次，B 变成 6 次，两边都除以 220。为什么这次刚好追平？甲、乙两组给 B 攒下的优势共 4 次，每加一份丙组，B 就多错 2 次。若把同一份丙抄五次，统计权重变了，独立证据一条也没增加。
 
+换到[检索评测的两种抽题方法](./bge-m3#query-weights)，试着把这里的“参考词数”换成“题数”。两套题的平均分都不变，只因一套有 2896 题、另一套有 799 题，混在一起抽一道和先抛硬币选语言就会得到不同的平均分。
+
 ## 3. 带着三把尺回到表 2 {#table-two}
 
 在纸上加一列，逐行用 MiniMax 的 WER 减去 ElevenLabs Multilingual v2 的 WER。下面都是本书对表内显示数字的计算。负号表示 MiniMax 的值更低。
