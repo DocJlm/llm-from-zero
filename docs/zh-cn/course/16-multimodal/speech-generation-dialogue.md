@@ -1605,7 +1605,9 @@ Moshi选择了另一种条件组织方式：在共同时间轴上保留用户音
 
 固定客户端的用户音频回调按连接状态发送编码块；这条路径没有先等待完整ASR转写。[用户音频发送路径](https://github.com/kyutai-labs/moshi/blob/1fbbf36ba0658357860a64d573e1dfca47f0fe06/client/src/pages/Conversation/components/UserAudio/UserAudio.tsx)。连接活性、模型话轮行为与播放取消仍是不同的状态。
 
-### 7.8 一次打断，要同时改变哪些地方
+### 7.8 一次打断，要同时改变哪些地方 {#cancel-speech}
+
+例如，[课堂里的实时字幕与对话](/zh-cn/models/gemini#gemini-live-tasks)都能在课上接收“改成七”。字幕只需把更正显示出来。若助手正在念旧数字，还要追踪旧声音播到了哪里。
 
 假设控制器已经决定终止旧回答。仅停止读取语言模型响应，应用队列里可能还有TTS数据；仅清空应用队列，正在解码的旧包又可能稍后回来；仅关闭网络，已经交给音频设备的部分仍可能继续。
 

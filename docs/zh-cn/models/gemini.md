@@ -10,7 +10,8 @@ versions:
   - Gemini 1.0、1.5、2.0与2.5
   - Gemini 3 Pro、3 Flash、3.1 Pro、3.5至3.8 Flash
   - Gemini 4 Argon、Carbon、Hydrogen、Neon 及音频与生成分支
-sourceChecked: 2026-12-10
+  - Gemini Helium、Transcribe 1 与 Transcribe Live 1、Live 1 与 Live Duplex 1
+sourceChecked: 2026-12-27
 prerequisites:
   - id: course-decoder-block
     title: 完整的微型解码器
@@ -27,9 +28,24 @@ related:
   - model-gemma-history
   - resource-memory-ledger
 sources:
-  - title: Gemini 4 模型卡目录
+  - title: Gemini 模型卡目录
     url: https://deepmind.google/models/model-cards/
-    version: 2026-12-10 核对型号与卡片日期
+    version: 2026-12-27 增核 12 月通用、转写与对话分支
+  - title: Gemini Helium 模型卡
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+    version: 2026-12-18，依赖、输入输出和 GraphWalks 表头与数值
+  - title: Gemini Helium 评测方法
+    url: https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
+    version: 2026 年 12 月，第 2、3 页的推理档位与长上下文条件
+  - title: Gemini Transcribe 1 与 Transcribe Live 1 模型卡
+    url: https://deepmind.google/models/model-cards/gemini-transcribe-1/
+    version: 2026-12-10，批量与流式的输出及说话人限制
+  - title: Gemini Live 1 模型卡
+    url: https://deepmind.google/models/model-cards/gemini-live-1/
+    version: 2026-12-16，依赖与输入输出
+  - title: Gemini Live Duplex 1 模型卡
+    url: https://deepmind.google/models/model-cards/gemini-live-duplex-1/
+    version: 2026-12-16，连续输入输出与主要优化语言
   - title: Gemini 4 Carbon 评测方法
     url: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_model_evaluation.pdf
     version: 10 月成绩；PDF 第 4、5 页，GraphWalks 方法与汇总
@@ -149,7 +165,26 @@ MoE的基本想法是每个位置只调用部分专家。假设有 $E$ 个专家
 
 窗口也要看怎么用。Hydrogen 和 Neon 的卡片把默认同步输出上限写为 64K，后台长生成另列最高 1M，输入和输出仍共享窗口。把一整本书塞进请求时，已经占用的位置会挤掉能留给答复的位置。要估算可交付的最长答复，先核输入占用，再核所用调用方式的输出限制。
 
+12 月 18 日的 [Helium 模型卡](https://deepmind.google/models/model-cards/gemini-helium/)又把这条分支延长了一步。Helium 从 Gemini 4 Hydrogen 适配而来，仍接受文字、图像、音频和视频。默认同步生成的上限提高到 128K，后台长生成另列最高 1M，输入输出合用最高 1M 的窗口。假设讲义和问题放好后只剩 20K 位置，即使切到后台，也只能在这 20K 之内作答。若想让它写出更长的逐章讲解，可以分章提问，但要另存跨章引用，免得下一章找不到前面的定义。
+
 换一个任务。老师边翻幻灯片边纠正一个数字，助手需要当场用语音回应。Gemini 4 Live 可以接收音频、图像、视频和文字，Live Translate 的输入栏只列音频。两者均列 128K 上下文和音频、文字输出，输出上限列为 64K。这组模型主要基于 3 Pro，并引入 4 Hydrogen 的扩展能力。若要交付带声音的演示视频，Omni 1.2 Flash 的输出才与这个要求直接对应。若要编辑一张配图，Nano Banana 3 的卡片列出图像和文字输出，它由 3.6 Flash 适配，并借用其他模型的部分能力。给模型选任务时，先把学生最后应该看到或听到的东西写出来。[Gemini 4 Audio](https://deepmind.google/models/model-cards/gemini-4-audio/) · [Omni 1.2 Flash](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) · [Nano Banana 3](https://deepmind.google/models/model-cards/nano-banana-3/)
+
+### 同样写着 Live，学生拿到的是字幕还是回答？ {#gemini-live-tasks}
+
+一堂 40 分钟的课，老师先说“六题有依据”，随后更正为“七题”。整理笔记、做直播字幕和当场追问，最终要交付三种不同的东西。
+
+| 学生想拿到什么 | 该看哪张卡 | 先查哪条限制 |
+|---|---|---|
+| 课后逐字稿，能回到更正的时间点 | Transcribe 1 | 批量转写最长 8 小时，窗口最高 1M，文字输出最多 256K。区分至多 8 位说话人的条件更窄，只涵盖短于 15 分钟的录音 |
+| 上课时不断出现的字幕 | Transcribe Live 1 | 接收音频和文字，窗口最高 32K，输出是最多 8K 的文字转写。若想听到答复，还需另接对话与发声环节 |
+| 看着投影回答学生的问题 | Live 1 | 接收声音、图像、视频和文字，窗口最高 128K，可输出声音和文字，输出栏列 64K |
+| 助手说话时，学生插话改数字 | Live Duplex 1 | 生成时能同时接收连续的音视频流，窗口最高 64K，输出栏列 64K。主要针对英语优化，中文插话要另外检验 |
+
+两款转写模型由 Gemini 3 Pro 适配。两款对话模型主要基于 3 Pro，也用到了 4 Hydrogen 的扩展能力。只凭名称里的 Live，无法判定能否合成回答，也无法断定两张不同日期的卡片用了同一份权重。[转写两款](https://deepmind.google/models/model-cards/gemini-transcribe-1/) · [Live 1](https://deepmind.google/models/model-cards/gemini-live-1/) · [Live Duplex 1](https://deepmind.google/models/model-cards/gemini-live-duplex-1/)
+
+**把录音切成四个 10 分钟的片段，再把每段的“说话人 1”拼起来，能得到老师的全部发言吗？** 试想前两段都是老师先讲、学生再问，第一段标成 1、2，第二段标成 2、1。逐段允许改一次编号，两段都能完全对上。若全程只允许选一次“哪个编号是老师”，无论选 1 还是 2，四句里都只对两句。判断是谁改了数字时，要跨片段核对身份。刚好 15 分钟也不满足“短于 15 分钟”。
+
+再换成现场对话。助手一边说“六”，一边收到“改成七”，旧声音可能还留在扬声器的播放队列里。可以分开记录它何时收到更正、何时停播旧回答、下一句用的是哪个数字。继续看[转写和说话人归属](/zh-cn/course/16-multimodal/speech-recognition#speaker-evidence)与[打断时的播放队列](/zh-cn/course/16-multimodal/speech-generation-dialogue#cancel-speech)。
 
 ### 沿两条引用找全下一层 {#graphwalks-f1}
 
@@ -162,6 +197,14 @@ MoE的基本想法是每个位置只调用部分专家。假设有 $E$ 个专家
 </details>
 
 这个小图可以帮助读一项长上下文成绩。Google 的 Carbon 方法说明取 GraphWalks 中长度为 256K 至 1M token 的 200 道题，报广度优先搜索的 F1。10 月结果表中，Carbon 为 96.2%，Argon 为 84.2%。11 月的 Neon 表在同名一行列出 95.2%。把 96.2% 乘以 200 不能还原“完整答对几题”，因为表里记录的是集合部分分。比较模型时，还要保留测试时间、任务子集和计分规则。[Carbon 方法与结果](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_model_evaluation.pdf) · [Neon 方法与结果](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) · [Lab42 的部分分练习](/zh-cn/labs/gemini)
+
+12 月的 [Helium 表](https://deepmind.google/models/model-cards/gemini-helium/)在同一行列出 Helium 的 86.8% 和 Hydrogen 的 58.5%，相差 **28.3 个百分点**。[评测方法第 2、3 页](https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf)说明，这一项由发布方计算，取 256K 至 1M 范围内的 200 题，报广度优先搜索的 F1。通常给每个模型选得分最高的推理档位。表里没有逐题答案，也没有说明这里如何跨题汇总。不能把分差说成“多答对了约 57 道题”，更不能只凭题量和长度范围就断定几个月用的题目逐一相同。
+
+回到五个节点。第一题问离 A 恰好两步的节点，第二题问恰好一步的节点。每题的 F1 用“命中数的两倍”除以“报出的个数加应找的个数”。先切换两份卷子，再在甲卷第二题多选一个错误节点，观察哪项总分会变。
+
+<GraphLayersLab />
+
+甲卷先拿满分，再得零分。乙卷两题各拿一半。两卷逐题平均都得 50%，但只有甲卷完整答对了一题。若先汇总计数，甲卷得 4/7，乙卷得 4/8。现在给甲卷第二题再添一个错误节点，第二题仍然零分，汇总分却从 4/7 降到 4/8。这里刻意对照两套教学算法，未替发布方指定汇总方式。可以到 [Lab42 逐行复算](/zh-cn/labs/gemini#graph-score-check)。
 
 ### 讲义能离线打开，摘要也能算吗 {#nano-readiness}
 

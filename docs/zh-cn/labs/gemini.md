@@ -190,6 +190,36 @@ $$
 
 两份协议使用独立的嵌套对象。否则改右侧500步为100步，左侧也可能悄悄跟着变，差异检查反而看不见变化。这个小问题在实验配置、训练超参和模型对照中都容易出现。
 
+### 两道题平均都得一半，整题对了几道？ {#graph-score-check}
+
+回到 [Gemini 专题的五个节点](/zh-cn/models/gemini#graphwalks-f1)。正确答案依次为 D、E 这一组和 B、C 这一组。把下面的代码单独存为 `layers.py`，运行 `python layers.py`。它只用 Python 标准库，可以独立于前面的实验运行。
+
+```python
+from fractions import Fraction
+
+def check(first, second):
+    rows = []
+    for chosen, gold in [(first, "DE"), (second, "BC")]:
+        chosen, gold = set(chosen), set(gold)
+        rows.append((2 * len(chosen & gold), len(chosen) + len(gold)))
+    mean = sum(Fraction(a, b) for a, b in rows) / len(rows)
+    exact = sum(a == b for a, b in rows)
+    pooled = Fraction(sum(a for a, b in rows), sum(b for a, b in rows))
+    print(rows, mean, exact, pooled)
+
+check("DE", "D")
+check("BD", "CE")
+check("DE", "DE")
+```
+
+每行先列两题各自的分子和分母，后面依次是逐题平均 F1、整题答对数、汇总计数的 F1。第一行应是 `[(4, 4), (0, 3)] 1/2 1 4/7`。同一个 D 出现在两题里，也要分别和各题的答案比对。第一题的 D 命中，第二题的 D 多报了。
+
+<details><summary>为什么第三行比第一行多报了一个错误节点，逐题平均却没变？</summary>
+
+第二题的分子一直是 0，分母从 3 增到 4，得分仍然是 0。逐题平均仍给两题各一半权重。汇总时却把两道题的分母也加到了一起，第一题贡献的 4 要除以 8，原来只要除以 7。试着把第二题改为空字符串，逐题平均仍是 1/2，汇总分升到 4/6。两题都至少有一个应找的节点，所以空答也有非零分母。
+
+</details>
+
 ## 出错时从哪里查
 
 | 现象 | 先检查 |

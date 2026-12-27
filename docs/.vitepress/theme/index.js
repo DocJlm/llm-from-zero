@@ -12,6 +12,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component('GraphLayersLab', defineAsyncComponent(() => import('./components/GraphLayersLab.vue')))
     app.component('CardProjectionLab', defineAsyncComponent(() => import('./components/CardProjectionLab.vue')))
     app.component('TopicCheckpointLab', defineAsyncComponent(() => import('./components/TopicCheckpointLab.vue')))
     app.component('IndexPoolLab', defineAsyncComponent(() => import('./components/IndexPoolLab.vue')))
