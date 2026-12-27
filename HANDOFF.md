@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 MiMo 分片头、三维材质与去噪调用
+
+继续沿用按需工作区。220 份 ZIP 已收起，核回文件清单和字节数。恢复、收起与旧副本清单见下一条。
+
+[MiMo 对照](research/first-edition-review/mimo-distribution-20261227.md)核五个模型仓库的十份说明和旧版 20 个权重文件头，未请求张量数据区。[调用检查](research/first-edition-review/model-calls-20261227.md)对回三组实现的 16 对文本。四篇修改从 `6ac292fa5` 到 `b43ab6a4c`，包含实际运行的实验 154 三角形、短数组交接和窄屏表格。另查 [Lab106 声线来源](research/first-edition-review/voice-issues-20261227.md)，保留模型卡声明与特定输出分发依据的区分。没有新增音频或生成作品。
+
+[四章网页检查](research/first-edition-review/model-chapters-20261227.md)包含两轮作者预览。末版索引 188 片、9,669 个小节，站内链接 334,443 处，新增八个查询目标均排第一。三张表在四档宽度下无须横移。两轮均已撤去临时站点。独立读者历史仍以 `014911708` 为基线，作者增量预查到 `b43ab6a4c`。之后的记录尚需另计。尚未公开或部署。
+
 ## 2026-12-27 带读目录和本机空间
 
 本机保留当前制作和复查要用的文件。[旧检出](research/first-edition-review/preview-files-20261227.md)、[旧下载件](research/first-edition-review/download-copies-20261227.md)和[同路径源码副本](research/first-edition-review/preview-sources-20261227.md)三类已移除 97,866 件，文件长度合计 9,724,204,430 字节。另有 220 份实验 ZIP 共 970,727,230 字节按需取用。整站测试前执行 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py open`，验证并推送后执行同程序的 `close`。目录切换只影响本机，远端历史和下载件保留。旧恢复库、重建输入、上游资料及未匹配项原样保留。
