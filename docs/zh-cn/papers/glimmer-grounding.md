@@ -23,6 +23,10 @@ sources:
     version: dbe0011，正样本坐标与结果统计
 ---
 
+<script setup>
+import PointPrecision from '../../.vitepress/theme/components/PointPrecision.vue'
+</script>
+
 # 带读 Glimmer 评测，一次点击怎样变成一分
 
 在屏幕上找到“保存”按钮，与把文档保存到指定文件夹，是两道不同的题。第一道题可以只提交一个点；第二道题即使点对了按钮，还得选对文件夹、写入文件。翻到报告第 3、4 页，对照 OSWorld-Verified 和 ScreenSpot-Pro 的评分对象，就能读懂为什么它们分别列在表里。[评测说明第 3–4 页](https://research.meta.ai/static/muse-glimmer-methodology#page=3)
@@ -40,6 +44,16 @@ OSWorld-Verified 让模型在虚拟桌面中执行任务，程序在结束时检
 翻到基准原论文第 4 页表 1，把最后两列分别相加，也会得到 604 和 977。用这张表算，文字目标占 $977/1581\approx61.8\%$；第 5 页正文写的是 62.6%。如果要按文字和图标的成绩复算整表平均值，应当用实际参加评分的各类题数作权重，并把这处差异记下来。[基准原论文第 4–5 页](https://arxiv.org/pdf/2504.07981v1#page=4)
 
 打开基准作者的正样本判分函数。它把原图标注框的左右坐标除以图宽，上下坐标除以图高，然后把提交点与这四个归一化坐标比较。四条边都含等号。若提交点为空，函数给出格式错误，汇总时这次尝试仍占分母。用这一版本复查自己的结果时，先写清传入的是原图比例还是局部图比例。Glimmer 报告描述了裁切流程，文中没有给出其内部判分实现的固定提交号。[公开判分与计数实现](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/dbe00114bc53a32c61c1a267786da85967710da8/eval_screenspot_pro.py#L112-L152)
+
+## 点在框里，写成整数后为什么越界了？ {#point-precision}
+
+从[固定标注中的第 63 号图标](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/android_studio_macos.json)取一个例子，记录编号是 `android_studio_macos_63`。截图宽 3840、高 2160。图标框的左上角是 (484, 262)，右下角是 (498, 274)。从左上角沿对角线向内走 10%，点就到了 (485.4, 263.2)。下面把这个小框放大，试着只改千分位保留的小数位数。
+
+<PointPrecision />
+
+先只看横坐标。$485.4/3840\times1000=126.40625$，四舍五入到整数是 126。再换回像素，$126/1000\times3840=483.84$，比左边界 484 少了 0.16 像素。保留一位小数就能写成 126.4，换回去是 485.376，仍在框内。这里一直用四边都算命中的规则。改变的是传递坐标时保留的精度。
+
+把同样的操作放到 1581 个标注框上。每个框各取中心点和从左上角沿对角线走 10% 的点，转成整数千分位后还原。中心点全部留在框内，另一组有 4 个点移出框外。点是根据已知的标注框构造的。这个实验量的是取整带来的变化，Glimmer 的报告没有说它一定这样取整。[回到裁切实验，比较局部和整图的坐标](/zh-cn/labs/crop-coordinates#crop-to-original)
 
 ## 第 5 页换成文档，分数的含义又变了
 

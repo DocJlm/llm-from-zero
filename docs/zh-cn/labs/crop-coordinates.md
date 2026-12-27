@@ -32,7 +32,7 @@ import CropCoordinates from '../../.vitepress/theme/components/CropCoordinates.v
 
 <CropCoordinates />
 
-## 沿着裁切顺序换算一次
+## 沿着裁切顺序换算一次 {#crop-to-original}
 
 原点在左上角，向右横坐标增加，向下纵坐标增加。小框的左上角在原图的 (400, 0)，宽 400、高 300。局部点 (500, 500) 表示横、纵都走当前视野的千分之五百。换回原图，横坐标是 $400+400\times500/1000=600$，纵坐标是 $0+300\times500/1000=150$。
 
@@ -43,6 +43,8 @@ import CropCoordinates from '../../.vitepress/theme/components/CropCoordinates.v
 第四次提交落在 (630, 180)，恰好是目标的右下角。选择“含左、上边”，这个点落在框外。选择“含四条边”，同一点得到一分。对相邻、共用边线的矩形，第一种约定方便把点分给唯一一侧。ScreenSpot-Pro 的公开正样本判分函数对上下左右都用含等号的比较。对照实验时要写明采用的版本和约定。[基准判分函数](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/dbe00114bc53a32c61c1a267786da85967710da8/eval_screenspot_pro.py#L137-L152)
 
 采用第一种约定时，十六次提交里有四次命中，四张图里有三张至少成功一次。改成四边都算，归还口第四次、阅览室第三次这两个点变成命中，总计六次。它们来自已经点中过的图，因此图的覆盖仍是 3/4。这里用的是四张原创平面图与手写提交。[同一组候选怎样算覆盖率](/zh-cn/labs/card-ballots)
+
+再看归还口第四次提交。它的横坐标 630 换成整图千分位是 $630/800\times1000=787.5$。若四舍五入写成 788，再还原就到了 630.4。即使允许点在右边线上，这次也会落到框外。这里多了一次取整，实验包的原始结果保留精确值。[自己调节千分位精度](/zh-cn/papers/glimmer-grounding#point-precision)
 
 ## 下载、运行，再改一个点
 
