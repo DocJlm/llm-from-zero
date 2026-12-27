@@ -52,4 +52,4 @@
 - [第二份作业的依赖](../reading/diy-systems-20261226.md)已有 759 行的范围说明。名称、版本、条件及注释有后续逐行阅读记录，551 个哈希按包复核。这一项保留摘要检查与实际下载每个包的区别。
 - [第三份作业的分词器](../reading/diy-prefix-pairs-20261226.md)与[缩放作业的原计算](../reading/diy-llm-scaling-counts-20261210.md)是同一输入。此次重新检查编号连续性，并对 50,074 组左右项逐条核对先后次序和拼接结果。未追加人工逐条通读词表的声明。
 
-在保留固定上游材料和相应环境的作者工作区，执行 `python -B -X utf8 research/first-edition-review/catalog-edition-20261227-answers.py`。程序对比现有记录，不下载模型或语料。
+本次逐页校验值对应表格修复前的原稿。复跑时使用私有作者提交 `630e0e197` 中的程序与页面，另备固定上游材料及相应环境。执行 `python -B -X utf8 research/first-edition-review/catalog-edition-20261227-answers.py` 对比原记录，不下载模型或语料。后续[第 901 课的表格排版修改](budget-display-20261227.md)只增加包裹标签，整页摘要已随之改变。
