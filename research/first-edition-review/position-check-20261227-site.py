@@ -9,7 +9,8 @@ from part17_reader_zip import ROOT,HERE,digest,read,write
 SELF=Path(__file__).resolve()
 INITIAL='acaf644ff4881656742969a9199bcdd0cc838836'
 PIN=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()
-assert PIN==INITIAL
+FINAL='5a082cdbc435b0ec947080aad5f13f9d28c1cf0c'
+assert PIN in (INITIAL,FINAL)
 lab=import_module('lab-directory-20261226')
 qa=lab.qa
 http=qa.page_check.http
@@ -78,7 +79,7 @@ def locate(work):
     assert build['source']==PIN and not build['uploaded']
     assert build['driver']==digest(Path(owner.__file__))
     assert build['manifest']==digest(site/'manifest.json') and build['heapMiB']==5760
-    assert build['tests']==820 and build['publishing']==28
+    assert build['tests']==(820 if PIN==INITIAL else 821) and build['publishing']==28
     return site, build
 
 
@@ -159,7 +160,8 @@ def search(work):
 
 def browser(work,cli):
     site,build=locate(work)
-    cfg=dict(base=f'http://127.0.0.1:{http.PORT}/llm-from-zero/',folder=work.as_posix(),slug=LAB,evidence=read(DATA))
+    cfg=dict(base=f'http://127.0.0.1:{http.PORT}/llm-from-zero/',folder=work.as_posix(),slug=LAB,
+             evidence=read(DATA),recheck=PIN==FINAL)
     path=work/'positions-browser.js'
     path.write_text(browser_js.read_text('utf8').replace('__CONFIG__',json.dumps(cfg)),'utf8')
     with http.serve(work,site/'pages'):
@@ -186,6 +188,7 @@ def browser(work,cli):
                 assert not item['requests']
     else:
         assert not result['errors'] and all(not item['requests'] and not item.get('failed') for item in result['visits'])
+        assert all(item['afterClick'] and not item['auto'] for item in result['visits'])
     result['offlinePassed']=not result['errors'] and all(not row['requests'] for row in result['visits'])
     assert [v['width'] for v in result['visits']]==[320,390,768,1280]
     for v in result['visits']:

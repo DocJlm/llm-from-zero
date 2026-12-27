@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 图表读数、找回位置和离线操作
+
+[Lab133](docs/zh-cn/labs/index-pool.md#same-recall)从三根标为 0.398 的柱子追到具体位置。[资源页](docs/zh-cn/resources/index.md#plot-labels)可以查分组检索图与训练损失图。21 份 SVG 的 536 行图注、刻度和标签使用可读文字。Lab133 包更新图与清单，26 个其余成员字节未变。核清单时保留旧版校验值，另查当前包和整个发布表。
+
+[修复和复查](research/first-edition-review/position-check-20261227.md)对应私有作者 `5a082cdbc435b0ec947080aad5f13f9d28c1cf0c`。修复视野预取后通过 821 项 Node 与 28 项发布测试，核 560 页、200 个下载包、334,402 个链接。四档宽度下，离线切换与查图没有发出 HTTP 请求。恢复联网后实际点击下一篇，四次均能打开。两次整站临时目录都已释放。独立试排的 88 份小文件合计约 3.72 MB，删除被本机工具拦截。
+
+[数组与网页视频](research/first-edition-review/raw-previews-20261227.md)及[包内音画](research/first-edition-review/package-timing-20261227.md)给出对应原始记录。未增加讲解录音。继续按[首版余项](research/first-edition-remaining-20261021.md)核原始外部材料、历史和可分发依据、时效及统一读者版。最新作者输入后的检查记录也需接入，未发布。
+
 ## 2026-12-27 查卡、练习包与本地副本
 
 [第 1504 节](docs/zh-cn/course/15-applications/limited-tools.md#card-inputs)新增输入对照和单步练习。[检查记录](research/first-edition-review/card-inputs-20261227.md)对应私有作者 `92f7644deb8a5702c85e1fbade9d9b4cbac8bf44`。816 项站点测试、28 项发布工具测试通过，核 560 个页面、200 个下载包、334,396 处链接和 4 种屏宽。临时站已释放。全书尚未完成公开验收。

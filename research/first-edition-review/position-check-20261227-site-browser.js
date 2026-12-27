@@ -1,5 +1,5 @@
 async page => {
-  const {base,folder,slug,evidence} = __CONFIG__
+  const {base,folder,slug,evidence,recheck}=__CONFIG__
   const visits=[],errors=[],pictures=[]
   const check=(ok,note)=>{ if(!ok)throw Error(JSON.stringify(note)) }
   for(const [width,font] of [[320,22],[390,17],[768,22],[1280,17]]){
@@ -139,6 +139,26 @@ async page => {
       info.auto=await p.evaluate(()=>[...document.querySelectorAll('link[rel="prefetch"]')]
         .map(link=>link.href.split('/').pop()).filter(k=>k.includes('answer-windows.md.')))
       info.samples=2
+      if(recheck){
+        check(info.auto.length===0,'unwanted prefetch link')
+        const lesson=main.getByRole('link',{name:'取件卡实验',exact:true}).first()
+        await lesson.scrollIntoViewIfNeeded()
+        await p.waitForTimeout(500)
+        const early=await p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.includes('zh-cn_labs_answer-windows.md.')).length)
+        check(early===0,'chapter loaded before click')
+        checking=false
+        await ctx.setOffline(false)
+        const loaded=[]
+        p.on('response',res=>{
+          const name=new URL(res.url()).pathname.split('/').pop()
+          if(name.includes('zh-cn_labs_answer-windows.md.')&&res.status()===200)loaded.push(name)
+        })
+        await press(lesson)
+        await p.waitForURL('**/zh-cn/labs/answer-windows')
+        await main.getByRole('heading',{level:1,name:/答案跨窗以后/}).waitFor()
+        check(loaded.length>0,loaded)
+        info.afterClick=loaded
+      }
       checking=false
       visits.push(info)
     }finally{await ctx.close()}
