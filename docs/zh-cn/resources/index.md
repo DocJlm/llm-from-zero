@@ -106,6 +106,8 @@ const builtSite = import.meta.env.PROD
 
 修订版把两份运行记录里的本机用户名改成下划线，题目、权重、作答和评分保持原样。改动哪怕只在日志里，整份 ZIP 的摘要也会变。用[第 1708 节的配对程序](/zh-cn/labs/capability-project)重算时，两份主包都可以用，请选新版补充包里的程序。
 
+再看第十五编的两个同名旧包。`application-retrieval.zip` 在路径修订后又更新了[引文次数的检查](/zh-cn/course/15-applications/retrieval-grounded-answers)。遇到 `1.99999999999999999`，旧程序可能把它当成第 2 处。`assistant-workbook.zip` 的旧版只有五份 Lab95 复评样例。要跑[三种权限设置的完整对照](/zh-cn/course/15-applications/untrusted-data-and-permissions#permission-replay)，请核对现用包。
+
 另有一种情况。你只下载了[逐题查段练习](/zh-cn/labs/assistant-research)，却在里面看到另一份 ZIP 的摘要。那是制作练习时取材的主包。核对自己的下载时，用校验总表里 `paragraph-coverage.zip` 那一行即可。
 
 ### 报告里的目录和我的不同，怎么办？ {#recorded-paths}

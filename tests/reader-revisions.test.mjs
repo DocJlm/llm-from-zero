@@ -20,6 +20,12 @@ const guide = read(publicDir+'notices/reader-versions.txt').toString().replace(/
 const chart = new Map(read(publicDir+'labs/archive-checksums.txt').toString().trim().split('\n')
   .map(row => [row.slice(66), row.slice(0,64)]))
 const routes = json('scripts/pages-downloads.json')
+const workbooks = json('docs/.vitepress/application-versions.json')
+const revision = json(dir+'application-packs-20261227.json')
+const updated = workbooks.find(row=>row.path==='labs/application-retrieval/application-retrieval.zip')
+const originalBytes = revision.archives['application-retrieval'].previousBytes
+const current = (name,row) => name===updated.path ? {reader:updated.current,bytes:updated.bytes} : row
+const hex = text => createHash('sha256').update(text).digest('hex')
 
 test('the reader version list matches the active downloads, retaining distinct original hashes',()=>{
   const [title, instructions, ...sections] = guide.trim().split('\n\n')
@@ -36,15 +42,20 @@ test('the reader version list matches the active downloads, retaining distinct o
     assert.equal(current,'  路径修订版  '+row.reader)
     assert.equal(original,'  原包        '+row.original)
     assert.notEqual(row.reader,row.original)
-    assert.equal(chart.get(name),row.reader)
-    assert.equal(sha(publicDir+name),row.reader)
-    assert.equal(statSync(url(publicDir+name)).size,row.bytes)
+    const live = name===updated.path ? updated.current : row.reader
+    if (name===updated.path) {
+      assert.equal(updated.previous,row.reader)
+      assert.equal(originalBytes,row.bytes)
+    }
+    assert.equal(chart.get(name),live)
+    assert.equal(sha(publicDir+name),live)
+    assert.equal(statSync(url(publicDir+name)).size,name===updated.path ? updated.bytes : row.bytes)
     assert.ok(!routes.history.some(x=>x.path===name))
   }
   const attachments = routes.release.filter(r=>entries.has(r.path))
   assert.equal(attachments.length,4)
   for (const item of attachments) {
-    const r = entries.get(item.path)
+    const r = current(item.path,entries.get(item.path))
     assert.equal(item.bytes,r.bytes)
     assert.equal(item.sha256,r.reader)
   }
@@ -55,12 +66,20 @@ test('all revised sidecars and the two warehouse download tables identify their 
   assert.equal(index.packages,sha(dir+'reader-paths-20261214.json'))
   for (const [name, record] of Object.entries(index.files)) {
     if (name.endsWith('.zip')) continue
+    if (name==='docs/public/notices/reader-versions.txt') {
+      assert.equal(sha(name),revision.guide)
+      assert.ok(revision.update.includes(updated.current))
+      const prior = read(name).toString().replace(revision.update+'\n','')
+      assert.equal(Buffer.byteLength(prior),record.bytes)
+      assert.equal(hex(prior),record.reader)
+      continue
+    }
     if (name !== 'scripts/pages-downloads.json') {
       assert.equal(sha(name),record.reader,name)
       continue
     }
-    // The 16 path repairs predate the Lab133 chart export. Reconstruct that
-    // release table byte for byte, changing only the one later attachment.
+    // Undo only the later Lab133 and Lab91 exports, then verify the exact
+    // table for this checkout, including its historical delivery rows.
     const { archive } = json(dir+'plot-labels-20261227.json')
     const matching = routes.release.filter(r => r.path === 'labs/133-index-pool/indexpool-v1.zip')
     assert.equal(matching.length,1)
@@ -72,10 +91,18 @@ test('all revised sidecars and the two warehouse download tables identify their 
     assert.equal(sha(publicDir+entry.path),entry.sha256)
     assert.equal(statSync(url(publicDir+entry.path)).size,entry.bytes)
     const previous = read(name).toString().replace(entry.sha256,archive.previous)
+      .replace(updated.current,updated.previous)
+      .replace('"bytes": '+updated.bytes+',','"bytes": '+originalBytes+',')
       .replace('"bytes": '+entry.bytes+',','"bytes": 9043268,')
     assert.equal(Buffer.byteLength(previous),record.bytes)
     assert.equal(createHash('sha256').update(previous).digest('hex'),record.reader)
-    assert.equal(sha(name),'d0899014a75f54616b704cc599f6fa75b8ffee42367caafacf34b1ec6a608b67')
+    const pins = new Map([
+      ['5e69310f75430d14b43112a9f0425b206232df61c3671e22eb0a74b01e3b06a7',revision.plan],
+      ['39397294e075ba21fe2793ebe5a119c7d33ee23ad837d281d917d6c6bade002c',
+       'b16c7641f170a70534c0b25f96c20a13b5b7f3ca7ab8b1c68c0c54e6f2a7f343']
+    ])
+    assert.equal(sha(name),pins.get(record.reader))
+    assert.equal(sha('docs/.vitepress/application-versions.json'),revision.index)
   }
   const folder = 'docs/public/labs/157-warehouse-route/'
   for (const version of ['v2','v3']) {

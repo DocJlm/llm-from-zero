@@ -761,7 +761,13 @@ S12的两次attempt只进入一次工具体；S48的机械终态不能反映计�
 
 #### 只改候选版本，下一步会跟着变吗 {#bind-replay}
 
-在第 7.1 节的环境中，把下面的代码存成 `follow_record.py`，放到解压后包含 `labs` 的那一层，用同一环境的 Python 运行 `python follow_record.py`。只需安装 Lab93 的依赖，已有的参照记录就够用。
+把下面的代码存成 `follow_record.py`，放到解压后能看到 `labs` 的那一层。用第 7.1 节安装好依赖的环境就能读取现成的参照记录，无需重跑控制循环。存好后，在同一层用 Windows PowerShell 运行下面这行。
+
+```powershell
+.\.venv-agent\Scripts\python.exe -B -X utf8 follow_record.py
+```
+
+在 macOS 或 Linux 上，若环境也叫 `.venv-agent`，对应命令是 `.venv-agent/bin/python -B -X utf8 follow_record.py`。
 
 先打开 `results/reference-v1/runs/W02/`，这个路径从 Lab93 目录算起。第二次决策有两个文件值得并排看。
 

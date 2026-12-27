@@ -107,6 +107,35 @@ class ContractTests(unittest.TestCase):
         checked = self.engine.check(original, raw, "stop", "R01", self.packets["R02"]["packet_id"])
         self.assertEqual(checked["status"], "response_binding_rejected")
 
+    def test_occurrence_uses_exact_json_number(self):
+        fixture = next(f for f in self.fixtures if f["fixture_id"] == "F20")
+        packet = self.packets[fixture["request_id"]]
+        field = '"occurrence":2'
+        self.assertEqual(fixture["raw_response"].count(field), 1)
+
+        def run(number):
+            raw = fixture["raw_response"].replace(field, '"occurrence":' + number)
+            return self.engine.check(packet, raw.encode("utf-8"), "stop",
+                                     fixture["request_id"], packet["packet_id"])
+
+        for n in ("0.99999999999999999", "1.99999999999999999",
+                  "2.00000000000000001", "199999999999999999e-17",
+                  "1e-900", "0.0", "65.0", "true", '"2"'):
+            with self.subTest(number=n):
+                result = run(n)
+                self.assertEqual(result["status"], "schema_rejected")
+                self.assertEqual(result["citations"], [])
+                json_bytes(result)
+        for n, span in (("1.0", [0, 3]), ("2.0", [6, 9]), ("20e-1", [6, 9]),
+                        ("2.00000000000000000000000000000000000", [6, 9])):
+            with self.subTest(number=n):
+                result = run(n)
+                self.assertEqual(result["status"], "needs_support_review")
+                self.assertEqual(result["citations"][0]["codepoints"], span)
+                json_bytes(result)
+        self.assertEqual(run("3.0")["status"], "citation_rejected")
+        self.assertEqual(run("2e9999")["status"], "finite_numbers_rejected")
+
     def test_parser_limits_integral_number_and_rendering(self):
         self.assertEqual(strict_response_json('{"n":1.0}', 64), {"n": 1.0})
         raw = self.fixtures[0]["raw_response"].replace('"occurrence":1', '"occurrence":1.0').encode("utf-8")
@@ -141,7 +170,7 @@ if __name__ == "__main__":
             "errors": [{"test": str(t), "traceback": s} for t, s in result.errors],
             "failures": [{"test": str(t), "traceback": s} for t, s in result.failures],
             "files": [binding(HERE / n) for n in ("answers.py", "replay.py", "test_answers.py")],
-            "scope": "seven bounded contract groups; actual tokenizer, authored responses, no model generation",
+            "scope": "eight bounded contract groups; actual tokenizer, authored responses, no model generation",
         }
         args.report.parent.mkdir(parents=True, exist_ok=True)
         with args.report.open("xb") as stream:

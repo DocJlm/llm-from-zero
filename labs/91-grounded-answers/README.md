@@ -12,6 +12,8 @@ Q01实际最终列表是T05、T06、T03。程序不会把参考答案需要的�
 
 `FIXTURES.md`和`research/application-rag-fixtures-freeze-v1.json`是实现前冻结输入的历史记录，其中“尚无实现”指冻结时状态。当前实现为`answers.py`，CLI为`replay.py`，检查组为`test_answers.py`。最初12份输入保持不变，维护进度另记在`research/application-rag-progress.md`。
 
+**次数的精度与旧记录**　用 F20 中第二处“读数8”试验。把次数 2 改为 1.99999999999999999，旧程序先转成浮点数，会误选第二处。当前程序先读十进制原值，只把数值恰好为整数的写法转成整数，随后检查 1 到 64 的范围。新增的第八组测试也覆盖 2.0 和 20e-1。保存的 reference-v1 对应原来的七组测试。程序文件的摘要参与生成合同与资料包标识，所以新运行要写入新目录。Lab92 仍读取原来固定的参考文件。
+
 ## 环境与执行
 
 在项目根目录使用Python3.13/Windows x64。`requirements-win-cpu.lock.txt`复用Lab90的32项CPU环境锁和选定wheel哈希；保留原锁来源注释。已经有相同环境时直接复用，不必另装。

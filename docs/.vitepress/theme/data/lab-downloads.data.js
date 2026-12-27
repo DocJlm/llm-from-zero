@@ -9,6 +9,7 @@ const labList = 'docs/public/labs/archive-checksums.txt'
 const revisionList = 'docs/public/notices/reader-versions.txt'
 const noticeList = 'docs/public/notices/experiment-packages.txt'
 const planFile = 'scripts/pages-downloads.json'
+const updateFile = 'docs/.vitepress/application-versions.json'
 const catalog = 'docs/.vitepress/theme/data/catalog.json'
 const recordedPaths = 'docs/.vitepress/recorded-paths.json'
 const tensorFiles = 'docs/.vitepress/tensor-files.json'
@@ -111,12 +112,20 @@ function load() {
   }
   check(packages.every(p=>p.notes),'regenerate experiment-packages.txt')
 
+  for (const {path,previous,current,bytes} of JSON.parse(read(updateFile))) {
+    const item = active.get(path)
+    check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
+    register(previous,path)
+    item.older.push({name:item.name,hash:previous})
+  }
+
   const [, ...revisions] = read(revisionList).trimEnd().split(/\n\n(?=labs\/)/)
   check(revisions.length,'no revision records')
   for (const block of revisions) {
     const [path,newLine,oldLine] = block.split('\n')
     const item = active.get(path)
-    check(item && !item.original && newLine==='  路径修订版  '+item.hash,path)
+    const historical = item?.older[0]?.hash ?? item?.hash
+    check(item && !item.original && newLine==='  路径修订版  '+historical,path)
     item.original=oldLine.replace(/^  原包 +/,'')
     register(item.original,path)
   }
@@ -151,6 +160,7 @@ export default {
   watch: ['./catalog.json','../../recorded-paths.json','../../tensor-files.json',
           '../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
+          '../../application-versions.json',
           '../../../../scripts/pages-downloads.json'],
   load
 }

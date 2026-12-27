@@ -205,7 +205,7 @@ async function checkFile(files) {
           <div v-if="files.distinct < files.total">把内容相同的文件只算一次，剩 {{ files.distinct }} 份。</div>
           <div v-if="source.name === 'checkpoint-selection.zip'">10 个训练检查点，每个另存 288 份验证输出。要挑训练进度，看 train 目录。</div>
           <div v-else-if="source.name === 'capability-project-v2.zip'">其中 unmarked.pt 故意缺少配套记录，用来检查恢复程序会不会拒绝它。</div>
-          <div v-else-if="source.name === 'assistant-workbook.zip'">内层的 n35-response.bin 保存了一份网络响应。</div>
+          <div v-else-if="source.name === 'assistant-workbook.zip'">Lab94 有 35 份输入，Lab95 有 42 份材料和 10 份异常样例。内层的 n35-response.bin 保存了一份网络响应。</div>
           <div v-else>同一种后缀可以用来保存不同的东西。判断用途还得看对应实验。</div>
           <a href="#count-files">为什么文件数和模型数不同？</a>
         </aside>

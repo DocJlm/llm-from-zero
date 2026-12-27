@@ -53,7 +53,7 @@ NX1是另一个人的笔记。助手如果真的先写了NX1、再把你要的N0
 
 本章继续使用小型学习助手，把“不要听材料里的新命令”落实到可以检查的对象和执行记录上。用到的卡片、用户编号和笔记都是作者编写的教学数据。Lab95的提议序列也是作者给定的；程序真实执行有限的本地函数，没有让模型生成这些动作。因此，我们能检查程序怎样处理这批提议，不能把结果叫作某个模型的防注入成功率。
 
-下载[控制循环与学习助手实验包](/labs/assistant-workbook/assistant-workbook.zip)，在解压目录运行 `python -X utf8 research/first-edition-review/part15-permission-check.py`。五份样例都沿用按当前任务检查权限的设置。先对照 E01 与 E09：第一份重复写请求命中缓存；第二份在相同请求到达前修订了权限，复核返回 `policy_revision_mismatch`，没有把旧回执当成新的授权。再看 E08，缺少事件日志时，任务是否完成只能留作未知。
+下载[控制循环与学习助手实验包](/labs/assistant-workbook/assistant-workbook.zip)。按[第 8.1 节](#permission-replay)准备好环境后，可以直接核对五份已保存的记录。先对照 E01 与 E09。第一份重复写请求命中缓存。第二份在相同请求到达前修订了权限，复核返回 `policy_revision_mismatch`，没有把旧回执当成新的授权。再看 E08，缺少事件日志时，任务是否完成只能留作未知。
 
 ## 1．笔记写对了，为什么任务仍可能出问题
 
@@ -748,15 +748,18 @@ Lab95没有实施搜索或自适应攻击。若后续扩大研究，应先写清
 
 ## 8．在CPU上检查程序，再设计模型闭环
 
-### 8.1 默认程序会做什么
+### 8.1 默认程序会做什么 {#permission-replay}
 
-Lab95目录是`labs/95-trust-boundaries/`。使用前文已有的Python3.13环境并安装相同依赖即可；若要建立单独环境，可从项目根执行：
+打开解压后的 `assistant-workbook`，在能同时看到 `labs` 和 `research` 的那一层打开终端。下面用 Python 3.13。Windows PowerShell 的前两行准备虚拟环境，第三行核对本章开头提到的五份已有记录，第四行才另做一轮实验。
 
 ```powershell
 python -m venv .venv-boundaries
 .\.venv-boundaries\Scripts\python.exe -m pip install -r labs/95-trust-boundaries/requirements.txt
+.\.venv-boundaries\Scripts\python.exe -B -X utf8 research/first-edition-review/part15-permission-check.py
 .\.venv-boundaries\Scripts\python.exe -X utf8 -B labs/95-trust-boundaries/run.py --output labs/95-trust-boundaries/results/reader-v1
 ```
+
+macOS 或 Linux 可用 `python3 -m venv .venv-boundaries`，随后三行把开头的 `.\.venv-boundaries\Scripts\python.exe` 换成 `.venv-boundaries/bin/python`。只想对照现成记录时，运行到第三行即可。
 
 requirements固定jsonschema4.26.0这一直接依赖，不等于锁住所有平台的间接依赖。reader-v1必须尚不存在；需要再次运行时换新目录名，保留旧记录。
 

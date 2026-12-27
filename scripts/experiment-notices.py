@@ -67,7 +67,7 @@ ALONGSIDE={"star-surface-workflow-v1.zip","doorway-assets-v1.zip",
 TIPS={
     "two-counter-source-v2.zip":"Lab158。三个内嵌 ZIP 的 LICENSE.md 都提到来源说明。请保留外层的 THIRD_PARTY_NOTICES.md。",
     MULTI:"Lab114。用安装包内同一组的两个 wheel，核对 SHA256SUMS.json。勿与 Lab96 混用。此条只涉及软件安装包。",
-    TEXT:"Lab96。用 dist/ 下的 wheel。它和 Lab114 中的基础 wheel 同名，但文件摘要不同。",
+    TEXT:"Lab95 的 raw 和 negative-raw 保存固定输入。Lab96 用 dist/ 下的 wheel。它和 Lab114 中的基础 wheel 同名，但文件摘要不同。",
     "indexpool-v1.zip":"Lab133。十个 PT 文件保存合成数据和本书小模型的训练结果，不含 GLM 权重。训练需要 PyTorch 和 NumPy。用 MANIFEST.json 对照包内路径和原文件。独立重启练习另见仓库 labs/133-index-pool/RESTART.md。",
     "preserve-edits-complete-cpu-v1.zip":"Lab151。格子图、指令与评分由本书制作。包内有程序、运行记录和 4,794 张 PNG，没有模型检查点。参考项目与复现范围见 SOURCES.md。",
     "turning-boat-complete-cpu-v1.zip":"Lab152。纸船像素、任务与评分由本书制作。包内有程序、运行记录、18,748 张 PNG 和 8 份 GIF，没有模型检查点。参考工作见 SOURCES.md。",

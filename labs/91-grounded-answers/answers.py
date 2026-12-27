@@ -6,6 +6,7 @@ The caller supplies response bytes and a trusted request/packet envelope.
 from __future__ import annotations
 
 import copy
+from decimal import Decimal, InvalidOperation
 import hashlib
 import importlib.util
 from importlib.metadata import version
@@ -108,7 +109,10 @@ def strict_response_json(raw_text, depth_limit):
         raise Rejected("json_syntax_rejected", value)
 
     try:
-        value = json.loads(raw_text, object_pairs_hook=ObjectPairs, parse_constant=bad_constant)
+        value = json.loads(raw_text, object_pairs_hook=ObjectPairs,
+                           parse_constant=bad_constant, parse_float=Decimal)
+    except InvalidOperation as exc:
+        raise Rejected("finite_numbers_rejected") from exc
     except (ValueError, RecursionError) as exc:
         raise Rejected("json_syntax_rejected", str(exc)) from exc
     stack = [(value, 0)]
@@ -124,7 +128,7 @@ def strict_response_json(raw_text, depth_limit):
             stack.extend((v, depth) for _, v in item)
         elif isinstance(item, list):
             stack.extend((v, depth) for v in item)
-        elif isinstance(item, float):
+        elif isinstance(item, Decimal):
             require(math.isfinite(item), "finite_numbers_rejected")
         elif isinstance(item, str):
             require(not any(0xD800 <= ord(c) <= 0xDFFF for c in item), "unicode_rejected")
@@ -134,6 +138,12 @@ def strict_response_json(raw_text, depth_limit):
             return {k: convert(v) for k, v in item}
         if isinstance(item, list):
             return [convert(v) for v in item]
+        # The only numeric field is occurrence (1..64). Convert only exact
+        # integers. Keep fractions as Decimal so the integer schema rejects
+        # them, including 1.99999999999999999. The finite check above bounds
+        # positive exponents before any integer allocation.
+        if isinstance(item, Decimal) and item == item.to_integral_value():
+            return int(item)
         return item
     return convert(value)
 

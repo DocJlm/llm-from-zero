@@ -310,7 +310,7 @@ JSON中的`true`不是这里的数值输入。Python却把`bool`设计成`int`�
 
 最容易漏掉的问题在第一行。你填了 C02，应用收到的仍是 C01。它按规定查到了 C01，次数加一，返回了真实记录。假如页面接着把这份记录放在“C02 的学习率”下面，即使准入、查卡和返回检查都正确，读者仍会拿到错答案。把**你填的值**和**真正送出的值**并排放好，才能定位到组装提议这一步。
 
-再把两项一起换掉。第二行和第四行都先被卡号检查拦下，单看返回码会以为两行传的版本也一样。只把卡号还原，就能看出哪行没有传版本。这也是排查此类问题时一次改一项的用处。
+再把两项一起换掉。第二行和第四行都先报卡号越界。光看错误码，猜不出它们送出的版本。把卡号还原为 C01，版本留在 `card-v2`。第二行仍发 `card-v1`，第四行才用输入框里的 `card-v2`。两行都有版本字段。若把字段整个删掉，提议连参数格式检查都过不了。
 
 如果产品本来就是“每天看 C01 第一版”，把卡号和版本固定下来很合理，页面也应该直接写明查哪张卡。若提供了选择框，遇到超出任务范围的选择，可以在发出提议前就提示用户。静默换回默认值会掩盖问题。
 
@@ -747,14 +747,14 @@ Toolformer补充材料把方法扩展到LLaMA v1 7B。一个值得停下来看�
 
 ### 8.1 先运行已经完整给出的实验
 
-Lab86位于`labs/86-limited-tools/`。它不下载模型，固定提议会驱动真实的本地只读查卡和算术函数。已有Python虚拟环境时，在仓库根目录运行：
+打开解压后的 `application-retrieval` 文件夹，这里应该能看到 `labs` 和 `research`。Lab86 只用本地函数查卡和计算，不下载模型。如果在这一层做过 Lab85，可继续用它的 `.venv`。第一次从这里开始，先运行 `python -m venv .venv`。然后在这一层用 Windows PowerShell 运行下面两条命令。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r labs/86-limited-tools/requirements.txt
 .\.venv\Scripts\python.exe -X utf8 -B labs/86-limited-tools/replay.py --out labs/86-limited-tools/results/my-first-run
 ```
 
-如果还没有环境，先执行`python -m venv .venv`。macOS/Linux使用`.venv/bin/python`代替上面的解释器路径。输出目录必须尚不存在，再做一次实验时换一个名字。
+在 macOS 或 Linux 上，创建环境可以用 `python3 -m venv .venv`。后两行把开头的 `.\.venv\Scripts\python.exe` 换成 `.venv/bin/python`。输出目录必须尚不存在，再做一次实验时换一个名字。
 
 `-X utf8`让终端按UTF-8处理中文与数学字符。它不会改变Schema，也不是模型参数。程序退出0表示已经处理完输入场景，不能把它解释成所有场景都给出了正确答案。
 
@@ -794,7 +794,15 @@ for card in ("C01", "C02"):
         print(card, version, event["code"], result["counts"]["tool_body_calls"])
 ```
 
-用刚才装好依赖的 Python 在该目录运行 `python -X utf8 -B try_cards.py`。最后一列依次是 `1、0、0、0`。看第三、四行，同一个卡号错误挡住了后面的版本检查。再比较第一、二行，就能看出版本检查确实起作用。这里的 `save` 只把提议暂存在内存中。程序只查卡，没有执行计算或提交最终答案。
+终端仍留在创建 `.venv` 的那一层。文件虽然放在查卡程序旁边，运行时可以写出它从这里算起的路径。Windows PowerShell 的命令如下。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 labs/86-limited-tools/try_cards.py
+```
+
+在 macOS 或 Linux 上运行 `.venv/bin/python -B -X utf8 labs/86-limited-tools/try_cards.py`。这两种写法都让安装依赖和运行练习用同一份 Python。
+
+最后一列依次是 `1、0、0、0`。第三、四行都先报卡号错误。第一、二行只差版本，结果一个查到卡，一个在执行前被拒绝。这里的 `save` 只把提议暂存在内存中。程序只查卡，没有执行计算或提交最终答案。
 
 ### 8.2 沿一个正常流程看源码
 

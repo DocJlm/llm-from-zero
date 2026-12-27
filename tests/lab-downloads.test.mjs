@@ -10,6 +10,22 @@ const packs = loader.load()
 const find = (s,name)=>identifyDownload(packs,s,name)
 const sha = bytes=>createHash('sha256').update(bytes).digest('hex')
 const byHash = new Map(packs.map(p=>[p.hash,p]))
+const updates=JSON.parse(read('docs/.vitepress/application-versions.json'))
+const previousToCurrent=new Map(updates.map(row=>[row.previous,row.current]))
+
+test('both previous application ZIPs resolve to the right replacement, not its contents',()=>{
+  assert.equal(updates.length,2)
+  for(const row of updates){
+    const {name}=byHash.get(row.current)
+    assert.equal(row.path.split('/').at(-1),name)
+    assert.equal(find(row.current,name).kind,'current')
+    const old=find(row.previous,name)
+    assert.equal(old.kind,'retired')
+    assert.equal(old.pkg.hash,row.current)
+    assert.equal(old.renamed,false)
+    assert.equal(noticeScope(old),'comparison')
+  }
+})
 
 test('every current digest leads to a guide actually linking this ZIP',()=>{
   const chart=read('docs/public/labs/archive-checksums.txt').toString().trim().split(/\r?\n/)
@@ -51,12 +67,12 @@ test('same name before revision, retired names, and ZIPs also inside a live pack
   const revisions=[...pathChanges.matchAll(/路径修订版 +([a-f0-9]{64})\r?\n  原包 +([a-f0-9]{64})/g)]
   assert.equal(revisions.length,16)
   for(const [,now,old] of revisions){
-    const active=byHash.get(now)
+    const active=byHash.get(previousToCurrent.get(now) ?? now)
     const original=find(old,active.name)
     assert.equal(original.kind,'original')
     assert.equal(noticeScope(original),'comparison')
     assert.equal(original.renamed,false)
-    assert.equal(original.pkg.hash,now)
+    assert.equal(original.pkg.hash,active.hash)
   }
   const {history}=JSON.parse(read('scripts/pages-downloads.json'))
   let alsoBundled=0

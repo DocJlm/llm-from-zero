@@ -684,7 +684,7 @@ Lab85已经提供29条作者编写的公开样例。它们有各自的原始文�
 
 ### 8.2 在一个新目录里保存这一轮
 
-在项目根目录打开终端。Windows PowerShell可用：
+打开解压后的 `application-retrieval` 文件夹，确认这一层能同时看到 `labs` 和 `research`。下文称这一层为实验包根目录。在这一层打开终端。Windows PowerShell 可用下面四行。
 
 ```powershell
 python -m venv .venv
@@ -813,7 +813,13 @@ for token in ("4", "4.0", "4e0", "4.0000000000000001",
 
 本次后端用 llama.cpp 将 JSON Schema 的一部分翻译成生成语法。这一版本列明了对条件关键字的支持限制；Lab85 会在生成后用完整 Schema 检查 `batch` 中的字段联动。两份回答碰巧通过这个检查，不能由此推到其他输入。[固定版语法说明](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/grammars/README.md)
 
-安装 Lab85 的依赖后，在解压目录运行 `python -X utf8 research/first-edition-review/part15-structured-check.py`。它读取四份响应的结束原因和正文，把每一层的判断重新交给现有检查器。原始请求、响应与自动检查结果均在同目录的 `part15-structured-record` 内。
+回到第 8.2 节创建 `.venv` 的实验包根目录。先不启动模型，只读包里的四份原始响应。在 Windows PowerShell 中运行下面这行。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 research/first-edition-review/part15-structured-check.py
+```
+
+macOS 或 Linux 把开头的 `.\.venv\Scripts\python.exe` 换成 `.venv/bin/python`。这里继续使用安装了 `jsonschema` 的解释器，即使终端前面没显示环境名也能运行。程序读取每份响应的结束原因和正文，把每一层的判断重新交给检查器。原始请求、响应与自动检查结果在同目录的 `part15-structured-record` 内。
 
 ## 练习：把判断写到具体的一层
 

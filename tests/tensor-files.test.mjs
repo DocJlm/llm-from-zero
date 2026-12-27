@@ -16,9 +16,9 @@ test('the four file suffixes count locations in current packages, also inside th
     assert.equal(total, Object.values(formats).reduce((a,b)=>a+b,0))
     for (const [ext,n] of Object.entries(formats)) totals[ext] = (totals[ext] || 0) + n
   }
-  assert.deepEqual(totals, {'.pt':3133,'.safetensors':1,'.qpack':20,'.bin':93})
+  assert.deepEqual(totals, {'.pt':3133,'.safetensors':1,'.qpack':20,'.bin':145})
   assert.equal(inventories.reduce((n,p)=>n+p.nested,0),6)
-  assert.deepEqual(count('assistant-workbook.zip'), {formats:{'.bin':36}, total:36, distinct:36, nested:1})
+  assert.deepEqual(count('assistant-workbook.zip'), {formats:{'.bin':88}, total:88, distinct:85, nested:1})
 })
 
 test('copies at several levels do not imply several distinct models', () => {
