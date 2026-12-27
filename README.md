@@ -89,6 +89,17 @@ python -B -X utf8 scripts/verify-records.py
 
 程序显示检查的提交号和文件数。它读取 Git 中已提交的内容，能在本地已有这些对象的情况下离线检查，不需要把文件全部展开。尚未提交的编辑不在这次检查内。只有实验 ZIP 时请按包内说明操作。详见[为什么有两种校验值](research/first-edition-review/active-records-20261227.md)。
 
+### 只有一个下载包，能查到声音和图片的来处吗
+
+可以。下载[核对程序](scripts/verify-sample-origins.py)，和实验 ZIP 放进同一个文件夹。打开终端，按手里的文件选一行。Python 3.10 或更新版本即可，无需解压、联网或装模型。
+
+```sh
+python -B -X utf8 verify-sample-origins.py speech-generation.zip
+python -B -X utf8 verify-sample-origins.py cifar-native-sampling.zip
+```
+
+第一行会找出同一份声音对应的六次请求。第二行会解释为什么包里只有 12 张 PNG，却能从数组复算 156 个展示位置。想看每组对应哪些文件，请在命令末尾加 `--json`，再对照[两个例子和来源说明](labs/SAMPLE_ORIGINS.md)。
+
 ## 进度备份
 
 每批写作、实验或审校成果完成后创建提交并推送。备份允许保存尚未验收的工作，提交说明与研究记录应明确其状态；不通过自动部署发布半成品站点。
