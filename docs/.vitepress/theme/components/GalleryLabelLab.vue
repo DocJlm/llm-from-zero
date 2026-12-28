@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { outcomes, f1Terms, splitCards } from '../utils/evaluation-units.mjs'
 import cards from '../../../../labs/174-gallery-labels/labels.json'
 
 const question = ref('made')
@@ -14,11 +15,16 @@ const rows = computed(() => cards.map(card => {
   const outcome = (predicted === actual ? 't' : 'f') + (predicted ? 'p' : 'n')
   return { ...card, yes, no, score, actual, predicted, outcome }
 }))
-const counts = computed(() => {
-  const totals = { tp: 0, fp: 0, fn: 0, tn: 0 }
-  for (const row of rows.value) totals[row.outcome]++
-  return totals
-})
+const counts = computed(() => outcomes(rows.value))
+const groups = computed(() => splitCards(rows.value))
+function f1(counts) {
+  return fraction(...f1Terms(counts))
+}
+function madeAt(cutoff) {
+  question.value = 'made'
+  equal.value = true
+  threshold.value = cutoff
+}
 function fraction(a, b) {
   return b ? a + ' / ' + b + ' ≈ ' + (a / b).toFixed(3) : a + ' / 0（未定义）'
 }
@@ -49,8 +55,25 @@ function fraction(a, b) {
       <p>命中 {{ counts.tp }}，误报 {{ counts.fp }}，漏报 {{ counts.fn }}，正确排除 {{ counts.tn }}。</p>
       <p>精确率 {{ fraction(counts.tp, counts.tp + counts.fp) }}</p>
       <p>召回率 {{ fraction(counts.tp, counts.tp + counts.fn) }}</p>
-      <p>F1 {{ fraction(2 * counts.tp, 2 * counts.tp + counts.fp + counts.fn) }}</p>
+      <p>F1 {{ f1(counts) }}</p>
     </div>
+    <details class="gallery-groups">
+      <summary>分成两柜，再合并计数</summary>
+      <p>两个按钮都选制作年份，得分等于阈值时判“是”。</p>
+      <div class="presets">
+        <button type="button" v-for="t in [0.25, 0.5]" :key="t" @click="madeAt(t)">阈值 {{ t }}</button>
+      </div>
+      <div aria-live="polite">
+        <div class="cabinets">
+          <div v-for="g in groups" :key="g.ids">
+            <strong>{{ g.ids.split('').join('、') }} 柜</strong>
+            <p>命中 {{ g.counts.tp }}，误报 {{ g.counts.fp }}，漏报 {{ g.counts.fn }}。</p>
+            <span>F1 {{ f1(g.counts) }}</span>
+          </div>
+        </div>
+        <p class="merged">两柜合计的 F1 为 {{ f1(counts) }}。</p>
+      </div>
+    </details>
   </section>
 </template>
 
@@ -64,4 +87,16 @@ function fraction(a, b) {
 .gallery-cards :is(strong, span) { display: block; overflow-wrap: anywhere; }
 .gallery-results { border-inline-start: .2rem solid var(--vp-c-brand-1); padding-inline-start: .8rem; }
 .gallery-results p { margin: .35rem 0; }
+.gallery-lab select,.gallery-groups :is(summary,button) { min-height:44px; }
+.gallery-groups { margin-top:1rem; }
+.gallery-groups summary { cursor:pointer; align-content:center; }
+.presets { display:flex; gap:.5rem; flex-wrap:wrap; margin:.7rem 0; }
+.presets button { font:inherit; color:var(--vp-c-text-1); background:var(--vp-c-bg); padding:.25em .55em; border:1px solid var(--vp-c-divider); border-radius:.45rem; }
+.presets button:hover { background:var(--vp-c-brand-soft); }
+.gallery-lab :focus-visible { outline:2px solid var(--vp-c-brand-1); outline-offset:2px; }
+.cabinets { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.cabinets div { padding:.75rem; background:var(--vp-c-bg-soft); border-radius:.4rem; font-variant-numeric:tabular-nums; }
+.cabinets p { margin:.4rem 0; }
+.cabinets span { color:var(--vp-c-brand-1); }
+.gallery-groups .merged { margin:.6rem 0 0; font-weight:600; }
 </style>
