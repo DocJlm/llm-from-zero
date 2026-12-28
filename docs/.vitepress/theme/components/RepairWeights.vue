@@ -68,7 +68,7 @@ function lead(key) {
 .metric dl { margin:.55rem 0; }
 .metric dl div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:.3rem; }
 .metric dd { margin:0; font-weight:600; }
-.metric span { color:var(--vp-c-brand-1); text-wrap:balance; }
+.metric span { display:block; color:var(--vp-c-brand-1); text-wrap:balance; word-break:keep-all; }
 .repair-weights details { margin-top:.85rem; }
 .repair-weights summary { min-height:44px; align-content:center; cursor:pointer; }
 .repair-weights ul { padding:0; list-style:none; }

@@ -98,5 +98,5 @@ function fraction(a, b) {
 .cabinets div { padding:.75rem; background:var(--vp-c-bg-soft); border-radius:.4rem; font-variant-numeric:tabular-nums; }
 .cabinets p { margin:.4rem 0; }
 .cabinets span { color:var(--vp-c-brand-1); }
-.gallery-groups .merged { margin:.6rem 0 0; font-weight:600; }
+.gallery-groups .merged { margin:.6rem 0 0; font-weight:600; text-wrap:balance; word-break:keep-all; }
 </style>

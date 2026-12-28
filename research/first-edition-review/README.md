@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-28 [抽题与展签](selection-units-20261228.md)、[证明交卷与计票](branch-counts-20261228.md)附五包的有限复算。[作者站](selection-site-20261228.md)验证标题搜索、链接、交互和 17 编答题入口。[参考片段配对和窄屏换行](voice-pairs-20261228.md)另记后改范围。[追溯清单](page-notes-20261227.md)剩 34 篇和 5 页。
+
 2026-12-28 [独立读者预演](reader-pairs-20261228-result.md)核对 1,925 次提交、200 个现用包和 560 页本地站点。[三组配对与配比复算](three-comparisons-20261228.md)、[语音帧与字节](audio-boundaries-20261228.md)、[滑窗与有效修订](window-evidence-20261228.md)保留原输入和实验边界。预演之后的七页改字与触控样式见[后续核对](seven-passages-20261228.md)。
 
 2026-12-28 [视觉评测、搜索与阅读位置](visual-scoring-site-20261228.md)核对多轮平均、取整、预约牌和对应控件，记录两处页面问题及一次章节名错位。[原始输入与三份下载件](vision-denominators-20261228.md)、[混元 OCR 两个算例](ocr-pairing-20261228.md)、[Granite 历史张量交点和分支](history-branches-20261228.md)分别说明哪些是原图观察、数值重算和实际分配。

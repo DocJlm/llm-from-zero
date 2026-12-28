@@ -1,5 +1,7 @@
 # 从课程页找回审校依据
 
+2026-12-28 [文章与交互](selection-units-20261228.md)、[证明与计票](branch-counts-20261228.md)新补 7 篇带读、2 个实验。[构建后的参考配对](voice-pairs-20261228.md)再补 1 个实验。对原 62 篇和 24 个实验页，累计追到补查记录的有 28 篇、19 页。用 `python -B -X utf8 research/first-edition-review/voice-pairs-20261228-versions.py --remaining` 查看余下 34 篇、5 页。新的[站点记录](selection-site-20261228.md)固定在 Lab143 改字之前。
+
 2026-12-28 [后续版本核对](paired-versions-20261228.py)再接三份补查记录，逐页对照原索引与私有作者 `b3be711c3`。累计 21 篇带读、16 个实验页，22 页当时仍为原文，另 15 页有修订。用 `python -B -X utf8 research/first-edition-review/paired-versions-20261228.py --remaining` 列出待回查的 41 篇带读与 8 个实验页。随后[七页补写](seven-passages-20261228.md)另计，保留各阶段输入。
 
 2026-12-28 用[版本对照程序](page-notes-followup-20261228.py)把九份补查记录中的正文摘要逐一对回本索引与作者提交 `d8f3ee9db`。补查的 12 篇带读和 8 个实验页中，11 份正文未变，另 9 份随后改过。库存页的新版摘要与[库存及同传预演](endpoints-site-20261228.md)吻合，其余八页与[视觉评测预演](visual-scoring-site-20261228.md)吻合。此处只核版本，各篇的阅读和实验范围见对应笔记。保留下表原始计数，运行 `python -B -X utf8 research/first-edition-review/page-notes-followup-20261228.py --remaining` 可列出仍需追溯笔记的 50 篇带读和 16 个实验页。

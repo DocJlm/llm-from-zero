@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 作者站 cdb543c65 与构建后的三处修改
+
+[站点核验](research/first-edition-review/selection-site-20261228.md)实际覆盖前述读者版以后的七页修订和本轮[抽题、分柜与排序](research/first-edition-review/selection-units-20261228.md)、[证明交卷与计票](research/first-edition-review/branch-counts-20261228.md)九页修改。560 页、858 项站点测试、28 项发布工具测试，五个下载件和对应 CPU 检查。临时站点、截图与 Lean 工具链临时副本均已撤去，220 个 ZIP 和 1,939 份实验文件已恢复按需取用。继续只把原私有 main 当作制作备份。
+
+后续[Lab143 参考配对](research/first-edition-review/voice-pairs-20261228.md)和两处窄屏换行已落入源码，做过两次单页渲染、组件编译和 16 项相关测试。下一次独立读者预演仍从私有作者 `b3be711c3`、读者 `feaeda6d3` 接续作者 `5c30f4472` 及之后的全部修改，包含这三处。原索引未直接命中项用 `python -B -X utf8 research/first-edition-review/voice-pairs-20261228-versions.py --remaining` 列出，尚有 34 篇带读和 5 页实验。另查[首版余项](research/first-edition-remaining-20261021.md)。尚未公开或上线。
+
 ## 2026-12-28 读者版 feaeda6d3 与后改的七页
 
 [读者预演](research/first-edition-review/reader-pairs-20261228-result.md)从上一对版本接回 9 次提交。新起点是私有作者 `b3be711c3a2be9f7feb7880771914dba13cdc197`、读者 `feaeda6d37a8d86b7129fb7e631408cda2d3ecc8`。临时读者库、站点、测试下载和截图均已撤去。保留原两包、增量输入与维护记录。作者工作区的大包仍按需取回。读者侧已有 1,925 次提交，854 项站点测试和 28 项发布工具测试通过。站点 807,988,539 字节，另有 29 个发布附件，未向 GitHub 发送读者历史或部署站点。
