@@ -1,0 +1,363 @@
+{
+  "program": "18df2dd873c9163c1cb65637a0c651eac188ac3d65fee004e353a9daf074b7c7",
+  "author": "f674def797b188358f139dbf457398e29c9184ff",
+  "helper": "776692f85d831e37eae534e460d16b3cd1ebb49dec86d67b4ec97d34e1c18976",
+  "pages": {
+    "docs/zh-cn/labs/mode-boundaries.md": "706f6af1107082e16a222d60d15eb4c477a17e67c6b930988a8b2d7516449cf7"
+  },
+  "results": {
+    "pack": {
+      "path": "labs/146-mode-boundaries/mode-boundaries-v2.zip",
+      "archive": "413d0147fbf3fe14df06ad36468853461f10b7c199e5f7ec8237b3a0b5ad0db9",
+      "bytes": 336664,
+      "members": 68,
+      "expanded": 68,
+      "python": 23,
+      "manifest": "839e69338e5ede996e6df035f5ce2604f9e2ae18e4af74b273ef28f69e451b20"
+    },
+    "runs": [
+      {
+        "args": [
+          "build-data.py",
+          "--out",
+          "my-data"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-data.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-data-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-protocol.py",
+          "--out",
+          "my-protocol-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-reference.py",
+          "--out",
+          "my-reference-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-scoring.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-scoring-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "estimate.py",
+          "--out",
+          "my-estimate"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "evaluate.py",
+          "--data",
+          "my-data",
+          "--samples",
+          "generate-full-v2/samples.json",
+          "--out",
+          "my-frozen"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-model.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-model-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "check-routing.py",
+          "--out",
+          "my-routing-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "check-cache.py",
+          "--out",
+          "my-cache-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch",
+          "12",
+          "--validation-limit",
+          "12",
+          "--out",
+          "my-full"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch",
+          "12",
+          "--validation-limit",
+          "12",
+          "--stop-after",
+          "2",
+          "--out",
+          "my-paused"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch",
+          "12",
+          "--validation-limit",
+          "12",
+          "--resume",
+          "my-paused/checkpoint.pt",
+          "--out",
+          "my-resumed"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "12",
+          "--prefill",
+          "fast-empty",
+          "--out",
+          "my-generated"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "12",
+          "--prefill",
+          "fast-empty",
+          "--stop-after",
+          "13",
+          "--out",
+          "my-gen-paused"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "12",
+          "--prefill",
+          "fast-empty",
+          "--resume",
+          "my-gen-paused/generation.pt",
+          "--out",
+          "my-gen-resumed"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "evaluate.py",
+          "--data",
+          "my-data",
+          "--samples",
+          "my-generated/samples.json",
+          "--out",
+          "my-score"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-recovery.py",
+          "--data",
+          "my-data",
+          "--train-full",
+          "my-full",
+          "--train-paused",
+          "my-paused",
+          "--train-resumed",
+          "my-resumed",
+          "--gen-full",
+          "my-generated",
+          "--gen-paused",
+          "my-gen-paused",
+          "--gen-resumed",
+          "my-gen-resumed",
+          "--out",
+          "my-recovery-check"
+        ],
+        "stdlib": false
+      }
+    ],
+    "data": {
+      "answers.jsonl": "900564cab3558d036b3d8f9ed406161ec2e46582e1317e17541f09f19fe3c7b9",
+      "MANIFEST.json": "7849e8b82b11aa3cc3a13c036308a8ac993164ea4f5285678391aaed2dd3fd9f",
+      "public-problems.jsonl": "85e01219efd375c71f90d5ec1bede3e2824f7de1d41efdb34147c722a3f8c2ad",
+      "train.jsonl": "b1e3dc396e85eedd09d7d27f110d4dc239cf1d8fa8debde9b6e13e8fb4d65773",
+      "validation.jsonl": "a7bf93b3d6ed61b951a96a8edd0c75672595f74489ead62d9056e303ed8ba3e6",
+      "worlds.jsonl": "355715b76bb55115038088cb2fde181e04fe32029b790271ad125d1c5fdc944b"
+    },
+    "stats": {
+      "forms": {
+        "fast": {
+          "n": 3840,
+          "low": 6,
+          "high": 8,
+          "tokens": 25348,
+          "above128": 0
+        },
+        "trace": {
+          "n": 3840,
+          "low": 9,
+          "high": 32,
+          "tokens": 73794,
+          "above128": 0
+        }
+      },
+      "tooLong256": 0,
+      "above128": 0,
+      "either": 0,
+      "teachers": {},
+      "firstPairs": {
+        "fast": [
+          [
+            75,
+            7,
+            4
+          ],
+          "fast"
+        ],
+        "trace": [
+          [
+            79,
+            11,
+            4
+          ],
+          "trace"
+        ]
+      },
+      "trainingSteps": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "files": {
+      "my-cache-check/results.json": "2c48e3397fd745cb072f1fe8f6e1a41f99cc88e0be8f531d20a3fd20468482dd",
+      "my-data-check/results.json": "7dfd348b97216975585f84052e6ead794a3289c7d44f89c97cf4a1fb698514e1",
+      "my-estimate/estimates.json": "b96c3959e827e6637e8beb31052cac1187b466bd348b5042c45c135d7906c38c",
+      "my-frozen/results.json": "c9fce1cd8dc313de99d02b8327662f9ea401b1c1ccd9e751e9b8054c9a009dea",
+      "my-full/metrics.jsonl": "2dc3672fff12122464f71f195bd006bcfc2260afb708fd3e7738de433c11b5c5",
+      "my-gen-paused/samples.json": "8f0c61542f6151038511326d3712f671a2bdba0384bc293da47cbbc9fad682cb",
+      "my-gen-resumed/samples.json": "5115d6ba18b97be8a68eb25ba138c14614926200ab0925462d0736b6115ee741",
+      "my-generated/samples.json": "5115d6ba18b97be8a68eb25ba138c14614926200ab0925462d0736b6115ee741",
+      "my-model-check/results.json": "c39eb9ae1415ee207bb5e4e9493cc51a26201360347efc28a7b0511fd6de6490",
+      "my-paused/metrics.jsonl": "02282a19c447cda8fd8112449b0663fd3a2cdf65fa5972c0a1ef6f1371d7d5f9",
+      "my-protocol-check/results.json": "1250411b0866d499b26deabe5687ca95bb125079ddcc360c995b2b80b7628077",
+      "my-recovery-check/generation-audit.json": "aa38fcec5a2884d7a87bcbd214c78f84b488a03000318adbcd6ca9f1326a7849",
+      "my-recovery-check/results.json": "0c7e9a0818488766953b1c69891523ecd6cbd932010770b1ca165e9224a7d58d",
+      "my-recovery-check/training-audit.json": "2178facb31523207aa1430cd4b868df3fad38d69219a2d4cdb86b670a63b16f5",
+      "my-reference-check/results.json": "43f92f472b09cbeae73bc7782947fe3e28a32f236f11da057fe238c5bcee54a3",
+      "my-resumed/metrics.jsonl": "d48d35227608ca8ca542e21eaf5ffe6242480e316bb1c63428db0275d1da092a",
+      "my-routing-check/results.json": "f3f211e33207fcb1738d81fd56d702439ac106df3cad6449f7a309f5c5297b54",
+      "my-score/results.json": "c9fce1cd8dc313de99d02b8327662f9ea401b1c1ccd9e751e9b8054c9a009dea",
+      "my-scoring-check/results.json": "4b5c56f391abbf66b8a15286c2c8a4ae2dddef60d33dac32621f16a285f36e54"
+    },
+    "tokenCounts": {
+      "fast": 71,
+      "trace": 72
+    },
+    "frozenEqual": true,
+    "originalRowsMatch": true,
+    "originalTokensMatch": true,
+    "correct": 0,
+    "parseable": 0,
+    "requests": 12,
+    "trainRejected": 24,
+    "generateRejected": 19
+  },
+  "released": true
+}

@@ -110,6 +110,49 @@ python -B check-codebooks.py --data my-data --codebooks my-codebooks --output my
 
 可查看[实际拟合码本与80轮记录](/labs/142-music-hierarchy/codebooks-v1--codebooks.json)、[逐世界量化误差](/labs/142-music-hierarchy/codebooks-v1--quantization.json)和[独立校验结果](/labs/142-music-hierarchy/codebook-check-v1--results.json)。
 
+### 平均误差降了，哪一帧反而变差 {#residual-rise}
+
+拿测试世界 W0050，从 0 数到第 132 帧。已经用了六层码本，每一维残差先平方，再对八维取平均，得到约 0.00005500。第七层有八个候选中心。假如这一层也可以什么都不做，先把 0.00005500 写在纸上，再看有没有比它更小的数。
+
+为了看清差别，下表把误差都乘了 100 万。原来那条线现在是 **55.00**。
+
+| 编号 | 误差 | 编号 | 误差 |
+|---:|---:|---:|---:|
+| 0 | 197.88 | 4 | 75.37 |
+| 1 | 63.77 | 5 | 100.58 |
+| 2 | 81.59 | 6 | 64.51 |
+| 3 | **61.55** | 7 | 265.75 |
+
+选中编号 3 完全符合最近中心规则，可 **61.55 仍比 55.00 大**。这个码本里没有零向量，也没有跳过按钮。给一个残差找出八个候选中最近的中心，并不保证这个中心比原点还近。
+
+把测试集 8,823 帧都算一遍，从第六层到第七层，逐帧平均误差由 59.32 降到 37.72，仍按上表的倍数显示。可其中有 **2,044 帧**的误差变大了。只看 `quantization.json` 的逐世界均值会漏掉这一现象。下面这段放在实验目录，沿用前面生成的 `my-data` 与 `my-codebooks`，可以重新数一遍。
+
+~~~python
+from pathlib import Path
+import json
+import numpy as np
+
+books = json.loads(Path("my-codebooks/codebooks.json").read_text("utf-8"))["books"]
+raised = total = 0
+with open("my-data/worlds.jsonl", encoding="utf-8") as stream:
+    for line in stream:
+        world = json.loads(line)
+        if world["split"] != "test":
+            continue
+        r = np.array(world["features"])
+        for book in books[:7]:
+            centers = np.array(book)
+            before = (r ** 2).mean(axis=1)
+            errors = ((r[:, None, :] - centers) ** 2).mean(axis=2)
+            r = r - centers[errors.argmin(axis=1)]
+        after = (r ** 2).mean(axis=1)
+        raised += int((after - before > 1e-14).sum())
+        total += len(r)
+print(raised, total)  # 2044 8823
+~~~
+
+循环结束时，`before` 留的是进入第七层前的误差，`r` 留的是用完第七层的残差。这里给浮点数留了极小的比较余量。只把误差增大超过这个余量的帧计入。
+
 ## 4. 时间向前走，深度也要遵守先后 {#causal-prefix}
 
 原创AR模型145864参数：全局2层、局部1层、宽64、4头、FFN128。全局只看到之前完整帧；每帧的局部分支先看全局状态，再看c₀、c₁……，依次预测下一码本。当前c₇不能倒流进预测本帧c₀至c₇的状态。

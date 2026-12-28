@@ -1,0 +1,380 @@
+{
+  "program": "18df2dd873c9163c1cb65637a0c651eac188ac3d65fee004e353a9daf074b7c7",
+  "author": "f674def797b188358f139dbf457398e29c9184ff",
+  "helper": "776692f85d831e37eae534e460d16b3cd1ebb49dec86d67b4ec97d34e1c18976",
+  "pages": {
+    "docs/zh-cn/labs/state-budget.md": "09723cc06bcd46dad75409e74fd95a66c5aee383197df0332d0f13f64aa71b48"
+  },
+  "results": {
+    "pack": {
+      "path": "labs/147-state-budget/state-budget-v2.zip",
+      "archive": "53d3d6d6bcfad27c78ffb9a9bcd539a1ee3ae91ba8407f68024f2a606828c06c",
+      "bytes": 1169808,
+      "members": 106,
+      "expanded": 106,
+      "python": 26,
+      "manifest": "45b0a0e451576b8ccaad9e8a8b9398684b14381bb2d32cd3a59ebe329a8638e7"
+    },
+    "runs": [
+      {
+        "args": [
+          "build-data.py",
+          "--out",
+          "my-data"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-data.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-data-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-protocol.py",
+          "--out",
+          "my-protocol-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-reference.py",
+          "--out",
+          "my-reference-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "check-scoring.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-scoring-check"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "estimate.py",
+          "--out",
+          "my-estimate"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "evaluate.py",
+          "--data",
+          "my-data",
+          "--samples",
+          "generate-full-v2/samples.json",
+          "--out",
+          "my-frozen"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "evaluate.py",
+          "--data",
+          "my-data",
+          "--samples",
+          "generate-split-v2/samples.json",
+          "--out",
+          "my-split"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-state.py",
+          "--out",
+          "my-state-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "check-model.py",
+          "--data",
+          "my-data",
+          "--out",
+          "my-model-check"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch-questions",
+          "2",
+          "--validation-questions",
+          "2",
+          "--out",
+          "my-full"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch-questions",
+          "2",
+          "--validation-questions",
+          "2",
+          "--stop-after",
+          "2",
+          "--out",
+          "my-paused"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "train.py",
+          "--data",
+          "my-data",
+          "--updates",
+          "6",
+          "--validate-every",
+          "3",
+          "--batch-questions",
+          "2",
+          "--validation-questions",
+          "2",
+          "--resume",
+          "my-paused/checkpoint.pt",
+          "--out",
+          "my-resumed"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "160",
+          "--out",
+          "my-generated"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "160",
+          "--stop-after",
+          "163",
+          "--out",
+          "my-gen-paused"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "generate.py",
+          "--data",
+          "my-data",
+          "--checkpoint",
+          "my-full/checkpoint.pt",
+          "--limit",
+          "6",
+          "--max-new",
+          "160",
+          "--resume",
+          "my-gen-paused/generation.pt",
+          "--out",
+          "my-gen-resumed"
+        ],
+        "stdlib": false
+      },
+      {
+        "args": [
+          "evaluate.py",
+          "--data",
+          "my-data",
+          "--samples",
+          "my-generated/samples.json",
+          "--out",
+          "my-score"
+        ],
+        "stdlib": true
+      },
+      {
+        "args": [
+          "check-recovery.py",
+          "--data",
+          "my-data",
+          "--train-full",
+          "my-full",
+          "--train-paused",
+          "my-paused",
+          "--train-resumed",
+          "my-resumed",
+          "--gen-full",
+          "my-generated",
+          "--gen-paused",
+          "my-gen-paused",
+          "--gen-resumed",
+          "my-gen-resumed",
+          "--out",
+          "my-recovery-check"
+        ],
+        "stdlib": false
+      }
+    ],
+    "data": {
+      "answers.jsonl": "3fe0b936663ccb2de5791803390cedd157b3b773f24256893ea257cf1b8fe4a6",
+      "MANIFEST.json": "ed6b32b8e0a4e08f736bfacb623cad80c4b4705103296c7e1d4f3cf04e3a5caf",
+      "public-problems.jsonl": "0acd9ab1b6c920b95785305b22af9fed963064e407a07a1527ba53fb9f8c109c",
+      "train.jsonl": "f27d1b42c185f0c787ee5ae282556bd0fcb6d76945ff62526e9cb9f22a88921e",
+      "validation.jsonl": "dc4d36180ecad469ff9035f72440909ba47f2a7660932004482ee6a009c7dbb4",
+      "worlds.jsonl": "da8ceca22b29c4c50cb0f7fcebe0e634dbe799503e921b37f1fc58dfd9ed93f8"
+    },
+    "stats": {
+      "forms": {
+        "short": {
+          "n": 3840,
+          "low": 6,
+          "high": 11,
+          "tokens": 26825,
+          "above128": 0
+        },
+        "trace": {
+          "n": 3840,
+          "low": 83,
+          "high": 129,
+          "tokens": 394703,
+          "above128": 1
+        },
+        "auto": {
+          "n": 3840,
+          "low": 7,
+          "high": 130,
+          "tokens": 214604,
+          "above128": 2
+        }
+      },
+      "tooLong256": 1145,
+      "above128": 3,
+      "either": 1145,
+      "teachers": {
+        "short": 1920,
+        "trace": 1920
+      },
+      "firstPairs": {
+        "short": [
+          [
+            154,
+            6,
+            3
+          ],
+          "short"
+        ],
+        "trace": [
+          [
+            256,
+            108,
+            3
+          ],
+          "trace"
+        ],
+        "auto": [
+          [
+            154,
+            7,
+            3
+          ],
+          "short"
+        ]
+      },
+      "trainingSteps": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "files": {
+      "my-data-check/results.json": "806f6427cdb4beb189a2fff0b63470e76f881a8c7742787c4edd8f33dfd47a1a",
+      "my-estimate/estimates.json": "cc66708d3edcaa888bf059d8accbbf3827f879eec859d43748ffeabc1ec22667",
+      "my-frozen/results.json": "e54a367818c6c441653e4168010b044a67f669e31075befde8257153ecdfd58e",
+      "my-full/metrics.jsonl": "1f66bd41626f0867a0344fec9958b3a544fc0ddb843f8724be7208a792a6eb56",
+      "my-gen-paused/samples.json": "83f88e778719bb35708f0df2cef57e6a2fad7b536f5f747f755ab0947f4eae83",
+      "my-gen-resumed/samples.json": "69e3288549c8ed2d5ccde56ee58b12d6b14b7ee0a2dffca70bb16d12c2cd8271",
+      "my-generated/samples.json": "69e3288549c8ed2d5ccde56ee58b12d6b14b7ee0a2dffca70bb16d12c2cd8271",
+      "my-model-check/results.json": "70a9d8d8f8df172f1059d932ce00d9c01abb91d86be502f43ded326a114de59d",
+      "my-paused/metrics.jsonl": "6f9f449c16ddc533f6d5d74db1781da0d909b0e41736b9542dee253af1a96e57",
+      "my-protocol-check/results.json": "6c21fe2465b23d020b556054a8e9dc9b21530479754b60c619ef9185119ec16d",
+      "my-recovery-check/generation-audit.json": "aa38fcec5a2884d7a87bcbd214c78f84b488a03000318adbcd6ca9f1326a7849",
+      "my-recovery-check/results.json": "8ae8f99109a9b45c24a2dbfee5c418e985c44309a1ff923421ba3f0b4ab55dd6",
+      "my-recovery-check/training-audit.json": "2178facb31523207aa1430cd4b868df3fad38d69219a2d4cdb86b670a63b16f5",
+      "my-reference-check/results.json": "16cc66d68ff633e5d3287843567e5cd642672785761869d425ce97ad79b5d5c3",
+      "my-resumed/metrics.jsonl": "847a098f6308d77df9d1dc466164aa583398ccea59acb83a47fe0cbb7b2c3de1",
+      "my-score/results.json": "feb4ad2a6ae00eafd2c01dea3ec5c560913c6d00e35ba9ebb7ed2d3f5070d937",
+      "my-scoring-check/results.json": "1875f0914eca4e8ddcd8a6e8018a84cb63c498c34ff9de684ad5cbf8bb3867fd",
+      "my-split/results.json": "192226059991e71d4ecccbc293c65c104119e020b9ff89a63d329ef3dde5a8cf",
+      "my-state-check/results.json": "57054be13efcd036a4826212c01876072981daedeb101c0ff280cdcf71a87f53"
+    },
+    "tokenCounts": {
+      "short": 638,
+      "trace": 637,
+      "auto": 543
+    },
+    "frozenEqual": true,
+    "originalRowsMatch": true,
+    "originalTokensMatch": true,
+    "correct": 0,
+    "parseable": 0,
+    "requests": 18,
+    "trainRejected": 29,
+    "generateRejected": 25
+  },
+  "released": true
+}

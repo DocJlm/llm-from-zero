@@ -77,6 +77,21 @@ F在半条`STATE`中间到点也会切换，因此必须记录未完成片段。
 
 预算16/32没有出现在训练提示里，后续属于提示外推；反思数字也没有监督，不能假定模型学会准确自报。U允许两种答案形式，因此其监督目标本来就不是唯一的。
 
+### 一半的样本，能占多少损失权重 {#drawn-tokens}
+
+先检查一条轨迹。若题目有 $n$ 个操作，每一步写 `STATE`、两个数和 `SEP`，占 4 个位置。再加开头和结尾的两个思考标记、最终答案的 5 个位置，共 $4n+7$ 个目标。直接回答固定为 5 个。打开 `neural_data.py` 的 `targets` 就能对照每一项。
+
+16 道诊断训练题各有四种写法，共 64 条样本。如果把这批材料完整数一遍，32 条轨迹占了 1296 / 1456 ≈ **89.01%** 的目标位置。可是这次只训练 12 步，每步取四条，并没有把它们用完。
+
+| 查的是哪一本记录 | 轨迹样本 | 属于轨迹样本的目标位置 |
+|---|---:|---:|
+| 诊断训练材料 | 32 / 64 | 1296 / 1456 |
+| 这 12 步实际取到的样本 | 25 / 48 | 1019 / 1134 |
+
+还有第三个问题。先从 12 步里等概率抽一步，再从这一步等概率抽一个受监督的位置，它属于轨迹样本的概率是多少？第一步是 110/120，第十一步只有 31/46。把十二个分数等权平均，约为 **86.85%**。如果把所有位置混起来抽，得到的是 1019/1134 ≈ **89.86%**。后者让目标多的步骤有更多抽中机会。
+
+训练程序每步用本步的有效位置数作分母。这些比例说明一个位置在损失里分到的系数。要判断它实际改变了多少参数，还得看损失导数和优化器状态。[Lab146 的按样本平均](/zh-cn/labs/mode-boundaries#training-recovery)可以用来做另一种对照。
+
 ## 4. 12次更新实际说明了什么
 
 诊断seed17、global batch4、microbatch1，用AdamW、学习率0.0003、权重衰减0.01、warmup2和梯度裁剪1，共12次更新。验证在0/4/8/12步进行：先按完整答案成功数选点，再以有效目标token平均loss破平局，仍相同则取更早步，不看测试或外推结果挑模型。
@@ -97,6 +112,19 @@ F在半条`STATE`中间到点也会切换，因此必须记录未完成片段。
 
 实际迁移在第272事务进行，前两题已完成，第三题F-16生成16枚但尚未强制切换。项目外原ID及改ID恢复都完成；只改身份可以显式迁移，内容、条件或顺序变了必须拒绝。18项来源、状态、迁移与跨进程锁检查通过。原始概率保留容差比较，不为了“完全一样”而改写输出。
 
+### 两个 529 分别数了什么 {#transaction-cost}
+
+用包里的六个请求做一次对照。在第 7 次事务提交后正常退出，重新运行队列直到完成。再给同六个请求开一个新目录，一次做完。两边的输出 token 都一样。
+
+| 运行方式 | 完成事务 | 模型前向 | 处理的输入位置 | 其中重算的前缀位置 |
+|---|---:|---:|---:|---:|
+| 一次做完 | 529 | 528 | 643 | 0 |
+| 第 7 次提交后退出再续跑 | 529 | 528 | 669 | 26 |
+
+有一条请求的总预算为零，仍要登记完成。它贡献一次事务，无需模型前向。正常续跑的额外代价出现在输入位置一栏，669 − 643 = 26。模型要重新读前缀，才能接着写下一个 token。
+
+交互里的故障发生在另一个时刻。响应写出后，进度还没提交，重启后要再算一遍。那里的 529 次**实际前向**来自 528 次已提交前向加 1 次未提交前向。不能从事务数推算实际前向次数。
+
 ## 6. 下载后先跑哪一条路径
 
 先取[源码与数据包](/labs/158-two-counter/two-counter-source-v2.zip)，解压后阅读`START_HERE.md`。它保留项目根目录布局、数据、配置、独立评分、训练/队列源码和原创诊断权重。数据与评分只需Python标准库；神经部分的采用环境是Python3.13.7、PyTorch2.9.1+cpu、NumPy2.3.5。依赖需自行准备，包内没有依赖环境或上游权重。
@@ -111,6 +139,18 @@ python -B labs/158-two-counter/neural_train_cli.py --config labs/158-two-counter
 只想独立核答案，可取[评分包](/labs/158-two-counter/two-counter-score-v3.zip)；要读输入并运行小模型，可取[神经推理包](/labs/158-two-counter/two-counter-neural-v2.zip)；要保留进度与搬移，可取[恢复队列包](/labs/158-two-counter/two-counter-queue-v2.zip)。后三包分别有7、13、15 个成员；神经/队列包不含训练数据、真值、训练器或脚本oracle。
 
 源码包中的`research/two-counter-run-v1/queue-requests.jsonl`是六请求示例，按包内`RUN_GUIDE.md`复制后可检查7事务分段恢复。续跑要求身份一致；新实验使用新输出目录，不能靠覆盖旧产物“重试”。逐条件与分层结果可读[诊断报告](/labs/158-two-counter/diagnostic-report.json)，小型页面数据可读[观察记录](/labs/158-two-counter/observations.json)。
+
+### 用独立评分包核一次 F-0 {#policy-on-score}
+
+把源码、神经推理和评分三个包分别解到同一目录下的 `source`、`neural`、`score`。在这个共同目录打开 PowerShell。先确认能看到 `source/START_HERE.md`、`neural/inference.pt` 和 `score/score_cli.py`。下面只读诊断测试集的八题。
+
+~~~powershell
+$inputs = "source/labs/158-two-counter/data-v1/diagnostic/test/inputs.jsonl"
+python -B neural/neural_infer_cli.py --model neural/inference.pt --inputs $inputs --out f0-run --mode F --thinking-budget 0 --max-new-tokens 128
+python -B score/score_cli.py --inputs $inputs --responses f0-run/responses.jsonl --out f0-score.json --mode F --thinking-budget 0 --max-new-tokens 128
+~~~
+
+同一份诊断权重在这八题上共生成 830 个 token，八题都能核算，完整正确 0 题。试着去掉第二条命令末尾的模式和预算选项，另用一个新文件名接收结果。评分器默认按 U 条件核对，八行都报 `requested policy mismatch`。此时 `known_generated_tokens` 是 0，旁边的 `unmeasured_rows` 却是 8。模型没有少写一个字，变化的是评分器能够认可的记录数。
 
 ## 7. 从CPU到多GPU，保持比较问题不变
 
@@ -130,7 +170,7 @@ python -B labs/158-two-counter/neural_train_cli.py --config labs/158-two-counter
 
 <details class="check-question"><summary>3. 字符串随干预变了，为什么答案变化仍为空？</summary>本次没有两份完整答案可比较。原始字符串变化不等于终态变化，更不等于符合干预后的真值。</details>
 
-<details class="check-question"><summary>4. 恢复后528枚输出一样，为什么前向有529次？</summary>终止前有1次前向已完成却未提交，恢复重做。实际工作要加回这次，不能只看最终输出长度。</details>
+<details class="check-question"><summary>4. 响应已写出、状态尚未提交时中断，为什么最后生成 528 枚却做了 529 次前向？</summary>终止前有 1 次前向已完成却未提交，恢复时要重做。正常提交后才暂停的对照中，前向总数仍是 528。</details>
 
 <details class="check-question"><summary>5. 没有REFLECT，误差可以记0吗？</summary>不可以。没有可比较的声明应记空值；0表示实际比较后完全准确，含义不同。</details>
 

@@ -143,6 +143,14 @@ $$
 L_{\mathrm{CE}}=\frac1B\sum_{i=1}^{B}\frac1{n_i}\sum_{t\in T_i}\ell_{it}.
 $$
 
+### 同一题写两遍，哪一遍占的分数多 {#paired-targets}
+
+打开 `my-data/train.jsonl`，看第一道题的两种写法。用 `codec.py` 里的 `supervised` 数一数，fast 有 7 个受监督的位置，trace 有 11 个，其中答案区域各占 4 个。两者相差的 4 个位置来自演算内容。
+
+假设短答每个位置的损失都是 1，演算版每个位置都是 3。把 18 个位置放在一起平均，结果是 $(7×1+11×3)/18=40/18$。用本节的公式，先各得 1 和 3，再平均得到 2。前一种算法给了演算版 11/18 的权重，后一种给它 1/2。这里的 1 和 3 只是手算用的假设值。
+
+数完整个训练文件，3840 对样本中，fast 有 25,348 个目标位置，trace 有 73,794 个。若把整份训练材料的目标位置混起来抽，抽中演算版的概率约为 74.43%。按题配对再按样本平均时，每一对里两种写法各占一半。路由的辅助损失另算。[双计数器实验](/zh-cn/labs/two-counter#drawn-tokens)采用了按步内有效位置平均的另一种设计。
+
 ```powershell
 python -B train.py --data my-data --out my-full --updates 6 --batch 12 --validate-every 3 --validation-limit 12
 python -B train.py --data my-data --out my-paused --updates 6 --batch 12 --validate-every 3 --validation-limit 12 --stop-after 2
@@ -152,6 +160,8 @@ python -B train.py --data my-data --out my-resumed --updates 6 --batch 12 --vali
 恢复仍使用总计划6步。检查点包含参数、AdamW状态、数据/模式游标、恒定学习率计划、Python/NumPy/Torch随机状态及源码/词表/数据身份。`validation-limit 12`只检查固定验证前12个模式样本；默认0才使用整组1536样本。完整1000步和三seed方案见[完整训练设计](#full-design)。
 
 本批连续6步与2+4步的完整payload及每步指标一致；Torch容器的文件SHA可以不同，不能用容器差异代替张量与状态比较。短运行只验证训练和恢复合同。
+
+打开三个输出目录的 `metrics.jsonl`。如果只比较 `my-full` 和 `my-resumed`，会发现后者少了两行。看看每行的 `step` 就知道少了什么。暂停前的目录记下第 1、2 步，恢复目录从第 3 步记到第 6 步。按这个顺序接起来，才有完整的六行可比。若恢复后又从第 1 步开始记录，就要查训练游标了。
 
 ## 6. 冻结参数后，把失败也写进输出 {#generation-score}
 
