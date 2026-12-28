@@ -54,3 +54,17 @@ test('Every extra original comes from the cited sources and remains in the compa
   assert.equal(index.get('paper-flash-task-time').originalTitle,'Kimi K3.2 Flash：我们第一个 Flash 模型')
   assert.equal(index.get('paper-flash-task-time').otherReadings[0].url,'https://api-docs.deepseek.com/news/news261214/')
 })
+
+test('Seedance chapters open the report edition each chapter teaches', async()=>{
+  const index=new Map((await data.load([file])).map(p=>[p.id,p]))
+  for(const [id,title,version] of [
+    ['paper-seedance','Seedance 1.0','2506.09113v2'],
+    ['paper-seedance-audio-video','Seedance 1.5 pro','2512.13507v3'],
+    ['paper-seedance-evaluation','Seedance 2.0','2604.14148v1']
+  ]){
+    const compact=index.get(id)
+    assert.equal(compact.originalTitle.split(':')[0],title)
+    assert.equal(compact.originalUrl,'https://arxiv.org/abs/'+version)
+    assert.ok(papers.find(row=>row.id===id).sources.some(s=>s.url===compact.originalUrl))
+  }
+})
