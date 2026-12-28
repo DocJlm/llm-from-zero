@@ -38,7 +38,16 @@ sources:
     version: 固定提交 92440ed。对照第四、五章的保存输出、两份归档表和三份中文 PDF 的 21 页，未重新调用检索服务。
   - title: Datawhale，llm-universe 分块方法评估
     url: https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/附分块方法评估.ipynb
-    version: 固定提交 77beb74，核对筛选与评分单元，用空正文替身检查页码命中条件。未重建向量库。
+    version: 固定提交 77beb74，核对筛选、页码计分与建库顺序。另用四张原创卡做对照，未重跑原书向量检索。
+  - title: Datawhale，llm-universe 分块长度评估
+    url: https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/附分块长度评估.ipynb
+    version: 固定提交 77beb74，核两份附录、两张 CSV 和 110 条计分记录
+  - title: LangChain Community 的 Chroma 接口
+    url: https://pypi.org/project/langchain-community/0.0.29/
+    version: 0.0.29，检查默认集合和记录编号
+  - title: Chroma 的内存集合实现
+    url: https://pypi.org/project/chromadb/0.4.14/
+    version: 0.4.14，核对共享内存与按名称取回集合，独立测试五种写入顺序与命名组合
   - title: Introduction to Information Retrieval，第8章采用小节
     url: https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html
     version: 2008；系统评估、无序集合、有序结果、相关性标注四页文字/练习及引用图已读，不是全书通读
@@ -54,6 +63,7 @@ sources:
 ---
 
 <script setup>
+import PairedPageHits from '../../../.vitepress/theme/components/PairedPageHits.vue'
 import EvidenceSlots from '../../../.vitepress/theme/components/EvidenceSlots.vue'
 import RecallDenominator from '../../../.vitepress/theme/components/RecallDenominator.vue'
 import PrecisionSteps from '../../../.vitepress/theme/components/PrecisionSteps.vue'
@@ -221,6 +231,50 @@ $$
 </details>
 
 还有一种情况，原页就在手里，答案却只画在图上。打开[第三讲的最后一页](https://github.com/datawhalechina/llm-cookbook/blob/92440ede735a6c450228cb924a5ee488a6ae6415/content/必修四-LangChain%20Chat%20with%20Your%20Data/docs/matplotlib/第三回：布局格式定方圆.pdf)，看看散点图旁边的两组直方图放在哪里。人能看到一组在上方，另一组在右侧。可这次归档里，这一页的文字块只有署名和版权信息。沿用这份纯文本索引，即便把这一页排到第一名，模型也看不到图。要让回答有依据，可以把原图交给能读图的模型，或补入经核对的图注，再查它有没有进入实际输入。
+
+#### 两张表差 10 题，只有 10 道题变了吗？ {#paired-hits}
+
+再看一组真实的检索记录。Datawhale 的两份练习都把书按页切成小段。第一份比较切法，第二份比较长度。两份里刚好有一组设置可以拿来对照，都按句号、逗号等边界递归切分，长度上限设为 200 个字符，重叠设为 50 个字符。
+
+它们用了同一份问题文件。里面有 119 条记录，但程序只给问题长度大于 10 的记录评分。核对文件时能找到 9 条空问题，剩下的 110 条都通过了筛选。每题看排在前面的几张卡，只要有一张的页码与标注相同，就给这一题记一次命中。
+
+| 每题看前几条 | 前 1 条 | 前 3 条 | 前 5 条 | 前 10 条 |
+| --- | ---: | ---: | ---: | ---: |
+| [方法表](https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/chunk_mode_recall.csv)的递归切分 | 69 | 76 | 84 | 91 |
+| [长度表](https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/chunksize_recall.csv)的 200 字符 | 71 | 86 | 89 | 93 |
+
+这里把原表里的比例换回题数。比如取前三条，方法表显示约 69.09%，乘以 110 得到 76 题。长度表是 86 题。**多命中 10 题，能确定恰好有 10 道题从没命中变成命中吗？**
+
+先假设方法表命中的 76 题，在长度表里全都命中。这样长度表只需再命中 10 题。现在把“两表都命中”调到 70。方法表原有的 76 题中，有 6 题在长度表里没命中。长度表为了凑够 86 题，就得另有 16 题命中。总数还是相差 10，逐题看却有 6 + 16 = 22 题不同。
+
+<PairedPageHits />
+
+<details class="check-question">
+<summary>取前三条时，为什么不能把共同命中数调到 51？</summary>
+
+两表共记了 76 + 86 = 162 次命中。两表都命中的题各数了两次，减去重复的那一次，才是至少命中过一次的题数。如果只重复 51 题，就需要 111 道不同的问题。手里只有 110 题，至少得重复 52 题。
+
+在这个极端分法里，只有方法表命中的有 24 题，只有长度表命中的有 34 题，合起来有 58 题不同。于是两张表允许的两端是 10 题和 58 题。到底落在哪里，要把两次检索按同一批题号对齐，逐题检查。
+
+</details>
+
+#### 换了一批卡，为什么第一名还是上次的？ {#fresh-index}
+
+接下来要调查两张表为什么不同。打开[方法评估的第 7、8 格](https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/附分块方法评估.ipynb)，它先用定长切分建库，接着换成递归切分。再看[长度评估的第 8、9 格](https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/附分块长度评估.ipynb)，它先试 200 个字符。两边都把新建库的结果交给同名变量。**第二次查询时，库里究竟有哪几张卡？**
+
+用借相机的例子做一次小实验。第一批交给库两张卡，第 8 页讲领取地点，第 7 页讲押金。第二批只交第 3 页的申请单和第 6 页的证件说明。为了让排名可预测，规定四张卡到问题的距离平方依次是 1、16、9、4。数字越小排得越靠前。只查第二批，第一名应该来自第 6 页。
+
+| 怎么建库 | 第二批写完后库里有几张 | 第一名来自哪页 | 目标为第 8 页时得分 |
+| --- | ---: | --- | ---: |
+| 单独运行第二批 | 2 | 第 6 页 | 0 |
+| 同一进程先后写两批，都沿用默认集合 | 4 | 第 8 页 | 1 |
+| 同一进程先后写两批，各用一个新的集合名 | 2 | 第 6 页 | 0 |
+
+这组结果来自固定小向量和练习所列的旧版本组合（LangChain Community 0.0.29、Chroma 0.4.14）。可以把集合理解为一摞有名字的卡。同一进程里，两次调用都找到了原来那一摞，又往里添加了新卡。变量虽被重新赋值，旧卡仍能排第一。得了分的那张卡既来自上次实验，又没有写归还时间。
+
+这只验证了一种可能。原表没有逐轮建库清单和逐题榜单，无法确定那 10 题的差距从哪里来。自己做对照时，让每种设置从空集合开始。写完先查记录总数和来源编号，再交换两种切法的运行顺序。每题留下题号、按顺序返回的片段编号、页码和支持答案的原句。这样既能回到上一个练习算出多少题变了，也能看出改变的是哪张卡。
+
+想自己核一下距离，可以把问题放在 $(0,0)$，四张卡按上文顺序放在 $(1,0)$、$(4,0)$、$(3,0)$、$(2,0)$。接着回到[两种切法的记录](/zh-cn/course/15-applications/traceable-index#chunk-comparison)，检查相同文字出现两次时该怎样记。
 
 ### 2.4 未判断、明确不相关和不存在，是三个状态
 
