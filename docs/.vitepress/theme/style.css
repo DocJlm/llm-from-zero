@@ -68,6 +68,34 @@ body:has(.VPHome) .VPNav { display: block !important; }
   .vp-doc #outside-mass ~ table:first-of-type td { white-space: nowrap; }
   .vp-doc #two-pools ~ table:first-of-type th { text-wrap: balance; font-size: .94em; }
 }
+/* The short sample tables immediately follow their explanations. */
+.vp-doc :is(#empty-retry, #context-union, #max-then-average) + p + table {
+  display: table;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.vp-doc :is(#empty-retry, #context-union, #max-then-average) + p + table :is(th, td) {
+  min-width: 0;
+  padding: .55em .4em;
+  text-wrap: balance;
+}
+@media (max-width: 480px) {
+  .vp-doc :is(#empty-retry, #context-union, #max-then-average) + p + table {
+    font-size: .86em;
+  }
+  .vp-doc :is(#empty-retry, #context-union, #max-then-average) + p + table :is(th, td) {
+    padding: .5em .2em;
+  }
+  .vp-doc #empty-retry + p + table td:not(:first-child),
+  .vp-doc #context-union + p + table td:nth-child(2) { white-space: nowrap; }
+  .vp-doc :is(#varying-mask, #indirect-read, #hinge-center, #rounded-upper, #residual-weight)
+    ~ .katex-block:not(#varying-mask ~ h2 ~ p, #rounded-upper ~ h2 ~ p) .katex-html {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .65em;
+  }
+}
 .vp-doc .zip-space {
   display: inline-flex;
   flex-wrap: wrap;
