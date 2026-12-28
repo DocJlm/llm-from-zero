@@ -69,6 +69,7 @@ const difference = computed(() => {
 .point-precision figcaption b, .point-precision strong.miss { color:var(--mark) }
 .point-precision :is(.settings,label,output) { display:grid; min-width:0; gap:.45em }
 .point-precision input, .point-precision select, .point-precision button { font:inherit; color:inherit; min-width:0; width:100%; min-height:44px; appearance:auto; cursor:pointer; accent-color:var(--ink) }
+.point-precision input[type=range] { box-sizing:border-box; margin:0 }
 .point-precision :is(select,button) { border:1px solid var(--vp-c-divider); border-radius:4px; padding:.3em; background:var(--vp-c-bg) }
 .point-precision button { appearance:none; color:var(--ink) }
 .point-precision :is(input,select,button):focus-visible { outline:3px solid var(--vp-c-brand-1); outline-offset:2px }

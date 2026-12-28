@@ -45,7 +45,7 @@ OSWorld-Verified 让模型在虚拟桌面中执行任务，程序在结束时检
 
 打开基准作者的正样本判分函数。它把原图标注框的左右坐标除以图宽，上下坐标除以图高，然后把提交点与这四个归一化坐标比较。四条边都含等号。若提交点为空，函数给出格式错误，汇总时这次尝试仍占分母。用这一版本复查自己的结果时，先写清传入的是原图比例还是局部图比例。Glimmer 报告描述了裁切流程，文中没有给出其内部判分实现的固定提交号。[公开判分与计数实现](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding/blob/dbe00114bc53a32c61c1a267786da85967710da8/eval_screenspot_pro.py#L112-L152)
 
-## 点在框里，写成整数后为什么越界了？ {#point-precision}
+## 写成整数后，只差 0.16 像素为什么就越界了？ {#point-precision}
 
 从[固定标注中的第 63 号图标](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro/blob/210e78d3844251110bff86c95835ebd37a6930fa/annotations/android_studio_macos.json)取一个例子，记录编号是 `android_studio_macos_63`。截图宽 3840、高 2160。图标框的左上角是 (484, 262)，右下角是 (498, 274)。从左上角沿对角线向内走 10%，点就到了 (485.4, 263.2)。下面把这个小框放大，试着只改千分位保留的小数位数。
 

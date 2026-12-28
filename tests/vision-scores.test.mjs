@@ -91,3 +91,13 @@ test('All 102 display states follow nearest-grid rounding and inclusive edge com
   assert.throws(()=>pointAfterRounding(12.5,1),RangeError)
   assert.throws(()=>pointAfterRounding(10,2),RangeError)
 })
+
+test('SmolVLM and Glimmer point to the same crop explanation, with the old anchor retained', () => {
+  const text = path => readFileSync('docs/zh-cn/'+path+'.md','utf8')
+  const lesson = text('labs/crop-coordinates')
+  assert.equal(lesson.split('{#crop-to-original}').length,2)
+  assert.equal(lesson.split('id="沿着裁切顺序换算一次"').length,2)
+  for(const page of ['models/smolvlm','papers/glimmer-grounding']) {
+    assert.ok(text(page).includes('/zh-cn/labs/crop-coordinates#crop-to-original)'))
+  }
+})

@@ -32,6 +32,8 @@ import CropCoordinates from '../../.vitepress/theme/components/CropCoordinates.v
 
 <CropCoordinates />
 
+<div id="沿着裁切顺序换算一次" aria-hidden="true"></div>
+
 ## 沿着裁切顺序换算一次 {#crop-to-original}
 
 原点在左上角，向右横坐标增加，向下纵坐标增加。小框的左上角在原图的 (400, 0)，宽 400、高 300。局部点 (500, 500) 表示横、纵都走当前视野的千分之五百。换回原图，横坐标是 $400+400\times500/1000=600$，纵坐标是 $0+300\times500/1000=150$。

@@ -61,7 +61,11 @@ function chooseCategory(event) {
 .dark .turn-weight { --ink:#84ded3; --mark:#ffb389; --paper:#19292a }
 .turn-weight .row, .turn-weight label { display:flex; flex-wrap:wrap; gap:.3em .7em; align-items:center; justify-content:space-between }
 .turn-weight select, .turn-weight button { appearance:auto; font:inherit; cursor:pointer; min-width:0; min-height:44px; background:var(--vp-c-bg); color:inherit; padding:.32em .48em; border:1px solid var(--vp-c-divider); border-radius:5px }
-.turn-weight .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4em),1fr)); gap:.4em; margin-top:.85em }
+.turn-weight { container-type:inline-size }
+.turn-weight .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4em; margin-top:.85em }
+@container (min-width:25em) {
+  .turn-weight .tabs { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
 .turn-weight .tabs button { appearance:none }
 .turn-weight .tabs button[aria-pressed=true] { background:var(--ink); color:var(--paper); font-weight:650 }
 .turn-weight .tabs button:disabled { cursor:default; color:var(--vp-c-text-2); background:transparent; border-style:dashed }
