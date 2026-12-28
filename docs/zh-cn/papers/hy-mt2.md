@@ -112,6 +112,41 @@ $$
 
 表4的7B单约束89.73、多约束72.67、总分83.14，可由两组样本量加权近似还原；直接两列平均会得到81.20。 数据文件的7344行对应1081个不同md5，多数内容有多种指令语言版本；对齐要使用复合身份，估计不确定性也须保留同源分组，不能把所有行都假定为独立源句。多约束明显更难，而多轮通用指令又是另一项能力，不能拿翻译遵从分替代后者。
 
+### 同一批题，换一种指令语言能差几分 {#matched-instructions}
+
+把[单约束文件](https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/data/test_single_constraint.jsonl)与[多约束文件](https://github.com/Tencent-Hunyuan/Hy-MT2/blob/ff1903ecaa724e10951a23c16817a2413c752b35/IFMTBench/data/test_multi_constraint.jsonl)放在一起。先按文件已有的 `md5` 分组，再数每组有多少种 `instruction_lang`。后者指下达要求时用的语言。例如用中文要求把一段英文译成日文，这三个语言位置各有各的作用。
+
+| 一组中有几种指令语言 | 组数 |
+|---|---:|
+| 7 种都在 | 1028 |
+| 2 至 6 种 | 32 |
+| 只有 1 种 | 21 |
+
+每组最多一条中文指令，共有 1081 条。西班牙语指令共有 1037 条，全部能找到同组中文指令。假设系统把这 1037 对都做对了，剩下 44 条仅在中文一侧出现的题全错。只看两边各自的正确率，西班牙语是 100%，中文约 95.93%。可把同组两行一一配对，会发现这 1037 对里没有一对因指令语言发生对错变化。前面的 4.07 个百分点，完全可以由题目集合不同造成。
+
+这是人为设定的对错，和论文分数无关。正式比较时既要把 44 条未配对记录单列，又要报告两种语言各自的全部结果。若要问有多少个不同原文，按原文、源语言和目标语言三个字段精确比对，得到 1072 组。文件里的分组编号不等于互不重复的原文数量。
+
+下载这两个文件后，可在它们所在的目录运行以下代码。若要复算[表 4](https://arxiv.org/pdf/2605.22064v2#page=10)的总体分数，还要另取真实的逐条评分。
+
+~~~python
+from collections import defaultdict
+import json
+
+langs = defaultdict(set)
+sources = set()
+for name in ("test_single_constraint.jsonl", "test_multi_constraint.jsonl"):
+    with open(name, encoding="utf-8") as stream:
+        for line in stream:
+            row = json.loads(line)
+            group = langs[row["md5"]]
+            assert row["instruction_lang"] not in group
+            group.add(row["instruction_lang"])
+            sources.add((row["origin_text"], row["origin_language"], row["target_language"]))
+
+paired = sum({"中文", "西班牙语"} <= group for group in langs.values())
+print(len(langs), len(sources), paired)  # 1081 1072 1037
+~~~
+
 ## 6. 1.25bit来自一个受限的编码空间
 
 普通四个三元权重各可取−1、0、+1，共3⁴=81种组合，定长编码至少需要7bit。Sherry方案限制每四个权重恰好一个为零，剩余三个只取正负号：
