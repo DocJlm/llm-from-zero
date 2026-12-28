@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 两课的输入、15 条补查路径与读者附件合并
+
+私有作者 `fdff735bb7d8a4fcdcb987d0692bd477cb91e67d`，新读者树 `4e25e2903e10610c8ff083522ca9d4880a7a11fd`。[合并与复验](research/first-edition-review/reader-supplements-20261228.md)处理了四份新附件，保留 20 条读者历史。借读作者对象重建 1,966 次提交，核 4,205 个记录文件，889 项站点测试与 28 项发布工具测试通过。新读者树未推送，临时目录已移除。最近一次真正独立的本地接收仍到 `b4374ed94`。新树没有再次整站打包。
+
+[第 1310、1512 课的检查](research/first-edition-review/message-visibility-20261228.md)包括两页渲染、Lab94 的六份真实组装结果，以及触屏、键盘各 24 种显示条件。没有实际模型回答。对照[三幅屏幕和 15 项原读记](research/reading/visible-and-sent-20261228.md)，未提升通读计数。
+
+用原私有清单作为唯一参数，运行 `python -B -X utf8 research/first-edition-review/reader-supplements-20261228-verify.py $recipe` 可核回执。重建时另需原输入清单目录与 Python 解释器，见上方复验说明。下一次先接入本批维护文件和之后变更，复核独立接收与整站分发。外部原件、现行家族、整书审校及上线范围见[首版余项](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-28 四份实验包补齐离线说明
 
 私有作者提交 `5518cbeed92a518a5350fee7c3fd436045a4bef7` 已推送。[本轮记录](research/first-edition-review/package-companions-20261228.md)含四份 ZIP 新旧对照、CPU 运行、201 份下载和 560 页作者站点构建。886 项站点测试和 28 项发布工具测试通过。已重核上一版独立接收回执。独立读者版末端仍为 `b4374ed94`，下一轮接入本批和前次维护记录时须保留读者自己的历史下载表，仅更新四行现用附件，重新核对实际分发目录。GitHub 已接收两份超过 50 MiB 建议值的 ZIP，未启用 Pages。
