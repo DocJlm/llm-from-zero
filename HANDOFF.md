@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 翻译、残差和声音的 11 篇带读
+
+作者从 `74b3c7728` 到 `b9cb227e5`，复读 11 页与 66 道自查题。[翻译、混合与缓存](research/first-edition-review/translation-mixing-20261228.md)核比赛原表、训练配比和 CPU 例子。[语音与打断](research/first-edition-review/speech-time-20261228.md)修正错误率解释并加无声交互，隔离预览核 48 组状态后已释放。[编辑和配声](research/first-edition-review/edit-pairs-20261228.md)按实际出现的评分关系核分母。[两份内存索引](research/first-edition-review/reading-weights-20261228.md)覆盖 560 页，现为 9,722 节。未展开完整下载目录。
+
+用 `python -B -X utf8 research/first-edition-review/reading-weights-20261228-versions.py --remaining` 列余下 18 篇。最近作者整站仍为 `cdb543c65`，最近独立读者版本仍为作者 `b3be711c3` 对读者 `feaeda6d3`，下次从作者 `5c30f4472` 开始并入全部后改，包括本轮新增交互。按[首版余项](research/first-edition-remaining-20261021.md)继续，作者 main 保持私有，尚未上线。
+
 ## 2026-12-28 实验页补查、Seed 与混元带读
 
 从作者 `f674def79` 读回八个下载包。[五页实验](research/first-edition-review/experiment-entries-20261228.md)包括路由梯度、两种模式、三种模式、逐帧量化和双计数器的 CPU 对照。提交 `286773a70` 后又改[五篇带读](research/first-edition-review/length-review-20261228.md)，核过实际分词器、两处表文差异、筛组算术和两组原表数字。新增 [RULER 权重交互](docs/.vitepress/theme/components/RulerAverages.vue)在单页 VitePress 预览实测，临时目录已经撤去。两个批次的相关 Node 测试分别通过 37 项和 42 项，有重叠。两次仅在内存重建 560 页检索，当前目录顺序为 9,710 节，没有重开整套大文件。

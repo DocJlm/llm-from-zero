@@ -1,5 +1,10 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-28 翻译与声音复查之后
+
+- [三批改字、交互和前后索引](first-edition-review/reading-weights-20261228.md)接入 11 篇带读，新增 12 节。[旧清单](first-edition-review/page-notes-20261227.md)余 18 篇带读需要回查。上游逐项阅读、全书技术与现行家族版本审校另计。
+- 下次完整预演还须纳入作者 `cdb543c65` 之后的改动，包括本轮时间线组件。Lab114 继续使用无旁白版本。Lab106 材料分发、读者历史规模、完整发布及验收仍须跟进。
+
 ## 2026-12-28 五个实验和五篇带读之后
 
 - [五个实验页](first-edition-review/experiment-entries-20261228.md)接入八份包的 CPU 核算。[三篇 Seed、两篇混元](first-edition-review/length-review-20261228.md)接入表格、模板与一个单页交互。[旧笔记未命中项](first-edition-review/page-notes-20261227.md)尚余 29 篇带读，24 个实验页都已定位。还需核查全书技术与现行家族版本、上游图文和外部材料的阅读边界。
