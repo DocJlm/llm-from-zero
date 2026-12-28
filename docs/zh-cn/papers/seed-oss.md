@@ -90,6 +90,41 @@ $$
 
 模板说明了模型被要求怎样做，并没有单独实现逐步生成时的真实计数器。模型自行输出的反思声明要与外部ID计数对比，不能让它自己报数、自己认证通过。
 
+### 预算从 512 改成 513，提示多了几个位置 {#prompt-positions}
+
+试着只问一句“两个计数器从 2 和 4 开始，交换后第一个是多少？”。不加对话历史，也不传工具。把这句话交给同一个[固定模板与分词器](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/tree/497f1dca95ebdec98e41d517b9f060ee753c902f)，保留生成提示，数一数模型还没开始写答案时，输入里已经有多少个 ID。
+
+| 传给模板的预算 | 提示指定的反思间隔 | 整条输入的 ID 数 |
+|---|---:|---:|
+| 省略或 −1 | 未指定 | 25 |
+| 0 | 跳过思考 | 99 |
+| 512 | 128 | 113 |
+| 513 | 256 | 113 |
+| 1024 | 256 | 115 |
+
+答案是 **0 个**。换成 513 后，提示里的预算和反思间隔都变了，分词后的序列长度却碰巧相同。反过来看，明确指定零预算，比省略预算还多了 74 个输入位置。模板把直接回答的要求和已闭合的思考段都写在了输入里。
+
+如果手里有这版分词器文件，把它们放在 `Seed-OSS-36B-Instruct` 目录里，保留独立的 `chat_template.jinja`，可以只跑下面这段。它不需要 36B 权重。
+
+~~~python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(
+    "./Seed-OSS-36B-Instruct", local_files_only=True, trust_remote_code=False
+)
+question = "两个计数器从 2 和 4 开始，交换后第一个是多少？"
+messages = [{"role": "user", "content": question}]
+inputs = {}
+for budget in (-1, 0, 512, 513, 1024):
+    ids = tok.apply_chat_template(messages, tokenize=True,
+                                  add_generation_prompt=True, thinking_budget=budget)
+    inputs[budget] = ids
+    print(budget, len(ids))
+print(inputs[512] == inputs[513])  # False
+~~~
+
+要判断模型实际写了多少，还差一步。把[生成脚本](https://github.com/ByteDance-Seed/seed-oss/blob/98e12be7c784c46ea98a4f816babb09965899ae0/inference/generate.py)里的输入长度记下来，再去生成结果中找这个位置之后的内容。[双计数器的条件核对](/zh-cn/labs/two-counter#policy-on-score)展示了评分时漏掉调用条件的后果。
+
 ## 5. 再顺着输出走到生成与解码
 
 同一固定脚本调用`model.generate`时传入`max_new_tokens`、`do_sample=False`和缓存开关，没有将`thinking_budget`作为运行时停止参数交进去。结合模板路径，能证实这个示例中的预算控制来自提示与模型行为；它没有展示另一个独立的“思考长度硬截断器”。

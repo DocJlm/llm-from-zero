@@ -1,5 +1,7 @@
 # 从课程页找回审校依据
 
+2026-12-28 [补查实验](experiment-entries-20261228.md)与[五篇带读](length-review-20261228.md)分别补 5 项。以原 62 篇带读、24 个实验页的缺口为分母，已追到 33 篇和 24 页。用 `python -B -X utf8 research/first-edition-review/length-review-20261228-versions.py --remaining` 查看还需追溯的 29 篇。范围不含全书其他审稿结论。
+
 2026-12-28 [文章与交互](selection-units-20261228.md)、[证明与计票](branch-counts-20261228.md)新补 7 篇带读、2 个实验。[构建后的参考配对](voice-pairs-20261228.md)再补 1 个实验。对原 62 篇和 24 个实验页，累计追到补查记录的有 28 篇、19 页。用 `python -B -X utf8 research/first-edition-review/voice-pairs-20261228-versions.py --remaining` 查看余下 34 篇、5 页。新的[站点记录](selection-site-20261228.md)固定在 Lab143 改字之前。
 
 2026-12-28 [后续版本核对](paired-versions-20261228.py)再接三份补查记录，逐页对照原索引与私有作者 `b3be711c3`。累计 21 篇带读、16 个实验页，22 页当时仍为原文，另 15 页有修订。用 `python -B -X utf8 research/first-edition-review/paired-versions-20261228.py --remaining` 列出待回查的 41 篇带读与 8 个实验页。随后[七页补写](seven-passages-20261228.md)另计，保留各阶段输入。

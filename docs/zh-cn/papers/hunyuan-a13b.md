@@ -57,6 +57,10 @@
 }
 ---
 
+<script setup>
+import RulerAverages from '../../.vitepress/theme/components/RulerAverages.vue'
+</script>
+
 # 带读Hunyuan-A13B：从模型名字追到输入、分母和运行条件
 
 先读[MoE主线](/zh-cn/course/09-modern-architectures/mixture-of-experts)与[因果注意力](/zh-cn/course/06-transformer/causal-attention)。本组互链：[Dense版本](/zh-cn/models/hunyuan-dense)、[A13B专题](/zh-cn/models/hunyuan-a13b)、[原文带读](/zh-cn/papers/hunyuan-a13b)、[Lab146](/zh-cn/labs/mode-boundaries)。
@@ -133,6 +137,23 @@ $$
 ## 7. 平均值、长文上限和吞吐各自缺什么
 
 RULER表只展示到128K，不能用模型的256K声明替表格补出一个成绩。A13B四档显示值的等权平均是76.475，而表中Avg写76.7；DeepSeek与Qwen两行也不能按简单等权平均还原。若作者用了题量或子任务权重，结果可能不同，因此正确结论是“聚合方式不足以复算”，不是擅自把表改成自己的平均值。
+
+### 四个均分都对上了，就找到了原来的算法吗 {#length-weights}
+
+打开[报告第 11 页的表 6](https://arxiv.org/pdf/2609.27284v1#page=11)，先读 A13B 这一行。由短到长四档是 78.7、75.3、78.0、73.9。先给每档 10 份，这相当于等权。接着把 40 份改分成 13、12、8、7 份，算一次加权平均。
+
+$$
+\frac{13 \times 78.7+12 \times 75.3+8 \times 78.0+7 \times 73.9}{40}
+=\frac{3068}{40}=76.7.
+$$
+
+选“试法甲”，看看另外三行能否同时对上。再选“试法乙”，留意 Qwen3 那一行，分子变了，保留一位小数的结果却没有变。下面只用表格显示值计算，按四舍五入取一位小数。滑块的份数是为了做这个实验给定的，没有引用作者的题量。
+
+<RulerAverages />
+
+试法乙用了 17、10、4、9 份。两套权重都能让四个模型的均分与原表相符。把四个分数改成一位小数时，许多不同的原值会挤到同一个格子里。即使把四行一起用上，也无法由这些读数唯一确定权重。若要复原原表，仍得找每档题量、子任务怎样合并以及何时舍入的记录。
+
+### 读吞吐表还缺哪些信息 {#throughput-conditions}
 
 吞吐表列了batch、输入和输出长度以及精度，却缺少可匹配的硬件/卡数/后端细节。不同batch下总tokens/s增加，不自动意味着单个用户等待更短。量化表的微小升降也缺少重复测量与逐题结果，不能从一行推成普遍的无损保证。
 

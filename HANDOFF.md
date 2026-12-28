@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 实验页补查、Seed 与混元带读
+
+从作者 `f674def79` 读回八个下载包。[五页实验](research/first-edition-review/experiment-entries-20261228.md)包括路由梯度、两种模式、三种模式、逐帧量化和双计数器的 CPU 对照。提交 `286773a70` 后又改[五篇带读](research/first-edition-review/length-review-20261228.md)，核过实际分词器、两处表文差异、筛组算术和两组原表数字。新增 [RULER 权重交互](docs/.vitepress/theme/components/RulerAverages.vue)在单页 VitePress 预览实测，临时目录已经撤去。两个批次的相关 Node 测试分别通过 37 项和 42 项，有重叠。两次仅在内存重建 560 页检索，当前目录顺序为 9,710 节，没有重开整套大文件。
+
+旧页清单用 `python -B -X utf8 research/first-edition-review/length-review-20261228-versions.py --remaining` 重算，尚有 29 篇带读待追溯，实验页缺口已补。上游阅读与全书技术核对另查[首版余项](research/first-edition-remaining-20261021.md)。最近整站作者预演仍为 `cdb543c65`。最近独立读者预演仍为作者 `b3be711c3` 对读者 `feaeda6d3`，下次从作者 `5c30f4472` 起接入全部后改，含前批 Lab143、两处换行和本批十页与新交互。原 main 保持私有，Pages 未部署。
+
 ## 2026-12-28 作者站 cdb543c65 与构建后的三处修改
 
 [站点核验](research/first-edition-review/selection-site-20261228.md)实际覆盖前述读者版以后的七页修订和本轮[抽题、分柜与排序](research/first-edition-review/selection-units-20261228.md)、[证明交卷与计票](research/first-edition-review/branch-counts-20261228.md)九页修改。560 页、858 项站点测试、28 项发布工具测试，五个下载件和对应 CPU 检查。临时站点、截图与 Lean 工具链临时副本均已撤去，220 个 ZIP 和 1,939 份实验文件已恢复按需取用。继续只把原私有 main 当作制作备份。
