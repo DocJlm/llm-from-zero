@@ -98,7 +98,7 @@ python -B -X utf8 verify-sample-origins.py speech-generation.zip
 python -B -X utf8 verify-sample-origins.py cifar-native-sampling.zip
 ```
 
-第一行会找出同一份声音对应的六次请求。第二行会解释为什么包里只有 12 张 PNG，却能从数组复算 156 个展示位置。想看每组对应哪些文件，请在命令末尾加 `--json`，再对照[两个例子和来源说明](labs/SAMPLE_ORIGINS.md)。
+第一行会从历史记录找出同一份 WAV 对应的六次请求。语音实验包不附录音，想在本机合成可按包内 `START.txt` 操作。第二行会解释为什么包里只有 12 张 PNG，却能从数组复算 156 个展示位置。想看每组对应哪些文件，请在命令末尾加 `--json`，再对照[两个例子和来源说明](labs/SAMPLE_ORIGINS.md)。
 
 ## 进度备份
 
