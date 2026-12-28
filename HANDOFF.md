@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 旧浏览器下载件
+
+[恢复路径和原提交](research/first-edition-review/browser-downloads-20261228.md)已写入私有作者库。已清理 `tmp` 下 203 份与 Git 历史逐字节相同的实验 ZIP 副本，合计 282,233,885 字节。旧 Lab154 的移交材料使用历史压缩包，复核时只取所需一件。未匹配的 8 份未动。下文的 18 篇带读清单、读者版起点及上线条件不变。
+
 ## 2026-12-28 翻译、残差和声音的 11 篇带读
 
 作者从 `74b3c7728` 到 `b9cb227e5`，复读 11 页与 66 道自查题。[翻译、混合与缓存](research/first-edition-review/translation-mixing-20261228.md)核比赛原表、训练配比和 CPU 例子。[语音与打断](research/first-edition-review/speech-time-20261228.md)修正错误率解释并加无声交互，隔离预览核 48 组状态后已释放。[编辑和配声](research/first-edition-review/edit-pairs-20261228.md)按实际出现的评分关系核分母。[两份内存索引](research/first-edition-review/reading-weights-20261228.md)覆盖 560 页，现为 9,722 节。未展开完整下载目录。
