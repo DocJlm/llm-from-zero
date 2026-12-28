@@ -78,9 +78,9 @@ const builtSite = import.meta.env.PROD
 
 </details>
 
-这个工具收录网页单独提供的 PNG、SVG、WAV、FLAC、MP4，以及两类实验数组 RGB 和 F32。它也列出哪些现用 ZIP 在第一层包含与所选素材相同的文件。内层压缩包、转码后的声音和重新导出的图片可能查不到。即使两个文件肉眼看起来一样，也不要据此把它们算作同一份原件。
+这个工具收录网页单独提供的 PNG、SVG、WAV、MP4，以及两类实验数组 RGB 和 F32。它也列出哪些现用 ZIP 在第一层包含与所选素材相同的文件。内层压缩包、转码后的声音和重新导出的图片可能查不到。即使两个文件肉眼看起来一样，也不要据此把它们算作同一份原件。
 
-**查到文件后，再看它是哪类材料。** 例如同是语音实验，朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。模型合成的例子另有[声线与生成说明](/labs/generated-speech/CREDITS.txt)。请分别查原始材料、实验改动和用途。
+**查到文件后，再看它是哪类材料。** 朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。Lab106 保留[声线与生成说明](/labs/generated-speech/CREDITS.txt)，不附合成录音。要查本地生成的 WAV 或旧 FLAC 对应哪几次请求，请用[语音课的文件核对工具](/zh-cn/course/16-multimodal/speech-generation-dialogue#wave-requests)。
 
 ### 图上三个 0.398，能用来核对同一份文件吗？ {#plot-labels}
 

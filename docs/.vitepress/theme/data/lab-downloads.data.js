@@ -112,7 +112,7 @@ function load() {
   }
   check(packages.every(p=>p.notes),'regenerate experiment-packages.txt')
 
-  for (const {path,previous,current,bytes,retired=[]} of JSON.parse(read(updateFile))) {
+  for (const {path,previous,current,bytes,retired=[]} of [...JSON.parse(read(updateFile)), JSON.parse(read('docs/.vitepress/voice-version.json'))]) {
     const item = active.get(path)
     check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
     register(previous,path)
@@ -164,7 +164,7 @@ export default {
   watch: ['./catalog.json','../../recorded-paths.json','../../tensor-files.json',
           '../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
-          '../../application-versions.json',
+          '../../application-versions.json','../../voice-version.json',
           '../../../../scripts/pages-downloads.json'],
   load
 }

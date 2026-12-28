@@ -1,11 +1,11 @@
-"""Collect the original Lab106 plan outcomes; verify WAV hashes, chunks and rate arithmetic."""
+"""Verify Lab106 records offline. Optionally check and export locally generated WAVs."""
 import argparse
 from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 from statistics import median
-import subprocess
+import io
 import sys
 import wave
 
@@ -13,7 +13,6 @@ ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 LAB=ROOT/"labs/106-speech-generation"
 REC=HERE/"part16-voice-record"
-PUBLIC=ROOT/"docs/public/labs/generated-speech"
 
 
 def read(path):return json.loads(path.read_bytes())
@@ -24,48 +23,6 @@ def write(path,obj):
 
 
 def digest(data):return hashlib.sha256(data).hexdigest()
-
-
-def archive(run):
-    plan=read(run/"run-plan.json")
-    assert not plan["demo"]
-    REC.mkdir(exist_ok=True,parents=True)
-    trials=[read(run/(uid+".json")) for uid in plan["ids"]]
-    verified = {}
-    for row in trials:
-        if row["status"] != "generated":
-            continue
-        identity = row["wav_sha256"]
-        if identity not in verified:
-            source = run / "waves" / (identity + ".wav")
-            assert digest(source.read_bytes()) == identity
-            with wave.open(str(source)) as audio:
-                assert (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, 24000)
-                count = audio.getnframes()
-                pcm = audio.readframes(count)
-            assert len(pcm) == 2 * count
-            verified[identity] = (count, digest(pcm))
-        assert verified[identity] == (row["samples"], row["pcm_sha256"])
-    write(REC/"trials.json",dict(plan=plan,trials=trials))
-    startup={}
-    for f in sorted(run.glob("*-env.json")):
-        entry=read(f)
-        env={k:entry.pop(k) for k in list(entry) if not k.endswith("_seconds")}
-        if startup:assert env==environment
-        else:environment=env
-        key=f.name.removesuffix("-env.json")
-        startup[key]=dict(times=entry,session=read(run/(key+"-session.json")))
-    write(REC/"environment.json",environment)
-    write(REC/"startup.json",startup)
-    PUBLIC.mkdir(parents=True,exist_ok=True)
-    for r in trials:
-        if not representative(r) or r["status"]!="generated":continue
-        source=run/"waves"/(r["wav_sha256"]+".wav")
-        target=PUBLIC/(r["id"]+".flac")
-        # Lossless transcode; canonical decoded PCM is independently checked below.
-        subprocess.run(["ffmpeg","-y","-nostdin","-v","error","-i",str(source),"-map_metadata","-1","-c:a","flac",str(target)],check=True)
-    credits="Kokoro v1.1-zh · Lab106 原创中英文字，预置声线 zf_001 / af_maple。\n合成设置：CPU FP32、24 kHz 单声道。仅作教材演示，所有声音为模型生成。\n固定模型卡：https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh/blob/01e7505bd6a7a2ac4975463114c3a7650a9f7218/README.md\n模型卡列出的权重许可为 Apache-2.0。此处仅分发本书文字的合成音频，不分发权重或声音向量。\n"
-    (PUBLIC/"CREDITS.txt").write_bytes(credits.encode())
 
 
 def representative(r):
@@ -125,6 +82,8 @@ def derive():
     data=read(REC/"trials.json");rows=data["trials"]
     plans=[r for r in read(LAB/"d-plan-v1.json")["trials"] if r["experiment"] in ("D02","D03")]
     assert len(plans)==len(rows)==204 and data["plan"]["ids"]==[r["id"] for r in plans]
+    files = {v['id']:v['file_sha256'] for s in read(REC/'lesson.json')['samples']
+             for v in s['variants'] if v['status']=='generated'}
     items={r["id"]:r for r in read(LAB/"d-materials-v1.json")["texts"]}
     assert digest((LAB/"d-plan-v1.json").read_bytes())==data["plan"]["source_plan_sha256"]
     samples={}
@@ -148,10 +107,7 @@ def derive():
         v=dict(id=r["id"],speed=c["speed"],status=r["status"],phonemes=plan.get("phonemes",""),
                reason=plan.get("error") or r.get("error"),details=plan.get("details"))
         if r["status"]=="generated":
-            f=PUBLIC/(r["id"]+".flac")
-            pcm=subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(f),"-f","s16le","-acodec","pcm_s16le","pipe:1"])
-            assert len(pcm)==2*r["samples"] and digest(pcm)==r["pcm_sha256"]
-            v.update(file=f.name,file_sha256=digest(f.read_bytes()),samples=r["samples"],seconds=r["seconds"],
+            v.update(file=r["id"]+".flac",file_sha256=files[r["id"]],samples=r["samples"],seconds=r["seconds"],
                 first_chunk_seconds=r["first_chunk_ready_seconds"],chunk_samples=[x["samples"] for x in r["chunks"]],
                 units=sum(sum(x["duration_units"]) for x in r["chunks"]),phoneme_counts=[len(m["phonemes"]) for m in plan["chunks"]])
         entry["variants"].append(v)
@@ -159,18 +115,89 @@ def derive():
     return dict(status=stats,sample_rate=24000,samples=[samples[k] for k in sorted(samples)])
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--archive-run",type=Path,help="Collect an actual complete D02/D03 run and export the first single-thread warm replicate.")
-    a=p.parse_args()
-    if a.archive_run:archive(a.archive_run)
-    report=derive()
-    timing=measurements()
-    if a.archive_run:
-        write(REC/"lesson.json",report)
-        write(REC/"measurements.json",timing)
-    else:
-        assert report==read(REC/"lesson.json") and timing==read(REC/"measurements.json")
-    if not a.archive_run or (REC/"roundtrip.json").is_file():
-        verify_transcripts(report)
-    print(report["status"])
+def export_local(run, out, report):
+    """Export only the reader's own representative WAVs into a new local directory."""
+    import copy
+    import re
+    plan = read(run / 'run-plan.json')
+    original = read(REC / 'trials.json')
+    assert plan['source_plan_sha256'] == original['plan']['source_plan_sha256']
+    expected = {row['id']: row for row in original['trials']}
+    expected_ids = list(expected)
+    if plan['demo']:
+        expected_ids = [key for key, row in expected.items() if representative(row)
+                        and key.startswith('D03') and row['material'] in ('E05', 'T09', 'T10')]
+    assert plan['ids'] == expected_ids
+    assert plan['sample_rate'] == 24000
+    result = copy.deepcopy(report)
+    result['samples'] = []
+    result.pop('status')
+    result['scope'] = 'Local replay only. Timing, audio and transcript may differ from the saved run.'
+    exports = {}
+    for sample in report['samples']:
+        variants = []
+        for v in sample['variants']:
+            key = v['id']
+            if key not in expected_ids:
+                continue
+            r = read(run / (key + '.json'))
+            assert r['id'] == key and r['material'] == sample['id']
+            assert r['condition'] == expected[key]['condition']
+            assert r['status'] == v['status'] and r['speed'] == v['speed']
+            assert r['voice'] == sample['voice'] and r['plan']['text'] == sample['text']
+            local = dict(id=key, speed=r['speed'], status=r['status'])
+            if r['status'] == 'generated':
+                identity = r['wav_sha256']
+                assert re.fullmatch('[0-9a-f]{64}', identity)
+                path = run / 'waves' / (identity + '.wav')
+                raw = path.read_bytes()
+                assert digest(raw) == identity
+                with wave.open(io.BytesIO(raw)) as audio:
+                    assert (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, 24000)
+                    assert audio.getnframes() == r['samples']
+                    pcm = audio.readframes(r['samples'])
+                    assert len(pcm) == 2 * r['samples'] and digest(pcm) == r['pcm_sha256']
+                chunks = [c['samples'] for c in r['chunks']]
+                assert sum(chunks) == r['samples'] and r['seconds'] == r['samples'] / 24000
+                name = key + '.wav'
+                local.update(file=name, file_sha256=identity, samples=r['samples'], chunk_samples=chunks,
+                             matches_saved_wav=identity == expected[key]['wav_sha256'])
+                exports[name] = raw
+            else:
+                assert not r.get('wav_sha256')
+            variants.append(local)
+        if variants:
+            result['samples'].append(dict(sample, variants=variants))
+    assert len(exports) == (6 if plan['demo'] else 29)
+    if out.resolve().is_relative_to((ROOT / 'docs').resolve()):
+        raise ValueError('请把本地音频放在 docs 目录外。')
+    out.mkdir(parents=True, exist_ok=False)
+    for name, raw in exports.items():
+        with (out / name).open('xb') as stream:
+            stream.write(raw)
+    write(out / 'local.json', result)
+    print('本地 WAV', len(exports), '份。复算听写请使用', out / 'local.json')
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run', type=Path, help='Directory from part16-voice-run.py, demo or complete')
+    parser.add_argument('--export', type=Path, help='New local directory for your own WAVs')
+    args = parser.parse_args()
+    if bool(args.run) != bool(args.export):
+        parser.error('Use --run and --export together')
+    for name, checksum in (
+        ('trials', 'df4793969b1a61390f57a19768e15e8d4d240d24f0993bbbf85b4bef6a400f0c'),
+        ('lesson', '071cf680ba75f1baf89cab49ab537e980c1071acb03790a97a38252ddfbf0ef6'),
+        ('roundtrip', '82a1005a7a19cd7417d99abd8e9d09b8d33e16eb17bf7cb3d9a3efab4a4a1823'),
+    ):
+        assert digest((REC / (name + '.json')).read_bytes()) == checksum, name
+    report = derive()
+    assert report == read(REC / 'lesson.json') and measurements() == read(REC / 'measurements.json')
+    verify_transcripts(report)
+    print(report['status'])
+    print('核对了 204 条请求记录、29 份历史转写和 3 条未合成的课堂记录。未解码历史音频。')
+    if args.run:
+        export_local(args.run, args.export, report)

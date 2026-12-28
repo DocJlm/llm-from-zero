@@ -4,13 +4,15 @@ import { createHash } from 'node:crypto'
 import { normalizedSHA256 } from '../utils/lab-downloads.mjs'
 
 const base = 'research/first-edition-review/part16-voice-record/'
-const files = 'docs/public/labs/generated-speech/'
+const savedLesson = '071cf680ba75f1baf89cab49ab537e980c1071acb03790a97a38252ddfbf0ef6'
 const read = name => JSON.parse(readFileSync(base + name + '.json', 'utf8'))
 function check(ok, id) {
   if (!ok) throw Error('Lab106 文件与请求不对应 ' + id)
 }
 
-export function groups({ plan, trials }, lesson, readFlac) {
+export function groups({ plan, trials }, lesson, roundtrip) {
+  const transcripts = new Map(roundtrip.rows.map(r => [r.id, r]))
+  check(transcripts.size === roundtrip.rows.length, 'transcripts')
   const requests = new Map()
   const waves = new Map()
   const hashes = new Set()
@@ -46,7 +48,11 @@ export function groups({ plan, trials }, lesson, readFlac) {
       }
       const group = waves.get(r.wav_sha256)
       check(!group.flac && v.file === v.id + '.flac' && v.samples === r.samples && sample.voice === r.voice, v.id)
-      const hash = createHash('sha256').update(readFlac(v.file)).digest('hex')
+      check(v.samples === v.chunk_samples.reduce((n, x) => n + x, 0) &&
+        v.chunk_samples.length === r.chunks.length && v.chunk_samples.every((n,i) => n === r.chunks[i].samples) &&
+        v.seconds === r.samples / lesson.sample_rate, v.id)
+      const hash = transcripts.get(v.id)?.file_sha256
+      check(hash && normalizedSHA256(hash) === hash, v.id)
       check(hash === v.file_sha256 && !hashes.has(hash), v.file)
       hashes.add(hash)
       group.flac = hash
@@ -58,8 +64,10 @@ export function groups({ plan, trials }, lesson, readFlac) {
 
 export default {
   watch: ['../../../../' + base + 'trials.json', '../../../../' + base + 'lesson.json',
-    '../../../public/labs/generated-speech/*.flac'],
+    '../../../../' + base + 'roundtrip.json'],
   load() {
-    return groups(read('trials'), read('lesson'), name => readFileSync(files + name))
+    const raw = readFileSync(base + 'lesson.json')
+    check(createHash('sha256').update(raw).digest('hex') === savedLesson, 'lesson.json')
+    return groups(read('trials'), JSON.parse(raw), read('roundtrip'))
   }
 }

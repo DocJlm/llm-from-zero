@@ -6,7 +6,6 @@ import { MAX_FILE_BYTES } from '../utils/lab-downloads.mjs'
 
 const publicDir = 'docs/public/'
 const origin = 'docs/.vitepress/media-packs.json'
-const summary = 'research/first-edition-review/part16-voice-record/lesson.json'
 const corpus = publicDir + 'labs/clock-asr-samples/samples.json'
 const catalog = 'docs/.vitepress/theme/data/catalog.json'
 const read = path => JSON.parse(readFileSync(resolve(path), 'utf8'))
@@ -65,7 +64,6 @@ const guides = {
   'labs/denoising-diagnostics/': [1613, '去噪结果诊断'],
   'labs/diffusion-oracle/': [1612, '扩散过程对照'],
   'labs/first-reconstruction/': [1613, '第一阶段重建对照'],
-  'labs/generated-speech/': [1610, 'Kokoro 合成样例', 'CREDITS.txt'],
   'labs/latent-construction/': [1613, '向量量化的编码'],
   'labs/learned-denoising/': [1612, '去噪实验输出与数组'],
   'labs/study-controls/': ['model-gpt4-to-omni', '双声道提示信号'],
@@ -98,13 +96,6 @@ function sources(index) {
       check(Object.hasOwn(modes, type), type)
       add('labs/clock-asr-samples/' + audio.file, audio.sha256,
         '《' + item.title.replace(/\.$/, '') + '》 · ' + item.reader + ' 朗读 · ' + modes[type] + ' · ' + audio.rate + ' Hz')
-    }
-  }
-  for (const sample of read(summary).samples) {
-    for (const trial of sample.variants) {
-      if (trial.status !== 'generated') continue
-      add('labs/generated-speech/' + trial.file, trial.file_sha256,
-        '模型合成 · 预置声线 ' + sample.voice + ' · 语速参数 ' + trial.speed + '。权重的许可与输出的使用范围需分开核对。')
     }
   }
   // Only read authored files during the build. The reader supplies a digest, never SVG to parse.
@@ -184,7 +175,6 @@ function load() {
 export default {
   watch: ['./catalog.json','../../media-packs.json','../../../public/labs/archive-checksums.txt',
     '../../diffusion-images.json','../../diffusion-scores.json','../../../public/labs/*/CREDITS.txt',
-    '../../../public/labs/clock-asr-samples/samples.json','../../../public/**/*.{png,svg,wav,flac,mp4,rgb,f32}',
-    '../../../../research/first-edition-review/part16-voice-record/lesson.json'],
+    '../../../public/labs/clock-asr-samples/samples.json','../../../public/**/*.{png,svg,wav,flac,mp4,rgb,f32}'],
   load
 }

@@ -11,7 +11,8 @@ const find = (s,name)=>identifyDownload(packs,s,name)
 const sha = bytes=>createHash('sha256').update(bytes).digest('hex')
 const byHash = new Map(packs.map(p=>[p.hash,p]))
 const updates=JSON.parse(read('docs/.vitepress/application-versions.json'))
-const previousToCurrent=new Map(updates.map(row=>[row.previous,row.current]))
+const voice=JSON.parse(read('docs/.vitepress/voice-version.json'))
+const previousToCurrent=new Map([...updates,voice].map(row=>[row.previous,row.current]))
 
 test('both previous application ZIPs resolve to the right replacement, not its contents',()=>{
   assert.equal(updates.length,2)
@@ -30,6 +31,17 @@ test('both previous application ZIPs resolve to the right replacement, not its c
       assert.equal(prior.pkg.hash,row.current)
       assert.equal(noticeScope(prior),'comparison')
     }
+  }
+})
+
+test('previous speech downloads point only to the records edition',()=>{
+  const {name}=byHash.get(voice.current)
+  assert.equal(name,'speech-generation.zip')
+  for(const h of [voice.previous,...voice.retired]){
+    const item=find(h,name)
+    assert.equal(item.kind,'retired')
+    assert.equal(item.pkg.hash,voice.current)
+    assert.equal(noticeScope(item),'comparison')
   }
 })
 

@@ -6,6 +6,7 @@ import loader, { groups } from '../docs/.vitepress/theme/data/voice-trials.data.
 const data = loader.load()
 const rows = data.flatMap(g => g.runs)
 const source = name => JSON.parse(readFileSync('research/first-edition-review/part16-voice-record/' + name + '.json'))
+const transcript = source('roundtrip')
 const record = source('trials')
 const lesson = source('lesson')
 const lookup = id => data.find(w => w.runs.some(r => r.id === id))
@@ -51,14 +52,16 @@ test('Equal duration, text and even thread count do not identify the signal', ()
   assert.equal(lookup('D02-0005').runs.length, 4)
 })
 
-test('Lab106 rejects a missing file, reused request, ambiguous group and edited FLAC', () => {
+test('Lab106 rejects a missing WAV digest, reused request, ambiguous group and edited FLAC digest', () => {
   const reject = edit => {
     const clone = structuredClone(record)
     edit(clone.trials)
-    assert.throws(() => groups(clone, lesson, () => Buffer.alloc(0)), /Lab106 .*D02-000[12]$/)
+    assert.throws(() => groups(clone, lesson, transcript), /Lab106 .*D02-000[12]$/)
   }
   reject(t => { delete t[0].wav_sha256 })
   reject(t => { t[1].id = t[0].id })
   reject(t => { t[1].wav_sha256 = t[0].wav_sha256 })
-  assert.throws(() => groups(record, lesson, () => Buffer.alloc(0)), /D02-0015\.flac/)
+  const bad = structuredClone(transcript)
+  bad.rows.find(r => r.id === 'D02-0015').file_sha256 = '0'.repeat(64)
+  assert.throws(() => groups(record, lesson, bad), /D02-0015\.flac/)
 })

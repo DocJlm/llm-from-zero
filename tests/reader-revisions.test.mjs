@@ -23,6 +23,7 @@ const routes = json('scripts/pages-downloads.json')
 const workbooks = json('docs/.vitepress/application-versions.json')
 const revision = json(dir+'application-packs-20261227.json')
 const patch = json(dir+'cache-workbook-20261227.json')
+const voice = json('docs/.vitepress/voice-version.json')
 const updated = workbooks.find(row=>row.path==='labs/application-retrieval/application-retrieval.zip')
 const originalBytes = revision.archives['application-retrieval'].previousBytes
 const current = (name,row) => name===updated.path ? {reader:updated.current,bytes:updated.bytes} : row
@@ -43,14 +44,16 @@ test('the reader version list matches the active downloads, retaining distinct o
     assert.equal(current,'  路径修订版  '+row.reader)
     assert.equal(original,'  原包        '+row.original)
     assert.notEqual(row.reader,row.original)
-    const live = name===updated.path ? updated.current : row.reader
+    const later = [updated,voice].find(x=>x.path===name)
+    const live = later?.current ?? row.reader
+    if (later) assert.equal(later.previous,row.reader)
     if (name===updated.path) {
       assert.equal(updated.previous,row.reader)
       assert.equal(originalBytes,row.bytes)
     }
     assert.equal(chart.get(name),live)
     assert.equal(sha(publicDir+name),live)
-    assert.equal(statSync(url(publicDir+name)).size,name===updated.path ? updated.bytes : row.bytes)
+    assert.equal(statSync(url(publicDir+name)).size,later?.bytes ?? row.bytes)
     assert.ok(!routes.history.some(x=>x.path===name))
   }
   const attachments = routes.release.filter(r=>entries.has(r.path))
@@ -68,11 +71,13 @@ test('all revised sidecars and the two warehouse download tables identify their 
   for (const [name, record] of Object.entries(index.files)) {
     if (name.endsWith('.zip')) continue
     if (name==='docs/public/notices/reader-versions.txt') {
-      assert.equal(sha(name),patch.guide)
-      assert.equal(hex(read(name).toString().replace(updated.current,patch.previous)),revision.guide)
+      const note = 'speech-generation.zip 现用版仅附合成记录与本地复现代码，不附录音。下列两版仅供对照，现用版 SHA-256 为 '+voice.current+'。\n'
+      const earlier = read(name).toString().replace(note,'')
+      assert.equal(hex(earlier),patch.guide)
+      assert.equal(hex(earlier.replace(updated.current,patch.previous)),revision.guide)
       assert.ok(revision.update.includes(patch.previous))
       assert.equal(patch.update,revision.update.replace(patch.previous,updated.current))
-      const prior = read(name).toString().replace(patch.update+'\n','')
+      const prior = earlier.replace(patch.update+'\n','')
       assert.equal(Buffer.byteLength(prior),record.bytes)
       assert.equal(hex(prior),record.reader)
       continue

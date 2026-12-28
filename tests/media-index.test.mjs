@@ -46,10 +46,10 @@ test('each public teaching file has a readable destination, and no ZIP can mask 
       linked.add(pkg.name)
     }
   }
-  assert.equal(paths.size,2311)
-  assert.equal(hashes.length,1980)
+  assert.equal(paths.size,2282)
+  assert.equal(hashes.length,1951)
   assert.equal(collisions,167)
-  assert.equal(linked.size,29)
+  assert.equal(linked.size,28)
 })
 
 test('the same table at two locations is one byte sequence and belongs to two lessons', async () => {
@@ -109,9 +109,9 @@ test('21 份独立 SVG 各自有可读说明，旧布局与当前导出按字节
   assert.deepEqual(gate.packages.map(p => p.name), ['indexpool-v1.zip'])
 })
 
-test('distinguish recorded readings, sample-rate changes and generated voice samples', () => {
+test('identify recorded readings and keep generated voice files out of public media', () => {
   const samples = JSON.parse(credit('labs/clock-asr-samples/samples.json')).rows
-  let recordings = 0, synthetic = 0
+  let recordings = 0
   for (const item of samples) {
     const {original,relabelled,resampled} = item.audio
     assert.equal(original.pcm_sha256,relabelled.pcm_sha256)
@@ -125,15 +125,13 @@ test('distinguish recorded readings, sample-rate changes and generated voice sam
       recordings++
     }
   }
-  for (const [hash, row] of Object.entries(media.index)) {
-    if (!row.paths[0].startsWith('labs/generated-speech/')) continue
-    const result = select(hash)
-    assert.equal(result.groups[0].credit,'/labs/generated-speech/CREDITS.txt')
-    assert.match(result.detail,/预置声线 (zf_001|af_maple) · 语速参数 [\d.]+/)
-    assert.ok(!result.detail.includes('朗读'))
-    synthetic++
+  const lesson = JSON.parse(readFileSync('research/first-edition-review/part16-voice-record/lesson.json'))
+  const saved = lesson.samples.flatMap(s => s.variants).filter(v => v.file)
+  assert.equal(saved.length,29)
+  for (const v of saved) {
+    assert.ok(!media.index[v.file_sha256])
+    assert.ok(!existsSync(root+'labs/generated-speech/'+v.file))
   }
   assert.equal(recordings,12)
-  assert.equal(synthetic,29)
-  assert.equal(Object.keys(media.descriptions).length, recordings + synthetic + 21)
+  assert.equal(Object.keys(media.descriptions).length, recordings + 21)
 })
