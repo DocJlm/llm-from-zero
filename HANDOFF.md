@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 两张检索表、五组建库对照和 560 页搜索已核回
+
+私有作者 `7cd9bb100` 完成 [28 个数和小向量试验](research/reading/rag-chunk-order-20261228.md)，`a86841ee7` 把逐题对照接到 1505、1510 课。[回放说明](research/first-edition-review/chunk-order-20261228.md)列出复算命令及边界。Lab92 冻结报告已逐字节对回，四种屏宽核 48 个状态，全文索引覆盖 9,751 个小节。原表缺逐题榜单，未把结果差异归因于某次运行。临时依赖、下载件、截图和试读目录已释放。
+
+下次仍由独立读者历史 `e9877391b` 及所对应的作者 `e99be2bb4` 接入之后的内容修订与验收笔记。旧整站测试不替代新增版本，继续核[首版余项](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-28 三个模型专题、两个注意力算例和目录版本检索
 
 私有作者 `686657ef2` 记录[九个发布版本](research/reading/family-december-20261228.md)，`f8eadcb67` 改写 [GLM-5.4](docs/zh-cn/models/glm53.md#loop-banks)、[Hy4.1 Flash](docs/zh-cn/models/hunyuan-hy4.md#flash-budget)、[Glimmer 1.5](docs/zh-cn/models/meta-muse.md#glimmer-storage) 并接入实验和显存指南。网页仍为 560 页。保留旧路径与章号，三个专题来源栏各加三项。目录筛选现可查型号。[四页预演](research/first-edition-review/family-december-20261228-site.json)核 4 档宽度，网页与 CPU 小例分开记录。旧全站回执仍属于原来的版本。未展开全套下载。
