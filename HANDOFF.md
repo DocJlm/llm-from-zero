@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 四份实验包补齐离线说明
+
+私有作者提交 `5518cbeed92a518a5350fee7c3fd436045a4bef7` 已推送。[本轮记录](research/first-edition-review/package-companions-20261228.md)含四份 ZIP 新旧对照、CPU 运行、201 份下载和 560 页作者站点构建。886 项站点测试和 28 项发布工具测试通过。已重核上一版独立接收回执。独立读者版末端仍为 `b4374ed94`，下一轮接入本批和前次维护记录时须保留读者自己的历史下载表，仅更新四行现用附件，重新核对实际分发目录。GitHub 已接收两份超过 50 MiB 建议值的 ZIP，未启用 Pages。
+
+按需检出已恢复。用 `python -B -X utf8 research/first-edition-review/workbook-space-20261227.py check` 可查 2,131 份可恢复文件，共 1,369,897,224 字节。只核本次四份 ZIP 可直接运行 `python -B -X utf8 research/first-edition-review/package-companions-20261228.py`，已在收回副本后复验。重建全站和全量测试才需恢复下载件。临时预览中 4,057 份与已推送 Git 内容完全相同的文件已收回。自动审批阻止了目录删除，剩余生成物压缩后 79,970,189 字节，该预览已不完整。后续整站核对沿用 [temporary-pages.py](research/first-edition-review/temporary-pages.py) 的临时目录生命周期。
+
 ## 2026-12-28 独立读者版已接到四级标题和搜索落点修订
 
 作者 `f3ba7dcad301c1b6ca141c54b4dfb6212efb66f0`，读者 `b4374ed94e329e376bebd16e99775b6aa443d446`。[两轮实际检查](research/first-edition-review/reader-paired-20261228-result.md)含家族版本、检索评估、搜索跳转和阅读位置。修订版 883 项站点测试与 28 项发布工具测试通过。两次站点的 560 页 main 正文逐页相同，资料栏 2,297 处，分发包 201 份。已在本机完成独立接收并移除两个临时站点和读者库。作者仓库仍为私有，不含可直接上线的读者分支。
