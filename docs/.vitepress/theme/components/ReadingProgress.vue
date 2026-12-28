@@ -53,7 +53,7 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import { currentPosition, destination, reopenAnswer } from '../utils/readingPosition.js'
+import { currentPosition, destination, reopenAnswer, readingSection } from '../utils/readingPosition.js'
 import {
   createReadingBookmarkSnapshot,
   articleBookmarks,
@@ -106,23 +106,8 @@ const getArticleTitle = () => {
 }
 
 const updateActiveSection = () => {
-  const headings = Array.from(
-    document.querySelectorAll('.vp-doc h2, .vp-doc h3')
-  )
-  let current = ''
-
-  for (const heading of headings) {
-    if (heading.closest('details:not([open])')) continue
-    const { top, height } = heading.getBoundingClientRect()
-    if (!height) continue
-    if (top <= 96) {
-      current = heading.textContent?.trim() || ''
-    } else {
-      break
-    }
-  }
-
-  activeSection.value = current
+  const headings = document.querySelectorAll('.vp-doc h2, .vp-doc h3')
+  activeSection.value = readingSection(headings, window.innerHeight)
 }
 
 const bookmarkLabel = computed(() => {

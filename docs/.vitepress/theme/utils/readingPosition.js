@@ -1,6 +1,23 @@
 // A landmark within this article, never a selector or a copy of the reader's text.
 // The reference line clears the default theme's sticky navigation at all breakpoints.
 const referenceY = height => Math.min(128, height / 2)
+
+// Use the same reading line as currentPosition and destination. After a fragment
+// jump the visible heading can sit 124px below the top of the viewport.
+export function readingSection(headings, viewportHeight) {
+  const y = referenceY(viewportHeight)
+  let current = ''
+  for (const heading of headings) {
+    if (heading.closest('details:not([open])')) continue
+    const { top, height } = heading.getBoundingClientRect()
+    if (height <= 0) continue
+    if (top > y) break
+    // VitePress appends a zero-width permalink to the title.
+    current = (heading.textContent || '').replace(/[\s\u200b]+$/u, '').trimStart()
+  }
+  return current
+}
+
 const section = el => /^H[1-3]$/.test(el.tagName) && !!el.id
 const validOffset = ({ fraction, gap }) =>
   Number.isFinite(fraction) && fraction >= 0 && fraction <= 1 &&

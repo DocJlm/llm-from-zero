@@ -3,7 +3,37 @@ import assert from 'node:assert/strict'
 import {
   getReadingBookmarkKey, createReadingBookmarkSnapshot, readReadingBookmark, writeReadingBookmark
 } from '../docs/.vitepress/theme/utils/readingBookmark.js'
-import { describePosition, destination, normalizePosition, reopenAnswer } from '../docs/.vitepress/theme/utils/readingPosition.js'
+import { describePosition, destination, normalizePosition, reopenAnswer, readingSection } from '../docs/.vitepress/theme/utils/readingPosition.js'
+
+function heading(top, title, { hidden = false, height = 36 } = {}) {
+  return {
+    textContent: title,
+    closest: selector => selector === 'details:not([open])' && hidden ? {} : null,
+    getBoundingClientRect: () => ({ top, height })
+  }
+}
+
+test('link landing and the section saved for the library use the same reading line', () => {
+  for (const top of [123.5, 124.4375, 128]) {
+    const link = heading(top, '新一节 \u200b')
+    const headings = [heading(-200, '上一节'), link, heading(491, '下一节')]
+    assert.equal(readingSection(headings, 915), '新一节')
+    const block = article([['H2', 'new', top, 36]]).children[0]
+    const position = describePosition(block, 128)
+    assert.equal(position.heading, 'new')
+    assert.equal(destination({ children: [block] }, { position }, 915, 510, 1800), 510)
+  }
+  assert.equal(readingSection([heading(128.5, '还没读到')], 915), '')
+})
+
+test('short screens and closed answers do not advance the saved section', () => {
+  const list = [heading(79, '已读到'), heading(80, '折叠中', { hidden: true }),
+    heading(80, '没有高度', { height: 0 }), heading(81, '下一节')]
+  assert.equal(readingSection(list, 160), '已读到')
+  assert.equal(readingSection(list, 162), '下一节')
+  assert.equal(readingSection([], 915), '')
+})
+
 
 function article(rows) {
   const children = rows.map(([tagName, id, top, height]) => ({
