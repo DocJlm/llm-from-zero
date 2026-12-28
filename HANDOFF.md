@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 两个实验的临时副本已按原提交核对并清理
+
+[取回方法](research/first-edition-review/portable-copies-20261228.md)与[只读核验程序](research/first-edition-review/portable-copies-20261228.py)对应私有作者 `69c29f1b3`。本次只清理 Lab153 与 Lab161 旧临时目录下的 26,361 份相同文件，共 274,603,966 字节。原目录已不完整。Git 原件、差异数据和环境仍在。已核对原件、全部旧路径缺席及单件取回。后续验收方向见下条。
+
 ## 2026-12-28 旧笔记索引的未命中页均已找到补查记录
 
 [最后 15 篇带读](research/first-edition-review/paper-trace-20261228.md)与 90 道自查题已逐篇核对。纠正整块重抽的解释和两处 Seedance 原文链接。定向预览检查了三个目录入口与两种屏宽的答题操作。[窄屏调整后版本](research/first-edition-review/paper-layout-20261228.md)为作者 `9ce88fadc`，目录顺序检索 560 页、9,742 节。运行 `python -B -X utf8 research/first-edition-review/paper-layout-20261228-versions.py` 可核对。临时目录已释放。此次没有展开整套大文件。
