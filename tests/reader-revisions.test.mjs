@@ -26,7 +26,12 @@ const patch = json(dir+'cache-workbook-20261227.json')
 const voice = json('docs/.vitepress/voice-version.json')
 const updated = workbooks.find(row=>row.path==='labs/application-retrieval/application-retrieval.zip')
 const originalBytes = revision.archives['application-retrieval'].previousBytes
-const current = (name,row) => name===updated.path ? {reader:updated.current,bytes:updated.bytes} : row
+const supplements = json('docs/.vitepress/notice-versions.json')
+const replacement = name => [updated,voice,...supplements].find(x=>x.path===name)
+const current = (name,row) => {
+  const later = replacement(name)
+  return later ? {reader:later.current, bytes:later.bytes} : row
+}
 const hex = text => createHash('sha256').update(text).digest('hex')
 
 test('the reader version list matches the active downloads, retaining distinct original hashes',()=>{
@@ -44,7 +49,7 @@ test('the reader version list matches the active downloads, retaining distinct o
     assert.equal(current,'  路径修订版  '+row.reader)
     assert.equal(original,'  原包        '+row.original)
     assert.notEqual(row.reader,row.original)
-    const later = [updated,voice].find(x=>x.path===name)
+    const later = replacement(name)
     const live = later?.current ?? row.reader
     if (later) assert.equal(later.previous,row.reader)
     if (name===updated.path) {
@@ -72,7 +77,9 @@ test('all revised sidecars and the two warehouse download tables identify their 
     if (name.endsWith('.zip')) continue
     if (name==='docs/public/notices/reader-versions.txt') {
       const note = 'speech-generation.zip 现用版仅附合成记录与本地复现代码，不附录音。下列两版仅供对照，现用版 SHA-256 为 '+voice.current+'。\n'
-      const earlier = read(name).toString().replace(note,'')
+      const added = '星形曲面工作流、门洞推理资产、门洞评估和预约翻译源码包已补入 THIRD_PARTY_NOTICES.md。下列 star-surface-workflow-v1.zip 的路径修订版也已更新。四份包补入前后的 SHA-256 见 experiment-packages.txt。\n'
+      assert.ok(guide.includes(added) && guide.includes(note))
+      const earlier = read(name).toString().replace(note,'').replace(added,'')
       assert.equal(hex(earlier),patch.guide)
       assert.equal(hex(earlier.replace(updated.current,patch.previous)),revision.guide)
       assert.ok(revision.update.includes(patch.previous))
@@ -98,12 +105,27 @@ test('all revised sidecars and the two warehouse download tables identify their 
       assert.equal(hex(prior),record.reader)
       continue
     }
+    if (name==='docs/public/labs/154-star-surface/SHA256SUMS.txt') {
+      const item = supplements.find(s=>s.path.startsWith('labs/154-'))
+      const now = read(name).toString()
+      assert.equal(now.split(item.current).length,2)
+      assert.equal(Buffer.byteLength(now),record.bytes)
+      assert.equal(hex(now.replace(item.current,item.previous)),record.reader)
+      continue
+    }
     if (name !== 'scripts/pages-downloads.json') {
       assert.equal(sha(name),record.reader,name)
       continue
     }
-    // Undo only the later Lab133 and Lab91 exports, then verify the exact
-    // table for this checkout, including its historical delivery rows.
+    // Reverse exactly the four release rows, preserving this checkout's history.
+    let beforeNotices = read(name).toString()
+    for(const s of supplements){
+      const after = JSON.stringify({path:s.path,bytes:s.bytes,sha256:s.current},null,2).replaceAll('\n','\n    ')
+      const prior = JSON.stringify({path:s.path,bytes:s.previousBytes,sha256:s.previous},null,2).replaceAll('\n','\n    ')
+      assert.equal(beforeNotices.split(after).length,2)
+      beforeNotices = beforeNotices.replace(after,prior)
+    }
+    // Undo the later Lab133 and Lab91 exports, then verify both earlier tables.
     const { archive } = json(dir+'plot-labels-20261227.json')
     const matching = routes.release.filter(r => r.path === 'labs/133-index-pool/indexpool-v1.zip')
     assert.equal(matching.length,1)
@@ -114,7 +136,7 @@ test('all revised sidecars and the two warehouse download tables identify their 
     assert.equal(chart.get(entry.path),entry.sha256)
     assert.equal(sha(publicDir+entry.path),entry.sha256)
     assert.equal(statSync(url(publicDir+entry.path)).size,entry.bytes)
-    const previous = read(name).toString().replace(entry.sha256,archive.previous)
+    const previous = beforeNotices.replace(entry.sha256,archive.previous)
       .replace(updated.current,updated.previous)
       .replace('"bytes": '+updated.bytes+',','"bytes": '+originalBytes+',')
       .replace('"bytes": '+entry.bytes+',','"bytes": 9043268,')
@@ -127,7 +149,7 @@ test('all revised sidecars and the two warehouse download tables identify their 
     ])
     assert.equal(updated.current,patch.current)
     assert.deepEqual(updated.retired,[patch.previous,patch.intermediate])
-    const lastTable = read(name).toString().replace(updated.current,patch.previous)
+    const lastTable = beforeNotices.replace(updated.current,patch.previous)
       .replace('"bytes": '+updated.bytes+',','"bytes": '+patch.previousBytes+',')
     assert.equal(hex(lastTable),pins.get(record.reader))
     assert.equal(sha('docs/.vitepress/application-versions.json'),patch.index)

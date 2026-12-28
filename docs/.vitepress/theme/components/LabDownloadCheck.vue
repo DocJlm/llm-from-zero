@@ -183,7 +183,11 @@ async function checkFile(files) {
           <template v-if="source">文件名相同，但内容与现用包不一致。</template>
           请确认选中的是下载原件。重新打包也会改变摘要。
         </div>
-        <div v-if="result.kind==='retired'">现用包为 {{ source.name }}。请回实验页核对版本和用法。</div>
+        <div v-if="result.kind==='retired' && source.beforeNotice===result.hash">
+          这份旧包只缺来源说明，实验内容与现用版相同。请把<a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')"
+            download="THIRD_PARTY_NOTICES.md">来源与修改说明</a>保存在解压后的 <span class="filename">BOOK-LICENSE.txt</span> 旁边。
+        </div>
+        <div v-else-if="result.kind==='retired'">现用包为 {{ source.name }}。请回实验页核对版本和用法。</div>
         <div v-if="result.kind==='original'">同名现用包的摘要已经改变。请先看<a href="#lab-package-revisions">版本说明</a>。</div>
       </div>
     </div>

@@ -16,7 +16,17 @@ from relocation_inputs import HERE,ROOT,PUBLIC,checksum,DIGEST,match,save
 
 PIN='e7613c56730ee35c0d5b6cab697da6bddd4d8765'
 LABELS=ROOT/'docs/.vitepress/recorded-paths.json'
-assert checksum(LABELS)=='ff17fa3c8b5244be87602cd7eab5fa1ca06b4c7aedc4f19d8e23aab0483ebfb3'
+assert checksum(LABELS)=='d7a3be39b649ebf7ed77dfb214730d9972e06f287bfafb423300b78588c6c363'
+old_labels=LABELS.read_bytes()
+for change in json.loads((ROOT/'docs/.vitepress/notice-versions.json').read_bytes()):
+    if change['path'].startswith(('labs/154-','labs/156-')):
+        assert old_labels.count(change['current'].encode())==1
+        old_labels=old_labels.replace(change['current'].encode(),change['previous'].encode())
+assert sha256(old_labels).hexdigest()=='5e70bbaa82b97879721288ec5cacaa38151aca8d5b4c6e50874ff19dbdee6aea'
+voice=json.loads((ROOT/'docs/.vitepress/voice-version.json').read_bytes())
+assert old_labels.count(voice['current'].encode())==1
+old_labels=old_labels.replace(voice['current'].encode(),voice['previous'].encode())
+assert sha256(old_labels).hexdigest()=='ff17fa3c8b5244be87602cd7eab5fa1ca06b4c7aedc4f19d8e23aab0483ebfb3'
 ROWS=json.loads(LABELS.read_bytes())
 SCRIPTS=set(subprocess.check_output(['git','ls-tree','-r','--format=%(objectname)',PIN,'labs','research'],cwd=ROOT).splitlines())
 

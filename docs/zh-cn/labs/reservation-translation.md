@@ -249,7 +249,7 @@ print([json.loads(row) for row in small] ==
 
 ### 用完整代码包把推理与评分接起来 {#score-fusion}
 
-下载[代码、数据与诊断结果包](/labs/156-reservation-translation/translation-source-v1.zip)，解压到第三个目录，从能看到 `RUNNING.md` 和 `runs` 的位置执行。这里有训练监督和评分真值。保留 `BOOK-LICENSE.txt`，来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。也可以只做这条路线。第一条命令用包内的手写对照，后面三条用量化模型、候选和配对的 16 题真值。
+下载[代码、数据与诊断结果包](/labs/156-reservation-translation/translation-source-v1.zip)，解压到第三个目录，从能看到 `RUNNING.md` 和 `runs` 的位置执行。这里有训练监督和评分真值。请把同目录下的 `BOOK-LICENSE.txt` 和 `THIRD_PARTY_NOTICES.md` 一起保留。旧包少了后一份文件时，可以[核对版本并补存说明](/zh-cn/resources/#lab-package-notices)。也可以只做这条路线。第一条命令用包内的手写对照，后面三条用量化模型、候选和配对的 16 题真值。
 
 ~~~powershell
 python -B -X utf8 score_cli.py --inputs scorer-package-v2/inputs.jsonl --truth scorer-package-v2/truth.jsonl --responses scorer-package-v2/controls.jsonl --out scored-controls

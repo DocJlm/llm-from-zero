@@ -62,8 +62,13 @@ REVIEWED_SOURCE_DIGESTS={
     "scorer-package-v2.zip":"3cad90d150bd1cebbfd94fc7cba3c815c407d6b14c40201aa250dd3b2a908a46",
     "turning-boat-complete-cpu-v1.zip":"f65726020e4c1be24ba5d71f7618e0c56edc4b8451b95fe0d3411bc1ec711b56",
 }
-ALONGSIDE={"star-surface-workflow-v1.zip","doorway-assets-v1.zip",
-           "doorway-evaluation-v1.zip","translation-source-v1.zip"}
+VERSIONS=ROOT/"docs/.vitepress/notice-versions.json"
+# These three declarations refer to their own lab's inputs and dependencies.
+LOCAL_NOTICES={
+    "mimo-evidence-v1.zip":"c8ad67c9dcddfab8ff777cc0232d156deed58a425cb0d94bd2032f33b636ab47",
+    "neural-networks-v1.zip":"78e32903869d4f301d79b3a0cc40da399dd3461b36bc7f0b9389496f1ddf8e8b",
+    "seed-code-companion-v1.zip":"87361f28706b1f1cfcec0a816fa2dd90987735582f6e47ba2f3d34d85b02d44b",
+}
 TIPS={
     "two-counter-source-v2.zip":"Lab158。三个内嵌 ZIP 的 LICENSE.md 都提到来源说明。请保留外层的 THIRD_PARTY_NOTICES.md。",
     MULTI:"Lab114。用安装包内同一组的两个 wheel，核对 SHA256SUMS.json。勿与 Lab96 混用。此条只涉及软件安装包。",
@@ -261,7 +266,31 @@ def generate():
         old.append(row)
     for group,expected in (("mit",MIT),("text",set(IN_TEXT)),("source",set(SOURCE_ONLY))):
         need({PurePosixPath(r["path"]).name for r in rows if r["kind"]==group}==expected,group)
-    need({PurePosixPath(r["path"]).name for r in rows if r["supplement"]}==ALONGSIDE,"supplements")
+    editions=json.loads(VERSIONS.read_bytes())
+    updates={e["path"]:e for e in editions}
+    need(len(updates)==len(editions)==4 and updates.keys()<=release.keys(),"notice revisions")
+    local=set()
+    for row in rows:
+        name=row["path"]
+        filename=PurePosixPath(name).name
+        need(not row["supplement"],name+" missing "+NOTICE.name)
+        neighbours=set()
+        for key in row["primary"]:
+            if row["evidence"][key]!=book:
+                continue
+            member=str(PurePosixPath(key).with_name(NOTICE.name))
+            neighbours.add(member)
+            expected=LOCAL_NOTICES.get(filename,file_sha(NOTICE))
+            need(row["evidence"].get(member)==expected,name+" review "+member)
+            if filename in LOCAL_NOTICES:
+                local.add(filename)
+                row["local_notice"]=member
+        if name in updates:
+            entry=updates[name]
+            need(entry["member"] in neighbours and row["sha256"]==entry["current"]
+                 and row["bytes"]==entry["bytes"] and entry["previous"]!=entry["current"],name)
+            row["before_notice"]=entry["previous"]
+    need(local==LOCAL_NOTICES.keys(),"lab-specific notices")
     old_by_hash={item["sha256"]:item for item in old}
     for outer in rows:
         for item in outer["nested"]:
@@ -278,7 +307,9 @@ def generate():
 def present(report):
     out=["《零基础入门大模型》实验下载包来源与许可查找表","",
          "先按下载的 ZIP 文件名查找，再用完整 SHA-256 确认版本。路径以实验包解压处为起点。",
-         "只列教材当前使用的 ZIP。若改过文件名，可用摘要搜索。历史包请对照原版本。",
+         "按教材现用 ZIP 列出。若改过文件名，可用摘要搜索。历史包请对照原版本。",
+         "在四份补入来源说明的包里，实验内容不变，ZIP 多了 THIRD_PARTY_NOTICES.md，包内清单随之更新。",
+         "匹配补入前的摘要时，可从资源页另存这份说明，放在解压后的 BOOK-LICENSE.txt 旁边。",
          "署名与改编说明以对应原件为准。许可写在何处和是否可以分发某个素材是两个问题。",
          "“全书声明”指随包文件与仓库的 LICENSE.md 逐字节一致。部分包另有各自的专门声明。",
          "“查来源记录”只列可追溯的说明或数据清单，不推断这些文件额外授予了什么许可。",
@@ -302,8 +333,10 @@ def present(report):
             out.extend("  另见  "+k for k in r["also"])
         if filename in TIPS:
             out.append("  "+TIPS[filename])
-        if r["supplement"]:
-            out.append("  BOOK-LICENSE.txt 提到的 THIRD_PARTY_NOTICES.md 未放在同一目录，可从资源页另存。")
+        if "local_notice" in r:
+            out.append("  这里的 THIRD_PARTY_NOTICES.md 专门说明本实验的材料。请保留原件，勿用全书的同名文件覆盖。")
+        if "before_notice" in r:
+            out.append("  补入来源说明前的 SHA-256  "+r["before_notice"])
         for inner in r["nested"]:
             out.append("  内嵌文件  "+inner["path"])
             out.append("    成员 SHA-256  "+inner["sha256"])

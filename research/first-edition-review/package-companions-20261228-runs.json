@@ -1,0 +1,382 @@
+{
+  "index": "0e68614437218d2eb7881efec4b911a76b1e9f42f6ac571a8b267034ff23a6e1",
+  "driver": "dac6aab5cb1c03a4f003ae9db8d6a1aed47b312728909db7c862c400855f1492",
+  "star_driver": "2f3b0e371d945fa7026fcfad975f794d0b2c700f2baea8a81e34278cb479e6d0",
+  "environment": {
+    "python": "3.13.7",
+    "packages": {
+      "torch": "2.9.1+cpu",
+      "numpy": "2.3.5",
+      "pillow": "12.3.0"
+    },
+    "system": "Windows",
+    "code": "54a871265f36a9c96a120a696fbb7af24d1a3af99a30fc73e712073baee3aa0b",
+    "input": "e7613c56730ee35c0d5b6cab697da6bddd4d8765"
+  },
+  "records": [
+    {
+      "zip": "labs/154-star-surface/star-surface-workflow-v1.zip",
+      "sha256": "86f8edac48ef7479b1268b5d7bec5b0aa63390873c0807e6dc9f5f3348d02775",
+      "example": "154-star-surface/results/run-files-v1/checks.json",
+      "members": 2015,
+      "scripts": 64,
+      "tree": "78cd7861b3b9ccdbfb65f7025a29c31f7bf3814df82e3793b6df20e4382ed3a0",
+      "commands": [
+        {
+          "command": "run_cli.py train --data data-diagnostic-v1 --config configs/run-v2-diagnostic-shared.json --output my-shared",
+          "exit": 0,
+          "stdout": "0b2788690358735cd213dae148df0cb7b72543affbd8ab5b444ac8f2b0988c52",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "run_cli.py train --data data-diagnostic-v1 --config configs/run-v2-diagnostic-shared.json --resume my-shared/checkpoint-000003.pt --output my-resumed",
+          "exit": 0,
+          "stdout": "5da2049edc7b96a4c49f922ff0335e5bd6a573dd7bba2ac2816dd0ed0c38cd69",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "check_run_recovery.py --first my-shared --second my-resumed --output my-recovery.json",
+          "exit": 0,
+          "stdout": "82e46a4e216db3da4f792102e3bf9b5784cc8fe0ed52a131cb096005ed8744bf",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --weights my-shared/best-model.pt --split test --resolution 16 --max-objects 1 --output my-test",
+          "exit": 0,
+          "stdout": "e5c179e6cffe077ae11e481ad47d90bf646f1b3de5eafdc9f78bbbabac385e0a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --weights my-shared/best-model.pt --split test --resolution 32 --output my-test",
+          "exit": 1,
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "33e2c0063d83c01059c68f4449db48ab627266fe70faa5bea7d7183007da2020"
+        },
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --weights my-shared/best-model.pt --split test --resolution 16 --output my-test",
+          "exit": 0,
+          "stdout": "9d32288919c8d89f9e12db669aa807c0062da3a557451913bc9dc52d7a700d3b",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "evidence": {
+        "recovery": {
+          "passed": true,
+          "tensor_leaves": 111,
+          "scalar_leaves": 1464,
+          "steps_compared": [
+            4,
+            5,
+            6
+          ],
+          "scope": "all checkpoint values, subsequent sampling/loss/lr/gradient logs and selection; not serialized container bytes",
+          "first": "my-shared",
+          "second": "my-resumed",
+          "neural_calls": 0,
+          "optimizer_updates": 0
+        },
+        "updates": [
+          6,
+          3
+        ],
+        "selected": {
+          "step": 3,
+          "parameter_sha256": "300aa9809cbf7a41cee5dbdde43982c584b149a1ac7ab8cba721eee6d01994dc",
+          "split": "val",
+          "primary": "joint_asset_success",
+          "success_rate": 0.0,
+          "material_error": null
+        },
+        "config": {
+          "format": 2,
+          "profile": "diagnostic",
+          "variant": "shared",
+          "seed": 17,
+          "updates": 6,
+          "global_batch": 2,
+          "queries": 64,
+          "warmup": 2,
+          "validate_every": 3,
+          "resolution": 16,
+          "device": "cpu",
+          "world_size": 1,
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "gradient_clip": 1.0,
+          "precision": "fp32",
+          "chunk_size": 4096,
+          "micro_batch": 1
+        },
+        "fileCounts": [
+          12,
+          42
+        ],
+        "retained": 10,
+        "refusedResolution": 32,
+        "queueIdentity": "dfed48f7405143874cbeb79b271ab5bb4c894b7f469eb7400450415687cf3b02",
+        "partial": {
+          "kind": "field",
+          "seed": 17,
+          "split": "test",
+          "dataset_manifest_sha256": "3959e2e299e7c3e03e2db181fa01f20fd6e84b99cfc54c4ae886c8174dc92b7c",
+          "cohort_sha256": "f66907d36665e2b0cfb7bf84996a2d1f0b48aac8b5c1db00b43e65e51e4c677c",
+          "primary_metric": "joint_asset_success",
+          "successes": 0,
+          "total": 4,
+          "success_rate": 0.0,
+          "wilson_95": [
+            0,
+            0.4898908364545973
+          ],
+          "interval_scope": "per-seed object proportion; descriptive IID approximation, not pooled seed independence",
+          "missing_or_failed": 4,
+          "material_error_observed_mean": null,
+          "material_error_observed_count": 0,
+          "records": [
+            {
+              "object_id": "d924a1df9059417c88703b05e9070ace90cf8e8010aa07ac1bd4dd4e014baab1",
+              "status": "no_surface",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "material_error": null,
+              "surface_available": [
+                false,
+                false
+              ],
+              "reason": "At least one predicted field has no zero crossing; retained as failure",
+              "grade_directory": "object-0000/grade-000",
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "8d7a64325521c22ee6ef64a96d6f77338bd00f48e59dd925f34ee3943d2df3e1",
+              "status": "missing",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "c09bd0caa709b6ee2c932d777caf3df0ea4a899ea8fbad6206012c36180be134",
+              "status": "missing",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "895c0211e71aebdd0166853a069109cc1e69c07cc2d74e51a328ab5877579216",
+              "status": "missing",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "included_in_denominator": true,
+              "primary_success": false
+            }
+          ],
+          "joint_asset_success_rate": 0.0,
+          "complete": false,
+          "variant": "shared",
+          "weights_sha256": "4eca7afb16aa5d1dde081ad352c249fdb893593d6fd3b70fa7d12d9beeb6b6de",
+          "parameter_sha256": "300aa9809cbf7a41cee5dbdde43982c584b149a1ac7ab8cba721eee6d01994dc",
+          "counts_this_process": {
+            "encoder_calls": 2,
+            "query_calls": 2,
+            "predict_processes": 2,
+            "grading_processes": 1
+          },
+          "runtime_errors": 0
+        },
+        "final": {
+          "kind": "field",
+          "seed": 17,
+          "split": "test",
+          "dataset_manifest_sha256": "3959e2e299e7c3e03e2db181fa01f20fd6e84b99cfc54c4ae886c8174dc92b7c",
+          "cohort_sha256": "f66907d36665e2b0cfb7bf84996a2d1f0b48aac8b5c1db00b43e65e51e4c677c",
+          "primary_metric": "joint_asset_success",
+          "successes": 0,
+          "total": 4,
+          "success_rate": 0.0,
+          "wilson_95": [
+            0,
+            0.4898908364545973
+          ],
+          "interval_scope": "per-seed object proportion; descriptive IID approximation, not pooled seed independence",
+          "missing_or_failed": 4,
+          "material_error_observed_mean": null,
+          "material_error_observed_count": 0,
+          "records": [
+            {
+              "object_id": "d924a1df9059417c88703b05e9070ace90cf8e8010aa07ac1bd4dd4e014baab1",
+              "status": "no_surface",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "material_error": null,
+              "surface_available": [
+                false,
+                false
+              ],
+              "reason": "At least one predicted field has no zero crossing; retained as failure",
+              "grade_directory": "object-0000/grade-000",
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "8d7a64325521c22ee6ef64a96d6f77338bd00f48e59dd925f34ee3943d2df3e1",
+              "status": "no_surface",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "material_error": null,
+              "surface_available": [
+                false,
+                false
+              ],
+              "reason": "At least one predicted field has no zero crossing; retained as failure",
+              "grade_directory": "object-0001/grade-000",
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "c09bd0caa709b6ee2c932d777caf3df0ea4a899ea8fbad6206012c36180be134",
+              "status": "no_surface",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "material_error": null,
+              "surface_available": [
+                false,
+                false
+              ],
+              "reason": "At least one predicted field has no zero crossing; retained as failure",
+              "grade_directory": "object-0002/grade-000",
+              "included_in_denominator": true,
+              "primary_success": false
+            },
+            {
+              "object_id": "895c0211e71aebdd0166853a069109cc1e69c07cc2d74e51a328ab5877579216",
+              "status": "no_surface",
+              "joint_success": false,
+              "common_pixel_success": false,
+              "material_error": null,
+              "surface_available": [
+                false,
+                false
+              ],
+              "reason": "At least one predicted field has no zero crossing; retained as failure",
+              "grade_directory": "object-0003/grade-000",
+              "included_in_denominator": true,
+              "primary_success": false
+            }
+          ],
+          "joint_asset_success_rate": 0.0,
+          "complete": true,
+          "variant": "shared",
+          "weights_sha256": "4eca7afb16aa5d1dde081ad352c249fdb893593d6fd3b70fa7d12d9beeb6b6de",
+          "parameter_sha256": "300aa9809cbf7a41cee5dbdde43982c584b149a1ac7ab8cba721eee6d01994dc",
+          "counts_this_process": {
+            "encoder_calls": 6,
+            "query_calls": 6,
+            "predict_processes": 6,
+            "grading_processes": 3
+          },
+          "runtime_errors": 0
+        }
+      },
+      "added": 200
+    },
+    {
+      "zip": "labs/155-doorway-world/doorway-assets-v1.zip",
+      "sha256": "51a032bd479a2a4e101c980cdbb3be4210f11262c025daeda9da86dc9b058429",
+      "members": 81,
+      "tree": "426f42f681aa8ce256006f2e3a193c136b4035a73c5012a442e11b9a4944ec99",
+      "commands": [
+        {
+          "command": "run.py render --asset assets/M_dual1 --targets targets.json --out rendered",
+          "exit": 0,
+          "stdout": "5a317d944a491a01f2a056332f83120b28e3111e7085dbe48efbd444d2aa9e8d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "added": 29,
+      "outputs": 29,
+      "output_tree": "9828d5184c16abd8f6266b2f92d2aee16d94279ee59329a8b24a48836e76556c"
+    },
+    {
+      "zip": "labs/155-doorway-world/doorway-evaluation-v1.zip",
+      "sha256": "1626b6e5bd70a6feed4aa9d66f67d7f382bc6850da8d066029cb3fda5d16e443",
+      "members": 97,
+      "tree": "06ce7751d5d28f26c5920e7cab1d410de360d4227cbb72addacd33df1a4085ab",
+      "commands": [
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --run results/train-M-v1 --mode single --split test --out my-evaluation --max-worlds 1",
+          "exit": 0,
+          "stdout": "af625f0779345dac2233ba967c2f2667fd88fcb177f8e067dcdcc8af6f056577",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --run results/train-M-v1 --mode single --split test --out my-evaluation",
+          "exit": 0,
+          "stdout": "b67889fd1020834e44c0f29e4ac55f1f08e243cbb17187023ed693f5479ed4e1",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "run_cli.py evaluate --data data-diagnostic-v1 --run results/train-M-v1 --mode single --split test --out my-evaluation",
+          "exit": 0,
+          "stdout": "a82d3be65ede050f3ec43fd6359ca35f1e4bea3df4270f992c9ec11b11eae328",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "added": 77,
+      "outputs": 77,
+      "output_tree": "e40dd2e446fa0928f7641a07a9a55c4e21f20ac02bd37a58b3998c851c954c8b"
+    },
+    {
+      "zip": "labs/156-reservation-translation/translation-source-v1.zip",
+      "sha256": "7eed17c37d76e0a641b34dab1a7e0c4d91bb9de036a52d9fffa48f31e0142ad3",
+      "example": "ptq-v1/base/calibration-results.json",
+      "members": 356,
+      "scripts": 45,
+      "tree": "85b6733c2c6db29f66da556718f7c015446e964ae3c7a193c679d6d9c2896497",
+      "commands": [
+        {
+          "command": "score_cli.py --inputs scorer-package-v2/inputs.jsonl --truth scorer-package-v2/truth.jsonl --responses scorer-package-v2/controls.jsonl --out scored-controls",
+          "exit": 0,
+          "stdout": "788ab5f2cb250c85f990bb38c6e4a8f01fb56256a56b72a99ebf8813bd00d87c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F --max-batches 1",
+          "exit": 0,
+          "stdout": "c326729261e18c61f52b61a43888561f5dae4dbb1a1bd72485e49070c06496d3",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F",
+          "exit": 0,
+          "stdout": "c453035eb70adc59a08b71938225e88fc39b8331f1f905c0084330ee086c7665",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": "backend_report_cli.py score --inputs runs/fusion-eval-v1/inputs.jsonl --truth runs/ptq-evaluation-v1/truth.jsonl --responses runs/new-reader-F/responses.jsonl --queue runs/new-reader-F --out runs/new-reader-F/report.json",
+          "exit": 0,
+          "stdout": "305a69582abe240af5aa71bb8a1f05c8f6e32686c41cf523a4f0f3b17ddfc653",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "evidence": {
+        "processed": 16,
+        "new_rows": [
+          4,
+          12
+        ],
+        "responses": "f55d351b66c17e5c6114a1161db2b534327fc07bb5aba71c6be9a89857cb0afa",
+        "statuses": {
+          "budget_exhausted": 11,
+          "eos": 5
+        },
+        "unknown": 5,
+        "joint_rate": 0.0,
+        "controls": "8024f525bdf157e855c9f75b86f99cd95beb124134a381d6682f9b36e945d3c4"
+      },
+      "added": 14
+    }
+  ]
+}

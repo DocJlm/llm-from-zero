@@ -12,7 +12,27 @@ const sha = bytes=>createHash('sha256').update(bytes).digest('hex')
 const byHash = new Map(packs.map(p=>[p.hash,p]))
 const updates=JSON.parse(read('docs/.vitepress/application-versions.json'))
 const voice=JSON.parse(read('docs/.vitepress/voice-version.json'))
-const previousToCurrent=new Map([...updates,voice].map(row=>[row.previous,row.current]))
+const supplements=JSON.parse(read('docs/.vitepress/notice-versions.json'))
+const previousToCurrent=new Map([...updates,voice,...supplements].map(row=>[row.previous,row.current]))
+
+test('only the four exact earlier downloads receive the missing notice guidance',()=>{
+  assert.equal(packs.filter(p=>p.beforeNotice).length,4)
+  for(const s of supplements){
+    const earlier=find(s.previous,'renamed.zip')
+    const live=find(s.current)
+    assert.equal(earlier.kind,'retired')
+    assert.equal(earlier.renamed,true)
+    assert.equal(noticeScope(earlier),'comparison')
+    assert.equal(earlier.pkg.beforeNotice,earlier.hash)
+    assert.equal(earlier.pkg,live.pkg)
+    assert.equal(live.kind,'current')
+    assert.ok(live.pkg.notes.includes('另见  '+s.member))
+    const unknown=find('0'.repeat(64),live.name)
+    assert.equal(unknown.kind,'unknown')
+    assert.notEqual(unknown.hash,live.pkg.beforeNotice)
+    assert.notEqual(live.pkg.original,live.pkg.beforeNotice)
+  }
+})
 
 test('both previous application ZIPs resolve to the right replacement, not its contents',()=>{
   assert.equal(updates.length,2)
@@ -76,7 +96,7 @@ test('every current digest leads to a guide actually linking this ZIP',()=>{
   }
   assert.match(packs.find(p=>p.name==='shop-count-v1.zip').notes[0],/包内 MIT/)
   assert.match(packs.find(p=>p.name==='parallel-pairs.zip').notes[0],/查来源记录/)
-  assert.equal(packs.filter(p=>p.notes.some(n=>n.includes('未放在同一目录'))).length,4)
+  assert.equal(packs.filter(p=>p.notes.some(n=>n.includes('未放在同一目录'))).length,0)
 })
 
 test('show content guidance only for reviewed current bytes, including renamed downloads',()=>{

@@ -213,7 +213,7 @@ IoU是交集除以并集，MAE是绝对误差平均。只在深度接近的像�
 
 包里有两份原创微型推理权重。训练检查点由下面的训练命令新建，安装依赖也需要自己准备。完整成员与省略清单见 `PACKAGE_MANIFEST.json`。另可查看[运行指南](/labs/154-star-surface/RUN_GUIDE.md.txt)、[原始合同](/labs/154-star-surface/CONTRACT_V1.md.txt)、[当前运行补充](/labs/154-star-surface/AMENDMENTS_03.md.txt)和[资源SHA256](/labs/154-star-surface/SHA256SUMS.txt)。
 
-如果要把里面的资产包单独拿出来看，请同时保留外层的 `PACKAGE_README.md` 和 `BOOK-LICENSE.txt`。后者提到的来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。
+如果要把里面的资产包单独拿出来看，请同时保留外层 `154-star-surface` 目录里的 `PACKAGE_README.md`、`BOOK-LICENSE.txt` 和 `THIRD_PARTY_NOTICES.md`。旧包少了最后一份文件时，可以[核对版本并补存说明](/zh-cn/resources/#lab-package-notices)。
 
 准备Python、NumPy、Pillow与PyTorch。本次精确复验的软件组合是Python3.13.7、PyTorch2.9.1+cpu、NumPy2.3.5、Pillow12.3.0。先确认实际环境，再从随包的20对象诊断数据开始：
 

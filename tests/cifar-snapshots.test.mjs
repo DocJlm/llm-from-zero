@@ -7,7 +7,8 @@ import { locateFrame, differenceFromPNG } from '../docs/.vitepress/theme/utils/c
 const text = path => readFileSync(path,'utf8').replaceAll('\r\n','\n')
 const json = path => JSON.parse(text(path))
 const review = 'research/first-edition-review/'
-const [cifar,star] = json(review+'reader-runs-20261227-examples.json').entries.map(r=>r.record)
+const [cifar,oldStar] = json(review+'reader-runs-20261227-examples.json').entries.map(r=>r.record)
+const [star] = json(review+'package-companions-20261228-runs.json').records
 const source = 'docs/.vitepress/theme/data/cifar-observations.json'
 const lesson = json(review+'part16-c-native/lesson.json')
 const snapshots = json(source)
@@ -16,6 +17,13 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 
 test('the two offline examples use current downloads, published frames and the rehearsed code',()=>{
   const sums = text('docs/public/labs/archive-checksums.txt').split('\n')
+  const revision=json('docs/.vitepress/notice-versions.json').find(r=>r.path===star.zip)
+  assert.equal(oldStar.zip,star.zip)
+  assert.equal(oldStar.sha256,revision.previous)
+  assert.equal(star.sha256,revision.current)
+  assert.equal(star.members,oldStar.members+1)
+  assert.deepEqual(star.evidence,oldStar.evidence)
+  assert.deepEqual(star.commands.map(c=>[c.command,c.exit]),oldStar.commands.map(c=>[c.command,c.exit]))
   for(const row of [cifar,star]) assert.ok(sums.includes(row.sha256+'  '+row.zip))
   assert.equal(sha(readFileSync(source)),cifar.evidence.arrayPrefixes)
   assert.equal(sha(readFileSync(review+'part16-c-native/lesson.json')),cifar.evidence.lesson)

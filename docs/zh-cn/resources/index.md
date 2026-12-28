@@ -140,7 +140,11 @@ const builtSite = import.meta.env.PROD
 
 有些实验把说明写在 README、安装说明或内层压缩包里。表中写“查来源记录”的项目，先看列出的文件，再按所用材料追到原件。不要从论文的许可推断代码、权重和语音都能按同一条件使用。
 
-<p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。若包里的 <code>BOOK-LICENSE.txt</code> 提到最后这份说明，解压后却找不到，可以从这里单独取得。保留原 ZIP，把补充说明放到解压后的目录中。两份 Markdown 文件保留原始字节，请用 UTF-8 打开。</p>
+<p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。两份 Markdown 文件保留原始字节，请用 UTF-8 打开。</p>
+
+手里的 `doorway-assets-v1.zip` 解压后只有 80 个文件，现用版有 81 个，少了一个文件还能做实验吗？把原 ZIP 交给[核对工具](#check-lab-zip)。如果摘要匹配补入来源说明前的版本，可以继续用原来的观测和权重。把上面的 `THIRD_PARTY_NOTICES.md` 保存到解压后 `BOOK-LICENSE.txt` 所在的目录，保留原 ZIP 供日后核对。星形曲面工作流、门洞评估和预约翻译源码包也能这样检查。只凭数量或文件名，无法判断少的是哪一个文件。
+
+如果原包里已经有同名说明，请保留原件。例如 `neural-networks-v1.zip` 的说明写了五个实验的材料来源和依赖，换成全书版反而会丢掉这些信息。
 
 <details class="check-question"><summary>两个安装文件同名，版本号也一样，可以任选一个吗？</summary>
 

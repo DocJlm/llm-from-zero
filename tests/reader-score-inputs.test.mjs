@@ -40,7 +40,22 @@ for(const [page,key,packages] of pages){
       const folder=(key==='grader'?'157-':'156-')+page
       const file='labs/'+folder+'/'+zip.zip
       assert.ok(body.includes('](/'+file+')'))
-      if(!packages.slice(0,i).includes(pkg))assert.equal(sha(load('docs/public/'+file)),zip.sha256)
+      if(pkg==='translation'){
+        const revision=JSON.parse(load('docs/.vitepress/notice-versions.json')).find(r=>r.path===file)
+        const replay=JSON.parse(load('research/first-edition-review/package-companions-20261228-runs.json'))
+          .records.find(r=>r.zip===file)
+        assert.equal(revision.previous,zip.sha256)
+        assert.equal(sha(load('docs/public/'+file)),revision.current)
+        assert.equal(replay.sha256,revision.current)
+        assert.equal(replay.members,zip.members+1)
+        assert.deepEqual(replay.commands.map(c=>[c.command,c.exit]),
+          first.calls.filter(c=>c.key===pkg).map(c=>[c.command,c.exit]))
+        assert.deepEqual(replay.evidence.new_rows,[4,12])
+        assert.equal(replay.evidence.responses,record.translation.responses)
+        assert.deepEqual(replay.evidence.statuses,record.translation.statuses)
+        assert.equal(replay.evidence.unknown,record.translation.unknown_grammar)
+        assert.equal(replay.evidence.joint_rate,record.translation.joint_rate)
+      }else if(!packages.slice(0,i).includes(pkg))assert.equal(sha(load('docs/public/'+file)),zip.sha256)
       for(const [j,line] of lines.entries()){
         const index=indices[j]
         if(!index){

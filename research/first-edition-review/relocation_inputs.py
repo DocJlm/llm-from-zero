@@ -30,6 +30,15 @@ assert text.count(extra)==1
 voice=json.loads((ROOT/'docs/.vitepress/voice-version.json').read_bytes())
 assert voice['path']=='labs/speech-generation/speech-generation.zip'
 assert DIGEST[voice['path']]==voice['current'] and voice['current']!=voice['previous']
+# Reconstruct only the earlier checksum table. Keep DIGEST on the live ZIPs.
+supplements=json.loads((ROOT/'docs/.vitepress/notice-versions.json').read_bytes())
+assert len(supplements)==4
+assert sha256(text.encode()).hexdigest()=='1465bb758e7a20176d96423f5dc174676d092d313a0253c2e444a1f3caba2105'
+for item in supplements:
+    assert DIGEST[item['path']]==item['current']
+    line=item['current']+'  '+item['path']+'\n'
+    assert text.count(line)==1
+    text=text.replace(line,item['previous']+'  '+item['path']+'\n')
 assert sha256(text.encode()).hexdigest()=='ebfa5a99fbb43f82ce90de108bf1ee6239f159179e227938fbf198c71b092a43'
 prior=text.replace(voice['current']+'  '+voice['path'],voice['previous']+'  '+voice['path'])
 assert sha256(prior.encode()).hexdigest()=='985cab51847b7cc403c607245988690e2cad2f6cdf1ad83108cafa294b72399f'

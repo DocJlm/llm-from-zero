@@ -9,6 +9,7 @@ const labList = 'docs/public/labs/archive-checksums.txt'
 const revisionList = 'docs/public/notices/reader-versions.txt'
 const noticeList = 'docs/public/notices/experiment-packages.txt'
 const planFile = 'scripts/pages-downloads.json'
+const noticeVersions = 'docs/.vitepress/notice-versions.json'
 const updateFile = 'docs/.vitepress/application-versions.json'
 const catalog = 'docs/.vitepress/theme/data/catalog.json'
 const recordedPaths = 'docs/.vitepress/recorded-paths.json'
@@ -104,6 +105,10 @@ function load() {
         owners.set(file.hash,file)
       } else if (line.startsWith('    内部说明  ')) {
         item.inside.at(-1).notice=line.trim().slice('内部说明  '.length)
+      } else if (line.startsWith('  补入来源说明前的 SHA-256  ')) {
+        check(!item.beforeNotice, name)
+        item.beforeNotice = line.slice('  补入来源说明前的 SHA-256  '.length)
+        check(validHash(item.beforeNotice),name)
       } else {
         item.notes.push(line.trim())
       }
@@ -112,9 +117,16 @@ function load() {
   }
   check(packages.every(p=>p.notes),'regenerate experiment-packages.txt')
 
-  for (const {path,previous,current,bytes,retired=[]} of [...JSON.parse(read(updateFile)), JSON.parse(read('docs/.vitepress/voice-version.json'))]) {
+  const supplements = JSON.parse(read(noticeVersions))
+  check(packages.filter(p=>p.beforeNotice).length===supplements.length,'notice revisions')
+  for (const {path,previous,current,bytes,retired=[],member} of [
+    ...JSON.parse(read(updateFile)), JSON.parse(read('docs/.vitepress/voice-version.json')), ...supplements
+  ]) {
     const item = active.get(path)
     check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
+    if (member || item.beforeNotice) {
+      check(item.beforeNotice===previous && item.notes.includes('另见  '+member),'notice mismatch for '+path)
+    }
     register(previous,path)
     item.older.push({name:item.name,hash:previous})
     for (const hash of retired) {
@@ -164,7 +176,7 @@ export default {
   watch: ['./catalog.json','../../recorded-paths.json','../../tensor-files.json',
           '../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
-          '../../application-versions.json','../../voice-version.json',
+          '../../application-versions.json','../../voice-version.json','../../notice-versions.json',
           '../../../../scripts/pages-downloads.json'],
   load
 }
