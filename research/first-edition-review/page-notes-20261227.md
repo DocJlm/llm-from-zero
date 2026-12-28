@@ -1,5 +1,7 @@
 # 从课程页找回审校依据
 
+2026-12-28 用[版本对照程序](page-notes-followup-20261228.py)把九份补查记录中的正文摘要逐一对回本索引与作者提交 `d8f3ee9db`。补查的 12 篇带读和 8 个实验页中，11 份正文未变，另 9 份随后改过。库存页的新版摘要与[库存及同传预演](endpoints-site-20261228.md)吻合，其余八页与[视觉评测预演](visual-scoring-site-20261228.md)吻合。此处只核版本，各篇的阅读和实验范围见对应笔记。保留下表原始计数，运行 `python -B -X utf8 research/first-edition-review/page-notes-followup-20261228.py --remaining` 可列出仍需追溯笔记的 50 篇带读和 16 个实验页。
+
 [小索引](page-notes-20261227.json)固定在作者 `8c338fe4a45e65bb25ebebfa406c66bdd781e636`。用来定位旧笔记，不给正文签发通过结论。阅读记录按[逐文件查询](../reading/datawhale-scope-20261227.md)另查。
 
 | 正文 | 本版文件摘要 | 只找到旧版摘要或旧版摘要加路径 | 只有路径 | 未直接命中 |

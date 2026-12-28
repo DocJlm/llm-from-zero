@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 作者站点核到 d8f3ee9db，下载件已收起
+
+[三轮作者预演](research/first-edition-review/visual-scoring-site-20261228.md)修复了裁切实验的旧链接、窄屏滑块溢出及阅读列表偶尔显示上一节标题的问题。末轮通过 851 项站点测试与 28 项发布工具测试，560 个页面标题均能搜到对应页首位。分发索引含 9,682 个小节，末两轮分成 189 片与 190 片。接入读者版时按小节和词条核对，不固定片数。另见 [Granite 张量与交互](research/first-edition-review/history-branches-20261228.md)、[百川示例](research/reading/baichuan-paths-20261228.md)、[GAIA 表单](research/reading/gaia-form-20261228.md)和[复读后版本清单](research/first-edition-review/page-notes-20261227.md)。
+
+已撤去前次中断的预览残留与本轮三份临时预览。工作区重新收起 220 个 ZIP 和 1,939 个实验文件，共 1,409,313,649 字节。展开与收起时的清单 SHA-256 同为 `56fd470a83f0016224dddc4114ab8988c84a2aad2a82e5cbede5ec1936b07538`。这是本轮临时展开量，不能与之前的节省量累加。日常只需通过 `git show HEAD:路径` 读取单个文本文件。完整检查才用[工作区脚本](research/first-edition-review/workbook-space-20261227.py)的 `open`，备份并确认远端一致后用 `close`，最后用 `check` 核对。
+
+独立读者仍接下条的作者 `571c39287` 与读者 `44de78507`，从 `0bf9ef448` 起接入后续增量。视觉计分测试还需要 `research/first-edition-review/vision-denominators-20261228.py` 和同名 JSON。其余来源复查、发布材料和上线条件见[首版余项](research/first-edition-remaining-20261021.md)。作者仓库仍为私有，Pages 尚未部署。
+
 ## 2026-12-28 独立读者已接到作者 571c39287，四页后续改动另有记录
 
 [独立读者核对](research/first-edition-review/reader-lessons-20261228-result.md)从读者 `fda6b2dd0` 到 `44de78507`，对应私有作者 `571c39287`。临时库、临时站点已撤去。1,916 次提交、844 项站点测试、28 项发布测试。下次从这对提交接回增量，包含 `0bf9ef448` 起的阅读及审校材料、本轮记录和[两课及两篇带读](research/first-edition-review/find-the-section-20261228.md)。后四页已重建搜索索引和复算例题，尚未回到下一份读者整站里。重新检查继承的分片计数和两条跨页链接，以实际构建为准。
