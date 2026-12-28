@@ -1,13 +1,13 @@
 ---
 id: model-meta-muse
 title: Muse 家族里，谁在思考，谁在交卷
-description: 从首发 Spark 的两种推理模式走到后续托管版本与开放权重，按日期和证据理解模型、工具与交卷方式。
+description: 从 Spark 的两种推理模式走到 Glimmer 1.5，核对谁在交卷、谁在起草，再算两种四位权重的实际大小。
 kind: model
 part: 测试时推理与评测
 family: Meta Muse
-versions: ["Muse Spark", "Spark 1.1–1.3", "Glimmer", "Wonder / Wonder Full", "Spark Open", "Ember"]
+versions: ["Muse Spark", "Spark 1.1–1.3", "Glimmer", "Glimmer 1.5", "Wonder / Wonder Full", "Spark Open", "Ember"]
 order: 334
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-28
 code: labs/180-card-ballots
 prerequisites:
   - id: course-test-time-compute
@@ -24,6 +24,15 @@ sources:
   - title: Glimmer-30B 的固定配置
     version: cec94fc
     url: https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/cec94fcfd6512f2cfe708138c32533b346ea4f69/config.json
+  - title: Glimmer 1.5 模型卡
+    version: 4bc2b40，模型结构和量化表
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/README.md
+  - title: Glimmer 1.5 的 INT4 权重索引
+    version: a40eef9，四片
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/blob/a40eef960bfbb0afd41ced4ba1fc168f46d968bf/model.safetensors.index.json
+  - title: Glimmer 1.5 的 NVFP4 权重索引
+    version: 10be8b0，五片
+    url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/blob/10be8b0abc62ea899ac715f7d9ad29517b203604/model.safetensors.index.json
 ---
 
 # Muse 家族里，谁在思考，谁在交卷
@@ -71,5 +80,40 @@ Glimmer 的多模态评测同时包括静态截图定位和实际桌面操作。
 <details class="check-question"><summary>Spark Open 的 816B 可以填入首发 Spark 的参数栏吗？</summary>
 
 能从卡片核对的是 10 月开放权重版本，首发版本的层数和总参数需要单独的来源。
+
+</details>
+
+## Glimmer 1.5 的两份四位权重，为什么相差十多亿字节？ {#glimmer-storage}
+
+你想给本地模型留出磁盘空间。下载目录里有 INT4 和 NVFP4 两个版本。都是四位，先任选一个估算另一个，差得多吗？
+
+先取文字主干第 0 层的查询投影 `q_proj`。它把 6,656 个输入数变成 4,096 个输出数。原矩阵里有 4,096 × 6,656 个数。每个 BF16 数两字节，共 54,525,952 字节。四位打包后，一个字节放两个数，两版主体都只需 13,631,488 字节。差别藏在旁边几张小表里。
+
+| 取一行，沿 6,656 个输入分组 | 每行几组 | 还要存什么 | 连主体共多少字节 |
+| --- | ---: | --- | ---: |
+| INT4，每 256 个一组 | 26 | 每组一个缩放量和一个偏移量，各两字节 | 14,057,472 |
+| NVFP4，每 16 个一组 | 416 | 每组一个一字节缩放量，整张矩阵再存一个四字节缩放量 | 15,335,428 |
+
+把第一行复算一次。分组记录合计 $4096\times26\times(2+2)=425984$ 字节。第二行的组更多，光是每组一个字节就要 $4096\times416=1703936$ 字节。这里读的是文件中实际出现的数组，代码里的激活精度和运行时缓存另算。[发布方的量化说明](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/README.md) · [INT4 索引](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4/blob/a40eef960bfbb0afd41ced4ba1fc168f46d968bf/model.safetensors.index.json) · [NVFP4 索引](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/blob/10be8b0abc62ea899ac715f7d9ad29517b203604/model.safetensors.index.json)
+
+### 从一个矩阵核到整个下载
+
+每个 safetensors 文件开头有八个字节，告诉你后面的说明有多长。说明里列着各张量在数据区的起止位置。逐个用终点减起点，再加上每个文件的开头和说明，能核对下载大小。这里只数主模型目录的权重文件。
+
+| 版本 | 数据区合计 | 文件头合计，含长度字段 | 文件总字节 |
+| --- | ---: | ---: | ---: |
+| BF16，12 片 | 59,553,253,376 | 179,376 | 59,553,432,752 |
+| INT4，4 片 | 16,019,885,056 | 351,536 | 16,020,236,592 |
+| NVFP4，5 片 | 17,401,086,400 | 343,496 | 17,401,429,896 |
+
+两份四位文件相差 1,381,193,304 字节。只抄索引的 `metadata.total_size` 会多算 351,536 字节，因为这次 INT4 填的是数据区大小，NVFP4 填的是文件总长。第一张表解释了一处差异的来源。要解释整份差额，还得检查其他层和视觉部分的存法。
+
+磁盘装得下，读长文时还得算缓存。[文字配置](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/config.json)有 13 层全注意力、39 层窗口为 2,048 的局部注意力。先假设一条序列，键和值都用 BF16，局部层只保留窗口。每层每个词元需要 2 份 × 2 个键值头 × 128 维 × 2 字节 = 1,024 字节。读满 1,048,576 个位置，全局层合计 13 GiB，局部层合计 78 MiB。这个统一精度的算例便于比较，发布方的两套量化方案给全局缓存另定了精度。要估运行峰值，还需加工作区、批量和其他模块。回到[显存指南](/zh-cn/resources/memory-ledger)换自己的条件算。
+
+[1.5 的助手](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant/blob/f8417c127ef82fd30337acd210ea2a89c9f9f65c/config.json)单独发布，仍列出 1、13、25、37、49 和大小为 16 的草稿块。若也下载它的 BF16 权重，另加 5,544,328,424 字节。层号相同不能保证两代助手可以互换。
+
+<details class="check-question"><summary>为什么直接相减会恰好多出 INT4 的文件头？</summary>
+
+用完整的 NVFP4 文件大小减去较小的 INT4 数据区，减数少算了四片文件头，所以差额偏大。若只比较张量大小，就改用两边的数据区。
 
 </details>

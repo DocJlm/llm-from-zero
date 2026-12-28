@@ -139,6 +139,8 @@ direct目标为ANSWER、答案、EOS；evidence先给PATH和规范证据列表�
 
 <Hy4FourStreamsLab />
 
+把这里“下一层复用哪份位置”与 [Hy4.1 Flash 的分组选址](/zh-cn/models/hunyuan-hy4#flash-budget)分开练习。后者先问同一层里，当前组留几格给已经出现的词元。
+
 ## 5. 下载并重做完整流程 {#download}
 
 [下载完整Lab149实验包](/labs/149-index-reuse/index-reuse-v1.zip)（119个文件，含代码、数据与真实运行记录）。下载后解压，进入`149-index-reuse`目录。

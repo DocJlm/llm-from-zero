@@ -34,7 +34,8 @@ const groups = computed(() => {
   for (const page of visible) {
     if (!isCourse.value && !isLab.value) {
       const other = (page.otherReadings || []).flatMap(item => [item.label, item.url])
-      const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl, ...other]
+      const text = [page.title, page.description, page.family, page.part, ...(page.versions || []),
+        page.originalTitle, page.originalUrl, ...other]
         .filter(Boolean).join(' ').toLocaleLowerCase()
       if (!terms.every(term => text.includes(term))) continue
     }

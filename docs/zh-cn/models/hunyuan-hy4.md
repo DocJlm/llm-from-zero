@@ -1,12 +1,12 @@
 ---
 {
   "id": "model-hunyuan-hy4",
-  "title": "Hy4 preview：一长串材料，哪些位置值得反复看",
-  "description": "区分压缩KV、稀疏选址与四流残差，沿固定源码核对Hy4的结构与协议。",
+  "title": "Hy4 preview 到 Hy4.1 Flash，长文中哪些位置值得反复看",
+  "description": "从 Hy4 的跨层复用走到 Hy4.1 Flash 的分组预算，逐词核对还可看见哪些位置，计算词组表的大小。",
   "kind": "model",
   "part": "稀疏专家与长上下文",
   "order": 146,
-  "sourceChecked": "2026-10-24",
+  "sourceChecked": "2026-12-28",
   "prerequisites": [
     {
       "id": "course-causal-attention",
@@ -55,21 +55,43 @@
       "title": "IndexCache原报告",
       "url": "https://arxiv.org/abs/2603.12201v1",
       "version": "沿用既有完整阅读；区分训练无关与训练感知的索引复用"
+    },
+    {
+      "title": "Hy4.1 Flash 模型卡",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/README.md",
+      "version": "e083551，混合注意力与草稿模型"
+    },
+    {
+      "title": "Hy4.1 Flash 配置",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/config.json",
+      "version": "e083551，注意力与查表层号"
+    },
+    {
+      "title": "Hy4.1 Flash 选址实现",
+      "url": "https://github.com/huggingface/transformers/blob/b83ebd84f19ccf54590b5d422af8641bfee46109/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py",
+      "version": "b83ebd8，评审中的实现"
     }
   ],
   "family": "Hunyuan",
   "versions": [
-    "Hy4-preview 2026-08"
+    "Hy4-preview 2026-08",
+    "Hy4.1 Flash"
   ],
-  "navTitle": "混元Hy4选址与四流"
+  "navTitle": "混元 Hy4 与 Hy4.1 Flash"
 }
 ---
 
-# Hy4 preview：一长串材料，哪些位置值得反复看
+<script setup>
+import AttentionEntries from '../../.vitepress/theme/components/AttentionEntries.vue'
+</script>
+
+# Hy4 preview 到 Hy4.1 Flash，长文中哪些位置值得反复看
 
 从[因果Attention](/zh-cn/course/06-transformer/causal-attention)与[MLA主线](/zh-cn/course/09-modern-architectures/latent-attention)进入本组：[Hy4专题](/zh-cn/models/hunyuan-hy4)、[原文带读](/zh-cn/papers/hunyuan-hy4)、[Lab149](/zh-cn/labs/index-reuse)。
 
 
+
+前八节讨论 Hy4 preview。要跟着词元一个个核对 Hy4.1 Flash 的分组预算，可以直接看[第九节](#flash-budget)。
 
 ## 1. 从一份跨册档案开始
 
@@ -202,3 +224,34 @@ Terminal-Bench 2.1使用Claude Code、最高500轮与12小时、16CPU/32GB；这
 <details><summary>6. 46项全部高于旧列，为什么不能归因于IndexCache？</summary>架构、规模、训练、数据和评测条件一起变化，没有隔离该方法的消融；各任务还不共用一个分数单位。</details>
 
 接着读[原文与配置带读](/zh-cn/papers/hunyuan-hy4)，再按[Lab149完整设计](/zh-cn/labs/index-reuse#full-design)把选址、读值和多流更新拆成可验证的小问题。
+
+## 9. Hy4.1 Flash 多读一个词元，怎么少选了三个位置？ {#flash-budget}
+
+接着看包裹档案。假设一层最多挑 2,048 个位置，刚好读了 2,048 个词元。再往下读一个，最自然的猜测是丢掉最早的一个。换用 Hy4.1 Flash 的分组选址，答案会变。
+
+先确定在哪些层会遇到这个问题。[模型卡](https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/README.md)把稀疏注意力与滑动窗口的排列概括为 1 比 3。打开[配置](https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/config.json)的 `text_config.layer_types`，用从 0 开始的层号排一遍。
+
+| 层号 | 怎么读 | 稀疏层数 | 滑窗层数 |
+| --- | --- | ---: | ---: |
+| 0 | 先做一次稀疏选址 | 1 | 0 |
+| 1 到 40 | 每四层先稀疏一次，再连续三层用 512 的窗口，共十轮 | 10 | 30 |
+| 41 | 再做一次稀疏选址 | 1 | 0 |
+
+中间四十层正好符合这个比例。算上首尾，主干共有 12 层稀疏、30 层滑窗。可以在[权重索引](https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/model.safetensors.index.json)搜 `self_attn.compressed_indexer.`，只数不同的主干层号。还有五层 `dfly_layers` 供草稿模型 DFly2.1 使用。它借用对应稀疏层的键值和入选位置，另记在[推测解码](/zh-cn/course/13-inference-deployment/speculative-decoding)这一栏。
+
+现在只看一层稀疏注意力。四个有效词元一组，用压缩表示为旧组打分，选中后再找回组里的位置。当前词元所在的组一定入选，提前留足四格。于是旧组最多占 $(2048-4)/4=511$ 组。按一条连续、无填充的序列，从 1 开始数词元。
+
+- 第 2,048 个词元正好填满当前组。前面 511 组各四个，加上本组四个，刚好 2,048 个。
+- 第 2,049 个词元开启下一组。前面 512 组得舍弃一整组，本组只能看见一个。于是选中 $511\times4+1=2045$ 个，空着三格。即使后面的词元已经排在同一批里，也不能提前偷看。
+
+<AttentionEntries grouped />
+
+试着读到第 2,052 个，再读一个。哪几格又空了？真实代码用 −1 标出空格。若序列中夹有填充，还得把“第几个有效词元”换回它在缓存里的下标。对照[分组与下标转换](https://github.com/huggingface/transformers/blob/b83ebd84f19ccf54590b5d422af8641bfee46109/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L324-L381)时，先找当前组，再找旧组预算，最后看下标映射。这里依据[第 50903 号改动](https://github.com/huggingface/transformers/pull/50903)的固定版本，核对时还在评审。
+
+### 标着 INT4，词组表也只占四位吗？ {#flash-tables}
+
+例如读到“柜子”时，模型还可以把相邻几个词元组成的片段映射到一张表，从对应行取出向量。这里的 Engram 用多张子表处理短片段，查表开销和前面为旧组打分的开销要分开看。
+
+配置的 `engram_layer_ids` 写 2、12、22、32，为什么在权重文件里搜第 2 号层却找不到表？[建层代码](https://github.com/huggingface/transformers/blob/b83ebd84f19ccf54590b5d422af8641bfee46109/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L1046-L1048)先把从 0 起的层号加一再查配置。第一张表要去 `model.layers.1.engram_layer` 下找。把该层两种片段长度各八个头的词表行数相加，得到 164,994,380 行，每行 96 个 BF16 数，占 164,994,380 × 96 × 2 = 31,678,920,960 字节。
+
+[INT4 版](https://huggingface.co/tencent/Hy4.1-flash-INT4/blob/511b3709fccd1889fbc2f5abb8b957fbdbaf1872/model.safetensors.index.json)与原版的四张表都仍用 BF16，合计 126,721,231,872 字节。在 INT4 版全部权重文件的 215,391,813,524 字节里，仅这四张表就占约 58.8%。这解释了为什么用一个位数去乘全模型参数量会漏算。接着看 [Glimmer 同一张矩阵的两种四位存法](/zh-cn/models/meta-muse#glimmer-storage)。

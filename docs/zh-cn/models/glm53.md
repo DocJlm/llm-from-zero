@@ -1,12 +1,12 @@
 ---
 {
   "id": "model-glm53",
-  "title": "GLM 5.3与Flash：任务训练与混合架构",
-  "description": "从任务验证、SAO、IndexPool与四路残差理解Flash混合架构，检查真实配置与多模态路径的适用边界。",
+  "title": "GLM-5.3 到 5.4，模型怎样重读同一段文字",
+  "description": "从任务验证和分组选址走到 GLM-5.4 的循环层，动手比较同一位置的两份键值怎样分配注意力。",
   "kind": "model",
   "part": "开放权重模型的现代演进",
   "order": 127,
-  "sourceChecked": "2026-10-23",
+  "sourceChecked": "2026-12-28",
   "prerequisites": [
     {
       "id": "course-causal-attention",
@@ -46,20 +46,40 @@
       "title": "mHC原报告v2",
       "url": "https://arxiv.org/abs/2512.24880v2",
       "version": "19页文字、14页图像覆盖图表公式；arXiv非独占分发许可"
+    },
+    {
+      "title": "GLM-5.4 发布文",
+      "url": "https://z.ai/blog/glm-5.4?lang=en",
+      "version": "2026-12-28 选读循环结构和混合缓存"
+    },
+    {
+      "title": "GLM-5.4 文字配置",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/config.json",
+      "version": "e123c58，主干与循环范围"
+    },
+    {
+      "title": "GLM-5.4 循环实现",
+      "url": "https://github.com/huggingface/transformers/blob/c9a275744daae829fea9af9917d3342a50f50fb3/src/transformers/models/glm_loop/modeling_glm_loop.py",
+      "version": "c9a2757，评审中的实现"
     }
   ],
   "family": "GLM",
   "versions": [
     "GLM-5.3",
-    "GLM-5.3-Flash"
+    "GLM-5.3-Flash",
+    "GLM-5.4"
   ],
-  "navTitle": "GLM 5.3与Flash"
+  "navTitle": "GLM 5.3 到 5.4"
 }
 ---
 
-# GLM 5.3与Flash：任务训练与混合架构
+<script setup>
+import AttentionEntries from '../../.vitepress/theme/components/AttentionEntries.vue'
+</script>
 
-本文按2026年8月发布资料及2026-10-22固定实现讨论这两条演进；先读[GLM 5.1到5.2](/zh-cn/models/glm51-glm52)。
+# GLM-5.3 到 5.4，模型怎样重读同一段文字
+
+先读[GLM 5.1 到 5.2](/zh-cn/models/glm51-glm52)。前八节沿 2026 年 8 月发布资料和 10 月固定实现讨论 5.3 与 5.3-Flash。想知道同一层怎样走两遍，可以直接看[第九节的 5.4 算例](#loop-banks)。
 
 ## 1. 先想一个要反复检查的任务
 
@@ -178,3 +198,32 @@ Flash模板可以放入图像或视频占位符。后续处理器还要解码媒
 
 不能。后续检查已覆盖真实配置迁移、随机小模型的缓存和图片/预解码视频链路，也记录了视频多束失败。但它没有加载发布模型权重，没有测GPU生产kernel或任务质量。每个结论都应保留对应的输入、版本和执行范围。
 </details>
+
+## 9. GLM-5.4 有 78 层，为什么会走 106 次？ {#loop-banks}
+
+读一份合同，第一遍圈出日期，第二遍带着这些日期重读违约条款。两次读到“本月月底”，第二次已经知道签约日。文字和位置没变，能用来判断的线索变了。现在把问题换成模型要存什么。第二遍能沿用第一遍的层权重吗？同一位置的中间结果也能直接覆盖吗？
+
+打开 [5.4 的配置](https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/config.json)，在 `text_config` 里找到 `loop_prelude_layers`、`loop_layers`、`loop_cycles` 和 `loop_coda_layers`。先画出各层的行程。表中两列都从 0 开始编号。
+
+| 走到哪里 | 用哪一层的权重 | 本次读写的缓存层号 |
+| --- | --- | --- |
+| 开头 26 层 | 0 到 25 | 0 到 25 |
+| 中间 28 层，第一遍 | 26 到 53 | 26 到 53 |
+| 中间 28 层，第二遍 | 26 到 53 | 54 到 81 |
+| 结尾 24 层 | 54 到 77 | 82 到 105 |
+
+沿“权重”一列去重，得到 26 + 28 + 24 = 78 层。沿“行程”数，得到 26 + 28 × 2 + 24 = 106 次。缓存层号 54 此时属于第 26 层第二遍，别把它接到第 54 层的参数上。[权重索引](https://huggingface.co/zai-org/GLM-5.4-BF16/blob/a546af7b525aac32187222e5fcff6a67ed960a08/model.safetensors.index.json)里还能找到 `layers.78.eh_proj`。配置另列一层后续词元预测，下面这份主干实现[加载时忽略第 78 号额外层](https://github.com/huggingface/transformers/blob/c9a275744daae829fea9af9917d3342a50f50fb3/src/transformers/models/glm_loop/modeling_glm_loop.py#L619)，上表到 77 为止。
+
+每一遍从入口向量 $x$ 出发。先把它做 RMS 归一化，用一行权重和一个偏置算出一个数，再经过 sigmoid 得到这个词元的门值 $\beta$。走完这一遍的 28 层得到 $y$，交给下一段的是 $x+\beta(y-x)$。假如某一维原来是 2，候选是 10，门值是 0.25，这一维就变成 4。第二遍会从更新后的向量重新算门值。两遍各有自己的门，合计 $2(6144+1)=12290$ 个参数。[循环与插值](https://github.com/huggingface/transformers/blob/c9a275744daae829fea9af9917d3342a50f50fb3/src/transformers/models/glm_loop/modeling_glm_loop.py#L738-L773)
+
+### 同一位置为什么在分母里出现两次？ {#loop-softmax}
+
+按[发布文](https://z.ai/blog/glm-5.4?lang=en)和[这一版注意力实现](https://github.com/huggingface/transformers/blob/c9a275744daae829fea9af9917d3342a50f50fb3/src/transformers/models/glm_loop/modeling_glm_loop.py#L407-L445)，第二遍取回第一遍同一层保存的入选位置和对应键值，同时保留第二遍局部窗口可见的键值。真实配置的窗口为 128。为算得清，下面只看一个头的一个分量，把窗口缩到两个位置。
+
+第一遍挑中位置 1、3、4，值为 2、4、6。第二遍看见位置 4、5，值为 10、18。五项的分数相同时，每项得五分之一，输出是 40 ÷ 5 = 8。如果先在两边分别做平均，再把 4 和 14 各拿一半，就得到 9。后一个算法悄悄规定了每边都分到一半权重。实际把两边拼起来做一次 softmax，第一边此时分到五分之三。
+
+<AttentionEntries />
+
+把第二遍位置 4 的相对权重调成 4 倍。它自己占 4/8，第一遍位置 4 仍占 1/8，输出为 70 ÷ 8 = 8.75。复用入选位置能省去重选，当前这遍的查询和局部键值仍要计算。上表说明缓存层怎样编号，滑窗规定能看哪些位置，具体后端分配多少内存还得检查缓存实现。
+
+这里沿 [Transformers 第 52355 号改动](https://github.com/huggingface/transformers/pull/52355) 的固定提交演算，核对时仍在评审。可以先用 [Lab133 的分组实验](/zh-cn/labs/index-pool)理解“挑中位置”，再比较[混元新版本怎样给当前组留位置](/zh-cn/models/hunyuan-hy4#flash-budget)。

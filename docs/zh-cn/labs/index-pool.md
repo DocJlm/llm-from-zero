@@ -51,6 +51,8 @@ import IndexPoolPositions from '../../.vitepress/theme/components/IndexPoolPosit
 
 本实验把“书”换成小向量，分别检查分组、可见位置、缓存续写和学习池化门。配套[GLM专题](/zh-cn/models/glm53)、[配置与缓存伴读](/zh-cn/models/glm53#vision-pipeline)。这里的卡片、数据与训练器是原创教学实现，没有加载GLM权重。
 
+比较两种尾组规则时，可以打开[混元的当前组预算](/zh-cn/models/hunyuan-hy4#flash-budget)。要看选好的位置怎样跨两遍使用，再试[GLM-5.4 的五项注意力](/zh-cn/models/glm53#loop-softmax)。
+
 ## 1. 同一组的不同通道，可以用不同权重
 
 四个数1、3、5、7取平均，得到4。若权重比例改成7:1:1:1，结果变成2.2，更偏向第一个数。另一通道若是10、20、30、40且仍均匀加权，就仍得到25。

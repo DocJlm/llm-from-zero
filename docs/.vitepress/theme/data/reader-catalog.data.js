@@ -10,6 +10,7 @@ export default {
       const { id, kind, order, link, title, description, family, part, hardware, codeLink, originalTitle, originalUrl } = page
       const entry = { id, kind, link, title, description, family, part, hardware, codeLink }
       if (kind === 'course') entry.order = order
+      if (kind === 'model') entry.versions = page.versions
       if (kind === 'paper') {
         Object.assign(entry, { originalTitle, originalUrl })
         const other = extraPaperLinks(page)
