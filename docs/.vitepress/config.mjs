@@ -20,6 +20,9 @@ export default defineConfig({
   // Vite copies public assets separately. Markdown attachments are not site routes.
   srcExclude: ['public/**'],
   cleanUrls: true,
+  // Keep fragment targets below the compact navigation and at or above the
+  // reading line (128px), including h3 and h4 headings with no top padding.
+  scrollOffset: 124,
   // Examples can move unrelated chapter links into view while offline.
   // Load those chapters when followed, independent of viewport changes.
   router: { prefetchLinks: false },

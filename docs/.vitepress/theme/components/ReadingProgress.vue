@@ -106,7 +106,8 @@ const getArticleTitle = () => {
 }
 
 const updateActiveSection = () => {
-  const headings = document.querySelectorAll('.vp-doc h2, .vp-doc h3')
+  // Include exercise headings in the label. Stored v1 ordinals still start at h1–h3.
+  const headings = document.querySelectorAll('.vp-doc h2, .vp-doc h3, .vp-doc h4')
   activeSection.value = readingSection(headings, window.innerHeight)
 }
 

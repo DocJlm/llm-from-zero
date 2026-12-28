@@ -62,6 +62,25 @@ test('position follows the second paragraph in the same section as examples and 
   assert.equal(destination(changed,saved,900,0,600),600)
 })
 
+test('a fourth-level exercise can supply the label while older paragraph positions keep their ordinals', () => {
+  const page = article([
+    ['H3','comparison',-720,36],['P','',-676,56],
+    ['H4','paired-hits',-600,36],['P','',-558,420],
+    ['H4','fresh-index',28,36],['P','',98,120]
+  ])
+  const headings = [
+    heading(-720,'比较检索结果'), heading(-600,'两张表差 10 题'),
+    heading(28,'换了一批卡'), heading(95,'未展开的解答',{ hidden:true })
+  ]
+  const label = readingSection(headings, 915)
+  assert.equal(label, '换了一批卡')
+  const landmark = describePosition(page.children.at(-1), 128)
+  assert.deepEqual(landmark, { heading:'comparison', tag:'P', ordinal:2, fraction:0.25, gap:0 })
+  const old = { scrollY:600, section:'比较检索结果', position:landmark }
+  assert.equal(destination(page, old, 915, 600, 2000), 600)
+  assert.equal(destination(page, { ...old, section:label }, 915, 600, 2000), 600)
+})
+
 test('a missing paragraph cannot jump across a heading, a missing heading falls back to pixels',()=>{
   const changed=article([['H2','lens',560,40],['P','',630,80],['H3','camera',750,44],['P','',820,80]])
   assert.equal(destination(changed,saved,860,80,1200),512)
