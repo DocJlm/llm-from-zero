@@ -77,6 +77,22 @@ test('all revised sidecars and the two warehouse download tables identify their 
       assert.equal(hex(prior),record.reader)
       continue
     }
+    if (name==='docs/public/labs/130-glmv-curriculum-sampling/SHA256SUMS.txt') {
+      const handout=json(dir+'glmv-handout-20261228.json')
+      const path='labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v3.zip'
+      assert.equal(chart.get(path),handout.current)
+      assert.equal(sha(publicDir+path),handout.current)
+      assert.equal(statSync(url(publicDir+path)).size,handout.bytes)
+      assert.equal(chart.get(path.replace('-v3.zip','-v2.zip')),handout.previous)
+      assert.equal(sha(name),handout.sums)
+      const line=handout.current+'  '+path.split('/').at(-1)+'\n'
+      const full=read(name).toString()
+      assert.equal(full.split(line).length,2)
+      const prior=full.replace(line,'')
+      assert.equal(Buffer.byteLength(prior),record.bytes)
+      assert.equal(hex(prior),record.reader)
+      continue
+    }
     if (name !== 'scripts/pages-downloads.json') {
       assert.equal(sha(name),record.reader,name)
       continue

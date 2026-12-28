@@ -46,9 +46,11 @@ q = 1 - p**K - (1-p)**K
 
 `p=1/2,K=4` 时，`q=7/8`；`p=1/10,K=4` 时，`q=1719/5000=0.3438`。真实模型的采样相关性、连续奖励、裁判错误和难度漂移都可能使这个模型不适用。K=1 的组一定没有组内差异。一个永远判错的验证器也会制造 q=0，不能据此认定题目太难。
 
+有对有错和正好平分还差一步。四份里一对三错的组会被本实验计入有效组。原报告在候选充足时还会优先挑选对错数量接近的组。下面程序计算到“有多少组可以挑”为止，不能用它读出会优先选中哪些题。
+
 ## 2. 运行并找到输出
 
-需要 Python 3.10 或更新版本；无需安装依赖。下载[Lab130 第二版练习包](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v2.zip)，解压并保留目录结构。在解压后的包根目录执行：
+需要 Python 3.10 或更新版本；无需安装依赖。下载[Lab130 第三版练习包](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v3.zip)，解压并保留目录结构。在解压后的包根目录执行：
 
 ```powershell
 python -B -X utf8 labs/130-glmv-curriculum-sampling/run.py --out labs/runs/my-run.json
@@ -56,7 +58,7 @@ python -B -X utf8 labs/130-glmv-curriculum-sampling/run.py --out labs/runs/my-ru
 
 也可单独查看[第二版程序文本](/labs/130-glmv-curriculum-sampling/run-v2.py.txt)、[构造输入](/labs/130-glmv-curriculum-sampling/case-v1.json)、[原始CPU结果](/labs/130-glmv-curriculum-sampling/cpu-reference-v1.json)与[下载校验值](/labs/130-glmv-curriculum-sampling/SHA256SUMS.txt)。
 
-请给每次运行起一个新的输出文件名。第二版会拒绝覆盖已有文件，也会拒绝超过 1 或小于 0 的有效比例。如果使用 `-O`、`-OO` 或通过环境变量关闭了断言，第二版会在计算前停止。旧的[第一版存档](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v1.zip)仅供核对历史，会覆盖同名输出，且关闭断言后仍可能写出结果。
+第三版更正了讲义引用，补入[两张题单的对照](/zh-cn/papers/glmv#two-pools)，沿用[第二版练习包](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v2.zip)的程序、输入与结果。两版都要给每次运行起一个新的输出文件名。程序会拒绝覆盖已有文件，也会拒绝超过 1 或小于 0 的有效比例。如果使用 `-O`、`-OO` 或通过环境变量关闭了断言，程序会在计算前停止。旧的[第一版存档](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v1.zip)仅供核对历史，会覆盖同名输出，且关闭断言后仍可能写出结果。
 
 `case-v1.json` 给出五个 p、四个 K，以及明确标为教学选择的 EMA 参数。`run.py` 会逐一枚举每组二元结果，核对解析概率、概率总和与零均值优势；另外核对二项分布、最小预算和领域比例。`results/reference-v1.json` 是本书实际 CPU 运行产生的参考值，不是模型日志。可将自己的 JSON 与它逐字段比较。
 
@@ -117,4 +119,4 @@ next_attempts = ceil(target * next_ratio)
 
 先读[模型专题](/zh-cn/models/glmv)了解图像和工具消息，再读[论文带读](/zh-cn/papers/glmv)。已有[Lab129](/zh-cn/labs/glm45-reward-gradients)解释奖励如何产生梯度；本实验解释产生梯度之前，哪些组进入训练。
 
-来源：[GLM-V报告v6，第3.2节](https://arxiv.org/abs/2507.01006v6)。本实验代码、案例与说明为本书原创，按练习包内的 LICENSE.md；未复制模型权重、上游源码或论文图片。上游报告与仓库、模型卡分别保留各自许可记录，见[研究记录](/labs/130-glmv-curriculum-sampling/source-notes-v1.txt)。
+来源：[GLM-V 报告 v6，第 5.3 节及第 5.3.1 节](https://arxiv.org/pdf/2507.01006v6#page=12)。本实验代码、案例与说明为本书原创，按练习包内的 LICENSE.md；未复制模型权重、上游源码或论文图片。上游报告与仓库、模型卡分别保留各自许可记录，见[研究记录](/labs/130-glmv-curriculum-sampling/source-notes-v1.txt)。

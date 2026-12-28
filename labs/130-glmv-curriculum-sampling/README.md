@@ -61,4 +61,4 @@ next_attempts = ceil(target * next_ratio)
 
 思考题：把 K 从4加到8，q会提高，是不是更省计算？查看输出 `expected_answers_per_useful_group=K/q`。p=1/2 时，4份对应32/7≈4.57份答案/有效组，8份对应1024/127≈8.06。有效组更多不等于每组更便宜，而且真实答案长度还不相同。
 
-来源：[GLM-V报告v6，第3.2节](https://arxiv.org/abs/2507.01006v6)。本实验代码、案例与说明为本书原创，按仓库 LICENSE；未复制模型权重、上游源码或论文图片。上游报告与仓库、模型卡分别保留各自许可记录，见[研究记录](../../research/reading/glmv-primary-v1.md)。
+来源：[GLM-V 报告 v6，第 5.3 节及第 5.3.1 节](https://arxiv.org/pdf/2507.01006v6#page=12)。本实验代码、案例与说明为本书原创，按仓库 LICENSE；未复制模型权重、上游源码或论文图片。上游报告与仓库、模型卡分别保留各自许可记录，见[研究记录](../../research/reading/glmv-primary-v1.md)。
