@@ -39,6 +39,35 @@ body:has(.VPHome) .VPNav { display: block !important; }
 .vp-doc .measurements td { white-space: nowrap; }
 .vp-doc .compact-numbers table { display: table; table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums; }
 .vp-doc .compact-numbers th, .vp-doc .compact-numbers td { min-width: 0; padding: 10px 8px; }
+/* Keep the three hand calculations readable when text is enlarged. */
+.vp-doc :is(#two-pools, #outside-mass, #coverage-count) { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.vp-doc :is(#two-pools, #outside-mass, #coverage-count) ~ table:first-of-type :is(th, td) {
+  min-width: 0;
+  padding: .55em .42em;
+  font-variant-numeric: tabular-nums;
+}
+.vp-doc :is(#two-pools, #outside-mass) ~ table:first-of-type {
+  display: table;
+  width: 100%;
+}
+.vp-doc #coverage-count ~ table:first-of-type :is(th, td) { white-space: nowrap; }
+.vp-doc #coverage-count ~ table:first-of-type :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--vp-c-bg);
+  box-shadow: 1px 0 var(--vp-c-divider);
+}
+@media (max-width: 480px) {
+  .vp-doc :is(#two-pools, #outside-mass) ~ table:first-of-type :is(th, td) { padding-inline: .18em; }
+  .vp-doc :is(#two-pools, #outside-mass) ~ .katex-block .katex-display .katex-html {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .6em;
+  }
+  .vp-doc #outside-mass ~ table:first-of-type td { white-space: nowrap; }
+  .vp-doc #two-pools ~ table:first-of-type th { text-wrap: balance; font-size: .94em; }
+}
 .vp-doc .zip-space {
   display: inline-flex;
   flex-wrap: wrap;

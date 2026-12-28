@@ -1,4 +1,4 @@
-export const P_VALUES = [0, .1, .5, .9, 1]
+export const P_VALUES = [0, .1, .25, .5, .75, .9, 1]
 export const K_VALUES = [1, 2, 4, 8]
 export const OBSERVED_VALID = [.5, .25, 1, .5, 0, .25]
 export const TARGET = 8
@@ -25,6 +25,7 @@ export function pool(p, k, attempts = '10') {
   const m = +attempts
   const min95 = q === 0 ? null : Array.from({length: 128}, (_, i) => i + 1).find(n => tail(n, TARGET, q) >= .95) ?? null
   return {valid: true, p, k, m, q, expected: m * q, probability: tail(m, TARGET, q),
+    balancedExpected: k % 2 ? 0 : m * mass(k, k / 2, p),
     expectationBudget: q === 0 ? null : Math.ceil(TARGET / q), min95,
     answersPerRetained: q === 0 ? null : k / q,
     histogram: Array.from({length: k + 1}, (_, n) => ({correct: n, probability: mass(k, n, p), retained: n > 0 && n < k}))}
@@ -46,4 +47,17 @@ export function curriculum(k = 4, selectedStep = 1) {
     trace, selected: trace[selectedStep-1]}
 }
 export function decimal(v) { return v === null ? '无定义' : String(Number(v.toFixed(6))) }
-export function percent(v) { return v === null ? '无定义' : `${Number((v*100).toFixed(4))}%` }
+export function percent(v) {
+  if (v === null) return '无定义'
+  const rounded = Number((v * 100).toFixed(4))
+  if (v > 0 && rounded === 0) return '<0.0001%'
+  if (v < 1 && rounded === 100) return '>99.9999%'
+  return rounded + '%'
+}
+
+// A finite batch can be entirely unusable, even if the floating point tail sum rounded to one.
+export function budgetPercent(result) {
+  if (!result.valid) return '无定义'
+  const value = percent(result.probability)
+  return value === '100%' && result.q < 1 ? '>99.9999%' : value
+}
