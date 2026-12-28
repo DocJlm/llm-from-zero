@@ -1,5 +1,7 @@
 # 从课程页找回审校依据
 
+2026-12-28 [课程采样、重复成功与尾部概率](sampling-coverage-20261228.md)再补三篇。[版本程序](sampling-search-20261228-versions.py)用 `--remaining` 列余项。旧清单原有 62 篇带读、24 页实验未命中，已追到 47 篇与 24 页，余 15 篇。Lab130 的更正另计，其旧记录不重复算一页。
+
 2026-12-28 [11 篇带读及检索](reading-weights-20261228.md)核对 66 道自查题、12 段新增正文与一个交互。旧缺口中的 62 篇带读已追到 44 篇，24 页实验已追到 24 页。运行 `python -B -X utf8 research/first-edition-review/reading-weights-20261228-versions.py --remaining` 列余下 18 篇。
 
 2026-12-28 [补查实验](experiment-entries-20261228.md)与[五篇带读](length-review-20261228.md)分别补 5 项。以原 62 篇带读、24 个实验页的缺口为分母，已追到 33 篇和 24 页。用 `python -B -X utf8 research/first-edition-review/length-review-20261228-versions.py --remaining` 查看还需追溯的 29 篇。范围不含全书其他审稿结论。

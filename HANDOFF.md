@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 作者站 6a16ab216 与新版题单控件
+
+[GLM-V、GLM-5 和 Bebop](research/first-edition-review/sampling-coverage-20261228.md)复核 18 道题和三个 CPU 包。更正预训练、奖励和课程采样的原文章节号，新增 [Lab130 第三版](docs/zh-cn/labs/glmv-curriculum-sampling.md)。[完整作者预演](research/first-edition-review/reward-site-20261228.md)至 `6a16ab216`，560 页、9,725 个可检索小节。201 份现用包逐一比对，另有 20 份历史包。两次浏览器下载并执行第三版。864 项站点测试和 28 项发布测试通过。构建有超过 500 kB 分块提示，未上传。随后 `ce07ccc74` 落入[三处窄屏排版和题单交互](research/first-edition-review/pool-sheets-20261228.md)，改后 867 项 Node 测试通过，另核单篇隔离预览。改后整站仍须复验。
+
+用 `python -B -X utf8 research/first-edition-review/sampling-search-20261228-versions.py --remaining` 列出还须追溯的 15 篇带读。最近独立读者历史仍为作者 `b3be711c3` 对读者 `feaeda6d3`。下一轮从作者 `5c30f4472` 及以后接入，注意新下载项、大小、媒体和张量索引。先前固定在 200 个现用包的历史脚本须按新清单逐项核对。需要完整 ZIP 时再用 workbook-space-20261227.py 的 open，推送后用 close。继续[首版余项](research/first-edition-remaining-20261021.md)。私有主线未公开。
+
+本次临时站点和题单预览已撤去。私有作者 `ce07ccc74` 比对后，221 份 ZIP 和 1,939 个结果文件恢复按需取用。长度合计 1,409,384,375 字节，含新包。按需状态下执行 `python -B -X utf8 research/first-edition-review/glmv-handout-20261228.py` 再次核对第三版包、程序和参考值通过。
+
 ## 2026-12-28 旧浏览器下载件
 
 [恢复路径和原提交](research/first-edition-review/browser-downloads-20261228.md)已写入私有作者库。已清理 `tmp` 下 203 份与 Git 历史逐字节相同的实验 ZIP 副本，合计 282,233,885 字节。旧 Lab154 的移交材料使用历史压缩包，复核时只取所需一件。未匹配的 8 份未动。下文的 18 篇带读清单、读者版起点及上线条件不变。
