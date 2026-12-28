@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 三个模型专题、两个注意力算例和目录版本检索
+
+私有作者 `686657ef2` 记录[九个发布版本](research/reading/family-december-20261228.md)，`f8eadcb67` 改写 [GLM-5.4](docs/zh-cn/models/glm53.md#loop-banks)、[Hy4.1 Flash](docs/zh-cn/models/hunyuan-hy4.md#flash-budget)、[Glimmer 1.5](docs/zh-cn/models/meta-muse.md#glimmer-storage) 并接入实验和显存指南。网页仍为 560 页。保留旧路径与章号，三个专题来源栏各加三项。目录筛选现可查型号。[四页预演](research/first-edition-review/family-december-20261228-site.json)核 4 档宽度，网页与 CPU 小例分开记录。旧全站回执仍属于原来的版本。未展开全套下载。
+
+[旧预演 ZIP 的恢复清单](research/first-edition-review/preview-archive-20261228.md)另确认 18 个旧副本已移除，另有 16 份保留。按需检出规则未改动。
+
+后续从下方独立读者基线继续，纳入上述提交和维护记录。首版仍需完成[余项](research/first-edition-remaining-20261021.md)，不要直接改作者库可见性。
+
 ## 2026-12-28 读者历史排除 Lab106 旧音频，分批接收和整站验收已本地跑通
 
 作者基线 `e99be2bb45bc355f2c3340cf61ec2fbb9b244d2e`，读者基线 `e9877391bf06314a33e1ce35fe8cfef2501e557f`。实查范围、复算入口与未完成项见[独立读者预演](research/first-edition-review/reader-voice-20261228-result.md)。排除旧声音后只核对作者版 32 个标识会漏掉两版改过路径的旧 ZIP。按[复核程序](research/first-edition-review/reader-voice-20261228-verify.py)同时查 34 个标识。17 段转存，1,953 次提交，独立对象库、201 份现用包、全部来源栏与本机接收通过。临时库、站点、下载、截图和依赖已释放，旧恢复输入未删。

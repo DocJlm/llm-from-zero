@@ -1,5 +1,11 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-28 三个家族增补后的检查范围
+
+- [九个版本的来源和 CPU 对照](reading/family-december-20261228.md)覆盖 GLM-5.4、Hy4.1 Flash 与 Muse Glimmer 1.5，集中在循环缓存、旧组预算、词组表和量化文件大小。已从空目录重取并逐项对上[固定清单](manifests/family-december-20261228.json)。只请求了 43 片的文件头，未核权重数值。原样和 INT4 混元各抽六片，三份 GLM 各抽三片。两处 Transformers 代码来自评审中的提交，发布前注意是否修订。
+- `f8eadcb67` 从原目录生成器读取 560 页，顺序、实验代码路径和链接未动，三个模型的资料条目合计加 9 处。执行 `node --test tests/attention-entries.test.mjs tests/model-source-revisions.test.mjs tests/hy4-paths.test.mjs tests/glm53-branch-interactions.test.mjs tests/course-directory.test.mjs tests/lab-directory.test.mjs`，通过 29 项。用 [Playwright CLI 检查程序](first-edition-review/family-december-20261228-site.py)在 320、390、768、1280 像素核目录筛选和三页正文。触摸与键盘共 12 次进入、16 次调注意力权重、36 次逐词查看，另测问答展开和跨页锚点。[记录](first-edition-review/family-december-20261228-site.json)保留文件与截图摘要，临时预览、截图和本批 89 份原始材料已释放。定向站点不含其他实验页。
+- 继续对照家族范围和已有原文阅读记录，重点查尚未纳入的模型更新是否会改变教材里的解释或算例。在独立读者版复核新增检索、来源、全文、包与分发范围。下方 2,285 个资料位置是旧版数据。
+
 ## 2026-12-28 独立读者版已经过本地接收
 
 - [本轮作者和读者基线](first-edition-review/reader-voice-20261228-result.md)为 `e99be2bb4` 与 `e9877391b`。Lab106 的新分发方式已在去掉历史原件的独立库实际构建、取包与比对。原私有库保留旧声音和原始位置，仍不能直接公开。独立接收后无 34 个已知旧声音及压缩包标识。
