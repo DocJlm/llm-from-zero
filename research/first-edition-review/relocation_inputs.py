@@ -25,7 +25,15 @@ assert DIGEST[HANDOUT]==handout['current']
 extra=handout['current']+'  '+HANDOUT+'\n'
 text=CHART.read_text('utf8')
 assert text.count(extra)==1
-assert sha256(text.replace(extra,'').encode()).hexdigest()=='dbd6f367fc1004675ef4151e95ad40a10fffc93191ccc76f5399cac057db812e'
+# A new same-name Lab106 ZIP keeps the trial records and omits the voice files.
+# Verify both intermediate tables without changing the active download identities.
+voice=json.loads((ROOT/'docs/.vitepress/voice-version.json').read_bytes())
+assert voice['path']=='labs/speech-generation/speech-generation.zip'
+assert DIGEST[voice['path']]==voice['current'] and voice['current']!=voice['previous']
+assert sha256(text.encode()).hexdigest()=='ebfa5a99fbb43f82ce90de108bf1ee6239f159179e227938fbf198c71b092a43'
+prior=text.replace(voice['current']+'  '+voice['path'],voice['previous']+'  '+voice['path'])
+assert sha256(prior.encode()).hexdigest()=='985cab51847b7cc403c607245988690e2cad2f6cdf1ad83108cafa294b72399f'
+assert sha256(prior.replace(extra,'').encode()).hexdigest()=='dbd6f367fc1004675ef4151e95ad40a10fffc93191ccc76f5399cac057db812e'
 
 
 def former_root():
