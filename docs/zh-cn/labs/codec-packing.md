@@ -53,7 +53,9 @@ python -B run.py --frames 25 --mode rank
 python -B check.py
 ~~~
 
-也可以核浏览器里改过的样本。先用“整帧编号”、25 帧、首值 0.02 保存文件，将其放入上述目录，再运行 `python -B read_payload.py codec-rank-25.bin --frames 25 --mode rank`。你应看到第一帧的首个声学编号为 10。保持参数和帧数，换成 0.2 再试。包内 README 给出了进一步测语音重建和单卡、多卡吞吐的实验条件。
+再把网页保存的文件交给 Python。选“整帧编号”、25 帧、首值 0.02，保存到解压后的目录，运行 `python -B read_payload.py codec-rank-25.bin --frames 25 --mode rank`。第一帧的首个声学编号应为 10。改成 0.2 再保存，编号变为 12。两次的默认文件名相同，如果浏览器在第二份文件名里加了序号，命令里也要换成实际文件名。
+
+为什么都写出 538 字节，却不能直接和 `run.py` 的默认样本逐字节比？看 `sample_frames`，第 0 帧第 0 个声学编号为 $(0+3\times0)\bmod 21=0$。网页把这一项换成了你选的数值量化后的编号。读回时要按实际选择对照首项。包内 README 另列语音重建和单卡、多卡吞吐的实验条件。
 
 <details class="check-question"><summary>零帧为什么不需要用一个零字节作标志？</summary>
 

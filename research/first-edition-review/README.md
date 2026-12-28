@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-28 [独立读者预演](reader-pairs-20261228-result.md)核对 1,925 次提交、200 个现用包和 560 页本地站点。[三组配对与配比复算](three-comparisons-20261228.md)、[语音帧与字节](audio-boundaries-20261228.md)、[滑窗与有效修订](window-evidence-20261228.md)保留原输入和实验边界。预演之后的七页改字与触控样式见[后续核对](seven-passages-20261228.md)。
+
 2026-12-28 [视觉评测、搜索与阅读位置](visual-scoring-site-20261228.md)核对多轮平均、取整、预约牌和对应控件，记录两处页面问题及一次章节名错位。[原始输入与三份下载件](vision-denominators-20261228.md)、[混元 OCR 两个算例](ocr-pairing-20261228.md)、[Granite 历史张量交点和分支](history-branches-20261228.md)分别说明哪些是原图观察、数值重算和实际分配。
 
 2026-12-28 [独立读者核验](reader-lessons-20261228-result.md)从作者 `571c39287` 复查 560 页、手册练习、参数表、同传、下载和历史。后续的[搜索实测](find-the-section-20261228.md)对照两课、两篇带读改动前后的索引。另见[八道题怎样分组](cispo-groups-20261228.md)、[九维投影](latent-rank-20261228.md)与[作者副本占用](loose-copies-20261228.md)。

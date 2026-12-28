@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 读者版 feaeda6d3 与后改的七页
+
+[读者预演](research/first-edition-review/reader-pairs-20261228-result.md)从上一对版本接回 9 次提交。新起点是私有作者 `b3be711c3a2be9f7feb7880771914dba13cdc197`、读者 `feaeda6d37a8d86b7129fb7e631408cda2d3ecc8`。临时读者库、站点、测试下载和截图均已撤去。保留原两包、增量输入与维护记录。作者工作区的大包仍按需取回。读者侧已有 1,925 次提交，854 项站点测试和 28 项发布工具测试通过。站点 807,988,539 字节，另有 29 个发布附件，未向 GitHub 发送读者历史或部署站点。
+
+下一轮从作者 `5c30f4472` 起接入维护记录和[后改七页与 Phi 控件样式](research/first-edition-review/seven-passages-20261228.md)。页面输入、窗口公式、缓存和路由范围分别见[配对与配比](research/first-edition-review/three-comparisons-20261228.md)、[语音计数](research/first-edition-review/audio-boundaries-20261228.md)、[窗口与引用](research/first-edition-review/window-evidence-20261228.md)和[原图错接](research/reading/rag-step-joins-20261228.md)。需要版本清单时用 `python -B -X utf8 research/first-edition-review/paired-versions-20261228.py --remaining`。该表固定在作者 `b3be711c3`，剩 41 篇带读和 8 页实验待追溯。来源、实验材料分发、历史规模与全站终审仍见[首版余项](research/first-edition-remaining-20261021.md)。原仓库私有，Pages 未部署。
+
 ## 2026-12-28 作者站点核到 d8f3ee9db，下载件已收起
 
 [三轮作者预演](research/first-edition-review/visual-scoring-site-20261228.md)修复了裁切实验的旧链接、窄屏滑块溢出及阅读列表偶尔显示上一节标题的问题。末轮通过 851 项站点测试与 28 项发布工具测试，560 个页面标题均能搜到对应页首位。分发索引含 9,682 个小节，末两轮分成 189 片与 190 片。接入读者版时按小节和词条核对，不固定片数。另见 [Granite 张量与交互](research/first-edition-review/history-branches-20261228.md)、[百川示例](research/reading/baichuan-paths-20261228.md)、[GAIA 表单](research/reading/gaia-form-20261228.md)和[复读后版本清单](research/first-edition-review/page-notes-20261227.md)。

@@ -76,4 +76,7 @@ const fields = { both:'两次都对', lost:'对变错', gained:'错变对', neit
 .flip { color:var(--vp-c-brand-1); background:var(--vp-c-brand-soft); }
 .answer strong { color:var(--vp-c-brand-1); }
 .pairing small { display:block; line-height:1.6; margin-top:.35rem; color:var(--vp-c-text-2); }
+.pairing :is(select,button,input[type="range"]) { min-height:44px; }
+.group > div,.answer { text-wrap:balance; }
+.answer strong { white-space:nowrap; }
 </style>
