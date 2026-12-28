@@ -15,7 +15,17 @@ CHART=PUBLIC/'labs/archive-checksums.txt'
 DIGEST={p:h for h,p in (r.split('  ',1) for r in CHART.read_text('utf8').splitlines())}
 EXTERNAL={'release/'+Path(row['path']).name:row['path'] for row in
           json.loads((ROOT/'scripts/pages-downloads.json').read_bytes())['release']}
-assert len(EXTERNAL)==29 and len(DIGEST)==200
+# Keep the old 200-path check meaningful after adding the GLM-V handout.
+# Verify the exact prior table, then the new row against its own build record.
+HANDOUT='labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v3.zip'
+handout=json.loads((HERE/'glmv-handout-20261228.json').read_bytes())
+assert len(EXTERNAL)==29 and len(DIGEST)==201
+assert set(EXTERNAL.values())<=DIGEST.keys() and HANDOUT not in EXTERNAL.values()
+assert DIGEST[HANDOUT]==handout['current']
+extra=handout['current']+'  '+HANDOUT+'\n'
+text=CHART.read_text('utf8')
+assert text.count(extra)==1
+assert sha256(text.replace(extra,'').encode()).hexdigest()=='dbd6f367fc1004675ef4151e95ad40a10fffc93191ccc76f5399cac057db812e'
 
 
 def former_root():
