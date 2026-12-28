@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 旧笔记索引的未命中页均已找到补查记录
+
+[最后 15 篇带读](research/first-edition-review/paper-trace-20261228.md)与 90 道自查题已逐篇核对。纠正整块重抽的解释和两处 Seedance 原文链接。定向预览检查了三个目录入口与两种屏宽的答题操作。[窄屏调整后版本](research/first-edition-review/paper-layout-20261228.md)为作者 `9ce88fadc`，目录顺序检索 560 页、9,742 节。运行 `python -B -X utf8 research/first-edition-review/paper-layout-20261228-versions.py` 可核对。临时目录已释放。此次没有展开整套大文件。
+
+下一次作者站点复核需覆盖 `6a16ab216` 以后的改动，独立读者历史从作者 `b3be711c3`、读者 `feaeda6d3` 继续，含 `5c30f4472` 起的全部后改。特别要查 Lab130 第三版进入 201 份现用包后的读者路径与检验脚本、两处原文入口、题单控件和表格断行。继续看[首版余项](research/first-edition-remaining-20261021.md)的上游阅读、来源与材料分发问题。原仓库仍为私有备份，尚未部署。
+
 ## 2026-12-28 作者站 6a16ab216 与新版题单控件
 
 [GLM-V、GLM-5 和 Bebop](research/first-edition-review/sampling-coverage-20261228.md)复核 18 道题和三个 CPU 包。更正预训练、奖励和课程采样的原文章节号，新增 [Lab130 第三版](docs/zh-cn/labs/glmv-curriculum-sampling.md)。[完整作者预演](research/first-edition-review/reward-site-20261228.md)至 `6a16ab216`，560 页、9,725 个可检索小节。201 份现用包逐一比对，另有 20 份历史包。两次浏览器下载并执行第三版。864 项站点测试和 28 项发布测试通过。构建有超过 500 kB 分块提示，未上传。随后 `ce07ccc74` 落入[三处窄屏排版和题单交互](research/first-edition-review/pool-sheets-20261228.md)，改后 867 项 Node 测试通过，另核单篇隔离预览。改后整站仍须复验。

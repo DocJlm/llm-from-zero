@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-28 [十五篇带读复核](paper-trace-20261228.md)包括扩散、三维、视频、世界模型和 Gemini 评测。旧索引未命中项的[版本追溯与窄屏检查](paper-layout-20261228.md)至 `9ce88fadc`。仍须按[首版余项](../first-edition-remaining-20261021.md)接入下一次整站与独立读者核验。
+
 2026-12-28 [三篇带读与 Lab130 第三版](sampling-coverage-20261228.md)、[560 页作者预演](reward-site-20261228.md)和[后续互动调整](pool-sheets-20261228.md)。现用下载 201 份，旧审校索引中的[未追溯带读](page-notes-20261227.md)余 15 篇。
 
 2026-12-28 [翻译、混合与缓存](translation-mixing-20261228.md)、[语音识别、听评与打断](speech-time-20261228.md)、[修改与配声](edit-pairs-20261228.md)共 11 篇。核过[版本及两份内存索引](reading-weights-20261228.md)。[旧清单](page-notes-20261227.md)余 18 篇带读。
