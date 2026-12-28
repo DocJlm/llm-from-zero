@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-28 独立读者版已接到四级标题和搜索落点修订
+
+作者 `f3ba7dcad301c1b6ca141c54b4dfb6212efb66f0`，读者 `b4374ed94e329e376bebd16e99775b6aa443d446`。[两轮实际检查](research/first-edition-review/reader-paired-20261228-result.md)含家族版本、检索评估、搜索跳转和阅读位置。修订版 883 项站点测试与 28 项发布工具测试通过。两次站点的 560 页 main 正文逐页相同，资料栏 2,297 处，分发包 201 份。已在本机完成独立接收并移除两个临时站点和读者库。作者仓库仍为私有，不含可直接上线的读者分支。
+
+在作者库运行 `python -B -X utf8 research/first-edition-review/reader-paired-20261228-verify.py` 检查回执。需要重建历史时，运行 [recover](research/first-edition-review/reader-paired-20261228-recover.py)，唯一参数为原来受限目录 history-local-f25b6793a 下的 `reader-e99be2bb4-recipe.json`，该命令临时验证后即释放视图。清单只需保留原来一份。新读者末端为 1,962 次提交，135,829 个对象，排查历史旧音频与包仍用全部 34 个标识。正式接续先纳入这次维护记录及后续变更。阅读范围与外部作业、分发核查和公开站点见[首版余项](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-28 两张检索表、五组建库对照和 560 页搜索已核回
 
 私有作者 `7cd9bb100` 完成 [28 个数和小向量试验](research/reading/rag-chunk-order-20261228.md)，`a86841ee7` 把逐题对照接到 1505、1510 课。[回放说明](research/first-edition-review/chunk-order-20261228.md)列出复算命令及边界。Lab92 冻结报告已逐字节对回，四种屏宽核 48 个状态，全文索引覆盖 9,751 个小节。原表缺逐题榜单，未把结果差异归因于某次运行。临时依赖、下载件、截图和试读目录已释放。
