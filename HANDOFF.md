@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 历史记录和实验附件分别按需检出
+
+在私有主线 `74c70ea11` 上，核对 GitHub 的 main、Git 对象和工作目录三者的一致性。新增收起 492 份已备份的研究清单、浏览器记录和实验结果，文件长度合计 169,242,737 字节。按路径收起前后，版本树保持不变。这里只统计文件长度，不等于整盘净增的可用字节。没有动未提交成果、参考快照和旧恢复库。
+
+[历史资料按需检出](research/first-edition-review/archived-records-20261229.py)只处理作者库现有的非锥形稀疏检出。运行 `python -B -X utf8 research/first-edition-review/archived-records-20261229.py check` 核对本组。要读原件时将末尾改为 `open`，结束后确认已推送再用 `close`。本批实际运行了 `close` 和 `check`。原有[实验附件](research/first-edition-review/workbook-space-20261227.py)的规则和本组分开，两组核对均通过。累计按需检出的路径为 59,100 个，其中附件检查覆盖 2,131 个。本次操作只调整本地文件占用。
+
 ## 2026-12-29 第九、十编读者版输入复查
 
 [两编增量复查](research/first-edition-review/reader-parts09-10-20261229.md)覆盖私有作者 `3aedd9a12` 至 `06e0567c9`。22 次提交、179 份内容、159 个路径，未见待复查字段。核十批预览的 122 份输入和三个压缩包的 222 个文件。十套逐课检查和合并的 88 项定向测试均通过。运行 `python -B -X utf8 research/first-edition-review/reader-parts09-10-20261229.py` 可核固定区间。临时输入已释放。
