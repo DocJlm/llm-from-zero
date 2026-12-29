@@ -312,6 +312,48 @@ nanoGPT 这份实现默认共享词向量和输出权重；训练时调用者传
 
 读固定源码时也要留意注释的时代背景。这个 nanoGPT 提交的自定义 LayerNorm 注释提到 PyTorch 当时不支持简单地设置 `bias=False`；本章使用的 PyTorch 2.8 已有该参数。以实际版本的接口为准，不能把旧注释直接当作今天的库限制。
 
+### 只定义一次 Dropout，会不会丢两次？ {#count-dropout-calls}
+
+假设残差这条路送来 5，前馈网络算出的修改量是 81。直接相加得到 86。训练时，给修改量用一次丢弃率为 0.1 的 [Dropout](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Dropout.html)，只要保留下来，81 就要除以 0.9，变成 90。加上原路送来的 5，这次得到 95。
+
+现在有人把 Dropout 放在前馈模块的最后，调用它的外层又做了一次。沿同一个数往回追，它必须两次都保留才能走到加号。假设两次独立，存活概率是 $0.9\times0.9=0.81$。这时修改量要连除两次，得到 100。
+
+| 修改量经过几次 Dropout | 只剩原路的 5 | 修改量通过后，两路相加 | 相加后的期望 |
+| --- | --- | --- | --- |
+| 一次 | 10% | 90% 得到 95 | 86 |
+| 两次 | 19% | 81% 得到 105 | 86 |
+
+一个容易漏掉的细节是，同一个模块可以被调用两次。下面这段程序只有一个 Dropout 对象。每次都让它处理一大批相同的数，便于数清有多少项被置零。
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(605)
+drop = nn.Dropout(0.1)
+values = torch.full((100_000,), 81.0, dtype=torch.float64)
+once = drop(values)
+twice = drop(once)
+
+for change in (once, twice):
+    print((change == 0).sum().item(), (5 + change).mean().item())
+
+drop.eval()
+print((5 + drop(drop(values)))[0].item())
+```
+
+前两行分别数一次和两次之后的零，并计算加上残差后的平均值。预计零的数量约为 10,000 和 19,000。具体次数会波动。最后一行在评估模式下得到 86。这里只把同一份修改量连续处理两次，没有在中间插入新的线性层。
+
+<details class="check-question"><summary>平均值都接近 86，能断定两段训练代码一样吗？</summary>
+
+不能。第二种写法更常只剩下 5，另一些时候却能到 105。只查平均值或只在评估模式下试一次，都容易漏掉训练时的区别。如果故意让两次使用完全同一张保留名单，也不能再把两个 0.9 相乘。
+
+回到[这一版 nanoGPT 的 MLP 和 Block](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py#L78-L106)。前馈模块在第二次线性变换后调用一次 Dropout，外层直接把结果加回。这里数的是前馈分支的调用位置，实际丢弃率还要看配置。Lab28 的这条路径没有 Dropout。两边的张量形状仍然可以完全一样。
+
+</details>
+
+[上一课的方差检查](/zh-cn/course/06-transformer/residual-normalization-ffn#variance-divisor)改的是检查时的分母。这里改的是前向计算本身。先找到数值第一次分开的地方，再判断该改检查程序还是模型。
+
 ## 练习
 
 ### 1. 为什么 logits 要有三个维度

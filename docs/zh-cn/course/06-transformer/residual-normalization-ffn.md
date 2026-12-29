@@ -160,6 +160,36 @@ torch.testing.assert_close(manual, layer(x))
 
 LayerNorm 的均值和方差由当前输入计算，不是两个可训练参数。$\gamma,\beta$ 才会随优化器更新。它也不维护 BatchNorm 那样的 running mean；在参数和输入相同时，切换 `train()`、`eval()` 不会让 LayerNorm 换一套统计量。[PyTorch 2.8 的接口说明](https://docs.pytorch.org/docs/2.8/generated/torch.nn.LayerNorm.html)明确了这几项约定。
 
+### 为什么方差会从 1 变成接近 1.5？ {#variance-divisor}
+
+接着运行下面几行。保持刚才的三个输出不动，换一种办法查它们的方差。
+
+```python
+y = layer(x)
+print(round(y.var(correction=0).item(), 6))
+print(round(y.var().item(), 6))
+```
+
+第一行是 0.999985，第二行是 1.499978。第二次检查并没有动过网络参数。先问一个更小的问题，两个检查各把同一份平方和除以几？
+
+<details class="check-question"><summary>把第二个结果乘以 2/3，能对回第一个吗？</summary>
+
+能，记得用打印前的数。先令 $S$ 表示三个输出各自减去平均数后，平方再相加得到的总和。第一行算 $S/3$，第二行用 [`torch.var` 的默认设置](https://docs.pytorch.org/docs/2.9/generated/torch.var.html)算 $S/2$。所以第二行是第一行的 $3/2$ 倍。若这里只有六个特征，倍数就变成 $6/5$。
+
+回头看原始输入。三个数的平方偏差和是 2，除以 3 得 $2/3$。加上 $10^{-5}$ 再开方做归一化，因此输出按三个特征计算的方差为
+
+$$
+\frac{2/3}{2/3+10^{-5}}.
+$$
+
+这说明了它为何略小于 1。第二次检查与第一次相差近一半，原因在分母。把 `eps` 调小也消不掉这个倍数。
+
+</details>
+
+再换成一行三个 2。使用默认的缩放和偏移，归一化后整行都是零。两种算法的方差都为零，这时不能拿它们相除来判断采用了哪种约定。
+
+对照两份实现时，先把输入行、统计轴和分母写全。下一课[检查前馈分支](/zh-cn/course/06-transformer/decoder-block#count-dropout-calls)也会用同一个办法，沿着一个数查它实际经过了几次运算。
+
 ## 轴选错了，后文会从另一条路漏进来
 
 对 $[B,T,C]$ 使用 `nn.LayerNorm(C)`，会为每个 $[b,t]$ 单独算一组均值和方差。同一个 token 的特征共享这组统计量；不同 token 各算各的。可训练的 $\gamma,\beta$ 则只有 $C$ 维，在所有位置与样本之间共用。
