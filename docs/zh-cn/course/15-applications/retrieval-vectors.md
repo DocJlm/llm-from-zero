@@ -47,6 +47,7 @@ sources:
 ---
 
 <script setup>
+import VectorEvidence from '../../../.vitepress/theme/components/VectorEvidence.vue'
 import CandidateBatch from '../../../.vitepress/theme/components/CandidateBatch.vue'
 </script>
 
@@ -849,7 +850,7 @@ C01的新修订把学习率记为0.1。先检查版本，再引用这个数。
 
 Lab89位于 `labs/89-retrieval-vectors/`。仓库里已有 `results/reference-v1/` 的输入副本、分词轨迹、完整向量、排名和来源记录。查看这些JSON不需要再次训练或调用外部API。
 
-要自行运行，先在本书仓库根目录打开终端。下面是一条已固定依赖的Windows x64、Python 3.13 CPU路线；如果已有这个环境，直接使用即可，不要每次重建。
+要自行运行，先在解压后能看到 `labs` 和 `research` 的目录，或本书仓库的根目录打开终端。请保留 Lab87 的参考快照，Lab89 会读取它们。下面是一条已固定依赖的Windows x64、Python 3.13 CPU路线；如果已有这个环境，直接使用即可，不要每次重建。
 
 ```powershell
 python --version
@@ -982,6 +983,14 @@ prepare_model.py只准备固定revision下的六份模型文件，合计96,377,5
 固定主profile、保留不理想结果，再用独立的任务数据做选择，才能避免一边看答案一边改规则，最后只展示最好看的那次。
 
 这里的actor_id用于演示本地过滤，没有提供登录认证。部署时，actor应由可信的登录会话确定，不能让请求者只把字符串改成teacher就取得教师资料；本地能打开全部实验文件，也不等于系统建立了磁盘保密边界。
+
+先别打开支持标注。选 Q04，把“原设置”换成“平均池化”，看看第一名给了你一个术语的定义，还是甲组的实验记录。找出能直接说明系数的那一条，再勾选下方的对照框。
+
+<VectorEvidence />
+
+再换到 Q01。教师看到的前四名中有两段文字完全相同，核对它们的编号。多出一个支持资料编号，等于多了一次独立实验吗？最后选 Q08，看看“找出了四条”和“有材料能回答”能否同时成立。
+
+这里放了八道题，只显示实际运行过的条件。Q01 可以另外比较资料范围，Q01、Q04、Q06 还可以比较前缀、大小写与池化。打开 Q06 的“核对查询输入”，切换“转小写”，就能直接看到 GPU 变成了 gpu。
 
 ### 7.5 从排名文件找到完整向量
 
