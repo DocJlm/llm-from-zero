@@ -233,7 +233,14 @@ $v$ 是词表中的一个候选编号，指示函数 $\mathbf1$ 在它恰好是�
 把一条7token的单轮样本和一条13token的双轮样本合批，第一条后面要补6格。某些分词器把PAD和结束符设为同一编号。这种设置不必然有错，错误常出在后续这句：
 
 ```python
+# 复现这个错误。前 7 格是真实对话，后 6 格用同一个编号 5 补齐。
+import torch
+
+pad_token_id = 5
+input_ids = torch.tensor([2, 3, 6, 5, 4, 7, 5] + [5] * 6)
+labels = torch.tensor([-100] * 5 + [7, 5] + [-100] * 6)
 labels[input_ids == pad_token_id] = -100
+print(labels[5:7].tolist())  # [7, -100]，连真实结束符也丢了
 ```
 
 当 `pad_token_id == eos_token_id` 时，它会把真实的回答结束符也删掉。模型还能练习回答内容，却没有在这些位置练习停下来。
@@ -241,11 +248,15 @@ labels[input_ids == pad_token_id] = -100
 应依据**实际补齐位置**和回答区域确定标签：
 
 ```python
-# 每个列表都对应完整、尚未shift的序列。
+# 用同一个例子重新构造完整、尚未移位的标签。
+input_ids = [2, 3, 6, 5, 4, 7, 5] + [5] * 6
+attention_mask = [1] * 7 + [0] * 6
+assistant_mask = [0] * 5 + [1, 1] + [0] * 6
 # attended=0指这格是padding；scored=1指这格属于回答目标。
 labels = [token if attended and scored else -100
           for token, attended, scored in
           zip(input_ids, attention_mask, assistant_mask)]
+print(labels[5:7])  # [7, 5]，保留第 6 格的真实结束符
 ```
 
 这里的 `attention_mask` 是常见的二维“真实token还是padding”标记，不是完整的四维因果可见性矩阵。底层模型还要把它与因果规则正确组合。
@@ -347,12 +358,12 @@ tokenizer = AutoTokenizer.from_pretrained(
     revision="c1899de289a04d12100db370d81485cdf75e47ca",
     trust_remote_code=False,
 )
-messages = [
+qwen_messages = [
     {"role": "user", "content": "解释梯度。"},
     {"role": "assistant", "content": "梯度指向函数增长最快的方向。"},
 ]
 print(tokenizer.apply_chat_template(
-    messages, tokenize=False, add_generation_prompt=False
+    qwen_messages, tokenize=False, add_generation_prompt=False
 ))
 ```
 
@@ -377,7 +388,7 @@ print(tokenizer.apply_chat_template(
 
 ```python
 encoded = tokenizer.apply_chat_template(
-    messages, tokenize=True, return_dict=True,
+    qwen_messages, tokenize=True, return_dict=True,
     add_generation_prompt=False, return_assistant_tokens_mask=True,
 )
 print(len(encoded["input_ids"]), sum(encoded["assistant_masks"]))
@@ -421,7 +432,7 @@ repo = "HuggingFaceTB/SmolLM3-3B"
 before = "a07cc9a04f16550a088caea529712d1d335b0ac1"
 after = "fcdab600285a1a9288ed2b08a38e2499bb9cca79"
 tok = PreTrainedTokenizerFast.from_pretrained(repo, revision=after)
-messages = [
+smol_messages = [
     {"role": "system", "content": "/system_override Short answer."},
     {"role": "user", "content": "2+2?"},
     {"role": "assistant", "content": "4"},
@@ -432,7 +443,7 @@ def inspect_labels(revision):
     with urlopen(url, timeout=30) as response:
         template = response.read().decode("utf-8")
     batch = tok.apply_chat_template(
-        messages, chat_template=template, enable_thinking=False,
+        smol_messages, chat_template=template, enable_thinking=False,
         add_generation_prompt=False, tokenize=True, return_dict=True,
         return_assistant_tokens_mask=True,
     )
@@ -453,11 +464,17 @@ print(len(new_ids), len(old_targets), new_targets)  # 27 10 [24, 25, 26]
 
 训练样本已经有正确回答，因此一般不在它末尾再添加一个待生成的assistant头。推理只有用户问题时，我们往往需要把输入停在“助手现在开始说话”的位置：
 
+回到前面“解释梯度”的例子。这里接着用 Qwen 的 `tokenizer`、`qwen_messages` 和 `encoded`。先检查用户的整句话，再把生成前缀的编号和完整示范的开头逐个对齐。
+
 ```python
 prompt = tokenizer.apply_chat_template(
-    messages[:1], tokenize=False,
+    qwen_messages[:1], tokenize=False,
     add_generation_prompt=True, enable_thinking=False,
 )
+assert prompt.startswith("<|im_start|>user\n解释梯度。<|im_end|>\n")
+prefix_ids = tokenizer.encode(prompt, add_special_tokens=False)
+assert prefix_ids == encoded["input_ids"][:len(prefix_ids)]
+print(repr(prompt))
 ```
 
 在上述Qwen版本里，它会加assistant头和空think区域，接下来等待模型生成答案。这是模板定义的行为，不是 `enable_thinking=False` 这个名字单独对模型施了某种控制。别的模板可能不读取这个变量。

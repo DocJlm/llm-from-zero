@@ -71,7 +71,11 @@ test('The source checks and classroom example match the inspected versions', () 
   }
   const page=read('docs/zh-cn/course/10-finetuning/chat-templates-and-labels.md')
   const code=page.split('{#assistant-span}')[1].split('```python\n')[1].split('\n```')[0]
-  assert.equal(hash(code),'2fdc84d9ee1f749f70603c942446a8f6e050f7c6d030be9ca93e375b5800139c')
+  // Only the two occurrences of the shared variable changed in this archived listing.
+  assert.equal(code.match(/\bsmol_messages\b/g)?.length,2)
+  assert.equal(hash(code.replaceAll('smol_messages','messages')),'2fdc84d9ee1f749f70603c942446a8f6e050f7c6d030be9ca93e375b5800139c')
+  const run=JSON.parse(read('research/first-edition-review/part10a-goals-20261229-tokens.json'))
+  assert.equal(hash(code+'\n'),run.blocks[7].source)
   assert.ok(page.includes('<AssistantTargets />'))
   for (const key of ['early','later']) assert.ok(code.includes(receipt.sources[key].revision))
   const topic=read('docs/zh-cn/models/smollm.md')
