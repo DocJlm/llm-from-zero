@@ -54,6 +54,7 @@ sources:
 
 <script setup>
 import TrainingRates from '../../../.vitepress/theme/components/TrainingRates.vue'
+import ProfileEvents from '../../../.vitepress/theme/components/ProfileEvents.vue'
 </script>
 
 # 一次更新慢在哪里，怎样把时间量清楚
@@ -343,7 +344,7 @@ repeat=1表示这套采集安排只完成一个周期；repeat=0在此接口里�
 | with_stack=False | 本次不追查每条事件的完整调用栈 | 相应依赖stack的功能不能顺手当成可用 |
 | with_modules=False | 本次采用手写阶段标签 | eager执行不能仅凭开关就保证得到完整模块树 |
 
-内存列出现负数不一定有错。某个事件释放了先前申请的对象，就可能记入负的净变化。父事件与子事件也可能包含同一段分配活动。拿这些列逐行相加，不会自动得到整次更新的峰值。需要看存活和别名时，回到[上一章的内存生命周期](/zh-cn/course/12-training-systems/training-memory-lifecycle)里的同一时刻、同一口径。
+内存列出现负数不一定有错。某个事件释放了先前申请的对象，就可能记入负的净变化。父事件与子事件也可能包含同一段分配活动。拿这些列逐行相加，不会自动得到整次更新的峰值。需要看存活和别名时，回到[第 1202 课的内存生命周期](/zh-cn/course/12-training-systems/training-memory-lifecycle)里的同一时刻、同一口径。
 
 with_flops也不是硬件计数器。一个算子没有被支持，或者FLOPs字段是0，不能据此断言它没有工作或没有耗时。我们不使用这份局部FLOPs表计算整模型的硬件利用率。PyTorch 2.8底层启用with_flops时还会启用shape记录，不能一边打开它，一边保证完全没有shape采集代价。
 
@@ -428,7 +429,7 @@ $$
 
 其中正式计时20次，处理240个目标；正式trace只包含两次更新，处理24个目标。剩余工作是明确计入的预热。所有比较都使用已经得到的状态，不再额外前向一次来检查。
 
-在仓库根目录运行，使用Python 3.12与固定PyTorch 2.8.0+cpu环境：
+使用 Python 3.12 和 PyTorch 2.8.0+cpu，在解压后同时包含 `labs` 和 `research` 的目录运行。
 
 ~~~bash
 python -B -X utf8 labs/67-training-profiling/run_lab.py --output labs/67-training-profiling/results/my-first-run
@@ -631,6 +632,18 @@ T4这一组bmm累计CPU total约39.008微秒，count为12，所以CPU time avg�
 两种输入的补采S3恢复均与原状态相同，补采S5也逐值匹配首次普通路线已经保存的S5。所有这些比较使用现成结果，没有多做一个检验前向。原始日志中还有一条分配器提示：采集开始前申请的一些内存无法完整追溯其释放事件。因此内存字段在这里继续只作事件归属线索。
 
 如果想自行核对上面五个子区间，读取补采报告中T4的diagnostic.events：update索引为1，直接子索引依次为2、4、417、486、1340。比手工抄表更稳妥的做法是沿父行保存的cpu_child_indices读取，并再次核线程、包含关系和单位。
+
+### 8.7 两次矩阵乘法形状相同，属于同一段计算吗？ {#follow-bmm}
+
+在补采报告里找到 T8，选事件 157。它的左输入是 `[4,8,8]`，右输入是 `[4,8,4]`。再选事件 739。两次的输入形状完全相同，为什么一次算在前向，另一次却算在反向？
+
+<ProfileEvents />
+
+从 157 开始，找到它的 `cpu_parent_index`，读到编号 143 的 `aten::matmul`。再往上是编号 4 的 `forward`，然后才到编号 1 的 `update`。从 739 开始，沿着 736、735 向上追，遇到的是编号 480 的 `backward`。这里的编号是各自事件列表中的索引，换一份跟踪记录要重新查。
+
+两条路径在表中合并，是因为这次聚合按算子名和输入形状等字段分组，没有把所属的训练阶段当作分组条件。在 T8 的这组 6 次调用中，2 次来自前向，4 次来自反向。若想知道“前向里的这类矩阵乘总共花了多久”，只看 6 次的总数还不够。
+
+换到 T4。12 次都落在同一个形状组里，其中前向 4 次、反向 8 次。把两组记录并排看，先分清是调用次数变了，还是表格把同一批调用分得更细了。这里的两个样本都来自带 Profiler 的补采窗口。
 
 ## 9. 看完一张表，怎样决定下一步
 
