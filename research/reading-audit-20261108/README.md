@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-29 补核 [llms-from-scratch-cn 第四章三个生成片段](../reading/greedy-rounding-20261229.md)和[第四、五章的 20 个 WebP](../reading/llms-chapter-figures-20261229.md)。对照图中数字、课件保存输出、配套代码和本书 CPU 示例。19 处本地引用另有一幅同目录文件，外链图的等同性未证实。保留原 Notebook 去重关系与计数。
+
 2026-12-27 [从原文件核验阅读范围](../reading/datawhale-texts-20261227.md)沿用本目录的 4,206 个 Markdown 与 RST 路径，另加其他五类文件，核对源码、导出稿与重复记录。另见[Notebook 与练习记录](../reading/datawhale-notebooks-20261227.md)。两次范围有重合，外部题面、缺损图像和每份文件的实际阅读深度另列。
 
 2026-12-26 [easy-vibe 布局与阅读偏好](../reading/easy-vibe-layout-20261226.md)补核 Layout.vue 全部 1054 行及导入清单的缺项。9 个上游文件逐项按固定版本和 SHA-256 校验，映射至本书 8 个文件。其余 8 个上游文件本次只核来源身份。

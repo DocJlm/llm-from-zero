@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 生成、校准与解码器的四课修订
+
+[生成示意图与课件保存值](research/reading/greedy-rounding-20261229.md)对应 `fd6d99dbf`。第 505、1408 课与[贪心选择练习](research/first-edition-review/greedy-rounding-20261229-site.md)对应 `7c6437fd6`。第 605、606 课与[两章配图阅读](research/reading/llms-chapter-figures-20261229.md)、[Lab28 调用检查](research/first-edition-review/decoder-calls-20261229.md)对应 `66d4a818f`。这三个提交均已同步至私有主线。23 项 Lab23 和 24 项 Lab28 原检查通过。浏览器分两批检查了 96 种选择条件与 16 种解码器课文显示条件。没有运行第三方模型，未新增独立教程篇数。
+
+按需检出时可运行 `node --test --test-concurrency=1 tests/decoder-calls.test.mjs tests/sampling.test.mjs tests/greedy-rounding.test.mjs`。新课在这次仅做定向构建和搜索渲染。临时目录、原图与截图已收回。下一次整站复验和独立接收应从下文两个不同的冻结版本接续。[首版余项](research/first-edition-remaining-20261021.md)保留外部资料、全书核验与上线范围。
+
 ## 2026-12-29 独立读者接收与 Mistral 的两条缓存路径
 
 [独立读者版](research/first-edition-review/reader-standalone-20261228.md)已经接入作者 `cd0f0c446`，读者末端 `abd8ac235`。无替代对象库的接收、完整对象检查、889 项站点测试、28 项发布工具测试、560 页、201 份下载、30 个本地响应和浏览器核查完成。临时接收库和站点已移除。用 `python -B -X utf8 research/first-edition-review/reader-standalone-20261228-finish.py` 可核回执。
