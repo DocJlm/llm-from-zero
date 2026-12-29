@@ -80,9 +80,17 @@ def verify_listings(folder,part):
         s=page.read_text('utf8')
         number=int(re.search(r'^order: (\d+)$',s,re.M)[1])
         runs=[]
-        for i,(lang,code) in enumerate(re.findall(r'^`{3}([^\n]*)\n(.*?)^`{3}',s,re.M|re.S)):
-            if lang != 'python' or number==606:
-                continue
+        blocks = [(i, code) for i,(lang,code) in enumerate(re.findall(
+            r'^`{3}([^\n]*)\n(.*?)^`{3}',s,re.M|re.S)) if lang == 'python']
+        if number in (601,605):
+            # The second example explicitly continues the first in the same script.
+            assert len(blocks)==2
+            blocks=[(blocks[0][0],'\n'.join(body for _,body in blocks))]
+        elif number==606:
+            # decoder_fragments supplies the model for the six class excerpts.
+            assert len(blocks)==8
+            blocks=blocks[6:]
+        for i,code in blocks:
             path=folder/f'example-{number}-{i}.py'
             path.write_text(code,encoding='utf8')
             p=command([path],folder)
@@ -99,7 +107,8 @@ def decoder_fragments(folder):
     import decoder
     page=ROOT/'docs/zh-cn/course/06-transformer/decoder-block.md'
     code=re.findall(r'^`{3}python\n(.*?)^`{3}',page.read_text('utf8'),re.M|re.S)
-    assert len(code)==6
+    assert len(code)==8
+    code=code[:6]
     decoder.configure_cpu()
     model=decoder.TinyDecoder(decoder.Config()).eval()
     ctx=dict(torch=torch,math=math,F=F)

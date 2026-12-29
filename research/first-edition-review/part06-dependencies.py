@@ -76,10 +76,11 @@ def loss_mask(decoder):
                     max_later_logit_change=delta)
 
 
-def check():
+def check(path=None, inspect_run=None):
     entries = declarations()
     archive = read(HERE / "parts05-06-bundles.json")[1]
-    path = ROOT / archive["path"]
+    if path is None:
+        path = ROOT / archive["path"]
     assert digest(path) == archive["sha256"]
     with TemporaryDirectory() as tmp, ZipFile(path) as z:
         assert z.testzip() is None
@@ -93,12 +94,14 @@ def check():
         labs, reports = prior.verify_labs(folder)
         assert [l["checks"] for l in labs] == [22, 26, 24]
         listings = prior.verify_listings(folder, 6)
-        assert [len(row["runs"]) for row in listings] == [1, 1, 1, 1, 1, 0]
+        assert [len(row["runs"]) for row in listings] == [1, 1, 1, 2, 1, 2]
         checks = prior.check_transformer(folder, reports)
         fragments = prior.decoder_fragments(folder)
         import decoder
         assert Path(decoder.__file__).resolve().is_relative_to(folder.resolve())
         mask = loss_mask(decoder)
+        if inspect_run is not None:
+            inspect_run(folder, reports, decoder)
     return dict(python=sys.version.split()[0], torch=str(torch.__version__), device="cpu", archive=archive["sha256"],
                 members=len(archive["members"]), chapters=entries, lab_replays=labs, listings=listings,
                 original_checks=checks, decoder_fragments=fragments, loss_mask=mask)

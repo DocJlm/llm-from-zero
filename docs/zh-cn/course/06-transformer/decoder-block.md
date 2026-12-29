@@ -141,6 +141,8 @@ x = token_embedding(ids) + position_embedding(positions)
   B,T,C      B,T,H,D      B,H,T,D
 ```
 
+可以先在[拆头练习](./multi-head#trace-heads)里用两种排列追踪同一个数。
+
 最后一维 $D=C/H=4$。本例中 $T$ 恰好也等于 4，两维长度一样，却承担不同职责。不能因为形状数字碰巧相同，就省略检查转置顺序。
 
 分数 $QK^\mathsf T/\sqrt D$ 为 `[B,H,T,T]`，最后两维分别是查询位置和被读取的位置。因果遮罩将严格上三角设为负无穷，保留对角线；随后沿最后一维做 softmax。每一行至少保留当前位置，所以本实验不会出现整行全部被遮住的情况。
@@ -294,6 +296,36 @@ $$
 
 固定种子用于减少运行内的随机变化。跨 PyTorch 版本、不同计算后端或不同初始化语句顺序，末尾数字仍可能不同；更应关注形状、因果依赖、参数计数与数值容差是否符合约定。
 
+### 用一行分数找出错位的标签 {#trace-first-label}
+
+前面从 `make_batch` 到权重共享的六段代码是拆开的源码片段，依赖类里的变量。要一次跑通，在解压后和 `labs` 同级的位置新建 `trace_first.py`，把下面整段放进去，运行 `python trace_first.py`。
+
+```python
+from pathlib import Path
+import sys
+import torch
+
+lab = Path(__file__).resolve().parent / "labs" / "28-transformer-block"
+sys.path.insert(0, str(lab))
+import decoder
+
+decoder.configure_cpu()
+model = decoder.TinyDecoder().eval()
+ids, targets = decoder.make_batch()
+with torch.no_grad():
+    logits = model(ids)
+    log_probs = logits.log_softmax(dim=-1)
+    losses = -log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)
+    print(ids[0].tolist(), targets[0].tolist())
+    print(losses[0, 0].item(), losses[1, 0].item())
+    print(losses.mean().item())
+    torch.testing.assert_close(losses.mean(), decoder.language_loss(logits, targets))
+```
+
+两条样本的第一个输入都是 `<bos>`，位置都是 0。此处的七个分数应当一样。`targets.unsqueeze(-1)` 给每个位置放一个列号，`gather` 就取出该列的对数概率。去掉末尾大小为 1 的轴，得到两行、每行四个损失。这里八项都参加评分。
+
+第一条样本要读第 1 列“我”，第二条要读第 2 列“你”，列号从 0 开始。两项损失分别约为 **1.920814** 和 **2.051093**。先拿报告里 `batch.first_position_logits` 的这两列相减，再把两项损失反过来相减。两次都是约 **0.130279**，因为它们减去的对数归一化项相同。若你两次都读到了第 3 列“学”，回到构造标签的地方找找，是谁又往后移了一次。
+
 ## 怎样对应到 nanoGPT 的真实代码
 
 再打开[固定提交的 nanoGPT `model.py`](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py)，这些名字应该不再陌生：
@@ -372,7 +404,7 @@ print((5 + drop(drop(values)))[0].item())
 
 <details><summary>展开解答</summary>
 
-位置 0 本应根据 `<bos>` 预测“我”，重复错位后却被要求预测“学”。同时最后一个 logit 被丢弃。程序可能仍能算出一个标量损失，训练目标却悄悄变成了跨两个位置预测。必须约定错位发生在数据构造处还是模型内部，并只做一次。
+位置 0 本应根据 `<bos>` 预测“我”，重复错位后却被要求预测“学”。同时最后一个位置的整行 logits 被丢弃。程序可能仍能算出一个标量损失，训练目标却悄悄变成了跨两个位置预测。必须约定错位发生在数据构造处还是模型内部，并只做一次。
 
 </details>
 

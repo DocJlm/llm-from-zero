@@ -1,0 +1,698 @@
+{
+  "python": "3.12.14",
+  "torch": "2.8.0+cpu",
+  "package": "e3f490f7801b0f43d6a4058453b7e3c6bedfeb4f8310c3efbb776809d5b872b9",
+  "bytes": 37632,
+  "members": 16,
+  "sources": {
+    "research/first-edition-review/part06-goals-20261229-labs.py": "c58863d6d33e0fa468f3ccd2888d3be443ce9914c87c90cc9d6a7cd2b1fc7d7a",
+    "research/first-edition-review/part06-dependencies.py": "aa498193a5e4413bf4ead775bcc5087a4efb4eafa25ef7f931649215657df627",
+    "research/first-edition-review/parts05-06-replay.py": "dcab1dfdca025a7df22670a6854cecd1cfe650056ee5449327f4757a983c3d75",
+    "research/first-edition-review/parts05-06-bundles.py": "7799b041aca1e93cb8d762d03fbee9a640efc5c63aecf37a1ceffec5783a8eaa",
+    "research/first-edition-review/part17_reader_zip.py": "53bf17604fc6b10ff84093f1ea005901d36bacef92c88411dbd92cddfd772a3f",
+    "research/first-edition-review/parts05-06-bundles.json": "f0fa99c7188d19938d94dfa37cd3e3d5a40ddaee6536e3ba5f5af68970515e53"
+  },
+  "pages": [
+    {
+      "order": 601,
+      "file": "docs/zh-cn/course/06-transformer/sequence-models.md",
+      "sha256": "cea058b8e6459483bb66aa23ad792390e0b100031b49897b3d8fb1555e344f8e",
+      "prerequisites": [
+        "course-language-model-evaluation",
+        "course-token-embeddings",
+        "course-derivatives-gradients"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 602,
+      "file": "docs/zh-cn/course/06-transformer/causal-attention.md",
+      "sha256": "ffa74b7fe59515065a46843571328c4305da46ee66bf10200af6dc18204f2a95",
+      "prerequisites": [
+        "course-sequence-models",
+        "course-tables-vectors-matrices-tensors",
+        "course-multiclass-softmax-cross-entropy",
+        "course-next-token-objective"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 603,
+      "file": "docs/zh-cn/course/06-transformer/multi-head.md",
+      "sha256": "d2c95a94c63f5e65273f5e9f959a26cfb09b2bd4219c68cb1e1f06d7c324247e",
+      "prerequisites": [
+        "course-causal-attention",
+        "course-tables-vectors-matrices-tensors"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 604,
+      "file": "docs/zh-cn/course/06-transformer/positional-information.md",
+      "sha256": "e1ba21b609dae8f9f4ae02e9fc3f796faa643f30087864c11497fa135f09501e",
+      "prerequisites": [
+        "course-multi-head-attention",
+        "course-token-embeddings",
+        "course-causal-attention"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 605,
+      "file": "docs/zh-cn/course/06-transformer/residual-normalization-ffn.md",
+      "sha256": "662b75ea9e2d1a67119c9f0a4c0991340fcdc1ab2a6f442e276ba7afceefa377",
+      "prerequisites": [
+        "course-positional-information",
+        "course-activations-initialization",
+        "course-torch-autograd"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 606,
+      "file": "docs/zh-cn/course/06-transformer/decoder-block.md",
+      "sha256": "980d9f5cf8104bbb9a7c1763839ebd70d58dee3e55a126dc58b32783405550d2",
+      "prerequisites": [
+        "course-residual-normalization-ffn",
+        "course-next-token-objective",
+        "course-torch-modules-parameters"
+      ],
+      "goals": 4,
+      "exercises": 6
+    }
+  ],
+  "codes": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    8
+  ],
+  "labs": [
+    {
+      "number": 25,
+      "script": "attention.py",
+      "checks": 22,
+      "outputs": [
+        "report.json"
+      ]
+    },
+    {
+      "number": 27,
+      "script": "multihead_position.py",
+      "checks": 26,
+      "outputs": [
+        "report.json"
+      ]
+    },
+    {
+      "number": 28,
+      "script": "decoder.py",
+      "checks": 24,
+      "outputs": [
+        "report.json"
+      ]
+    }
+  ],
+  "listings": [
+    [
+      {
+        "block": 0,
+        "stdout": "[0.7615941559557649, 0.36339948438905245]\n[-0.7615941559557649, -0.36339948438905245]\n0.674102 0.325898\n0.325898 0.674102",
+        "stderr": ""
+      }
+    ],
+    [
+      {
+        "block": 0,
+        "stdout": "[0.3302384506733431, 0.6697615493266569]\n[0.6604769013466862, 2.6790461973066275]",
+        "stderr": ""
+      }
+    ],
+    [
+      {
+        "block": 0,
+        "stdout": "[[0, 1], [10, 11]]\n[[2, 3], [12, 13]]\nTrue",
+        "stderr": ""
+      }
+    ],
+    [
+      {
+        "block": 0,
+        "stdout": "[1, 0, 2, 0] [2, 0, 2, 0]\nFalse",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "stdout": "0 [0.0, 1.0, 0.0, 1.0]\n1 [0.841471, 0.540302, 0.01, 0.99995]\n2 [0.909297, -0.416147, 0.019999, 0.9998]",
+        "stderr": ""
+      }
+    ],
+    [
+      {
+        "block": 1,
+        "stdout": "[-1.2247356859083902, 0.0, 1.2247356859083902]\n0.999985\n1.499978",
+        "stderr": ""
+      }
+    ],
+    [
+      {
+        "block": 11,
+        "stdout": "[0, 1, 3, 4] [1, 3, 4, 6]\n1.9208140153280762 2.051093366363174\n2.1902775297375063",
+        "stderr": ""
+      },
+      {
+        "block": 12,
+        "stdout": "9940 86.054\n19060 85.94\n86.0",
+        "stderr": ""
+      }
+    ]
+  ],
+  "fragments": {
+    "blocks": 6,
+    "ids": [
+      2,
+      4
+    ],
+    "hidden": [
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "logits": [
+      2,
+      4,
+      7
+    ],
+    "nll": 2.1902775297375063,
+    "tied_parameters": 1880
+  },
+  "mask": {
+    "valid_targets": [
+      2,
+      4
+    ],
+    "batched_nll": 2.1599623860512813,
+    "per_example": [
+      2.1419302266028515,
+      2.168978465775496
+    ],
+    "weighted_nll": 2.1599623860512813,
+    "equal_weight_nll": 2.155454346189174,
+    "changed_unscored_suffix_nll": 2.1599623860512813,
+    "interior_ignored_targets": 7,
+    "interior_before": 2.1655962571460603,
+    "interior_after": 2.165434458042205,
+    "max_later_logit_change": 0.045143505840516435
+  },
+  "attention": [
+    {
+      "mode": "causal",
+      "changed": false,
+      "output": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.6604769013466862,
+          2.6790461973066275
+        ],
+        [
+          1.5034898434845538,
+          3.0069796869691077
+        ]
+      ],
+      "weights": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.3302384506733431,
+          0.6697615493266569,
+          0.0
+        ],
+        [
+          0.2482550782577231,
+          0.2482550782577231,
+          0.5034898434845538
+        ]
+      ]
+    },
+    {
+      "mode": "causal",
+      "changed": true,
+      "output": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.6604769013466862,
+          2.6790461973066275
+        ],
+        [
+          20.0,
+          -20.0
+        ]
+      ],
+      "weights": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.3302384506733431,
+          0.6697615493266569,
+          0.0
+        ],
+        [
+          4.8345280420727065e-36,
+          1.1966454280305124e-40,
+          1.0
+        ]
+      ]
+    },
+    {
+      "mode": "unmasked",
+      "changed": false,
+      "output": [
+        [
+          1.6044483707191437,
+          2.3955516292808565
+        ],
+        [
+          1.1977758146404283,
+          3.2088967414382874
+        ],
+        [
+          1.5034898434845538,
+          3.0069796869691077
+        ]
+      ],
+      "weights": [
+        [
+          0.4011120926797859,
+          0.1977758146404282,
+          0.4011120926797859
+        ],
+        [
+          0.1977758146404282,
+          0.4011120926797859,
+          0.4011120926797859
+        ],
+        [
+          0.2482550782577231,
+          0.2482550782577231,
+          0.5034898434845538
+        ]
+      ]
+    },
+    {
+      "mode": "unmasked",
+      "changed": true,
+      "output": [
+        [
+          19.95213105458616,
+          -19.945306243824962
+        ],
+        [
+          0.8448301434106704,
+          2.4628590828641066
+        ],
+        [
+          20.0,
+          -20.0
+        ]
+      ],
+      "weights": [
+        [
+          0.0017181114509830556,
+          0.0008471469648073923,
+          0.9974347415842096
+        ],
+        [
+          0.3270904656519308,
+          0.6633770737427288,
+          0.00953246060534044
+        ],
+        [
+          4.8345280420727065e-36,
+          1.1966454280305124e-40,
+          1.0
+        ]
+      ]
+    },
+    {
+      "mode": "leak",
+      "changed": false,
+      "output": [
+        [
+          2.0,
+          4.0
+        ],
+        [
+          2.0,
+          7.217718730027828
+        ],
+        [
+          2.0,
+          6.013959373938215
+        ]
+      ],
+      "weights": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.19557031749304313,
+          0.8044296825069569,
+          0.0
+        ],
+        [
+          0.2482550782577231,
+          0.5034898434845538,
+          0.2482550782577231
+        ]
+      ]
+    },
+    {
+      "mode": "leak",
+      "changed": true,
+      "output": [
+        [
+          2.0,
+          4.0
+        ],
+        [
+          20.0,
+          -16.0
+        ],
+        [
+          20.0,
+          -19.886728325829417
+        ]
+      ],
+      "weights": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.6588875569052556e-34,
+          1.0,
+          0.0
+        ],
+        [
+          1.3690377128755128e-37,
+          0.028317918542645693,
+          0.9716820814573542
+        ]
+      ]
+    }
+  ],
+  "sequence": {
+    "probabilities": [
+      [
+        0.6741024356371123,
+        0.32589756436288786
+      ],
+      [
+        0.32589756436288786,
+        0.6741024356371123
+      ]
+    ],
+    "d_h2_d_h0": 0.09112821805819912
+  },
+  "cache": {
+    "full": [
+      10.0,
+      15.0,
+      20.0
+    ],
+    "upper_left": 10.0,
+    "explicit": 20.0
+  },
+  "layouts": [
+    {
+      "direct": false,
+      "changed": false,
+      "inputs": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          10.0,
+          11.0,
+          12.0,
+          13.0
+        ]
+      ],
+      "heads": [
+        [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            10.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            2.0,
+            3.0
+          ],
+          [
+            12.0,
+            13.0
+          ]
+        ]
+      ],
+      "first": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "direct": false,
+      "changed": true,
+      "inputs": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          90.0,
+          11.0,
+          12.0,
+          13.0
+        ]
+      ],
+      "heads": [
+        [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            90.0,
+            11.0
+          ]
+        ],
+        [
+          [
+            2.0,
+            3.0
+          ],
+          [
+            12.0,
+            13.0
+          ]
+        ]
+      ],
+      "first": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "direct": true,
+      "changed": false,
+      "inputs": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          10.0,
+          11.0,
+          12.0,
+          13.0
+        ]
+      ],
+      "heads": [
+        [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            2.0,
+            3.0
+          ]
+        ],
+        [
+          [
+            10.0,
+            11.0
+          ],
+          [
+            12.0,
+            13.0
+          ]
+        ]
+      ],
+      "first": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          10.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "direct": true,
+      "changed": true,
+      "inputs": [
+        [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          90.0,
+          11.0,
+          12.0,
+          13.0
+        ]
+      ],
+      "heads": [
+        [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            2.0,
+            3.0
+          ]
+        ],
+        [
+          [
+            90.0,
+            11.0
+          ],
+          [
+            12.0,
+            13.0
+          ]
+        ]
+      ],
+      "first": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          90.0,
+          11.0
+        ]
+      ]
+    }
+  ],
+  "heads": {
+    "weights": [
+      [
+        0.4011120926797859,
+        0.1977758146404282,
+        0.4011120926797859
+      ],
+      [
+        0.14002924504337802,
+        0.575975345215362,
+        0.28399540974126003
+      ]
+    ],
+    "joined": [
+      0.8022241853595719,
+      0.1977758146404282,
+      0.28005849008675604,
+      1.435946100171984
+    ],
+    "projected": [
+      1.082282675446328,
+      1.6337219148124122,
+      0.5221656952728158,
+      -1.2381702855315557
+    ],
+    "all_rows_error": 0.4418528890876826,
+    "fixed": 1.4833947681261137,
+    "moved": 1.280058490086756
+  },
+  "decoder": {
+    "first": [
+      1.920814015328076,
+      2.051093366363174
+    ],
+    "mean": 2.1902775297375063,
+    "logits": 56,
+    "forbidden_max": 0.0,
+    "min_visible_norm": 0.3164467001988458,
+    "copied": 1936,
+    "tied": 1880
+  },
+  "released": true
+}
