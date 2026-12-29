@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 第三编从配对到评测
+
+作者私有主线 `639940d21` 更新第 301 至 314 课。[66 项逐课复算](research/first-edition-review/part03-goals-20261229.md)把两轮成绩的人员错位接到 NumPy 配对表、标签与概率的对应关系和错误广播拟合。308 用两个预测对照手算、中心差分和 PyTorch。310、311 分别检查相反意图得到同一特征以及重新打开参数复算分类。314 分开记录保存最低值和重新等待。正文 73 段 Python 已执行，两个下载包共 108 项测试，临时站点 56 组显示、40 组交互与图形读数、24 次下载，另有 11 项 Node 检查。临时 NumPy 环境和站点均已释放。运行 `python -B -X utf8 research/first-edition-review/part03-goals-20261229-check.py --node` 核回执，无需展开全部下载包。
+
+逐课复核至第三编，共 32 课、146 项。下接[第四编的十六个原问题](research/first-edition-review/part04-foundation-tasks.md)，对照 401 至 413 课的 56 项目标。下次读者整站增量仍从作者 `13458a92b` 之后开始。未发布。
+
 ## 2026-12-29 第二编逐课核对及 Lab04、Lab06
 
 作者私有主线 `8d1d47950` 修订第 201 至 210 课、Lab04 页面与回放程序。[第二编 49 项](research/first-edition-review/part02-goals-20261229.md)逐项列出任务、判断依据和实测范围。补上 while 退出与重试、同名笔记、坏行副本和两课共用包。两包各 12 项相同测试，另有 19 项网页与交互定向测试。实际在 JupyterLab 中乱序运行再重启全跑，与六个新内核的分项复核分别记录。临时安装、解压目录和本地服务已释放。首次服务的临时目录仅余空文件夹。重查用 `python -B -X utf8 research/first-edition-review/part02-goals-20261229-check.py --node`，无需恢复整套 ZIP。
