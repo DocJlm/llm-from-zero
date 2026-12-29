@@ -5,7 +5,7 @@ description: 运行1024世界与32768案例的完整CPU包，逐项核值、引�
 kind: lab
 part: Mistral与小模型
 order: 279
-sourceChecked: 2026-10-29
+sourceChecked: 2026-12-29
 code: labs/162-revision-ledger
 hardware: 标准库CPU规则包已验证；B/C/D小网络、单卡与双卡训练为完整设计
 prerequisites:
@@ -20,6 +20,9 @@ sources:
   - title: Mistral Small4固定卡片
     url: https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d
     version: 原创实验研究问题的背景，不复现官方模型训练或成绩
+  - title: Large 4 的两份层间引用表
+    url: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json
+    version: 6c0166e1，12 月 29 日补充两段独立的 Python 小练习，下载包沿用原版
 ---
 
 <script setup>
@@ -149,6 +152,32 @@ MLA低秩路径加入RMSNorm，采用已读偶奇输入RoPE布局；初始不加
 
 每100步在开发集贪心生成五token，EOS结束；分别报无约束合法率与受约束正确率。只用开发集选checkpoint，测试最后运行一次。保存值、引用、完整正确率、UNKNOWN precision/recall、四切片与每种子结果，不多次采样挑正确答案。
 
+### 先用三个位置分清两种共享 {#positions-versus-values}
+
+在[原文带读](/zh-cn/papers/mistral-general#large4-two-kinds)中，第 17 层和第 39 层复用的东西不同。先把三个历史位置编号为 0、1、2。为方便看清谁取了什么，下面只给每个位置放一个数，跳过查询、解压与加权。可以直接在 Python 里运行，不用安装模型。
+
+```python
+def read_two(tokens, values):
+    return [values[i] for i in tokens]
+
+positions_16 = [0, 2]
+positions_39 = [1, 2]
+values_17 = [8, 4, 2]
+values_35 = [5, 7, 1]
+
+print(read_two(positions_16, values_17))
+print(read_two(positions_39, values_35))
+print(read_two(positions_16, values_35))
+```
+
+<details class="check-question"><summary>第二行和第三行用的是同一份内容，为什么结果不同？</summary>
+
+第一行得到 `[8, 2]`，第 17 层照第 16 层给的位置取自己的数。第二行得到 `[7, 1]`，第 39 层自己选位置，到第 35 层取数。第三行是故意拼错的对照，换回第 16 层的位置以后，结果变成 `[5, 1]`。后两行都读了位置 2，所以末项相同。只查最后一个数会漏掉错误。
+
+</details>
+
+这些数字由我们指定。程序只检查两种引用关系，没有运行 Large 4，也没有测量缓存速度。
+
 ## 9. 缓存48/128不是速度提升的预测
 
 每个checkpoint先用相同小批次比较整段前向与逐token缓存：FP32 logits最大绝对误差不超过1e-5，逐层核缓存shape。以四层、batch1、1024token、FP32为例：
@@ -169,6 +198,31 @@ $$
 长度实验单独冻结权重，在事件边界插入0/32/256/768条NOTE，最长3364token，训练仍只见V0–V2。比较原RoPE、YaRN factor4、YaRN加位置温度beta0.1，原长度设1024，运行最大位置4096。一次只变一个开关，保留完整正确率、引用位置分桶和logits差异；能运行到4096不表示质量达标。
 
 GPU支持时用BF16，否则FP32；先做同权重小批前向容差检查，不宣称不同精度训练轨迹相同。记录设备、驱动、框架、峰值显存、输入/输出token总量与时间。FP32 AdamW可先按约16P字节加激活和缓冲估算；BF16是否保留FP32主权重取决于实现。OOM先减microbatch并加累积，保留失败记录，不删测试切片。
+
+### 两个词元重复选中几个专家 {#two-sets}
+
+先不训练。上面的 8 个路由专家中，每个词元选 2 个。一份名单有 $8\times7/2=28$ 种选法。给甲、乙各发一份名单，共有 $28\times28=784$ 对。猜一猜，完全不重合、重合一个、两个都重合，各有多少对？
+
+```python
+from itertools import combinations
+
+choices = [set(pair) for pair in combinations(range(8), 2)]
+counts = [0, 0, 0]
+for first in choices:
+    for second in choices:
+        counts[len(first & second)] += 1
+print(counts)
+```
+
+<details class="check-question"><summary>为什么输出是 [420, 336, 28]？</summary>
+
+固定甲的一份名单。乙完全避开它，可以从剩余 6 个编号里选两个，共 15 种。只重合一个，可以在甲的 2 个里挑一个，再从其余 6 个里挑一个，共 12 种。完全相同只有 1 种。三项各乘甲的 28 种选法，就得到程序的输出。
+
+每种情形都有 4 次路由选择，涉及的不同路由专家依次为 4、3、2 个。共享专家没有参加抽选。如果要统计两次前向涉及的不同专家，还要把它计入一次。
+
+</details>
+
+把这个问题换成 [Mistral 5 的 512 选 10](/zh-cn/models/mistral-general-models#mistral-five-overlap)，就能把编号重合数换算成权重字节数。这里枚举的是所有可能的名单对，不能当成真实路由器选中它们的频率。
 
 ## 11. D：双卡分专家，先核答案再量通信
 

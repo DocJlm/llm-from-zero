@@ -7,7 +7,7 @@ part: Mistral与小模型
 order: 278
 originalTitle: "Introducing Mistral Small 4"
 originalUrl: https://mistral.ai/news/mistral-small-4/
-sourceChecked: 2026-10-29
+sourceChecked: 2026-12-29
 code: labs/162-revision-ledger
 prerequisites:
   - id: model-mistral-general-models
@@ -27,6 +27,12 @@ sources:
   - title: mistral-common图像编码
     url: https://github.com/mistralai/mistral-common/blob/df71fdd07de23091c9fd1c57f91d6d8ae54479be/src/mistral_common/tokens/tokenizers/image.py
     version: v1.13.0；图像布局与特殊标记，普通词表未作为通读范围
+  - title: Large 4 技术报告中的缓存与索引器
+    url: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf
+    version: 6c0166e1，12 月 29 日增读第 1–9 页至第 3.2.3 节结束。其余材料沿用原查阅记录。
+  - title: Transformers 的 Large 4 注意力前向和逐层循环
+    url: https://github.com/huggingface/transformers/blob/2c43ed3aacd2a3891531b3309b8288c808a7c192/src/transformers/models/mistral_large4/modeling_mistral_large4.py
+    version: 2c43ed3a，静态核对位置下标与压缩表示的传递路径
 ---
 
 <script setup>
@@ -85,6 +91,43 @@ $$
 Small4每层的持久状态为256+64=320元素，36层每token为11520。相比之下，该配置展开K/V每层为32×(128+128)=8192元素。固定HF实现把低秩状态与旋转key送入缓存，再作后续展开，所以不能仅看到展开张量的shape就把它当作缓存shape。
 
 训练激活、注意力分数、临时展开和持久缓存是不同张量。低秩表示也不意味着无需学习就能无损压缩任意现成GQA模型；它是模型结构和训练共同决定的表示。[KV课程](/zh-cn/course/13-inference-deployment/kv-cache)可与这里对照阅读。
+
+### 追两条线，挑位置和取内容 {#large4-two-kinds}
+
+翻到 [Large 4 技术报告第 5 页图 3](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf#page=5)，看长层 7 的箭头。它从第 3 层拿 KV。再打开[公开配置](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json)，数到 `kv_source_layers` 的第 7 号位置，那里却写着 7。两份材料打架了吗？
+
+先读图题。图 3 画的是**早期结构**，下文才解释为什么要改。这里从 0 开始编号，第 7 层就是列表里的第 8 项。早期方案让三层只看最近 512 个词元，接着一层看长历史。有的长层复用前一个长层的缓存，后半段还有几层复用第 35 层的缓存。
+
+接下来不妨按这个顺序读图。
+
+1. **第 5 页图 4。** 横轴 100% 表示作为参照的中期训练长度。右边超过 100% 的部分是接下来的监督微调。别把两段都当成同一阶段。
+2. **第 6 页图 5。** 先在右图选一个相同的验证困惑度，向上看各条线。它们在修复任务上的得分仍有差距。仅凭语言模型的困惑度接近，不足以决定保留哪种节省缓存的办法。
+3. **第 7 页第 3.2.2 节与第 8 页图 8。** 小规模实验试过把两种跨层共享都去掉。放大规模、限制继续训练的预算后，作者选择去掉局部窗口和相邻长层之间的共享，保留后半段从第 35 层取缓存的做法。图中各条曲线的结束位置也不同，不能把末点都当作相同训练进度。
+4. **第 8–9 页第 3.2.3 节。** 为了少算长历史上的注意力，作者后来加入了索引器。它为查询挑选最多 2,048 个历史位置。一些层沿用前面挑好的位置。这就有了第二条要追的线。
+
+把索引器想成先在一排抽屉中挑出编号。知道打开哪几个抽屉，还要知道从哪一层的缓存取东西。下表按[固定实现的配置约定](https://github.com/huggingface/transformers/blob/2c43ed3aacd2a3891531b3309b8288c808a7c192/src/transformers/models/mistral_large4/configuration_mistral_large4.py#L45-L56)沿两个列表逐层追。
+
+| 当前层 | 谁挑了历史位置 | 谁生成压缩的 KV |
+| ---: | ---: | ---: |
+| 7 | 7 | 7 |
+| 16 | 16 | 16 |
+| 17 | 16 | 17 |
+| 18 | 16 | 18 |
+| 35 | 35 | 35 |
+| 39 | 39 | 35 |
+| 43 | 43 | 35 |
+
+沿[注意力前向代码](https://github.com/huggingface/transformers/blob/2c43ed3aacd2a3891531b3309b8288c808a7c192/src/transformers/models/mistral_large4/modeling_mistral_large4.py#L533-L585)查两处判断。第 537 行问的是能否取已保存的低秩表示。第 569 行问的是本层有没有自己的索引器。再看[最外层循环](https://github.com/huggingface/transformers/blob/2c43ed3aacd2a3891531b3309b8288c808a7c192/src/transformers/models/mistral_large4/modeling_mistral_large4.py#L877-L895)，传给后继层的是本次返回的下标。第 17 层沿用第 16 层的结果，再传给第 18 层。
+
+<details class="check-question"><summary>第 39 层拿第 35 层的 KV，能否连查询和最后的答案也一起拿走？</summary>
+
+不能。这里复用的是压缩表示。第 39 层保留自己的查询、展开投影和索引器。本层可以选不同的位置，也可以用不同的权重把压缩表示展开。
+
+实际核对这份发布物的 72 层，有 63 层带生成低秩 KV 的输入投影，9 层改用第 35 层的缓存。有 44 层带索引器的查询投影，另 28 层沿用之前的下标。前面那 9 层都在 44 层之内。不能把 $63/72$ 当成整机显存比例，索引器、展开时的临时空间和其他张量还没有计入。
+
+</details>
+
+到[修订单实验的三行输出](/zh-cn/labs/revision-ledger#positions-versus-values)亲手换一次下标和内容。回到[专家层](/zh-cn/models/mistral-general-models#mistral-five-overlap)时还会遇到一次选择，那里挑的是处理本词元的专家。
 
 ## 6. 两个旋转结果排列不同，点积也可能相同
 

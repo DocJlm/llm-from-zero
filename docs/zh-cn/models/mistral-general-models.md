@@ -5,9 +5,9 @@ description: 沿Small、Medium、Large的具体版本，区分公开权重、推
 kind: model
 part: Mistral与小模型
 family: "Mistral"
-versions: ["Small 2409、3、3.1、3.2、4", "Medium 3、3.5", "Large 2402、2、3、4"]
+versions: ["Small 2409、3、3.1、3.2、4", "Medium 3、3.5", "Large 2402、2、3、4", "Mistral 5 Nano、Flash 预览版"]
 order: 277
-sourceChecked: 2026-12-27
+sourceChecked: 2026-12-29
 code: labs/162-revision-ledger
 prerequisites:
   - id: model-mistral-small-models
@@ -36,9 +36,19 @@ sources:
   - title: Small 4 的后版聊天模板
     url: https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/7ecb947bde3885a67436a956c76681660eb32456/chat_template.jinja
     version: 7ecb947b，12 月 27 日增核日期、推理设置和助手区间。其余沿用 10 月记录。
+  - title: Large 4 公开主版模型卡
+    url: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/README.md
+    version: 6c0166e1，12 月 29 日增核公开版规格、原生配置和 54 个分片文件头。其他旧版仍按原日期。
+  - title: Mistral 5 Nano 预览版的专家尺寸
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/params.json
+    version: 001e8a39，核对主干、草稿层和 4 个分片文件头
+  - title: Mistral 5 Flash 预览版的专家尺寸
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/5941d164b2d55751022d52304750b9878eafac29/params.json
+    version: 5941d164，核对主干、草稿层和 13 个分片文件头
 ---
 
 <script setup>
+import ExpertOverlap from "../../.vitepress/theme/components/ExpertOverlap.vue"
 import MistralResourceLab from "../../.vitepress/theme/components/MistralResourceLab.vue"
 import MinistralTable from "../../.vitepress/theme/components/MinistralTable.vue"
 </script>
@@ -89,11 +99,19 @@ Large3，2512，改为细粒度MoE并提供视觉输入，卡片声明256K，公
 
 ## 5. Large4有哪些已知，又有哪些还不能画成结构图
 
-2026年10月6日的发布与API卡片披露：通用多模态MoE，卡片约1.05T总参数、52B激活、1.6B视觉编码器、1M上下文，状态为Public Preview。博客使用约1T的说法，精度与计数口径应随来源保留。
+把 10 月的两份说明排在一起，读者会遇到一个问题。10 月 6 日的 [Large 4 预览公告](https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview)写着权重随后发布，为什么今天能在仓库里看到分片？
 
-在本章2026-10-28/29取证范围内，发布文仍预告权重和更多技术细节，官方Large4集合无条目。目录中的Open标签和WEIGHTS选项不能替代实际权重文件、配置与许可。因此这里不补写专家数量、层数、KV维度、训练完整配方，也不提供假装已经验证的加载命令。[Large4 API卡片](https://docs.mistral.ai/models/mistral-large-4-0)与发布文描述的是披露范围。
+[版本表](https://legal.mistral.ai/ai-governance/models/mistral-large-4/)把预览和 10 月 29 日的 Large 4 分开列出。团队在[开放权重公告](https://mistral.ai/news/mistral-large-4-oss/)里说明，预览之后又继续做了强化学习。要问预览时给出了什么承诺，可以查前一篇。要算公开权重里有多少个专家，要从后一个版本的具体文件入手。[预览卡片](https://docs.mistral.ai/models/mistral-large-4-0)曾列出约 1.05T 总参数、52B 激活、1.6B 视觉编码器与 1M 上下文。两次发布的成绩也应分开记录。
 
-这类边界会变化。复现时要重新核对具体文件版本；旧API退役也不意味着已有公开权重自动失效。不要把服务生命周期、权重获取、许可和模型质量合并成一个“可用”。
+打开[固定的模型卡第 52 行](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/README.md#L52)，同一句话里既有 49B，又有 52B。前者按每个词元参与计算的参数计，后者又计入了嵌入层和输出层。这里的 B 指十亿。两项都是约数，不能把相减得到的 3B 当成两张表精确的元素数。
+
+现在核算其中一部分。[配置](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/params.json)写了 72 层，第一层使用普通前馈网络。余下 71 层各有 128 个路由专家，每个词元选 4 个，另有 1 个共享专家。分片中每个路由专家都有三张 $6144\times6144$ 的权重矩阵。先只数这些路由矩阵。
+
+- 全部存下要放 $71\times128\times3\times6144^2$ 个数，约 1,029.18B。
+- 单个词元在 71 层共选中 $71\times4\times3\times6144^2$ 个数，约 32.16B。
+- 若再计入每层的共享专家，要另加约 8.04B。到这一步仍没有数第一层前馈网络、注意力和路由器等部分。
+
+另一个容易算错的数是缓存份数。第 17 层沿用前面挑出的历史位置，却自己生成缓存。第 39 层自己挑位置，缓存则来自第 35 层。[对照报告图 3 和发布代码](/zh-cn/papers/mistral-general#large4-two-kinds)可以把这两条路径逐步追出来。文件头能告诉我们矩阵有多大，却不能还原训练时用了哪些样本、每种样本重复了几次。
 
 ## 6. 128选4为什么不等于只用整网的3.125%
 
@@ -108,6 +126,35 @@ $$
 Small4按固定配置计算总参数119401298944；语言主体每token涉及5558846464，把输入输出两整张表都计入则为6632588288。若只计一个输入embedding行和完整输出表，又会得到不同数值。官方不同位置出现6B、6.5B、7B或含IO的8B，本章提供透明的计数约定，但没有证据宣布这些说法已全部由舍入解释清楚。
 
 [MoE主线](/zh-cn/course/09-modern-architectures/mixture-of-experts)进一步区分专家数、专家容量与通信。模型选了哪个专家，也不能仅凭名称给它贴上“撤销专家”标签；需要实际干预和任务统计。
+
+### 两个词元各选十个专家，会用到二十份权重吗？ {#mistral-five-overlap}
+
+再看 2026 年 12 月 17 日发布的 [Mistral 5 预览版](https://mistral.ai/news/mistral-5/)。这批模型由 Mistral 和 NVIDIA 共同预训练，后训练由 Mistral 完成。两份模型卡都给出 512 个路由专家，每个词元选 10 个，另有 1 个共享专家。先把“选了几次”和“选了哪些编号”分开。
+
+下表用固定模型卡的参数口径。Nano 仓库名里的 A7B 是较粗的标记，卡片写 6.7B。表中的专家层数只数语言主干，不含另设的多词元预测分支。
+
+| 预览版 | 总参数 | 每词元激活 | 主干路由专家层 | 单个路由专家的内部尺寸 |
+| --- | ---: | ---: | ---: | --- |
+| [Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/README.md#L77) | 95.2B | 6.7B | 28 | 768 → 4,096 → 768 |
+| [Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/5941d164b2d55751022d52304750b9878eafac29/README.md#L76) | 422.1B | 24.1B | 36 | 1,536 → 7,168 → 1,536 |
+
+所列尺寸可以分别在两份配置里核对，例如 [Flash 的原生配置](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/5941d164b2d55751022d52304750b9878eafac29/params.json)。这里不能直接搬用上面的 $3HF$。打开 [Nano 的配置](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/params.json)，里面有单独的专家输入宽度 768。再沿[分片索引](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/consolidated.safetensors.index.json)找 `layers.5.experts.0`。这个专家有两张主权重矩阵，分别把 768 个数变成 4,096 个数，再变回 768 个。只数矩阵，就有 $2\times768\times4096=6{,}291{,}456$ 个元素。
+
+存成文件时，两个 4 位数装进一个字节。每 32 个元素还配 1 字节缩放值。因此一份专家权重要占 $6{,}291{,}456/2+6{,}291{,}456/32=3{,}342{,}336$ 字节。可以直接看第一张矩阵的两个形状，打包后是 `[4096, 384]`，缩放值是 `[4096, 24]`。这里按 [MXFP4 的分组方式](https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf#page=10)和文件头计算。两份模型里共享专家的主矩阵都是 BF16，不能照搬这个存法。
+
+假设甲、乙两个词元来到同一个专家层。拖动滑块，看看有几个编号在两行都出现。编号是为练习安排的，尺寸取自上表。
+
+<ExpertOverlap />
+
+<details class="check-question"><summary>重合 6 个时，为什么只用到 14 份权重，却仍有 20 次选择？</summary>
+
+甲选 10 个。乙的 10 个里有 6 个已在甲的名单上，所以只多出 4 个。Nano 的 14 份矩阵连同缩放值合计 46,792,704 字节。两次都选中的专家仍要分别处理甲和乙的输入。
+
+这个数字只描述此层两份名单涉及的不同路由权重。模型可能已经常驻显存，也可能把专家放在不同设备上。仅凭名单算不出本轮传输了多少字节，更算不出耗时。
+
+</details>
+
+把全部路由专家存下来，Nano 的这一项约为 47.92 GB，Flash 约为 215.62 GB，按十进制 GB 计。两者都没有包含共享专家、注意力、视觉部分或草稿分支。回到[修订单实验中的八选二](/zh-cn/labs/revision-ledger#two-sets)，可以只用标准库遍历所有重合情况。
 
 ## 7. 压缩KV：保存320个数，不等于计算过程只出现320个数
 
@@ -184,7 +231,7 @@ Small4与Medium3.5把指令、推理和编码放进同一模型，现代模板�
 
 Small3.2重复率2.11%降至1.29%，降幅约38.86%，并非减半；一些视觉和知识项目同时下降。Small4长度图用的是k chars，不能换成token或毫秒；AIME图的较高分也可能伴随更长输出。Small2501 Base卡片中同名TriviaQA两行80.32与76.6未解释，不能取平均填成自己的指标。
 
-Medium3“达到Sonnet3.7约90%”是跨项目的相对概括，不是绝对90%正确率；可见表中还有低于对应90%的项目。Large4的SciCode图标pass@1、n=6，不能改写成pass@6。模型加上工具环境后的成绩，也不能当作裸模型在不同环境中的保证。
+Medium3“达到Sonnet3.7约90%”是跨项目的相对概括，不是绝对90%正确率；可见表中还有低于对应90%的项目。Large4预览发布文中的SciCode图标pass@1、n=6，不能改写成pass@6。模型加上工具环境后的成绩，也不能当作裸模型在不同环境中的保证。
 
 ## 12. 六个判断题
 
@@ -215,7 +262,7 @@ Medium3“达到Sonnet3.7约90%”是跨项目的相对概括，不是绝对90%�
 
 <details class="check-question"><summary>Large4卡片写Open，能否据此补出它的完整配置和许可？</summary>
 
-不能。必须取得具体公开文件并核版本；在本章快照范围内，集合没有条目，未披露结构保留未知，不能从前代复制填空。
+不能。先分清预览与公开版，再分别查看同一版本的[配置文件](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/params.json)和[许可原件](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE)。要判断某项用途是否允许，还要结合具体条款和使用方式。
 </details>
 
 接着读[模型卡与采用实现带读](/zh-cn/papers/mistral-general)，将每个数字沿代码追到实际保存的张量，再在[修订单实验](/zh-cn/labs/revision-ledger)中分开检查答案、引用与输入变化。
