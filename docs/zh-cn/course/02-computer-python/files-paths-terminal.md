@@ -194,12 +194,14 @@ cat notes.txt
 
 这类路径叫**相对路径**。表中使用 `/` 展示层级；本章 PowerShell 命令通常使用 Windows 常见的反斜杠 `\`，macOS/Linux 使用正斜杠 `/`。不要把 `/home/lin` 原样当成 Windows 上的个人目录。
 
-现在亲手制造一次“找不到文件”。Windows PowerShell：
+现在回到上一层，试着只查文件名。先猜一下，离开学习目录后，短路径还能找到刚写的笔记吗？
+
+Windows PowerShell
 
 ```powershell
 Set-Location ..
 Get-Location
-Get-Content -Path notes.txt -Encoding utf8
+Get-ChildItem -LiteralPath .\notes.txt -Name
 ```
 
 macOS / Linux：
@@ -207,10 +209,10 @@ macOS / Linux：
 ```bash
 cd ..
 pwd
-cat notes.txt
+ls -d ./notes.txt
 ```
 
-如果上一层没有同名文件，最后一行会报找不到文件。若上一层恰好有同名文件，它反而会读出另一份内容。这两种结果都说明：**同一个相对路径，换个起点，可能指向不同位置。**
+最后一行让命令只列出这个名字。上一层没有同名文件时，你会看到找不到路径的提示。要是这里也有一份 `notes.txt`，这次列出的是上一层的那一份。这两种结果都说明：**同一个相对路径，换个起点，可能指向不同位置。**
 
 我们的文件还在 `llm-study` 里面。留在上一层时，正确读取方式是：
 
@@ -330,6 +332,36 @@ cat notes.txt
 ```
 
 应该显示前面写入的两行笔记。这个练习检验的是你是否知道相对路径从哪里出发，不是记忆目录长什么样。
+:::
+
+### 两份笔记，哪份被读到了？ {#two-notes}
+
+刚才建的 `my notes` 目录还有一个用处。用纯文本编辑器在它里面新建一份 `notes.txt`，只写“这是子目录的笔记。”，按 UTF-8 保存。要是那里早已有同名文件，保留它，换一个新子目录做这个练习。先确认自己仍在 `llm-study`。
+
+Windows PowerShell
+
+```powershell
+Set-Location 'my notes'
+Get-ChildItem -Name
+Get-Content -LiteralPath .\notes.txt -Encoding utf8
+Get-Content -LiteralPath ..\notes.txt -Encoding utf8
+Set-Location ..
+```
+
+macOS 或 Linux
+
+```bash
+cd 'my notes'
+ls
+cat ./notes.txt
+cat ../notes.txt
+cd ..
+```
+
+::: details 两次都读成功了，怎样知道读对了
+第一次应该只显示“这是子目录的笔记。”第二次应该有第一天、第二天两行。两次都从 `my notes` 出发，第二次多走了 `..` 这一步。最后才离开子目录。
+
+如果目录里列出的是 `notes.txt.txt`，检查保存时是否自动补了扩展名。假如进目录那条命令已经报错，先停下来核对位置和引号，别继续照抄后面的命令。
 :::
 
 保留 `llm-study` 和 `notes.txt`。下一章会在这个目录中[安装环境、保存并运行第一个 Python 文件](./python-install-environments)，还会从 Python 程序里读出这份笔记。

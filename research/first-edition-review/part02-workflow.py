@@ -22,6 +22,14 @@ def fences(slug):
     return re.findall(r'^`{3}[^\n]*\n(.*?)^`{3}', path.read_text('utf8'), re.M | re.S)
 
 
+def listing(blocks, *markers):
+    """Require one complete listing instead of inferring its position from adjacent examples."""
+    matches = [code for code in blocks if all(marker in code for marker in markers)]
+    if len(matches) != 1:
+        raise ValueError(f'Expected one listing for {markers!r}, found {len(matches)}')
+    return matches[0]
+
+
 def practice_tools_source(blocks):
     """Find the reader's complete practice_tools.py in either revision of lesson 204."""
     matches = [code for code in blocks if code.startswith("def validate_record(record):")
@@ -101,7 +109,8 @@ def environment(study):
     cow = run([exe,demo],study).stdout
     assert 'Hello, Python!' in cow and '^__^' in cow
     save(study,'read_notes.py',b[27])
-    notes = powershell('pwsh',study,b[31]).strip()
+    parent = listing(b, 'Set-Location ..', r'.\llm-study\read_notes.py')
+    notes = powershell('pwsh',study,parent).strip()
     assert notes == (study/'notes.txt').read_text('utf-8-sig').strip()
     return dict(python=sys.version.split()[0], isolated=True, edited_hello=6, frozen=frozen,
                 cow_message='Hello, Python!', parent_directory_read=notes)
@@ -114,9 +123,13 @@ def programming(study):
     def script(name, content, **args):
         return run([exe,save(study,name,content)],study,**args)
 
+    summary = listing(b, 'valid_count = 0', 'total_questions = valid_count * question_count')
+    printed = listing(b, '有效记录： 4 次', '总体答对比例： 0.6')
+    single = listing(b, 'raw = input(', '记录成功')
+    review = listing(b, 'print(review_count)')
     totals = []
     for values in ([8,10,6,0],[0,8,10],[11,-1,8],[],[11,-1],[10,11,0,8],[0]):
-        out = script('practice_summary.py',b[23].replace('[8, 10, 6, 0]',str(values))).stdout
+        out = script('practice_summary.py',summary.replace('[8, 10, 6, 0]',str(values))).stdout
         valid = [v for v in values if 0<=v<=10]
         assert f'有效记录： {len(valid)} 次' in out
         assert f'合计答对： {sum(valid)} 道' in out
@@ -125,13 +138,16 @@ def programming(study):
         expected = f'总体答对比例： {sum(valid)/(10*len(valid))}' if valid else '没有有效记录，暂不计算答对比例。'
         assert last == expected
         totals.append(dict(records=values,last=last))
-        if values == [8,10,6,0]: assert out.strip() == b[24].strip()
+        if values == [8,10,6,0]: assert out.strip() == printed.strip()
     for raw in ['8','0','10','11','八']:
-        out = script('input_demo.py',b[15],stdin=raw+'\n').stdout
+        out = script('input_demo.py',single,stdin=raw+'\n').stdout
         assert ('记录成功' if raw in ['8','0','10'] else '超出范围' if raw=='11' else '没能读成整数') in out
-    for idx, expected in [(25,'5 4'),(26,'达标'),(27,'全对'),(28,'2')]:
-        assert script('loop.py',b[idx]).stdout.strip() == expected
-    assert script('loop.py',b[28].replace('[8, 10, 6, 0]','[]')).stdout.strip() == '0'
+    for content, expected in [(listing(b, 'print(correct, saved)'), '5 4'),
+                              (listing(b, 'elif correct == 10:'), '达标'),
+                              (listing(b, 'if correct == 10:', 'elif correct >= 8:'), '全对'),
+                              (review, '2')]:
+        assert script('loop.py',content).stdout.strip() == expected
+    assert script('loop.py',review.replace('[8, 10, 6, 0]','[]')).stdout.strip() == '0'
 
     save(study,'practice_tools.py',practice_tools_source(fences('functions-and-dictionaries')))
     text = fences('text-files-and-json')

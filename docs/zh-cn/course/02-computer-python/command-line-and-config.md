@@ -40,7 +40,7 @@ sources:
 
 改一次没问题。但要连续比较十个设置，再换一份数据，你很容易忘记哪次改了什么，或者把计算逻辑也改错。更方便的做法是让程序接收设置：源码说明怎样计算，命令说明这次用什么条件。
 
-例如本书的检查器接受：
+先看一条完整命令，暂时不用运行。它请检查器只看小林的记录，按九成算达标。
 
 ```shell
 python -X utf8 labs/04-practice-audit/audit.py --learner 小林 --target-rate 0.9
@@ -185,6 +185,24 @@ python -X utf8 options_demo.py --target 0.5
 
 **保留实验命令时，把旧值替换掉，每个这样的选项只写一次。** 运行后再从输出看实际采用的值。稍后可以在[练习记录检查器里互换两个门槛](../../labs/practice-audit#two-thresholds)，看看哪些报告数字会变。
 
+## 从演示程序换到检查器 {#audit-directory}
+
+刚才的 `options_demo.py` 只打印选项。现在要读真正的文件。一直跟着做的同学手里可能有两个目录，`llm-study` 里放着自己的小程序，`llm-git-practice` 里放着报告的两个版本。它们里面都没有自动多出一个 `labs` 目录。
+
+1. 已有全书仓库或解压过入门包，可以直接找 `labs/04-practice-audit/audit.py`。还没有时，[下载本课与下一课的共用包](/labs/notebook-state/notebook-state.zip)，解压后打开 `notebook-state`。
+2. 在**能看到 `labs` 的那一层**打开终端。Windows 用 `Get-ChildItem .\labs\04-practice-audit`，macOS 或 Linux 用 `ls ./labs/04-practice-audit`，看看有没有 `audit.py`、`configs` 和 `data`。
+3. 用刚才核对过的 Python 3.10 或更新版本运行本课开头的命令。这次只用标准库。如果新终端里没有 `python`，用已确认的 `py -3` 或 `python3`。这里不需要复制上一个项目的 `.venv`。
+
+先看 `input_record_count`，再找 `summary` 里的 `record_count`。明明读了 4 条，为什么报告里只剩 2 条？九成达标，到底有几次达标？
+
+::: details 对照原文件，按每一次练习判分
+打开 `labs/04-practice-audit/data/practice.jsonl`。前两行属于小林，分别答对 8/10 和 10/10。后两行属于小周。四行都要校验，筛选后只统计小林的两行。
+
+小林合计答对 18/20，总体比例恰好是 0.9。逐次看，只有第二次够九成，所以 `met_count` 是 1。把门槛换成 0.8，两次都能达标，总体比例仍是 0.9。
+
+前面自己写的四条记录都属于小林，总共答对 24/40。这次包里的四条记录合计是 28/40。两份文件都叫练习记录，读到的内容有差别。
+:::
+
 ## 一组经常一起使用的设置，放进配置文件
 
 如果每次都要指定同一份数据和达标比例，可以保存为 JSON。例如检查器自带的 `configs/default.json` 是：
@@ -197,6 +215,8 @@ python -X utf8 options_demo.py --target 0.5
 ```
 
 这只是普通数据，不是 Python 代码。程序需要自己读取、解析和检查它，`argparse` 不会自动理解这份 JSON。
+
+下面涉及解析器和路径的 Python 片段只解释检查器的写法，省略了其他步骤。留在刚才的终端里运行完整命令即可。
 
 这个检查器约定配置只接受 `input` 和 `target_rate`。如果误写成 `target_arte`，程序会报未知字段，而不是悄悄忽略，然后用另一个数继续运行。配置文件最外层必须是一个对象，输入路径必须是非空字符串，比例也必须合法。
 
@@ -302,6 +322,22 @@ echo $?
 ```
 
 中间不要再执行另一个外部程序，否则看到的可能已经是另一个程序的状态。输出了一行字也不代表成功；例如错误消息同样会显示文字。
+
+### 同一个 1.2，为什么两次退出码不同？ {#exit-code}
+
+在 `llm-study` 运行过的 `options_demo.py --target-rate 1.2` 会让解析器报错。在能看见 `labs` 的目录里试下面三条，每次只运行一条，立刻查看退出码，再试下一条。
+
+```shell
+python -X utf8 labs/04-practice-audit/audit.py --target-rate hello
+python -X utf8 labs/04-practice-audit/audit.py --target-rate 1.2
+python -X utf8 labs/04-practice-audit/audit.py --target-rate 0
+```
+
+::: details 依次应该得到 2、1、0
+`hello` 不能转换为小数，解析选项就失败了。第二条的 `1.2` 能转成小数，随后检查器在合并设置时才发现数值越界，报告处理失败。前面的小程序则直接调用 `parser.error` 报告越界，因此它遇到 `1.2` 也返回 2。
+
+第三条的 0 合法。这次没有指定姓名，4 条记录全部达标。核对一下报告中还有没有 28 道答对、40 道总题数。
+:::
 
 ## 保留本次实际设置
 

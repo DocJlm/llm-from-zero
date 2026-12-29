@@ -164,7 +164,10 @@ __pycache__/
 
 这个小项目读取 data/practice.json，检查字段后统计练习结果。
 
-使用 Python 3，只依赖标准库。运行 report.py 查看报告，运行 check_report.py 检查统计口径。
+使用 Python 3，只依赖标准库。在本目录用已经确认的 Python 解释器运行下面两条命令。第一条显示报告，第二条检查统计口径。
+
+    python report.py
+    python check_report.py
 ```
 
 README 是项目入口说明，通常用 Markdown 编写；这里的 `#` 表示一级标题。
@@ -444,7 +447,7 @@ macOS/Linux：
 
 ## 拿到一个项目，不必从第一行读到最后一行
 
-现在用一个具体问题引导阅读：**这份报告的 0.6 是从哪里算出来的？**
+先看自己停在哪条分支。刚按上面的命令切回 `percent-display` 时，屏幕上看到的是 `60.0%`。现在用一个具体问题引导阅读，**显示百分比之前，程序里的 0.6 是从哪里算出来的？**
 
 先读 README，它说明输入路径和运行命令。再打开 `report.py`，从最后的入口条件进入 `main()`。你会看到下面这条路径：
 
@@ -509,7 +512,7 @@ git clone --depth 1 --filter=blob:none --sparse --branch main --no-tags https://
 
 ### 先跑检查器，再增加一个目录
 
-在新建的 `llm-labs` 目录打开终端，先运行下面三行。
+在新建的 `llm-labs` 目录打开终端，先运行下面三行。下面两段里的 `python` 都指已经确认过的 Python 3.10 或更新版本。若上一章用的是 `python3`，这里也相应替换。新终端未必继承另一个窗口的激活状态。
 
 ```shell
 git sparse-checkout set labs/04-practice-audit

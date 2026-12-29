@@ -210,7 +210,7 @@ JSON 对象的键是字符串。Python 的某些非字符串字典键会在输�
 
 ## 建立一份真实的数据文件
 
-在项目里建立 `data` 文件夹，用纯文本编辑器将下面内容保存为 UTF-8 的 `data/practice.json`：
+如果项目里已有 `data` 文件夹，沿用它。用纯文本编辑器将下面内容保存为 UTF-8 的 `data/practice.json`，保存选项里如有“带 BOM”和“不带 BOM”，这里选不带 BOM。
 
 ```json
 [
@@ -405,6 +405,33 @@ JSONL 副本一致： True
 程序末尾捕获了预期的文件访问、编码、数据值和类型错误。`SystemExit` 结束脚本，并将错误消息显示出来；这种带消息的退出会提供非零退出码，让调用它的终端或其他程序知道本次处理失败。它不会把错误当作成功报告继续往下运行。
 
 再次运行会重新生成三个输出文件，原始 `practice.json` 不会被这个程序覆盖。
+
+### 改坏第二行，怎么一运行又好了？ {#check-copy}
+
+打开刚生成的 `data/practice-copy.jsonl`。假如把第二行的答对题数 `10`改成带引号的 `"10"`，然后再运行 `practice_files.py`，你可能仍会看见“JSONL 副本一致”。先找一下程序里写副本和读副本的两行，哪行在前？
+
+做个单独的检查。把完好的 `practice-copy.jsonl` 另存为同目录的 `check-lines.jsonl`。在这份新文件的第二行，只改 `"correct"` 对应的值，把整数 `10` 改成字符串 `"10"`。保存后在项目目录新建 `check_lines.py`。
+
+```python
+from pathlib import Path
+from practice_io import load_records_jsonl
+
+path = Path(__file__).resolve().parent / "data" / "check-lines.jsonl"
+try:
+    records = load_records_jsonl(path)
+except ValueError as error:
+    print("请检查文件：", error)
+else:
+    print("读到", len(records), "条记录。")
+```
+
+运行这份只读文件的程序。再把第二行改成一个空行，保留第三、四行。最后用原副本的第二行恢复它，分别运行一次。每次都在同一处失败吗？
+
+::: details 对照三次结果
+第一次，JSON 语法能读通，题数类型校验在第 2 行失败。第二次，程序直接指出第 2 行是空白行，连这行的 JSON 解析都没开始。第三次，应该读到 4 条记录。
+
+原来的 `practice_files.py` 先从 `practice.json` 重新生成副本，随后才读回它。即便手改过旧副本，也会被刚写进去的内容替换。这次把要查的文件另取名字，检查程序只读它，才能保留出错现场。
+:::
 
 ## 从错误消息找回出错的那一步
 

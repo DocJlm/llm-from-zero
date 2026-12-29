@@ -37,9 +37,9 @@ import RecordWeights from '../../.vitepress/theme/components/RecordWeights.vue'
 
 ## 先看完整输入
 
-[下载前四个入门实验](/labs/first-four-labs/first-four-labs.zip)并解压。在能看到 `labs` 文件夹的目录打开终端，就可以使用下面的路径。压缩包包含配置、四条练习记录和两份用来观察报错的输入。
+已经在[命令行与配置](../course/02-computer-python/command-line-and-config#audit-directory)用过检查器，就留在原来的目录。还没有代码时，可以[下载前四个入门实验](/labs/first-four-labs/first-four-labs.zip)并解压。两种包都包含相同的检查器、配置、四条练习记录和两份坏数据。在能看到 `labs` 文件夹的那一层打开终端。
 
-在仓库中打开 `labs/04-practice-audit/data/practice.jsonl`。这是为本实验新编写的四条虚构记录，包含两位学习者；它与前面章节四条都属于小林的样例不同。
+打开 `labs/04-practice-audit/data/practice.jsonl`。这是为本实验新编写的四条虚构记录，包含两位学习者；它与前面章节四条都属于小林的样例不同。
 
 ```jsonl
 {"id":"r001","learner":"小林","question_count":10,"correct":8}
@@ -298,13 +298,13 @@ python -X utf8 "你复制的完整路径/audit.py"
 
 ## 运行针对行为的检查
 
-回到仓库根目录运行：
+回到能看见 `labs` 的目录运行。
 
 ```shell
 python -X utf8 -m unittest discover -s labs/04-practice-audit -p "test_*.py" -v
 ```
 
-这里用 Python 自带的 `unittest`。`discover` 按给定目录和文件名模式找到检查文件；`-v` 显示每组检查的名称。正常应看到 10 组检查通过，并以 `OK` 结束。
+这里用 Python 自带的 `unittest`。`discover` 按给定目录和文件名模式找到检查文件；`-v` 显示每组检查的名称。本版应该看到 `Ran 12 tests`，最后一行是 `OK`。试着在输出里找 `test_one_short_is_not_a_pass_even_if_accuracy_rounds_up` 和 `test_decimal_target_as_shown_in_the_report`。前者检查差一道题时会不会误判达标，后者把写法不同的门槛交给命令行，核对最终采用的值。
 
 其中几项值得自己打开看：
 

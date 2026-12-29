@@ -305,7 +305,7 @@ assert pages(9) == 3
 
 小林把分页检查拆成两个函数。一个检查刚好装满一页，另一个检查多出一题。他说，自己已经写了两条断言，运行也没报错，应该可以交给同学用了。
 
-新建 `check_calls.py`，把下面的代码完整放进去。先猜终端会打印哪几行，再运行 `python check_calls.py`。
+新建 `check_calls.py`，把下面的代码完整放进去。先猜终端会打印哪几行，再按照本章开头的命令，把文件名换成 `check_calls.py` 运行。
 
 ~~~python
 if not __debug__:
@@ -495,7 +495,7 @@ else:
 print(json.dumps(summarize(selected), ensure_ascii=False))
 ```
 
-运行 `python -X utf8 report_log.py`。终端中会看到 `INFO 输入通过校验，共 2 条` 和 `WARNING 筛选命中 0 条`。报告里的 `record_count` 是 0，`accuracy` 是 `null`。第一条消息证明两条输入通过了校验，第二条把范围缩小到姓名筛选。零条命中是这里允许的结果，程序会继续生成报告。
+在 `llm-study` 里运行 `python -X utf8 report_log.py`。本节命令中的 `python` 指刚才用的解释器。如果没有激活环境，Windows 把它换成 `.\.venv\Scripts\python.exe`，macOS 或 Linux 换成 `./.venv/bin/python`，下面引号里的命令也同样替换。终端中会看到 `INFO 输入通过校验，共 2 条` 和 `WARNING 筛选命中 0 条`。报告里的 `record_count` 是 0，`accuracy` 是 `null`。第一条消息证明两条输入通过了校验，第二条把范围缩小到姓名筛选。零条命中是这里允许的结果，程序会继续生成报告。
 
 **日志**记录程序运行中的事件。`getLogger(__name__)` 取出以当前模块命名的记录器。`basicConfig` 设定最低级别和显示格式，这里每行先显示级别，再显示消息。`info` 记正常步骤，`warning` 标出值得留意的情况。`%d` 处会填入后面给出的整数。这里只有阶段和数量，已经够排查。把整行记录或搜索的姓名写进去，会让拿到日志的人也看到这些内容。[Python 日志入门](https://docs.python.org/3.13/howto/logging.html#basic-logging-tutorial)
 
@@ -504,7 +504,7 @@ print(json.dumps(summarize(selected), ensure_ascii=False))
 - Windows 的 PowerShell 或命令提示符：`cmd /d /c "python -X utf8 report_log.py > report.json 2> events.txt"`。由命令提示符处理引号里的两次重定向。
 - macOS 或 Linux：`python -X utf8 report_log.py > report.json 2> events.txt`。若你的解释器命令是 `python3`，用它替换开头的 `python`。
 
-打开 `report.json` 能读到统计字段。打开 `events.txt` 能找回那两行事件。
+在 `llm-study` 打开 `report.json` 能读到统计字段，打开 `events.txt` 能找回那两行事件。两个文件都用 UTF-8 读取。留意这里还会有一份旧报告 `data/report.json`。它是上一章的文件，看到 4 条记录时，先核对自己打开的是哪一份。
 
 <details>
 <summary>只想看值得留意的事件，会改变准确率吗？</summary>

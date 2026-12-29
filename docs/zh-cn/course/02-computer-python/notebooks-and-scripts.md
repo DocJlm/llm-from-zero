@@ -68,16 +68,18 @@ Notebook 文件里的 `source` 和 `outputs` 是分开的字段，代码单元�
 
 ## 打开本书的配套文件
 
-[下载本节的 Notebook 实验包](/labs/notebook-state/notebook-state.zip)，解压后打开 `notebook-state` 文件夹。能同时看到 `README.md` 和 `labs` 时，就在这一层打开终端。包里有[练习记录检查器](../../labs/practice-audit)、四条虚构记录、Notebook 和配套脚本。已取得全书仓库时，也可以在仓库根目录运行同样的命令。
+如果上一课用的是[共用包](./command-line-and-config#audit-directory)，接着用那份 `notebook-state` 就好。只有前四个入门实验的同学还缺第六个实验，请[下载本节的 Notebook 实验包](/labs/notebook-state/notebook-state.zip)，解压后打开 `notebook-state` 文件夹。能同时看到 `README.md` 和 `labs` 时，就在这一层打开终端。包里有[练习记录检查器](../../labs/practice-audit)、四条虚构记录、Notebook 和配套脚本。已取得全书仓库时，也可以在仓库根目录运行同样的命令。
 
-先运行 `python -X utf8 labs/04-practice-audit/audit.py`，看到四条记录、答对 28 题、共 40 题，再用同一个 Python 环境安装本章依赖。
+先检查这一层有没有 `.venv`。如果没有，按[创建虚拟环境](./python-install-environments#把项目需要的包放在自己的环境里)那一节，在这里新建一份。请使用 Python 3.11 或更新的 Python 3。上一课用 Python 3.10 也能跑检查器，这次要先换到满足依赖要求的版本。
+
+在这一层打开终端后，下面所有命令中的 `python` 都用这里的环境解释器替换。Windows 用 `.\.venv\Scripts\python.exe`，macOS 或 Linux 用 `./.venv/bin/python`。先运行 `python -X utf8 labs/04-practice-audit/audit.py`，看到四条记录、答对 28 题、共 40 题，再安装本章依赖。
 
 ```shell
 python -X utf8 -m pip install -r labs/06-notebook-state/requirements.txt
 python -X utf8 -m jupyterlab
 ```
 
-这里用 Python 3.11 或更新的 Python 3。把 `python` 换成前面确认的虚拟环境解释器，例如 Windows 的 `.\.venv\Scripts\python.exe`，或 macOS/Linux 的 `./.venv/bin/python`。不要把两种路径混在同一条命令里。
+启动 JupyterLab 的终端要留着。稍后要运行另一个脚本时，另开一个终端，回到这同一层目录。
 
 安装清单固定了本章核查的 JupyterLab 4.6.3 及相关包。版本固定是为了保留一组明确条件，不意味着以后所有版本的菜单都完全相同。安装过程需要联网；下面的计算不需要外部服务。
 
@@ -131,7 +133,7 @@ print("重新计算的比例：", accuracy)
 
 现在回到第二格，只运行第二格，不运行第一格。它也会显示 `0.9`。虽然页面上方仍写着 `correct = 8`，内核此时保留的是第三格赋的 `9`。
 
-再依次运行第一格、第二格，才会回到 `0.8`。这四行除法并没有改变，改变的是你执行代码的顺序。
+再依次运行第一格、第二格，才会回到 `0.8`。第二格的除法并没有改变，改变的是你执行代码的顺序。
 
 ### 左边的编号有用，但不是完整证明
 
@@ -292,7 +294,7 @@ Notebook 适合一边看小样本、一边解释和画图。确定要重复执�
 
 <details><summary>展开解答</summary>
 
-每次都向现有列表新增一项。应先决定是要新增三条，还是仅仅重试同一步。需要重新试算时，从原始输入重新读取或构造记录；若复用了同一id，lab04的重复检查应该阻止它进入成功报告。
+每次都向现有列表新增一项。应先决定是要新增三条，还是仅仅重试同一步。需要重新试算时，从原始输入重新读取或构造记录。若复用了同一个 `id`，练习记录检查器会拒绝这组重复数据。
 
 </details>
 

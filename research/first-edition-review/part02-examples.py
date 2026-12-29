@@ -80,5 +80,6 @@ with TemporaryDirectory() as tmp:
         expected='题数： 10 答对： 8\n答对比例： 0.8\n新的答对数： 9\n先前算出的比例： 0.8\n重新计算的比例： 0.9\n访问次数： 1\n访问次数： 2')
 report=dict(scope='Five reader chapters; literal code listings replayed via Python files in a temporary directory. Notebook statements run in their stated order, not through a notebook server.',
             source_sha256=pages,python=sys.version.split()[0],records=results)
-(HERE/'part02-examples.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
-print(len(pages),len(results))
+if __name__ == '__main__':
+    (HERE/'part02-examples.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
+    print(len(pages),len(results))

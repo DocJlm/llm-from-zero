@@ -170,7 +170,7 @@ pwd
 
 Python 的**虚拟环境**为项目提供一份独立的包安装位置，并关联到某个 Python 解释器。它不是一台虚拟电脑，也不会自动提供显卡驱动或 GPU；它解决的是 Python 项目之间的依赖隔离。
 
-我们用 Python 自带的 `venv` 创建环境。先确认你位于 `llm-study`，然后选择对应命令：
+我们用 Python 自带的 `venv` 创建环境。先确认你位于 `llm-study`。如果这里已有 `.venv`，先按下一节检查它，避免在已有环境上反复换解释器创建。没有 `.venv` 时，按系统和刚确认的版本选择一条命令。
 
 Windows PowerShell：
 
@@ -190,11 +190,11 @@ Linux：
 python3 -m venv .venv
 ```
 
-`-m` 表示“让这个 Python 运行一个模块”；模块是可以按名字使用的一组功能，有些模块也提供直接执行的入口。这里运行的是创建环境的 `venv`，最后的 `.venv` 是要创建的目录名。创建之前若已有 `.venv`，先用下一节的命令检查它；不要在已有环境上反复换解释器创建，以免混入旧包。
+`-m` 表示“让这个 Python 运行一个模块”；模块是可以按名字使用的一组功能，有些模块也提供直接执行的入口。这里运行的是创建环境的 `venv`，最后的 `.venv` 是要创建的目录名。以后重开终端时，已有的环境可以接着用。
 
 没有输出并不代表失败。查看目录：Windows 用 `Get-ChildItem -Force`，macOS/Linux 用 `ls -a`。你应该看到 `.venv`。前面的点使它在部分文件管理器中默认隐藏，所以我们要求一起查看隐藏项。
 
-不要把自己的程序写进 `.venv`，它的内容由环境工具管理。项目目录现在大致是：
+不要把自己的程序写进 `.venv`，它的内容由环境工具管理。只看本章要用的文件，项目目录如下。上一章的 `my notes` 和 `data` 如果还在，可以留在原处。
 
 ```text
 llm-study/
@@ -429,6 +429,32 @@ macOS / Linux：
 注意我们从**脚本所在目录**找 `notes.txt`，没有假定终端一定在那里。若改写为 `Path("notes.txt")`，它会相对于当前工作目录找文件，终端换位置后就可能找错。路径工具的具体接口可查 [pathlib 官方文档](https://docs.python.org/3/library/pathlib.html)。
 
 这段程序需要从保存的文件运行；直接贴到 `>>>` 里，通常没有 `__file__` 这个名字。遇到这个错误时，应保存文件再运行，而不是凭空给 `__file__` 填一个猜测路径。
+
+### 两份同名笔记，脚本会选哪份？ {#script-or-cwd}
+
+如果你做过[两份笔记的练习](./files-paths-terminal#two-notes)，现在 `llm-study` 和它的子目录 `my notes` 各有一份 `notes.txt`。上面的 `read_notes.py` 放在外层。站在 `llm-study`，按自己的系统逐行运行。第一行成功后再往下做。
+
+Windows PowerShell
+
+```powershell
+Set-Location 'my notes'
+..\.venv\Scripts\python.exe ..\read_notes.py
+Set-Location ..
+```
+
+macOS 或 Linux
+
+```bash
+cd 'my notes'
+../.venv/bin/python ../read_notes.py
+cd ..
+```
+
+::: details 逐个找解释器、脚本和笔记
+前两个 `..` 分别帮终端找到上一层的解释器和脚本。运行时，脚本自行找到了身边的笔记，所以你仍能读到第一天和第二天。第三行让终端回到学习目录。
+
+再试一次。把脚本另存为同一层的 `read_here.py`，只把 `notes = folder / "notes.txt"` 换成 `notes = Path("notes.txt")`。重新做上面三步，把命令里的脚本名也改为 `read_here.py`。这次按运行时的当前目录查找，读到的就只有子目录里那句话。两个程序都正常结束，内容却不同。
+:::
 
 ## 报错时，先判定是哪一层
 

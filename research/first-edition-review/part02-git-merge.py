@@ -2,7 +2,9 @@
 import hashlib
 import json
 import os
+from io import BytesIO
 from pathlib import Path
+import subprocess
 import runpy
 import shlex
 import sys
@@ -19,18 +21,22 @@ COUNTER=ROOT/"labs/02-model-budget/count_model.py"
 
 def trial(folder):
     blocks=BOOK["fences"]("git-and-reading-projects")
-    with ZipFile(ZIP) as archive:
+    # A sparse author checkout can keep this bundle outside the working tree.
+    raw = ZIP.read_bytes() if ZIP.exists() else subprocess.check_output(
+        ["git", "show", "HEAD:" + ZIP.relative_to(ROOT).as_posix()], cwd=ROOT)
+    with ZipFile(BytesIO(raw)) as archive:
         module=archive.read("first-four-labs/labs/02-model-budget/count_model.py")
     assert module==COUNTER.read_bytes()
     (folder/"count_model.py").write_bytes(module)
     shape=folder/"shape.py"
-    shape.write_bytes(blocks[32].encode())
+    listing = BOOK["listing"]
+    shape.write_bytes(listing(blocks,"from count_model import Architecture, describe").encode())
     cases=[]
     def git(*args):
         return run(["git","-c","color.ui=false",*args],folder).stdout
-    def commands(i):
+    def commands(marker):
         results=[]
-        for line in blocks[i].strip().splitlines():
+        for line in listing(blocks,marker).strip().splitlines():
             parts=shlex.split(line)
             assert parts[0]=="git" and parts[1] in ("init","config","switch","commit","add","merge","diff","log","status")
             results.append(git(*parts[1:]))
@@ -55,20 +61,20 @@ def trial(folder):
         cases.append(dict(stage=stage,width=width,heads=heads,exit=result.returncode,
                           stdout=lines,error=result.stderr.splitlines()[-1] if invalid else ""))
     evaluate("base",512,8)
-    commands(33)
+    commands("git switch -c wider")
     assert git("remote")=="" and git("branch","--show-current").strip()=="wider"
     assert git("ls-files").splitlines()==["count_model.py","shape.py"]
     edit("width=512","width=528")
     evaluate("wider",528,8)
-    commands(34)
+    commands("把宽度改到 528")
     assert git("branch","--show-current").strip()=="main"
     edit("heads=8","heads=32")
     evaluate("main",512,32)
-    status=commands(35)[-1]
+    status=commands("把头数改到 32")[-1]
     assert status.strip() in ("","?? __pycache__/")
     before=git("rev-parse","HEAD").strip()
     wider=git("rev-parse","wider").strip()
-    _,unmerged,diff=commands(36)
+    _,unmerged,diff=commands("git merge --no-ff --no-commit wider")
     assert not unmerged and git("rev-parse","HEAD").strip()==before
     assert git("rev-parse","MERGE_HEAD").strip()==wider
     assert "+    width=528," in diff and "-    width=512," in diff
@@ -76,7 +82,7 @@ def trial(folder):
     evaluate("pending merge",528,32)
     edit("width=528","width=576")
     evaluate("edited merge",576,32)
-    _,final,_,graph=commands(37)
+    _,final,_,graph=commands("合并宽度与头数改动")
     assert "合并宽度与头数" in graph and "记录宽度 512" in graph
     assert "+    width=576," in final and not git("diff","HEAD","--","shape.py")
     assert git("rev-list","--parents","-1","HEAD").split()[1:]==[before,wider]
@@ -84,7 +90,7 @@ def trial(folder):
     assert (folder/"count_model.py").read_bytes()==module
     evaluate("merged",576,32)
     return dict(chapters=BOOK["sources"],counter_sha256=hashlib.sha256(module).hexdigest(),
-                archive_sha256=hashlib.sha256(ZIP.read_bytes()).hexdigest(),
+                archive_sha256=hashlib.sha256(raw).hexdigest(),
                 git=git("--version").strip(),python=sys.version.split()[0],checks=cases,
                 status_before_merge=status.splitlines(),unmerged=unmerged.splitlines(),
                 pending_diff=diff,final_diff=final,commits=4,parents=["main before merge","wider"],
