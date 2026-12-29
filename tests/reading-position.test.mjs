@@ -26,6 +26,24 @@ test('link landing and the section saved for the library use the same reading li
   assert.equal(readingSection([heading(128.5, '还没读到')], 915), '')
 })
 
+test('the active title and stored anchor agree after a fractional search landing', () => {
+  // Observed at the prefix-choice heading after desktop navigation.
+  for (const top of [128.359375, 128.484375, 128.5, 129]) {
+    const label = readingSection([heading(20, '前文'), heading(top, '只换一张签')], 915)
+    const page = article([['H2', 'context', 20, 35], ['H3', 'prefix-choice', top, 36]])
+    const pos = describePosition(page.children[1], 128)
+    if (top >= 128.5) {
+      assert.equal(label, '前文')
+      assert.equal(pos, null)
+    } else {
+      assert.equal(label, '只换一张签')
+      assert.equal(pos.heading, 'prefix-choice')
+      assert.equal(pos.fraction, 0)
+      assert.equal(destination(page, { position: pos, scrollY: 512 }, 915, 512, 900), 512)
+    }
+  }
+})
+
 test('short screens and closed answers do not advance the saved section', () => {
   const list = [heading(79, '已读到'), heading(80, '折叠中', { hidden: true }),
     heading(80, '没有高度', { height: 0 }), heading(81, '下一节')]

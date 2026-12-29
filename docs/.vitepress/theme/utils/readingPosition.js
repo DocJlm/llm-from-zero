@@ -2,8 +2,11 @@
 // The reference line clears the default theme's sticky navigation at all breakpoints.
 const referenceY = height => Math.min(128, height / 2)
 
-// Use the same reading line as currentPosition and destination. After a fragment
-// jump the visible heading can sit 124px below the top of the viewport.
+// destination rounds scrollY to whole CSS pixels. Use that same boundary for
+// both the saved heading and its name, even after fractional layout shifts.
+const reached = (top, y) => Math.round(top - y) <= 0
+const headingBlock = block => /^H[1-4]$/.test(block.tagName) && !!block.id
+
 export function readingSection(headings, viewportHeight) {
   const y = referenceY(viewportHeight)
   let current = ''
@@ -11,7 +14,7 @@ export function readingSection(headings, viewportHeight) {
     if (heading.closest('details:not([open])')) continue
     const { top, height } = heading.getBoundingClientRect()
     if (height <= 0) continue
-    if (top > y) break
+    if (!reached(top, y)) break
     // VitePress appends a zero-width permalink to the title.
     current = (heading.textContent || '').replace(/[\s\u200b]+$/u, '').trimStart()
   }
@@ -73,7 +76,11 @@ function answerPosition(box, y) {
 export function describePosition(block, y) {
   if (!block) return null
   const { top, height } = block.getBoundingClientRect()
-  if (height <= 0 || top > y) return null
+  if (height <= 0) return null
+  if (top > y) {
+    if (!headingBlock(block) || !reached(top, y)) return null
+    y = top
+  }
   let heading = block
   let ordinal = 0
   while (heading && !section(heading)) {
@@ -103,7 +110,7 @@ export function currentPosition(article) {
   for (const el of article.children) {
     const r = el.getBoundingClientRect()
     if (!r.height) continue
-    if (r.top > y) break
+    if (r.top > y && !(headingBlock(el) && reached(r.top, y))) break
     previous = el
   }
   return describePosition(previous, y)
