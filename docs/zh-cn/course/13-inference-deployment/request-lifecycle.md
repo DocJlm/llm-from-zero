@@ -47,6 +47,10 @@ sources:
     version: 第3–4节；UTF-8编码和合法字节序列
 ---
 
+<script setup>
+import RequestTrace from '../../../.vitepress/theme/components/RequestTrace.vue'
+</script>
+
 # 发出一个问题以后，模型程序依次做什么
 
 我们给中文学习助手发了一条消息：
@@ -385,9 +389,21 @@ answer_text = tokenizer.decode(answer_ids, skip_special_tokens=True)
 
 前两行直接说明上限怎样截断生成；第三行说明从同一份手写规则中采样，选择路径也可能与贪心不同。它没有提供真实模型的泛化、质量或速度证据。
 
-### 只读JSON，不重新生成
+### 同一个抽签数，怎么选出了两个词符？ {#request-trace}
 
-在仓库根目录，可以用下面的标准库代码查看已有文件。复制到Python中执行时，它只打开JSON并打印选定字段，不导入Lab模块，不抽样，也不写新结果：
+先停在第 4 次选择，也就是报告里的 `step=3`。前面已经接出了“我学AI。”。你猜下一枚会是结束符，还是另起一句的“你”？
+
+<RequestTrace />
+
+切到“原分布采样”。手写表给结束符的概率是 0.90，剩下的 0.10 分给前六项。按 ID 从小到大排，前五项一共占 0.07，“你”占接下来的 0.03。报告里的抽签数约为 0.072436，正落在 $[0.07,0.10)$ 里。于是这一步选出 5，下一步的前缀就多了一个“你”。
+
+切到“过滤后采样”。这条记录的温度是 0.8，先保留分数最高的三项及边界并列项，再取累计概率首次达到 0.9 的最短降序前缀。第 4 步只剩结束符，刚才的抽签数落在它的区间里。换成“贪心”，这一步也选结束符，依据是它的原始分数最高，根本没用抽签数。
+
+最后试“只选两枚”。记录到第 2 步就结束了，既没有第 4 步，也没有补过结束符。切换记录时会尽量保留当前步号，超出范围就停在该记录的最后一步。这里回放的是四条现成记录，点按钮不会重新抽样。
+
+### 只读 JSON，不重新生成
+
+在解压后含有 `labs` 的目录，或在文件齐全的仓库根目录，可以用下面的标准库代码查看已有文件。复制到Python中执行时，它只打开JSON并打印选定字段，不导入Lab模块，不抽样，也不写新结果：
 
 ```python
 from pathlib import Path
@@ -405,7 +421,7 @@ for row in report["sampling"]["greedy"]["trace"]:
     print(row["step"], row["prefix"], row["selected_id"], row["selected_token"])
 ```
 
-运行目录不对时，可能报`FileNotFoundError`；先确认当前位于仓库根目录，或把`report_path`改成这份文件的完整路径。若出现字段错误，先核对是否选到了同一个Lab的报告，不要把别的实验JSON硬套进来。
+运行目录不对时，可能报`FileNotFoundError`；先确认当前目录下有 `labs/23-language-generation`，或把`report_path`改成这份文件的完整路径。若出现字段错误，先核对是否选到了同一个Lab的报告，不要把别的实验JSON硬套进来。
 
 可以沿一条记录问三个问题：新ID有没有接回下一步前缀？停止步是否仍保留选出的ID？屏幕字符串与ID数组哪里不同？这些关系比只盯着最终一句话更容易暴露位置或显示错误。
 
@@ -431,7 +447,24 @@ $$
 
 固定GPT-2慢tokenizer的一个具体做法是：先将token符号恢复成字节，再对整体进行UTF-8解码，默认遇到无效序列采用替换策略。它为“为什么不能逐ID随便拼字符串”提供一个实际实现例子，但不代表所有tokenizer的内部完全相同。[固定解码函数](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/gpt2/tokenization_gpt2.py#L292-L296)、[UTF-8规则](https://www.rfc-editor.org/rfc/rfc3629#section-3)
 
-### streamer在做什么
+### 把这个字分两次送进解码器
+
+下面可以直接用 Python 标准库运行。第一块到来时把它交给同一个解码器，告诉它后面还有数据。第二块才是真正的末尾。
+
+```python
+import codecs
+
+first = bytes.fromhex("E4 BD")
+last = bytes.fromhex("A0")
+decoder = codecs.getincrementaldecoder("utf-8")()
+print(repr(decoder.decode(first, final=False)))
+print(repr(decoder.decode(last, final=True)))
+print(first.decode("utf-8", "replace") + last.decode("utf-8", "replace"))
+```
+
+第一行是空字符串 `''`，第二行是 `'你'`。第三行分别解码，得到两个 Unicode 替换符（U+FFFD）。如果传输在第一块后真的结束，应该让解码器知道已经到末尾。默认的严格模式这时会报告字节不完整。这个例子只处理字节到文字的一步。
+
+### streamer 在做什么
 
 TextStreamer接收生成器送来的ID，把它们暂存在token cache里，再用tokenizer解码这段缓存。固定4.57.6实现采用简单的显示规则：文本以换行结束时冲刷；末尾是其代码列出的CJK码点时发出新增文字；其它时候先发到最后一个空格，结束时再发出剩余部分。
 
