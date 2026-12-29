@@ -1,8 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { recallMean } from '../docs/.vitepress/theme/utils/recall-denominator.mjs'
+
+function fixture(path) {
+  try {
+    return readFileSync(path)
+  } catch (err) {
+    // Read only deliberately omitted Git entries. A missing ordinary checkout still fails.
+    if (err.code !== 'ENOENT') throw err
+    const git = (...args) => execFileSync('git', args, { maxBuffer: 8 * 1024 * 1024 })
+    if (git('ls-files', '-t', '--', path).toString().trim() !== 'S ' + path) throw err
+    return git('show', ':' + path)
+  }
+}
 
 const read = name => readFileSync(name,'utf8').replaceAll('\r\n','\n')
 const data = name => JSON.parse(read(name))
@@ -31,9 +44,9 @@ test('the four rows match the current archive, Lab92 inputs and original two-mem
   assert.ok(read('docs/public/labs/archive-checksums.txt').split('\n').includes(zip+'  '+proof.archive))
   assert.equal(zip,update.current)
   assert.equal(update.previous,proof.sha256)
-  assert.equal(sha(readFileSync('docs/public/'+proof.archive)),zip)
+  assert.equal(sha(fixture('docs/public/'+proof.archive)),zip)
   const cases=JSON.parse(raw)
-  const report=data('labs/92-rag-evaluation/results/reference-v1/report.json')
+  const report=JSON.parse(fixture('labs/92-rag-evaluation/results/reference-v1/report.json'))
   assert.deepEqual(cases.aggregation_exercise.members,['H01','H02'])
   assert.deepEqual(ids,['H01','H02','H03','H04'])
   for(const r of rows){

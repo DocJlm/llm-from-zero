@@ -63,6 +63,7 @@ sources:
 ---
 
 <script setup>
+import RetrievalAudit from '../../../.vitepress/theme/components/RetrievalAudit.vue'
 import PairedPageHits from '../../../.vitepress/theme/components/PairedPageHits.vue'
 import EvidenceSlots from '../../../.vitepress/theme/components/EvidenceSlots.vue'
 import RecallDenominator from '../../../.vitepress/theme/components/RecallDenominator.vue'
@@ -673,6 +674,14 @@ H05中的B没有标签。主结果拒绝计算一个看似确定的分数，保�
 Q03的正例支持“没有记录，不能给出具体次数”。若只把能输出一个数字的问题算作可评价，就会错误排除这种重要能力。
 
 Q08虽有非空榜单，却没有任务支持。这里不能把Recall写为0来表达“找得差”，因为当前宇宙的支持总数本来就是0；应单列无支持范围下是否说明信息不足。
+
+**试着把同一个问题交给不同的人。** 先看 C01，再切到教师的 C05。最终榜前三条相同，都只找到 T05。教师还能看到一份支持记录 T10，分母从 2 变成 3。同一张榜的召回率因此从 1/2 降到 1/3。这能证明教师那次的排序变差了吗？
+
+<RetrievalAudit />
+
+把截断点切到前 6 名，再看 C01。重排榜第 4 名的 T01 露出来了，但交付时只取了前三条。给最终榜算到第 6 名，改的是精度的分母，已经删去的记录不会回来。再比较 C08 与 C09，榜单相同，这次差异才出在装包。
+
+这里的主平均只比较四道学习者问题里有正例的三道。教师、访客、重复题和作者指定材料都有单独用途。把它们也混进来，测到的就不再是这三道问题各占一票的表现。
 
 ### 5.2 数值正确、整包有据、引用有据，是三件事
 
