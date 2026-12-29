@@ -48,6 +48,10 @@ sources:
     version: 固定提交；_AllToAll反向交换split的实现
 ---
 
+<script setup>
+import ExpertRoute from '../../../.vitepress/theme/components/ExpertRoute.vue'
+</script>
+
 # 专家分开存，token 怎样送去又收回
 
 学习助手处理到一个 token，路由器决定让专家 0 和专家 2 各算一次。专家 0 的参数在当前位置，专家 2 却在另一处。
@@ -584,6 +588,16 @@ L=2。Y、L、dX和全部四个专家dW的33对标量都通过既定容差，本
 打开[原始报告](https://github.com/DocJlm/llm-from-zero/blob/main/labs/76-expert-dispatch/results/reference-v1/report.json)，先找`candidate.forward.destination_received`和`expert_ordered`。owner0从 `[0,2,4,6,5]` 变为 `[0,4,6,2,5]`，再由`destination_restored`恢复来源分块。沿同一route_id查看weighted_z与返回行，就能检查门权和原token有没有跟丢。
 
 然后看`backward.expert_outputs`里的dW_contribution与dx_route，以及`backward.combine_contributions`。前者属于专家参数，后者最终回到原token；不要把两种“累加到哪里”混成一步。报告保留每条路径，便于逐项追踪，无需为了看中间值再训练一次模型。
+
+### 11.6 同一个编号，为什么先在第 1 行，又到了第 3 行？ {#route-journey}
+
+选路径 2。沿用从零开始的行号，owner 0 收到它时，它在第 1 行。按专家重排后，第 1 行换成了路径 4。原来的路径 2 到了第 3 行。
+
+<ExpertRoute />
+
+路径 2 把 token 1 交给 expert 1，得到 $[-5,8]$。门权是 $1/2$，送回 $[-2.5,4]$。再选路径 3，这一条把同一个 token 交给了另一端的 expert 2，带回 $[2.5,0.5]$。第一项正好抵消，合并后的输出是 $[0,4.5]$。如果只看这一个零，就看不到前面的两次计算。
+
+现在选路径 4 和 5。两张单都从 owner 1 送到 owner 0，但它们的专家和门权不同。核对最后两行，两次选中看到的合并结果应该一样，因为两条路径最后都归到 token 2。
 
 ## 12. 排错时，保留身份比盯住 shape 更有用
 
