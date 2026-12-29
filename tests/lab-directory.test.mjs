@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
+import { createMarkdownRenderer } from 'vitepress'
+import config from '../docs/.vitepress/config.mjs'
 import { readFile, readdir } from 'node:fs/promises'
 import reader from '../docs/.vitepress/theme/data/reader-catalog.data.js'
 import { labEntries, findLabs } from '../docs/.vitepress/theme/utils/lab-directory.mjs'
@@ -29,6 +32,25 @@ test('Every numbered source experiment has exactly one directory entry', async (
       const page = full.find(r => r.id === row.id)
       assert.ok(page.code === code || page.code.startsWith(code + '/'),code)
     }
+  }
+})
+
+test('every embedded experiment opens an actual anchor in its rendered lesson', async () => {
+  const md = await createMarkdownRenderer(resolve('docs'), config.markdown, config.base)
+  const articles = new Map()
+  const embedded = labs.filter(row => row.lesson)
+  assert.equal(embedded.length, 87)
+  for (const row of embedded) {
+    const article = full.find(r => r.kind === 'course' && r.order === row.lesson)
+    const relativePath = 'zh-cn/' + article.slug + '.md'
+    if (!articles.has(relativePath)) {
+      const raw = await readFile('docs/' + relativePath, 'utf8')
+      const html = await md.renderAsync(raw, { relativePath, cleanUrls: true })
+      articles.set(relativePath, [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/gi)].map(m => m[1]))
+    }
+    const target = decodeURIComponent(row.link.split('#')[1])
+    const hits = articles.get(relativePath).filter(id => id === target)
+    assert.equal(hits.length, 1, 'Lab ' + row.lab + ' → ' + row.link)
   }
 })
 
