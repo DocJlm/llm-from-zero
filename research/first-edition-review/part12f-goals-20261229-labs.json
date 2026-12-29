@@ -1,0 +1,195 @@
+{
+  "pin": "b0a11b4219e435f3e2e84fb51f1f6d1ce200c469",
+  "replay": "2ad622714198ed43ce03aa6f4165c2b269767dfe44a45748f45eb7db0c82b2c5",
+  "bundle": "50c555d3f53dd923897269188f81a5b00c258c3725d4be9d03258b003cbb6d8e",
+  "archive": {
+    "path": "docs/public/labs/training-systems/training-systems.zip",
+    "sha256": "21835666ec3e2e5c4d149c3d0a17f09a46cda7e2fbc662d618e50b17af7fd5ae",
+    "bytes": 2689923
+  },
+  "sources": {
+    "labs/28-transformer-block/decoder.py": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1",
+    "labs/68-activation-recompute/README.md": "499a4d235be18cde349f2ba961585bd36a53d8ba373c11128cf1561f9f7b5253",
+    "labs/68-activation-recompute/config.json": "748b33b2fc312a6023c1f227478cfb8e1ef8bc5e3abd97ae005f402946822447",
+    "labs/68-activation-recompute/mechanism.py": "f2e2b3025a2ba69a83d43bdb0359ca4afa7e38f9ece2cd7d6b65b0b480a8387a",
+    "labs/68-activation-recompute/results-freeze.json": "a0a45a05167a1e71443ae32855de6792003c117a268a74017ec70ba8b46f2086",
+    "labs/68-activation-recompute/results/reference-v1/checkpoint.pt": "52a2b7eba2f07c2ccbe4a6f9c4df16e1bcf3faac70c09764bbca22bf86d9e110",
+    "labs/68-activation-recompute/results/reference-v1/initial.pt": "0c1f70d4d5461b2dcd27c548f9a4efd9d88df7a1c54a7cc6f510ef1ca5a7db54",
+    "labs/68-activation-recompute/results/reference-v1/ordinary.pt": "a0adb039fd7b8a50ec864c734d240c108b8c10b447ace78185452f8171cd15da",
+    "labs/68-activation-recompute/results/reference-v1/report.json": "699d1f7aa538d2f2b2b89a9fedf85614913110af24638f85f96abf22912c4418",
+    "labs/68-activation-recompute/results/reference-v1/run-start.json": "66df0582e0a74327279b9ab4fcc34a8a8e4384f769ac4a458c639491e3421ad9",
+    "labs/68-activation-recompute/run_lab.py": "9e6327a6729c0a32567497c7f1c9588ea10ad49a7f0840e06e00080cfdf5ac80",
+    "research/reading/training-systems-recompute-design.md": "ddc3fecd4fa09b46027e860b35938402f71d63db6fab0a65d97e8f5c46262b1a"
+  },
+  "pages": {
+    "docs/zh-cn/course/12-training-systems/activation-recompute.md": "e1d125b5dfb5c6047d9469ad6aa9c105075074820339ca3edc7aa9fa535fefdf"
+  },
+  "figure": "9aaffe20319178739dd0f6a01af348360f59a169bbfa9cbdb025d6675b1f944e",
+  "code": [
+    "2badf7d599453685ab8be4db32276e5eb51f100d364e51a5233e1abe5bf18cd9",
+    "4dbb2d360eb9de8384079136492ae55e60875c1c8742af6f0768a3e34452186b",
+    "1065e408db673ad674e2e0934899b9fcdd22edb6bf88564ee53681063996d962",
+    "29ba57c262664fb67e7212df5d1ed57c26f4723d4d5006871c27b850c3e061c0"
+  ],
+  "cases": {
+    "2/0": {
+      "gradient": 12.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ]
+      ],
+      "independent": 12.0
+    },
+    "3/0": {
+      "gradient": 18.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          4.5
+        ],
+        [
+          "平方后",
+          20.25
+        ]
+      ],
+      "independent": 27.0
+    },
+    "-2/0": {
+      "gradient": -12.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          -3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ]
+      ],
+      "independent": 12.0
+    },
+    "2/1": {
+      "gradient": 12.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          3.0
+        ]
+      ],
+      "independent": 12.0
+    },
+    "3/1": {
+      "gradient": 18.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          4.5
+        ]
+      ],
+      "independent": 27.0
+    },
+    "-2/1": {
+      "gradient": -12.0,
+      "output": 9.0,
+      "events": [
+        [
+          "乘完",
+          3.0
+        ],
+        [
+          "平方后",
+          9.0
+        ],
+        [
+          "乘完",
+          -3.0
+        ]
+      ],
+      "independent": 12.0
+    }
+  },
+  "groups": {
+    "ordinary": [
+      17224,
+      33096,
+      12800,
+      1728,
+      18568,
+      2696,
+      35792
+    ],
+    "checkpoint": [
+      17224,
+      2856,
+      0,
+      1728,
+      1128,
+      15496,
+      18352
+    ]
+  },
+  "forward": {
+    "shape": [
+      2,
+      4,
+      7
+    ],
+    "dtype": "torch.float64",
+    "forwards": 1,
+    "optimizerSteps": 0
+  },
+  "driver": "5d572ba94ebcc780174fe1cccd4c8cec24257f015cbb336780dacbd5e04f2169",
+  "helper": "6ddd6357a08716a31ef049b50d4b9294def4e8ad483f5d7ecdc7f2333ebe5598",
+  "released": true
+}

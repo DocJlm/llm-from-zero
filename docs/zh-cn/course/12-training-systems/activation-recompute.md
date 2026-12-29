@@ -42,6 +42,10 @@ sources:
     version: v2.8.0；pack/unpack、引用与最内层hooks合同
 ---
 
+<script setup>
+import RecomputeClosure from '../../../.vitepress/theme/components/RecomputeClosure.vue'
+</script>
+
 # 少留一些中间结果，反向时再算回来
 
 学习助手多加了几层，参数仍然能装下，可是一整批材料的前向刚结束，内存就快满了。你检查过日志，没有把每层输出都塞进列表；那些数据是反向传播还要用的。
@@ -297,6 +301,54 @@ Python 函数可以使用定义它时外面的变量，这种引用关系叫闭�
 具体自动求导实现可能报错，也可能把旧图与新的中间值混在一起；不能期待任何变化都能由默认检查发现。不要在前向与反向之间改区域依赖的参数、输入或外部数值。
 
 还有一个容易写错的循环：逐层创建 `lambda x: block(x)`，却让这些函数捕获同一个随后不断变化的 `block` 变量。等反向需要调用时，它可能已经指向最后一层。Lab68直接在一个稳定函数里遍历固定的 `model.blocks`，没有这类延迟捕获。
+
+### 两次平方都是 9，梯度还能反号吗？ {#closure-replay}
+
+先把上面的闭包缩成一个能手算的例子。取 $x=1.5$，函数从外面读系数 $c=2$，先算 $u=cx=3$，再算 $y=u^2=9$。现在求的是 **$y$ 对输入 $x$ 的导数**。平方这一层传回 $2u=6$，乘法这一层再乘 2，得到 12。
+
+只改一行，在前向结束后、调用反向之前把 $c$ 设成 $-2$。如果用新系数把整道题从头算一遍，$u$ 是 $-3$，平方还是 9，导数是 $2\times(-3)\times(-2)=12$。可是在重计算里，整道题并没有从头换掉。
+
+<RecomputeClosure />
+
+先关掉提前停止，选“−2”。你会看到两次平方都得到 9。重建送回的是 $u=-3$，平方的反向因此给出 $-6$。接下来仍沿**原先的乘法**往回走，乘的是 2，最后得到 $-12$。它既不符合原函数，也不符合从头使用新系数的函数。
+
+再选“3”。把新函数独立求导会得到 $2\times4.5\times3=27$，沿原图却得到 $2\times4.5\times2=18$。打开提前停止，最后一条“平方后”记录消失了，错误梯度仍在。改变执行到哪里，解决不了两次读取的值不同。
+
+<details class="check-question">
+<summary>用 PyTorch 2.8 在 CPU 上重现这六种情况</summary>
+
+把下面的代码保存为 `closure_replay.py`，运行 `python -B -X utf8 closure_replay.py`。最后一行把 `True` 改成 `False` 再运行一次。每行依次给出重算系数、原输出、输入梯度和实际追加的事件。每次都新建输入，不跨次累积梯度。
+
+```python
+import torch
+from torch.utils.checkpoint import checkpoint, set_checkpoint_early_stop
+
+def try_again(next_c, early):
+    c = 2
+    events = []
+    x = torch.tensor(1.5, dtype=torch.float64, requires_grad=True)
+
+    def region(v):
+        u = c * v
+        events.append(("乘完", float(u.detach())))
+        y = u.square()
+        events.append(("平方后", float(y.detach())))
+        return y
+
+    with set_checkpoint_early_stop(early):
+        y = checkpoint(region, x, use_reentrant=False,
+                       preserve_rng_state=True, determinism_check="default")
+    c = next_c
+    y.backward()
+    return float(y.detach()), float(x.grad), events
+
+for c in (2, 3, -2):
+    print(c, try_again(c, True))
+```
+
+这里故意换了一个 Python 数，张量的形状、类型和设备没有变。实验采用 PyTorch 2.8.0 的 CPU 非重入实现，不做优化器更新。观察列表只记数值，不参与计算。不要靠改动闭包来控制重建，实际使用时应让两次读到相同的系数，例如把固定的数作为显式参数传入。这段反例与下文的 Lab68 分开运行。
+
+</details>
 
 ### 多执行一次的副作用，不会自行回滚
 
