@@ -149,6 +149,18 @@ print("参数数目：", sum(p.numel() for p in model.parameters()))
 
 不要在每次 `forward` 里重新写 `nn.Linear(...)`。那会每次创建一组新参数，原来那组权重还没来得及学，下次就被另一组替换了。层一般在构造时创建，前向过程重复使用它们。
 
+### 把同一张表抄进 Linear {#copy-directions}
+
+[第 401 课的第二列翻倍](./two-layer-representations#transpose-trap)保留了四个分数。请把那一版写进 `HandXOR`。第一层按行存每个输出所需的权重，第二层只输出一个分数。先在纸上画出两张表，再打开答案。
+
+<details><summary>该抄哪两行，才能让最后一条仍得 −1？</summary>
+
+第一个隐藏单元算 $x_1-x_2$，所以第一行是 `[1., -1.]`。第二个算 $-2x_1+2x_2$，所以第二行是 `[-2., 2.]`。输出层改成一行 `[2., 1.]`。两处偏置保持原值。
+
+在上面定义模型的代码里替换两张权重表，再运行一次。四个分数仍是 `[-1, 1, 1, -1]`。若把第一层写成 `[[1., -2.], [-1., 2.]]`，尺寸仍合适，最后一条却变成 0。看到零时记得检查用的是大于还是大于等于。
+
+</details>
+
 ## 名字叫 weight，不代表它已经登记
 
 在上一章，普通 Tensor 只要设置 `requires_grad=True` 就能求导。**能求导**和**被模块登记为参数**是两件事。
@@ -184,6 +196,12 @@ print("两个梯度：", model.registered.grad.item(), model.ordinary.grad.item(
 - 当前需要梯度的参数量：只对 `requires_grad` 为真的参数累加。
 
 这两个数字在本章手工网络中都是 9。它们不包括普通缓存张量，也不包括下一节的 buffer。共享同一个参数对象时，默认参数枚举会去重，不能把对象被引用几次当成有几份独立权重。
+
+<details><summary>接着运行 model.zero_grad(set_to_none=True)，两个梯度都清掉了吗？</summary>
+
+只清掉了 `registered.grad`。接在 `TwoNumbers` 的例子后面运行这句，再打印 `model.registered.grad, model.ordinary.grad.item()`，会看到 `None 1.0`。模块按登记表清理梯度。即使一个变量能从这次前向拿到梯度，模块也未必知道该清理它。[模块的梯度清理规则](https://docs.pytorch.org/docs/2.8/generated/torch.nn.Module.html#torch.nn.Module.zero_grad)
+
+</details>
 
 ## 有些数要跟着模型走，却不是要训练的权重
 

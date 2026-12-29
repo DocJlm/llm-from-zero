@@ -189,7 +189,47 @@ for name, create in factories.items():
 
 这个表核对规则，不排名性能。就算换成真正的小数据训练，在同一个学习率下某条曲线更低，也不能推出这个算法普遍更好：输入尺度、批大小、初始化、训练步数、各自适合的学习率都可能改变结果。
 
-## Adam里的L2，与AdamW的衰减不是一回事
+### 同样四条数据，给两种规则各走五十步 {#equal-budget}
+
+现在把指定梯度换成[练习用时的真实计算](./training-step#read-regression-log)。四条记录同时参加每次更新，起点都是零，目标都是平均平方误差。每次换规则或学习率都重建参数和优化器。先猜在学习率 0.05 时，第一步能不能复现上一章的 3.093125。
+
+```python
+import torch
+
+torch.set_num_threads(1)
+x = torch.tensor([1., 2., 4., 5.], dtype=torch.float64)
+y = torch.tensor([3., 5., 8., 11.], dtype=torch.float64)
+for rate in (0.01, 0.05):
+    for rule in (torch.optim.SGD, torch.optim.AdamW):
+        pair = torch.nn.Parameter(torch.zeros(2, dtype=x.dtype))
+        opt = rule([pair], lr=rate, weight_decay=0., foreach=False, fused=False)
+        for step in range(1, 51):
+            opt.zero_grad(set_to_none=True)
+            loss = (pair[0] * x + pair[1] - y).square().mean()
+            loss.backward()
+            opt.step()
+            if step in (1, 5, 50):
+                with torch.no_grad():
+                    after = (pair[0] * x + pair[1] - y).square().mean()
+                print(rate, rule.__name__, step, round(after.item(), 6))
+```
+
+<details><summary>第 1、5、50 次更新后，各自的损失是多少？</summary>
+
+| 学习率 | 规则 | 1 次 | 5 次 | 50 次 |
+| ---: | --- | ---: | ---: | ---: |
+| 0.01 | SGD | 31.225725 | 3.458181 | 0.200091 |
+| 0.01 | AdamW | 54.116850 | 51.622865 | 28.517102 |
+| 0.05 | SGD | 3.093125 | 0.208529 | 0.169744 |
+| 0.05 | AdamW | 51.621250 | 40.072367 | 0.261919 |
+
+第一步两边得到的梯度都是 $[-50,-13.5]$。学习率 0.05 时，SGD 把斜率和偏置改到 2.5、0.675。AdamW 的两项首步梯度分别除以接近各自绝对值的数，两项参数都只走到约 0.05。从下一步开始，两边站的位置不同，算出的梯度也会跟着变。
+
+这里关掉了两边的权重衰减。AdamW 使用默认的两项系数 0.9 和 0.999，与前面手算指定梯度时的第二项 0.99 有区别。只看 AdamW 的最后一列，换一次学习率就能让结果相差很远。四行比较限于这四条记录、两个学习率和固定的更新次数。
+
+</details>
+
+## Adam 的 L2 与 AdamW 的权重衰减
 
 314讲过，给目标加 $\lambda\|\theta\|^2/2$，梯度会多出 $\lambda\theta$。对**无动量的普通SGD**：
 

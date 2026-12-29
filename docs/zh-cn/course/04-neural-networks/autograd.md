@@ -286,6 +286,28 @@ print("指定上游贡献后的梯度：", x.grad.tolist())
 
 这不是让 backward 返回完整的“每个输出对每个输入”的导数表，而是将上游贡献沿计算图反向传递，并把汇合路径的贡献相加。这个思路与链式法则中先有 $g_z$、再乘局部导数完全一致。
 
+### 两个预测共用同一对参数 {#shared-predictions}
+
+回到[第 308 课的两个预测](../03-math-ml/chain-rule-computation-graphs#two-predictions)。把上例中分别求平方的两个数换成两组题数的预计用时。参数只有一份，两条记录都要用它。
+
+```python
+import torch
+
+params = torch.tensor([2., 1.], dtype=torch.float64, requires_grad=True)
+w, b = params
+z = torch.stack([2 * w + b, 3 * w + b])
+z.backward(torch.tensor([-2., 2.], dtype=z.dtype))
+print(z.tolist(), params.grad.tolist())
+```
+
+<details><summary>为什么偏置的梯度恰好抵消？</summary>
+
+两组都用 6 分钟作为目标。预计 5 分钟的那组少算 1，预计 7 分钟的那组多算 1。对平方和，给两个输出的上游梯度依次是 −2 和 2。两条路径上的偏置系数都是 1，合起来为 0。斜率的系数不同，算出来是 $2\times (-2)+3\times 2=2$。程序应打印 `[5.0, 7.0] [2.0, 0.0]`。
+
+如果要检查平均平方误差，可以重新运行程序，将上游梯度改成 `[-1., 1.]`。这次得到 `[1.0, 0.0]`。这里被求导的叶张量是 `params`，从中拆出的两个数共用这一份参数。
+
+</details>
+
 ## 六个练习
 
 ### 1. 自动求导会顺便更新参数吗？

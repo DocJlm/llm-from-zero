@@ -45,7 +45,7 @@ PyTorch 中存放这些数的主要对象叫 **Tensor（张量）**。概念上�
 
 本实验固定 PyTorch 2.8.0、NumPy 2.5.3，使用 Python 3.12。固定版本是为了让本书的行为检查可重复，不是把 2.8.0 宣称为当前最新版。
 
-先看你正在用哪个 Python。终端若还在第三编的学习目录，运行：
+先看你正在用哪个 Python。终端若还在第三编的学习目录，运行下面这条命令。没有激活环境时，用原来运行练习的解释器路径替换开头的 `python`，例如 Windows 的 `.\.venv\Scripts\python.exe`。
 
 ```bash
 python -c "import sys; print(sys.executable); print(sys.version)"
@@ -153,6 +153,34 @@ print("预测：", predicted.tolist())
 `@` 仍是矩阵乘法，`*` 仍是逐元素乘法；广播也要遵守轴的匹配规则。换工具不会替你纠正样本与标签对应关系。例如预测为 `(4,1)`，标签为 `(4,)` 时，直接相减会广播成 `(4,4)`。本例先取 `logits[:,0]`，得到一维四个分数，与一维标签对齐。
 
 `tensor.mean(dim=0)` 对第 0 轴求平均；`dim` 在这类 PyTorch 调用中对应前面 NumPy 的 `axis`。保留被归约的轴可以写 `keepdim=True`。仍然要先决定“对样本求平均”还是“对特征求平均”，不要只记参数名。
+
+### 同一行输入，分两次找错 {#two-mismatches}
+
+下面的输入有两个特征。试着只看矩阵的形状和类型，先猜哪一个能乘。把代码单独存为 `check_product.py`，在本章环境里运行 `python -X utf8 check_product.py`。
+
+```python
+import torch
+
+x = torch.tensor([[1., 2.]], dtype=torch.float64)
+for w in (torch.ones(3, 2, dtype=torch.float64),
+          torch.ones(2, 3, dtype=torch.float32),
+          torch.ones(2, 3, dtype=torch.float64)):
+    print(tuple(w.shape), w.dtype)
+    try:
+        product = x @ w
+    except RuntimeError as error:
+        print(error)
+    else:
+        print(product.tolist())
+```
+
+<details><summary>两次报错，该改同一处吗？</summary>
+
+第一张权重表有三行，输入只有两个数，连相乘的项都配不齐。若三行分别代表三个输出，就要先转置。第二张表形状对了，但这次普通矩阵乘法的左右类型不同。把它转成和输入一样的类型，只会改变存数的方式。第三次两处都合适，每个输出都算 $1+2$，得到 `[[3.0, 3.0, 3.0]]`。
+
+只在这次排错练习里我们让程序打印错误后继续试下一张表。自己的训练程序遇到意料之外的错误，应保留出错位置，先停下来看。
+
+</details>
 
 ## NumPy 转 Tensor，默认是不是复制
 
@@ -316,7 +344,7 @@ shared 会看到原数组的修改，copy 的数值不变。from_numpy 在这里
 
 ### 4. 为什么形状一样仍可能不是同一张表？
 
-从正文的 A 出发，`A.reshape(3,2)` 和 `A.T` 各是什么？
+从正文中按行写入 0 至 5 的两行三列表 A 出发，`A.reshape(3,2)` 和 `A.T` 各是什么？
 
 <details>
 <summary>查看解答</summary>

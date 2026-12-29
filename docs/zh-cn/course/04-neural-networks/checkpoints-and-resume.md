@@ -42,7 +42,7 @@ sources:
 
 ## 相同权重，下一步仍能走向不同位置
 
-假设当前一个参数 $w=1$，学习率 $\eta=0.1$，新梯度 $g=3$。使用上一章的普通动量 SGD，动量系数为 0.9，上一步缓冲值为 2：
+假设当前一个参数 $w=1$，学习率 $\eta=0.1$，新梯度 $g=3$。使用[第 409 课的动量 SGD](./optimizers-and-learning-rate)，动量系数为 0.9，上一步缓冲值为 2：
 
 $$
 \begin{aligned}
@@ -79,7 +79,7 @@ $$
 
 另外，`best = model.state_dict()` 通常不是独立的历史快照，里面的张量可能仍共享模型存储。需要保存在内存里时可用 `copy.deepcopy`；需要保存在磁盘时及时序列化。本实验对整个检查点做深复制，随后继续训练不会改动这份快照。[模型状态保存的官方说明](https://docs.pytorch.org/docs/2.8/notes/serialization.html#saving-and-loading-torch-nn-modules)
 
-## seed 是起点，状态是当前读到的位置
+## seed 是起点，状态是当前读到的位置 {#resume-randomness}
 
 随机数生成器（random number generator，RNG）根据内部状态生成一串数。“固定随机种子”是在指定这串数的起点，不是在保存训练中途的位置。
 
@@ -149,7 +149,7 @@ assert torch.equal(next_epoch, expected_next_epoch)
 
 配套代码的 `BatchStream` 明确管理排列、游标和轮次，再用 `DataLoader(batch_sampler=[indices], num_workers=0)` 加载指定的一批。每批新建一次迭代器是方便看清保存边界的教学选择，不是高吞吐写法。
 
-还有一个隐藏的随机调用：PyTorch 2.8 的 DataLoader 即使 `num_workers=0`，创建迭代器时也会抽内部 base seed。本例传入独立的 `loader_generator` 并保存状态，让这次抽样不挤占 Dropout 的 RNG。数据变换没有随机增强，也没有后台预取，因此“已消费游标”能直接对应完成的更新。
+可以做一下[创建迭代器前后的状态比较](./validation-modes-and-regularization#loader-seed)。PyTorch 2.8 的 DataLoader 即使 `num_workers=0`，创建迭代器时也会抽内部 base seed。本例传入独立的 `loader_generator` 并保存状态，让这次抽样不挤占 Dropout 的 RNG。数据变换没有随机增强，也没有后台预取，因此“已消费游标”能直接对应完成的更新。
 
 ## 恢复顺序也属于算法
 
@@ -203,16 +203,16 @@ assert torch.equal(next_epoch, expected_next_epoch)
 
 主程序记录每步 Dropout 的 0 或 4/3 缩放、更新前参数、预测、MSE、梯度、动量和更新后参数。为让掩码可见，先对同形状的全 1 张量应用 Dropout，再乘隐藏激活，执行的仍是同一类逐元素随机缩放。
 
-完整程序和说明在仓库 `labs/16-validation-checkpoints`。已准备课程环境后，从仓库根目录运行：
+完整程序和说明在 [第四编实验包](/labs/neural-networks/neural-networks-v1.zip)的 `labs/16-validation-checkpoints`。准备好课程环境后，进入解压后能直接看到 `labs` 文件夹的那一层。若使用教材源码，就在仓库根目录。先运行下面两条命令。
 
 ```bash
 python -X utf8 labs/16-validation-checkpoints/validation_checkpoints.py
 python -X utf8 labs/16-validation-checkpoints/check_examples.py
 ```
 
-这里的 `python` 指已安装本实验依赖的解释器。若在[张量一章](./torch-tensors)单建了 `.venv-torch`，可以先在学习目录里激活它，再切到教材仓库根目录运行上面的命令。原实验记录使用 Python 3.12.10、torch 2.8.0+cpu、NumPy 2.5.3。默认打印摘要，不保存文件。
+这里的 `python` 指已安装本实验依赖的解释器。若在[张量一章](./torch-tensors)单建了 `.venv-torch`，可以先在学习目录里激活它，再切到刚才选好的目录运行上面的命令。原实验记录使用 Python 3.12.10、torch 2.8.0+cpu、NumPy 2.5.3。默认打印摘要，不保存文件。
 
-下面是从完整实现调用关键步骤的可运行小例子，仍从仓库根目录运行。数据、模型及恢复方法都来自已交付的实验文件；没有下载权重：
+把下面这段保存为与 `labs` 同级的 `resume_demo.py`，在刚才的目录运行 `python -X utf8 resume_demo.py`。数据、模型及恢复方法都来自已交付的实验文件；没有下载权重：
 
 ```python
 import sys
@@ -277,7 +277,7 @@ torch.load(..., map_location="cpu", weights_only=True)
 | 不恢复全局 RNG | 4 | 0.012549 |
 | 游标重设为 0 | 4 | 0.017273 |
 
-漏调度器时，第 4 步仍能使用优化器保存的 0.01，所以参数暂时一致；这次更新后的调度计数已经错了，第 5 步步幅才分开。“加载后看起来差不多”容易漏掉这种延迟出现的错误。
+漏调度器时，第 4 步仍能使用优化器保存的 0.01，所以参数暂时一致。若你在第 4 步末尾先查下次学习率，会看到完整恢复的一边已降到 0.005，漏掉调度器的一边仍是 0.01。第 5 步才会从参数值看出差别。“加载后看起来差不多”容易漏掉这种延迟出现的错误。
 
 ![四种遗漏状态对照：完成第3步时参数相同，恢复训练后陆续与连续训练分开；完整恢复始终相同](/images/neural-networks/checkpoint-divergence.png)
 

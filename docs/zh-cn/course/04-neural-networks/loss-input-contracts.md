@@ -308,6 +308,29 @@ $V$ 是有效记录集合。分母不再只是记录数。对本章最初两条�
 
 </details>
 
+### 位置数恰好等于类别数时 {#equal-axes}
+
+只看一条句子，两个位置各有两个候选。两个位置都把第 0 类当成正确答案，模型也都给它更高的分数。把下面的代码保存为 `axes.py`，先猜两次计算会不会报错。
+
+```python
+import math
+import torch
+from torch.nn import functional as F
+
+z = torch.tensor([[[math.log(3), 0.], [math.log(3), 0.]]], dtype=torch.float64)
+y = torch.tensor([[0, 0]])
+for scores in (z.transpose(1, 2), z):
+    print(tuple(scores.shape), round(F.cross_entropy(scores, y).item(), 6))
+```
+
+<details><summary>两个形状都是 (1,2,2)，为什么损失不同？</summary>
+
+原表每行对应一个位置。第一种写法把类别转到第 1 维，比较的是同一行的两个分数。正确类概率为 3/4，两处的损失都是 $\ln(4/3)$，约 0.287682。
+
+直接传原表，接口会把同一列的两个位置当成两个类别。第一列是两个 $\ln 3$，第二列是两个 0，每次都平分成 1/2，损失约 0.693147。两次都能执行。调试时可以故意让位置数和类别数不同，再对照一条记录手算。
+
+</details>
+
 ## 在模型外先检查这张表
 
 | 任务 | 模型最后输出 | 目标 | 常见损失 |

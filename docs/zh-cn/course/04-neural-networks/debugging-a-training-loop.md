@@ -112,7 +112,7 @@ assert final_loss < 0.03
 
 如果这段成功，而完整脚本失败，可以逐一加回打乱、分批、正则化和设备迁移，找出差异从哪一步出现。一次加回所有机制，就又失去定位能力。
 
-## 梯度不为零，参数也可能原地不动
+## 梯度不为零，参数也可能原地不动 {#which-weight}
 
 先看只有一个参数的情况。输入 $x=2$，预测 $\hat y=wx$，目标为 0，当前 $w=1$：
 
@@ -156,7 +156,7 @@ $$
 
 普通、无动量、无衰减的 SGD 有 $\Delta\theta=-\eta g$，因此 $\|\Delta\theta\|_2=\eta\|g\|_2$。这是本实验可以逐步核对的关系，不能直接套在 Adam、带动量或裁剪前梯度上。
 
-即使当前 lr 不为零，还可能把优化器绑到了另一个对象。例如重新创建了 `model`，却沿用旧模型的 optimizer。当前模型收到梯度，optimizer 更新的却是另一组参数。可以比较它们是否指向同一组对象：
+即使当前 lr 不为零，还可能把优化器绑到了另一个对象。例如重新创建了 `model`，却沿用旧模型的 optimizer。当前模型收到梯度，优化器却只检查另一组参数。下面这个例子中，旧模型根本没有梯度，所以两个模型都不会动。可以比较它们是否指向同一组对象：
 
 ```python
 import torch
@@ -183,6 +183,20 @@ assert torch.equal(model.weight, before)
 ```
 
 这是故意写错的例子。修复方式是让优化器绑定当前模型的参数，并明确何时加载它的历史状态，而不是在旁边再调用一次 `backward()`。
+
+<details><summary>把当前模型交给新优化器，怎样确认这次真的改对了？</summary>
+
+重新从头运行上例，只把创建 SGD 那行的 `old_model.parameters()` 换成 `model.parameters()`，并把最后两句断言改成下面三句。
+
+```text
+assert model_ids == optimizer_ids
+torch.testing.assert_close(model.weight, before - 0.1 * model.weight.grad)
+assert old_model.weight.grad is None
+```
+
+这次仍得到梯度 8，当前权重从 1 变成约 0.2。前后两次只看梯度检查不出区别。这里恰好打算训练当前模型的全部参数，才要求两个集合相等。若只训练最后一层，应对照那一层计划更新的参数。
+
+</details>
 
 ## None 和 0 不是一回事
 

@@ -177,7 +177,7 @@ print("更新后梯度仍在：", model.weight.grad.item(), model.bias.grad.item
 
 这些动作不是可以任意调换的按钮。若先 `step` 再 `backward`，这次更新拿不到刚计算的梯度；若反传后马上清零再更新，刚得到的梯度又被清掉了。
 
-## shape 对了，损失才是在比较同一条记录
+## 先核对形状，再核对记录顺序
 
 预测为 `(4, 1)`，若目标误写成 `(4,)`，两个张量相减会广播成 `(4, 4)`。这时第一条预测会和多条目标比较，已经不是本章的逐条残差。
 
@@ -198,6 +198,8 @@ print("正确 MSE：", round(residual.square().mean().item(), 6))
 
 正确输出形状是 `(4, 1)`。`reshape(-1, 1)` 中的 `-1` 让程序根据元素总数推断第一维，本例推断为 4。训练代码应主动检查预测与目标形状相同；不能看到库发了 warning 却仍有一个数字，就认为损失有效。
 
+形状对齐后，若只交换目标的前两行，程序仍能逐项相减。请把 `target_column` 换成 `target_column[[1, 0, 2, 3]]` 再算一遍，MSE 会从 3.093125 变成 5.593125。检查两边的编号，才能发现第一条预测正在和第二条记录比。也可以回到[第三编的配对表](../03-math-ml/numpy-shapes-axes-broadcasting#match-by-id)动手换一次。
+
 另一个容易漏的细节是 `reduction`，即怎样把逐元素损失合成结果：
 
 | 取值 | 得到什么 |
@@ -208,7 +210,7 @@ print("正确 MSE：", round(residual.square().mean().item(), 6))
 
 本例一条记录只有一个输出，所以除以元素数 4，也就是除以记录数 4。若以后有 `(4, 3)` 的连续目标，`mean` 默认除以 12，而不是只除以 4。这个口径会直接影响梯度尺度。[MSELoss 文档](https://docs.pytorch.org/docs/2.8/generated/torch.nn.MSELoss.html)定义的是对所有元素取平均。
 
-## 重复一百次，仍然是同一组操作
+## 重复一百次，仍然是同一组操作 {#read-regression-log}
 
 同一步里为什么有两个损失？先对照 `weight` 和 `bias` 读 `loss`，再对照 `weight_after` 和 `bias_after` 读 `loss_after`。步号从 0 开始。把 `step` 为 0 的更新后参数和 `step` 为 1 的更新前参数放在一起，看看它们能不能对上。
 
@@ -217,6 +219,15 @@ print("正确 MSE：", round(residual.square().mean().item(), 6))
 ~~~sh
 python -X utf8 labs/13-modules-and-training/modules_training.py
 ~~~
+
+想把两行并排看，可以在这条命令末尾加上 ` --output-dir step-run`。选一个还不存在的目录名，程序会在其中写出 `report.json` 和 `regression-history.csv`。前一份还含有[六层信号观测](./activations-and-initialization#variance-vs-moment)。打开后一份，先核这两行。
+
+| CSV 的 step | 更新前损失 | 更新后损失 | 更新后斜率 | 更新后偏置 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 54.75 | 3.093125 | 2.5 | 0.675 |
+| 1 | 3.093125 | 0.366266 | 1.9225 | 0.5325 |
+
+同一次更新在下面短程序的 `history` 里记的是**完成次数**。因此 CSV 的第 0 步对应短程序的第 1 次更新，最后一行的第 99 步对应第 100 次更新。
 
 每次更新后，要用新参数再做一次前向，建立这一轮的计算图，得到这一轮的梯度。下面的代码可以独立保存并运行，不需要先运行前面的代码块。
 

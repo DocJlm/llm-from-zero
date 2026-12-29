@@ -304,6 +304,34 @@ assert all(parameter.grad is None for parameter in model.parameters())
 
 假设一段录音有 397 帧，每次只读其中连续的 128 帧。从 0 给帧编号，两次取样分别从编号 74 和 96 开始，送进模型的内容就变了。即使固定取样位置，同伴更长时增加的补行也可能改变结果。排查时先把样本编号、裁切起点和有效长度一起记下，再按[两帧换同伴的实验](/zh-cn/course/16-multimodal/audio-inputs#same-two-frames)分别改变批次宽度和同伴内容。最后数一遍实际评测的编号，别漏掉凑不满一批的样本。
 
+### 连顺序都没打乱，为什么下一次随机数变了？ {#loader-seed}
+
+刚才验证直接收到了两个 Tensor。现在让相同的两条记录先经过加载器。既不打乱数据，也不启动额外进程，只创建迭代器，先别取第一条。
+
+```python
+import torch
+from torch.utils.data import DataLoader
+
+for separate in (False, True):
+    torch.manual_seed(7)
+    g = torch.Generator().manual_seed(7) if separate else None
+    loader = DataLoader([10, 20], batch_size=2, shuffle=False,
+                        num_workers=0, generator=g)
+    before = torch.get_rng_state().clone()
+    stream = iter(loader)
+    print(separate, torch.equal(before, torch.get_rng_state()), next(stream).tolist())
+```
+
+<details><summary>两次都读到 [10, 20]，中间一列会相同吗？</summary>
+
+第一行是 `False False [10, 20]`，第二行是 `True True [10, 20]`。第一个布尔值表示有没有另给加载器一台随机数生成器，第二个表示创建迭代器前后，默认生成器的状态是否相同。
+
+在[本课版本的迭代器初始化代码](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/utils/data/dataloader.py#L651-L657)中，找 `_base_seed` 和 `generator=loader.generator`。加载器要抽一个内部种子。没有指定专用生成器时，这次抽取占用了默认随机序列里的位置。训练中下一次 Dropout 也许会因此换一张掩码。
+
+这两轮重设相同种子，只为让试验从同一点出发。训练中途要保留的是[生成器走到的位置](./checkpoints-and-resume#resume-randomness)。
+
+</details>
+
 ## 别把两种模式的 loss 硬比
 
 加入 Dropout 后，训练 loss 含随机掩码；验证时掩码关闭。加入 BN 后，两者还可能使用不同统计。训练日志若只记当前 batch，而验证记全部验证样本，数据范围又不同。
@@ -334,7 +362,7 @@ assert all(parameter.grad is None for parameter in model.parameters())
 <details>
 <summary>展开解答</summary>
 
-只要参数需要梯度、损失存在相应依赖，参数仍会更新。eval 不关闭求导，也不禁止优化器。标准 Dropout 此时是恒等映射，不随机丢弃。这里是“用评估行为计算并优化”，不是普通的 Dropout 训练方式。
+参数可能更新。比如标量权重为 1，当前梯度为 8，交给没有动量和衰减的 SGD，学习率 0.1 时会变成 0.2。即使保留同一条求导路径，把学习率改成 0，权重也会停在 1。还要检查优化器是否管理这个参数。标准 Dropout 在评估模式下直接传回输入，既不随机丢弃，也不阻止求导。可以接着做[第 412 课的排错练习](./debugging-a-training-loop#which-weight)。
 
 </details>
 

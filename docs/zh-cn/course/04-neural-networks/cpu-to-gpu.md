@@ -76,13 +76,25 @@ python -X utf8 precision_bill.py --bf16
 
 第二条命令在 CPU 前向允许适用的算子自动选择 BF16。两份输出里的 `hidden` 同为九行八列，FP32 占 288 字节，BF16 占 144 字节；九行三列的输出 `logits` 从 108 字节变成 54 字节。回头看 `parameters` 和 `gradients`，二者仍各占 236 字节。九个整数标签也始终占 72 字节。拿隐藏值的减半比例去乘整次训练的内存，会算错多项。[PyTorch 2.8 自动混合精度](https://docs.pytorch.org/docs/2.8/amp.html)
 
+### 更新后清空梯度，还剩多少字节？ {#after-clear}
+
+把上表中第一次更新后的四列加起来，别漏了两份矩。再加上输入归一化用的 12 字节。下一行去掉的是哪一项？
+
+<details><summary>用 precision_bill.py 对照两次加法</summary>
+
+读 `after_first_step`，参数和梯度各 236 字节，两个矩又各 236 字节，加上计数器和缓冲区，合计 $4\times236+16+12=972$ 字节。再读 `after_clear`，梯度从 236 变成 0，还剩 736 字节。下次更新要接着用前面的矩与步数，所以它们还在。
+
+两次都没把输入、标签、输出、激活或临时工作区算进去。观察进程占用时，即使梯度张量不再由参数引用，分配器也可能留着这块空间待下次使用。
+
+</details>
+
 ::: details 为什么 257 在 FP16 能原样读回，换成 BF16 却成了 256？
 这两个格式都用两个字节，分给指数和有效数字的位数不同。在 256 附近，BF16 相邻可表示数是 256、258，257 在正中间，按就近舍入、平局取偶落在 256。FP16 在这个范围分得更细。再看 70,000，FP16 会溢出到无穷，BF16 仍能存一个有限近似值 70,144。回看 `roundtrip` 的实值，再到[第十二编的数值精度](../12-training-systems/training-precision)追踪很小的参数更新。
 :::
 
 ## 先检查能用什么，不要把回退当成功
 
-下面只查询后端是否可用，不会下载包或模型：
+下面先查后端，再实际创建一个数，打印这个数所在的设备。即使能构造设备名，也要确认真能在上面分配张量。
 
 ```python
 import torch
@@ -96,7 +108,8 @@ if requested == "cuda" and not torch.cuda.is_available():
 if requested == "mps" and not torch.backends.mps.is_available():
     raise RuntimeError("请求了 MPS，但当前运行环境不可用")
 device = torch.device(requested)
-print("本次实际设备：", device)
+probe = torch.zeros(1, device=device)
+print("本次实际设备：", probe.device)
 ```
 
 CPU 是完整可运行的起点。若指定 CUDA/MPS，却不可用，不要静默改成 CPU 后仍把结果记成 GPU 实验。
@@ -327,7 +340,7 @@ python -X utf8 labs/17-training-diagnostics/training_diagnostics.py --device cud
 python -X utf8 labs/17-training-diagnostics/training_diagnostics.py --device mps --output labs/runs/lab17-mps-a
 ```
 
-这三个目录名只是例子，选择实际具备条件的命令；不可用的显式请求会报错。报告记录实际后端、float32 比较误差条件、五组计时和范围，不填补未运行设备的“预计实测”。不要覆盖已有结果来挑选最好看的一次。
+三条命令选一条即可。在解压后与 `labs` 同级的位置运行，输出目录名要尚未使用。不可用的显式请求会报错。报告记录实际后端、float32 比较误差条件、五组计时和范围，不填补未运行设备的“预计实测”。不要覆盖已有结果来挑选最好看的一次。
 
 ## 练习
 
