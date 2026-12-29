@@ -42,6 +42,10 @@ sources:
     version: 固定原始配置、tokenizer与权重身份
 ---
 
+<script setup>
+import DeploymentBudget from '../../../.vitepress/theme/components/DeploymentBudget.vue'
+</script>
+
 # 把学习助手放到自己的电脑上
 
 现在，我们希望学习助手回答这样一个问题：
@@ -112,9 +116,11 @@ SHA-256把整个文件的字节映射为一串固定长度的结果。它适合�
 
 ## 3．先准备目录，再核对下载
 
-下面从**本书仓库根目录**开始。Python 3.10或更新版本用于校验文件；Git取得源码；CMake和C++编译器用于生成推理程序。建议使用CMake 3.28或更新版本，避免仅满足根目录最低声明却不满足CLI的构建依赖。模型推理本身不要求先安装PyTorch。
+下面从**推理实验包解压后含有 `labs` 的目录**开始。使用完整仓库时，也可以从仓库根目录开始。先确认能找到 `labs/79-local-deployment/artifact.json` 和同目录下的 `verify_artifact.py`。只想先核对一次运行的同学，可以直接跳到[读日志](#read-cli)，不用下载权重。
 
-先取得固定源码，再进入本次练习目录：
+Python 3.10或更新版本用于校验文件；Git取得源码；CMake和C++编译器用于生成推理程序。建议使用CMake 3.28或更新版本，避免仅满足根目录最低声明却不满足CLI的构建依赖。模型推理本身不要求先安装PyTorch。
+
+确认 `labs/runs/local-deployment` 是本次练习的新目录。下面的命令会在这里建立源码目录。每条命令成功后再执行下一条。
 
 ```bash
 git clone --branch v0.4.1 --depth 1 https://github.com/ggml-org/llama.cpp.git labs/runs/local-deployment/llama.cpp
@@ -173,7 +179,7 @@ Linux/macOS用：
 mv -n models/Qwen3-0.6B-Q8_0.gguf.part models/Qwen3-0.6B-Q8_0.gguf
 ```
 
-这里没有把模型文件加入Git仓库。本书默认忽略整个`labs/runs/`，因此本次`records/`也不会自动随本书提交。需要备份时，把不含大权重的配置、来源清单和实验记录另存到你自己的受版本管理目录，再检查Git确实跟踪了它们；大权重另存。模型本身采用Apache-2.0许可；若再分发模型或转换产物，应同时保留适用的许可、来源和修改说明。[固定模型许可](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE)
+这里没有把模型文件加入Git仓库。完整仓库的 Git 规则默认忽略整个 `labs/runs/`，因此本次`records/`也不会自动随本书提交。需要备份时，把不含大权重的配置、来源清单和实验记录另存到你自己的受版本管理目录，再检查Git确实跟踪了它们；大权重另存。只解压实验包不会自动继承作者仓库的忽略规则，请勿把整个练习目录直接加入版本管理。模型本身采用Apache-2.0许可；若再分发模型或转换产物，应同时保留适用的许可、来源和修改说明。[固定模型许可](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE)
 
 ## 4．把源码变成CPU能执行的程序
 
@@ -214,19 +220,19 @@ CMake太旧、生成器不匹配或编译器找不到，发生在模型读取之
 
 ## 5．先让它只回答一次
 
-在Linux/macOS中运行：
+本次运行会在本机临时启动监听。先关闭不可信网页，在自己控制的环境中只用公开的练习问题。不要在提示、日志和截图里放密钥或私人资料。记录中的回环地址只说明监听位置，不能当成访问认证。这个固定版本的样例日志还提示允许所有跨源来源且未设置 API 密钥。这里不开远程入口，不接工具，单轮完成后确认程序已退出。[引擎的跨源设置说明](https://github.com/ggml-org/llama.cpp/pull/25655)
+
+在 Linux 或 macOS 中运行：
 
 ```bash
 ./build-cpu/bin/llama-cli --verbosity 3 --log-file records/cpu-info.log -o records/cpu-answer.txt -m models/Qwen3-0.6B-Q8_0.gguf --device none -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
 ```
 
-Windows PowerShell把开头的程序路径改成：
+Windows PowerShell 用下面这一整条命令。两套命令只选与当前构建对应的一套。
 
 ```powershell
-.\build-cpu\bin\Release\llama-cli.exe
+.\build-cpu\bin\Release\llama-cli.exe --verbosity 3 --log-file records/cpu-info.log -o records/cpu-answer.txt -m models/Qwen3-0.6B-Q8_0.gguf --device none -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
 ```
-
-其余参数接在同一条命令后面。不要只执行程序路径后按回车，再把参数逐条当命令运行。
 
 这次是功能检查，所以显式开启`--verbosity 3`并将程序日志写到`records/cpu-info.log`，将本轮对话另存为`records/cpu-answer.txt`。新版CLI默认只显示较高严重度的日志；不打开相应日志级别，就可能看不到需要核对的加载信息。日志文件不代替问题与参数记录，回答文件也不是完整对话档案。每次新实验使用新文件名，避免覆盖之前的回答。后续测时间时记录日志级别，不把大量日志输出的耗时混成纯模型计算。
 
@@ -262,6 +268,22 @@ Windows PowerShell把开头的程序路径改成：
 
 一次真实的 CPU 运行里，`cpu-answer.txt` 同时写出了 `User:` 问题和 `Assistant:` 回答。助手正确求出了 $-x^2+3x+2$ 的导数，却据此说梯度始终指向最低点。这个二次函数开口向下，在实数域上甚至没有最低点。先核对原文件，再检查推理在哪一步出了错。[CPU 原始问答与服务记录](/labs/inference-cpu-record/inference-cpu-record.zip)
 
+
+### 一份日志，为什么同时写着 238 和 237？ {#read-cli}
+
+不用启动推理程序。打开上面的 CPU 记录包，从 `provenance.json` 的 `cli_command` 核对当时实际运行的命令，再读 `cli/version.txt`、`cli/cpu-info.log` 和 `cli/answer.txt`。命令中的 `records/cpu-answer.txt` 对应包中的 `cli/answer.txt`。
+
+| 查找日志中的这几个字 | 这一轮读到什么 |
+| --- | --- |
+| `n_ctx_slot` | 容量 2048 |
+| `prompt eval time` | 提示阶段计入 52 枚 |
+| `eval time`（不带 prompt） | 生成计数为 186 枚 |
+| `total time` | 两项共 238 枚 |
+| `stop processing` | 释放时 `n_tokens = 237`，`truncated = 0` |
+
+在这次普通单轮路径里，52 枚提示已经送入。生成 186 枚，要把前 185 枚陆续送回模型。最后一枚选出后请求就结束了。所以总计数是 $52+186=238$，而此时已经送入的有 $52+185=237$。这正是[首次前向与后续解码](./prefill-and-decode#two-forwards)里差一枚的情形。[计数与释放源码](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/tools/server/server-context.cpp#L536-L652)
+
+这份日志里，186 小于新增上限 256。单看 `truncated = 0` 不能反推出一定遇到了哪一枚结束符，还得看停止条件和引擎能提供的记录。最后再数 `Assistant:` 后的句子。即使不检查数学，也能看到它没有遵守“最多三句话”。
 
 ## 6．换到GPU，先看哪些计算真的过去了
 
@@ -355,6 +377,10 @@ M_{\text{KV}}&=2\times28\times1\times2048\\
 $$
 
 这个数是**缓存实际达到2048个token时的有效载荷估算**，也可以作为按这个容量填满时的理论K/V载荷预算。它不是程序报告的峰值，也没有包含分配粒度、对齐、缓存类型变化和工作区。实际是否按给定容量预分配、是否量化KV，仍取决于引擎配置。把容量从2048加到4096，填满容量对应的理论预算翻倍；若仍处理同一条短问题，已经写入的token数不必翻倍。权重文件不会跟着翻倍。
+
+先看下面的“释放前”。保持已处理的位置数不变，把容量从 2048 切换到 4096。接着选“假设填满”，看看哪一项才随容量翻倍。
+
+<DeploymentBudget />
 
 还要检查输入是否装得下。提示token数不仅包含可见问题，还包含system文字、角色标记和模板前缀；输出预算也要预留空间。把上下文设成2048，不等于能塞入2048个输入token后再生成256个token而毫无额外条件。
 
