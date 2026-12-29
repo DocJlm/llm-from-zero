@@ -59,7 +59,7 @@ def check93(root):
     a,b=read(old/'report.json'),read(now/'report.json')
     assert a.keys()==b.keys()
     for k in a:
-        if k not in ('wall_seconds','environment','artifacts'):assert a[k]==b[k],k
+        if k not in ('wall_seconds','environment','artifacts','runs'):assert a[k]==b[k],k
     assert b['environment']['jsonschema']==a['environment']['jsonschema']=='4.26.0'
     assert b['execution_scope']['model_requests']==0 and b['invalid_diagnostics']==dict(cases=20,matches_design=20)
     assert len(a['runs'])==70
@@ -67,10 +67,24 @@ def check93(root):
     first={item['path']:item for item in a['artifacts']}
     second={item['path']:item for item in b['artifacts']}
     assert first.keys()==second.keys()
-    changed=sorted(k for k in first if first[k]!=second[k])
-    assert changed==['code/README.md','code/test_controller.py'],changed[:5]
-    for path in changed:assert (now/path).read_bytes()==(root/key/Path(path).name).read_bytes()
-    return dict(tests=7,artifacts=639,changed=changed,reference=digest(old/'report.json'),groups=b['groups'],
+    updated=['code/README.md','code/test_controller.py']
+    runs=set()
+    for prior,current in zip(a['runs'],b['runs'],strict=True):
+        for step,path,lookup in ((prior,old,first),(current,now,second)):
+            info=step['run']
+            key='runs/'+step['scenario_id']+'/run.json'
+            assert info==lookup[key] and info['path']==key
+            detail=read(path/key)
+            assert detail['wall_seconds']==step['wall_seconds']>=0
+            assert detail['counters']==step['counters'] and detail['stop_reason']==step['stop_reason']
+        assert dict(prior,wall_seconds=None,run=None)==dict(current,wall_seconds=None,run=None)
+        assert dict(read(old/key),wall_seconds=None)==dict(read(now/key),wall_seconds=None),key
+        runs.add(key)
+    assert len(runs)==70
+    changed=sorted(k for k in first if first[k]!=second[k] and k not in runs)
+    assert changed==updated,changed[:5]
+    for path in updated:assert (now/path).read_bytes()==(root/'labs/93-agent-control'/Path(path).name).read_bytes()
+    return dict(tests=7,artifacts=639,per_run_times_checked=len(runs),updated=changed,reference=digest(old/'report.json'),groups=b['groups'],
                 execution=b['execution_scope'],invalid=b['invalid_diagnostics'],reviews=b['author_review_summary'])
 
 def check94(root):
