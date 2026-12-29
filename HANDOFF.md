@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 学生前缀与蒸馏配方的版本
+
+作者私有版本 `2b771d289`。见[第 1008 课复核](research/first-edition-review/part10d-goals-20261229.md)。复算六个 Lab56 分支和 198 个根分数例。修复 320 像素下滑块越界，区分历史成绩与 12 月文档中的新示例模型。运行 `python -B -X utf8 research/first-edition-review/part10d-goals-20261229-check.py --node` 核对版本、目标和 17 项定向测试。4 次页面检查、76 个交互状态、2 次取包通过。临时预览已释放。
+
+逐课累计 86/180 课、373/906 项。第十编还余 1009 与 1010 共 10 项，接 Lab57 和 Lab54 的留存探针。整站增量从作者 `3aedd9a12`、读者 `91f04c439` 和 [24 次提交回放](research/first-edition-review/reader-eight-20261229-resume.py) 接续，包含第九编起全部修订。维持私有。
+
 ## 2026-12-29 奖励模型和直接偏好优化
 
 作者私有版本 `88aaf30e3`。见[第 1006 至 1007 课复核](research/first-edition-review/part10c-goals-20261229.md)。核对五段 Python、两种问题权重、各 192 种连续分批及 Lab55 的一步恢复。修复空比较组静默跳过和 KL 零质量项。运行 `python -B -X utf8 research/first-edition-review/part10c-goals-20261229-check.py --node` 核对版本、目标和 17 项定向测试。8 次页面检查、72 个交互状态、4 次取包通过。临时预览已释放。
