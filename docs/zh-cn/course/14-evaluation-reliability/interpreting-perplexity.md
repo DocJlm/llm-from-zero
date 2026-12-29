@@ -42,6 +42,10 @@ sources:
     version: comparison-v2；固定选择权重的测试分项、生成汇总、覆盖与评测历史
 ---
 
+<script setup>
+import WindowTarget from '../../../.vitepress/theme/components/WindowTarget.vue'
+</script>
+
 # 两个loss，先问是不是同一道题
 
 在[小模型SFT实验](/zh-cn/course/10-finetuning/small-sft-training)里，两份选中的权重留下了这样一张表：
@@ -257,6 +261,35 @@ $$
 
 还要小心接口分支：PyTorch的`CrossEntropyLoss`既接受类别索引，也接受类别概率。后者先对各类的损失作加权和，`mean`再按预测位置数平均；不能照搬前面“除以真实标签权重之和”的公式。`ignore_index`也只适用于类别索引目标。这里不是要记住所有接口变体，而是学会检查代码究竟调用了哪一种。[PyTorch 2.8接口定义](https://docs.pytorch.org/docs/2.8/generated/torch.nn.CrossEntropyLoss.html)
 
+#### 标签指向同一类，为什么平均数相差一倍？
+
+把第 3.3 节的两次预测交给 PyTorch 2.8。第一次要猜第 0 类，第二次要猜第 1 类。可以把正确答案写成编号 `[0, 1]`，也可以把每个编号改写成一整行概率 `[[1, 0], [0, 1]]`。先猜哪行输出会变。下面的练习可选，使用 CPU，不需要模型文件。
+
+```python
+import torch
+from torch.nn.functional import cross_entropy
+
+p = torch.tensor([[0.5, 0.5], [0.75, 0.25]], dtype=torch.float64)
+x = p.log()
+ids = torch.tensor([0, 1])
+one_hot = torch.eye(2, dtype=x.dtype)
+w = x.new_tensor([1, 3])
+
+for labels in (ids, one_hot):
+    parts = cross_entropy(x, labels, weight=w, reduction="none")
+    mean = cross_entropy(x, labels, weight=w)
+    print([round(v, 6) for v in parts.tolist()], round(mean.item(), 6))
+```
+
+`cross_entropy` 接受未归一化的分数。这里把概率取对数送进去，再做 softmax 会还原每行概率。两行输出开头都是 `[0.693147, 4.158883]`，说明两个位置的加权损失完全一样。**变的是求平均时的除数。**
+
+| 标签写法 | 分子 | 除以 | 平均损失 |
+| --- | --- | --- | ---: |
+| 类别编号 | 两项加权损失之和 | 权重之和 4 | 1.213008 |
+| 概率行 | 两项加权损失之和 | 位置数 2 | 2.426015 |
+
+把两个权重同时乘 2，先别运行，试着预测结果。前一种的分子和分母都翻倍，平均值不变。后一种只把分子翻倍。若把类别编号改成概率行时训练曲线突然跳了一截，先逐项核对加数和分母。
+
 ### 3.5 一个训练目标里，还可能有别的项
 
 例如程序记录：
@@ -424,6 +457,12 @@ $$
 stride4的总和反而最小，因为它加的项更少。单独比$S$又会得出另一种误解。应先核对覆盖，再用与问题一致的分母读平均值。
 
 原记录还有一个有用的细节：目标8在stride1中看到“你、用、AI”，在stride3中看到“用、AI”，两条NLL却都约为0.916291。上下文变了，不等于每一项概率必然改变。
+
+先选位置 4，依次切换三个步长。步长 4 的第二个窗口已经读到了第一个句号，为什么还会显示“漏计”？再选位置 5，看看这个句号这次出现在哪一栏。
+
+<WindowTarget />
+
+第一个句号位于新窗口的开头。按这份实验窗口内移位的规则，没有上一格的输出负责预测它，但它能作为历史去预测“你”。所以在输入里搜到句号，不能证明句号已经计入损失。把位置切到 8，会发现最后一个窗口只剩一个句号，连后续目标也没有。
 
 ### 5.2 一张“目标账”，比一个总数更能说明问题
 
@@ -608,6 +647,8 @@ $$
 
 生成采用固定greedy选择，没有先滤掉角色标记再美化结果。EOT是唯一的停止token，另外还有新token数和上下文上限。进入每个答案轮时，仍提供此前的参考历史；不能把这张表标题改成“完整自由对话成功率”。
 
+**亲自找一次只有结束符的回答。** 在 full 分支的 `test.generation.records` 里搜 `absolute_value-two_turn`，找到 `message_index` 为 3 的那条。参考答案是“零。”，参考编号为 `[276, 5, 285]`，模型从提示后只生成了 `[285]`。查 `config.generation.stop_id`，285 就是 EOT。于是这条记录同时满足三件事。它正常停下，没写非法内容，却连一个正文字符也没有交出来。若只看停止率，恰好会漏掉这种错误。
+
 ### 7.4 词表覆盖，给出了另一种上限
 
 再找`coverage.test`：
@@ -647,7 +688,7 @@ labs/54-small-sft/outputs/comparison-v2/report.json
 
 第一份用手写条件规则说明上下文与覆盖，第二份用既有SFT结果说明总量与分项。**它们不组成一张PPL排行榜**：模型、文本、词表和条件都不同。
 
-需要下载文件时，从前面对应的GitHub文件链接保存原JSON；已有仓库副本就直接打开。新建自己的`likelihood-comparison.md`记录分析，不覆盖原报告。
+解压本课开头的实验包，在含有 `labs` 和 `research` 的目录按上面两条路径找文件。新建自己的`likelihood-comparison.md`记录分析，不覆盖原报告。
 
 本练习不需要运行Lab23的生成器或`check_examples.py`，后者包含采样检查；也不需要运行Lab54的`verify_saved.py`，它包含模型前向和恢复训练。读取报告与重新执行实验，是两个不同动作。
 
