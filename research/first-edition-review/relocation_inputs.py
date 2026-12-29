@@ -33,6 +33,16 @@ assert DIGEST[voice['path']]==voice['current'] and voice['current']!=voice['prev
 # Reconstruct only the earlier checksum table. Keep DIGEST on the live ZIPs.
 supplements=json.loads((ROOT/'docs/.vitepress/notice-versions.json').read_bytes())
 assert len(supplements)==4
+# The Part V download acquired a NumPy verification script. Undo just
+# this substitution for the previous table checks, never for DIGEST.
+TEXT_ZIP='labs/text-language/text-language.zip'
+TEXT_NOW='a937e5687c0908df0d6cbfa5a5c2b4bb8b73f0ff0b91a4690c1972e12ff43554'
+TEXT_BEFORE='1c3e3221d0b297a04d1c3455e866dafb89f5b0b035af3616e8dca75a58859a70'
+assert sha256(text.encode()).hexdigest()=='1f7fe16f19582068f08c07c9802389e566a90c4d86601117555653236a87f68c'
+assert DIGEST[TEXT_ZIP]==TEXT_NOW and TEXT_ZIP not in EXTERNAL.values()
+entry=TEXT_NOW+'  '+TEXT_ZIP+'\n'
+assert text.count(entry)==1
+text=text.replace(entry,TEXT_BEFORE+'  '+TEXT_ZIP+'\n')
 assert sha256(text.encode()).hexdigest()=='1465bb758e7a20176d96423f5dc174676d092d313a0253c2e444a1f3caba2105'
 for item in supplements:
     assert DIGEST[item['path']]==item['current']
