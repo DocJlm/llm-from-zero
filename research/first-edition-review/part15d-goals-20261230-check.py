@@ -5,7 +5,7 @@ import json
 import math
 from part10_audit import sha,verify
 
-REV='981a01021eb9faca9551ecb207d139394f7ff475'
+REV='16d47dce4029b76841d1f5648d92e63158011f5c'
 STEM='research/first-edition-review/part15d-goals-20261230'
 TESTS=["tests/tool-history.test.mjs","tests/course-directory.test.mjs","tests/lab-directory.test.mjs","tests/catalog-source-versions.test.mjs","tests/math-rendering.test.mjs","tests/card-inputs.test.mjs"]
 
