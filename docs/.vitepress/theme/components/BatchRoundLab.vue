@@ -1,64 +1,74 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { reservationRounds } from '../utils/batch-reservations.mjs'
 
-const requests = [
-  { id: 'A', prompt: 2, outputs: 4, arrival: 1 },
-  { id: 'B', prompt: 3, outputs: 1, arrival: 1 },
-  { id: 'C', prompt: 4, outputs: 2, arrival: 2 }
-]
 const mode = ref('continuous')
-const round = ref(1)
-const frames = computed(() => {
-  const counts = [0, 0, 0]
-  const history = []
-  let slots = []
-  while (requests.some((r,i) => counts[i] < r.outputs)) {
-    const step = history.length + 1
-    if (mode.value === 'continuous' || slots.every(i => counts[i] === requests[i].outputs)) {
-      slots = requests.map((_,i) => i).filter(i => requests[i].arrival <= step && counts[i] < requests[i].outputs).slice(0,2)
-    }
-    const rows = requests.map((r,i) => {
-      const active = slots.includes(i) && counts[i] < r.outputs
-      const input = active ? (counts[i] === 0 ? r.prompt : 1) : 0
-      if (active) counts[i]++
-      return {id:r.id, input, output:counts[i], cached:counts[i] ? r.prompt + counts[i] - 1 : 0,
-        status:active ? (counts[i] === r.outputs ? '本轮完成' : '本轮生成') : (counts[i] === r.outputs ? '已完成' : (r.arrival > step ? '尚未到达' : '等待'))}
-    })
-    history.push(rows)
-  }
-  return history
-})
-const rows = computed(() => frames.value[round.value-1])
-function switchMode(event) {
-  mode.value = event.target.value
-  round.value = Math.min(round.value, frames.value.length)
+const capacity = ref(12)
+const round = ref(2)
+const frames = computed(()=>reservationRounds(mode.value,capacity.value))
+const info = computed(()=>frames.value[round.value-1])
+function configure(nextMode,nextCapacity) {
+  const limit=reservationRounds(nextMode,nextCapacity).length
+  round.value=Math.min(round.value,limit)
+  mode.value=nextMode
+  capacity.value=nextCapacity
 }
 </script>
 
 <template>
-  <section class="batch-round" aria-label="逐轮观察三条请求">
-    <h3>C 在哪一轮开始？</h3>
-    <label>接纳规则 <select :value="mode" @change="switchMode"><option value="continuous">每轮可以换人</option><option value="locked">等整批结束</option></select></label>
-    <label>查看第 <output>{{ round }}</output> 轮，共 {{ frames.length }} 轮
-      <input v-model.number="round" type="range" min="1" :max="frames.length" step="1" aria-label="查看轮次">
+  <section class="study batch-round" aria-label="逐轮观察三条请求">
+    <strong>C 在哪一轮开始？</strong>
+    <label class="kv">接纳规则
+      <select :value="mode" @change="configure($event.target.value,capacity)">
+        <option value="continuous">按轮接纳</option>
+        <option value="locked">锁住整批</option>
+      </select>
     </label>
-    <div class="requests">
-      <div v-for="r in rows" :key="r.id">
-        <strong>{{ r.id }} · {{ r.status }}</strong>
-        <span>本轮输入 {{ r.input }}</span><span>累计输出 {{ r.output }}</span><span>已处理位置 {{ r.cached }}</span>
+    <div class="pair caps" role="group" aria-label="预留容量">
+      <button v-for="n in [12,10]" :key="n" type="button"
+              :aria-pressed="capacity===n" @click="configure(mode,n)">{{ n }} 槽</button>
+    </div>
+    <label>
+      <span class="kv"><strong>查看第 <output>{{ round }}</output> 轮</strong><span>共 {{ frames.length }} 轮</span></span>
+      <input type="range" min="1" :max="frames.length" step="1" v-model.number="round" aria-label="查看轮次">
+    </label>
+    <div role="status" aria-atomic="true">
+      <div class="requests">
+        <div v-for="r in info.rows" :key="r.id" :class="{active:r.input>0}">
+          <strong>{{ r.id }} · {{ r.status }}</strong>
+          <span>本轮输入 {{ r.input }}</span><span>累计输出 {{ r.output }}</span><span>已处理位置 {{ r.cached }}</span>
+        </div>
+      </div>
+      <div class="waiting" v-if="info.wait">C 在等 · {{ info.wait }}</div>
+      <div class="result">
+        <div class="kv">本轮输入行的边界 <b>[{{ info.offsets.join(', ') }}]</b></div>
+        <div class="kv">执行时预留 <b>{{ info.before }} + {{ info.added }} = {{ info.before + info.added }}</b></div>
+        <div class="kv">本轮释放 <b>{{ info.freed }}</b></div>
+        <div class="kv">下一轮前可分配 <b>{{ capacity - info.reserved }} / {{ capacity }} 槽</b></div>
       </div>
     </div>
-    <p>每项计数的单位都是 token。「已处理位置」累计这条请求算过 K/V 的位置，完成后仍保留读数供对照。</p>
+    <div class="quiet">预留按提示与输出上限之和计算。请求完成后，仍显示它处理过多少位置，已释放的槽不再计入预留。</div>
   </section>
 </template>
 
+<style scoped src="./study-controls.css"></style>
 <style scoped>
-.batch-round { margin: 1.4rem 0; padding: 1rem; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: .65rem; }
-.batch-round h3 { margin: 0 0 .6rem; }
-.batch-round label { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin: .55rem 0; }
-.batch-round select { padding: .3rem .5rem; border: 1px solid var(--vp-c-divider); border-radius: .35rem; background: var(--vp-c-bg); color: var(--vp-c-text-1); }
-.batch-round input { width: 100%; accent-color: var(--vp-c-brand-1); }
-.requests { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .4rem; }
-.requests div { padding: .5rem .65rem; display: flex; flex-direction: column; background: var(--vp-c-bg); }
-.batch-round p { margin: .6rem 0 0; font-size: .88rem; color: var(--vp-c-text-2); }
+.pair,.requests { display:grid; gap:.4em; margin:.45em 0 .65em; }
+.pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.study label { margin-top:.6em; }
+.study select { min-height:44px; }
+.study input { display:block; width:100%; height:44px; margin:0; accent-color:var(--mark); cursor:pointer; }
+.study input:focus-visible { outline:2px solid var(--mark); outline-offset:1px; }
+.study button { padding:.3em .08em; min-height:44px; }
+.study button[aria-pressed=true] { background:var(--vp-c-brand-3); color:var(--vp-c-white); }
+.requests { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.requests>div { border-top:3px solid var(--vp-c-divider); display:grid; padding:.5em .15em; }
+.requests .active { border-color:var(--mark); }
+.active strong { color:var(--mark); }
+.waiting { color:var(--alt); font-weight:600; }
+.quiet { margin-top:.7em; }
+@container(max-width:29em) {
+  .requests { grid-template-columns:1fr; }
+  .requests>div { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; font-size:.92em; gap:.12em .25em; }
+}
 </style>
