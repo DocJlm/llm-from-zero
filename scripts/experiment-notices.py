@@ -12,6 +12,7 @@ from hashlib import sha256
 from io import BytesIO, StringIO
 import json
 from pathlib import Path, PurePosixPath
+import subprocess
 import re
 import tarfile
 from zipfile import ZipFile
@@ -165,11 +166,33 @@ def policy(z,paths,filename,book):
     return "source",list(SOURCE_ONLY[filename])
 
 
-def inspect(name,expected,book,wheels):
+def indexed_archives():
+    """List staged and unchanged archives, including those not materialized in sparse checkout."""
+    entries={}
+    output=subprocess.check_output(['git','ls-files','--stage','-z','--','docs/public/labs'],cwd=ROOT)
+    for item in output.split(b'\0'):
+        if not item.lower().endswith(b'.zip'):
+            continue
+        info,raw=item.split(b'\t',1)
+        mode,oid,stage=info.split()
+        name=raw.decode('utf8').removeprefix('docs/public/')
+        need(mode==b'100644' and stage==b'0' and name not in entries,name+" conflicting ZIP index")
+        entries[name]=oid.decode('ascii')
+    return entries
+
+
+def inspect(name,expected,book,wheels,index=None):
     path=PUBLIC/name
     filename=path.name
-    need(file_sha(path)==expected,name+" checksum changed")
-    with ZipFile(path) as z:
+    if index is not None and not path.exists():
+        # Read just this missing ZIP, directly from the object in the Git index.
+        raw=subprocess.check_output(['git','cat-file','blob',index[name]],cwd=ROOT)
+        need(sha(raw)==expected,name+" checksum changed")
+        source,size=BytesIO(raw),len(raw)
+    else:
+        need(file_sha(path)==expected,name+" checksum changed")
+        source,size=path,path.stat().st_size
+    with ZipFile(source) as z:
         members=z.namelist()
         paths=set(members)
         need(len(paths)==len(members),name+" has repeated paths")
@@ -216,7 +239,7 @@ def inspect(name,expected,book,wheels):
                 if PurePosixPath(key).name==ASSISTANT:
                     wheels[filename]=(files,entry)
         regular=[item for item in z.infolist() if not item.is_dir()]
-        return dict(path=name,sha256=expected,bytes=path.stat().st_size,members=len(members),kind=kind,
+        return dict(path=name,sha256=expected,bytes=size,members=len(members),kind=kind,
                     files=len(regular),unpacked=sum(item.file_size for item in regular),
                     primary=start,also=sorted(selected-set(start)),supplement=outside,
                     evidence={s:sha(z.read(s)) for s in sorted(selected)},nested=inside)
@@ -236,7 +259,7 @@ def compare(wheels):
                 packages={n:{k:v for k,v in row.items() if k in ("path","sha256","size")} for n,(_,row) in wheels.items()})
 
 
-def generate():
+def generate(index=None):
     layout=json.loads(PLAN.read_bytes())
     history={r["path"]:r for r in layout["history"]}
     release={r["path"]:r for r in layout["release"]}
@@ -246,6 +269,9 @@ def generate():
         need(re.fullmatch("[0-9a-f]{64}",value) and name not in files,name)
         files[name]=value
     full={p.relative_to(PUBLIC).as_posix() for p in (PUBLIC/"labs").rglob("*.zip")}
+    if index is not None:
+        need(full<=index.keys(),"untracked ZIPs found; check the index first")
+        full=set(index)
     need(full==files.keys()|history.keys() and not files.keys()&history.keys(),"run npm run catalog first")
     need(len({PurePosixPath(k).name for k in files})==len(files),"same file name in more than one folder")
     need(release.keys()<=files.keys(),"release list and checksum table disagree")
@@ -254,14 +280,14 @@ def generate():
     wheels={}
     rows=[]
     for name,value in sorted(files.items()):
-        row=inspect(name,value,book,wheels)
+        row=inspect(name,value,book,wheels,index)
         row["delivery"]="attachment" if name in release else "site"
         if name in release:
             need(all(release[name][k]==row[k] for k in ("sha256","bytes")),name)
         rows.append(row)
     old=[]
     for name,r in sorted(history.items()):
-        row=inspect(name,r["sha256"],book,wheels)
+        row=inspect(name,r["sha256"],book,wheels,index)
         need(row["bytes"]==r["bytes"],name)
         old.append(row)
     for group,expected in (("mit",MIT),("text",set(IN_TEXT)),("source",set(SOURCE_ONLY))):
@@ -361,8 +387,10 @@ def main():
     args=ArgumentParser(description=__doc__)
     args.add_argument("--write",action="store_true")
     args.add_argument("--report",type=Path)
+    args.add_argument("--git-archives",action="store_true",
+                      help="read missing ZIPs from the Git index, checking on-disk files when present")
     options=args.parse_args()
-    report=generate()
+    report=generate(indexed_archives() if options.git_archives else None)
     outputs={"experiment-packages.txt":present(report),"THIRD_PARTY_NOTICES.txt":NOTICE.read_bytes(),
              "BOOK-LICENSE.txt":LICENSE.read_bytes()}
     for name,raw in outputs.items():

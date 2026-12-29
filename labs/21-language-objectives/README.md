@@ -6,9 +6,9 @@
 
 ## 环境与文件
 
-固定检查环境为 Python 3.12.10、PyTorch 2.8.0+cpu、NumPy 2.5.3，float64 CPU，PyTorch 计算线程为 1。代码依赖标准库、Torch 和 NumPy，以及同一仓库中的 `labs/20-text-tokenization/text_tokenization.py`。应保留 Lab20 目录，不能只复制本文件夹。
+固定检查环境为 Python 3.12.10、PyTorch 2.8.0+cpu、NumPy 2.5.3，float64 CPU，PyTorch 计算线程为 1。代码依赖标准库、Torch 和 NumPy，以及同一份实验包中的 `labs/20-text-tokenization/text_tokenization.py`。应保留 Lab20 目录，不能只复制本文件夹。
 
-已有这个课程环境时无需重新安装。在独立虚拟环境中，可从仓库根目录运行：
+已有这个课程环境时无需重新安装。若要新建环境，请按第 402 课选对应平台的安装方法。已有 Python 3.12 的 Windows 或 Linux CPU 环境时，也可在解压后能看到 `labs` 的目录执行下面的命令。
 
 ```text
 python -m pip install -r labs/21-language-objectives/requirements.txt
@@ -25,6 +25,8 @@ python -m pip install -r labs/21-language-objectives/requirements.txt
 | `language_objectives.py` | 查表、权重绑定探针、标签/掩码与一次更新 |
 | `check_examples.py` | 22 组有明确预期的行为和数值检查 |
 | `requirements.txt` | 本实验的固定依赖 |
+| `verify_step.py` | 用 NumPy 检查自己保存的那份报告 |
+| `shifted_blocks.py` | 列出分块后每个目标的有效前文 |
 
 ## 数据与编号
 
@@ -53,7 +55,7 @@ python -m pip install -r labs/21-language-objectives/requirements.txt
 
 ## 运行和保存
 
-在仓库根目录运行：
+在能看到 `labs` 文件夹的目录运行下面两条命令。
 
 ```text
 python -X utf8 labs/21-language-objectives/language_objectives.py
@@ -101,13 +103,19 @@ packed_targets: [257,256,-100,258,65,256]
 
 均匀预测 261 类的平均损失为 `log(261)=5.564520407322694`，仍低于这次更新后的损失。程序显示一次正确更新，不把它包装成有效训练成果。
 
-独立验证器保存在 `research/reading/language-objectives-verify.py`，可从根目录运行：
+## 复算自己刚才保存的更新
+
+保持当前目录不变。如果自己换过输出目录名，下一行最后的路径也要跟着换。
 
 ```text
-python -X utf8 research/reading/language-objectives-verify.py
+python -X utf8 labs/21-language-objectives/verify_step.py labs/runs/language-objectives-first/report.json
 ```
 
-它读取维护记录中的正式报告，使用 NumPy 独立重做分词两轮、错位/补齐、稳定 CE、输出梯度、重复行梯度累加和 SGD，不导入 Lab21 来充当参考答案；然后执行两章各自独立的 Python 块和上述行为检查。它会更新自己的验证记录，不会覆盖正式实验报告。
+这个程序只读报告和配套文件。它按本实验固定的两条合并规则重建三篇文档，核对补齐、前两篇打包后的标签和可见性矩阵。随后按公式重建参数，用 NumPy 逐个位置计算分数、损失和梯度，再走一次 SGD。它不导入训练程序，也不调用 PyTorch。先查形状再比较数值，不能把同一个数广播到整列蒙混过关。
+
+检查输出里的 `valid_targets`、`parameter_count` 和前后两次损失。再找 `input_bos_count` 和 `input_bos_gradient`。三个文档各查一次编号 260，三份梯度都加到同一行。
+
+想试一次故障排查，可另存一份 `report.json`，只把副本里 `one_step` 下的 `count` 从 13 改成 12，改用副本路径运行。即使损失小数没有变化，程序也会指出 `one_step.count` 不符。它只核这组固定数据的一步更新，其他小例子由 `check_examples.py` 检查。
 
 ## 两种 mask 不要合并成一个含糊开关
 

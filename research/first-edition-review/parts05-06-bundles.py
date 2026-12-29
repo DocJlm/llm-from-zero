@@ -15,11 +15,12 @@ START = {
 在包含 labs 文件夹的目录打开终端。先观察 Lab20 的两条合并，再运行 Lab21 的嵌入、损失与一次参数更新。Lab23 使用另一套七词符编号来演示抽样与计分。
 Lab20 和 Lab23 只用 Python 标准库。Lab21 使用第四编的 Python 3.12、PyTorch 2.8.0 CPU 和 NumPy 2.5.3 环境。
 python -X utf8 labs/20-text-tokenization/text_tokenization.py
-python -X utf8 labs/21-language-objectives/language_objectives.py
+python -X utf8 labs/21-language-objectives/language_objectives.py --output labs/runs/language-objectives-first
+python -X utf8 labs/21-language-objectives/verify_step.py labs/runs/language-objectives-first/report.json
 python -X utf8 labs/20-text-tokenization/roundtrip.py --case control
 python -X utf8 labs/21-language-objectives/shifted_blocks.py --keep-tail --lookback 2
 python -X utf8 labs/23-language-generation/language_generation.py --out labs/runs/generation-first
-每个实验目录的 README.md 有输入、输出、重跑和检查方法。保留整个 labs 文件夹，Lab21 需要 Lab20 的代码。
+Lab21 和 Lab23 写入新目录。重复运行时换一个新目录名，复算命令中的路径也要跟着改。每个实验目录的 README.md 有输入、输出、重跑和检查方法。保留整个 labs 文件夹，Lab21 需要 Lab20 的代码。
 """,
     'transformer-basics': """第六编实验
 在包含 labs 文件夹的目录打开终端。Lab25 用三个输入向量检查因果注意力，Lab27 计算多头投影与位置变化。两者均只用 Python 标准库。Lab28 使用第四编的 Python 3.12 和 PyTorch 2.8.0 CPU 环境。
@@ -31,8 +32,10 @@ python -X utf8 labs/28-transformer-block/decoder.py --out labs/runs/decoder-firs
 }
 
 
-def build(name, labs):
-    destination = ROOT/'docs/public/labs'/name/(name+'.zip')
+def build(name, labs, destination=None):
+    canonical = ROOT/'docs/public/labs'/name/(name+'.zip')
+    if destination is None:
+        destination = canonical
     destination.parent.mkdir(parents=True,exist_ok=True)
     files = {'START.txt':START[name].encode()}
     for notice in ['LICENSE.md','THIRD_PARTY_NOTICES.md']:
@@ -40,6 +43,9 @@ def build(name, labs):
     for lab in labs:
         folder = ROOT/'labs'/lab
         sources = [p for p in folder.iterdir() if p.is_file() and p.suffix in {'.json','.md','.py','.txt'}]
+        if lab == '20-text-tokenization':
+            # These two files have a separate distribution with the Meta implementation probe.
+            sources = [p for p in sources if p.name not in {'token_fields.py', 'llama-samples.json'}]
         reference = folder/'validation/default/report.json'
         if reference.is_file():
             sources.append(reference)
@@ -54,7 +60,7 @@ def build(name, labs):
     with ZipFile(destination) as bundle:
         assert bundle.testzip() is None
         assert {item.partition('/')[2]:bundle.read(item) for item in bundle.namelist()} == files
-    return dict(path=destination.relative_to(ROOT).as_posix(),bytes=destination.stat().st_size,
+    return dict(path=canonical.relative_to(ROOT).as_posix(),bytes=destination.stat().st_size,
                 sha256=sha256(destination.read_bytes()).hexdigest(),
                 members={key:sha256(value).hexdigest() for key,value in sorted(files.items())})
 
