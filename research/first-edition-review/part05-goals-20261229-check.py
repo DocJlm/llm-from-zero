@@ -62,6 +62,22 @@ def check_git(names):
 
 def current(name):
     p=ROOT/name
+    if name=='research/first-edition-review/parts05-06-replay.py':
+        # This batch only used command, module, verify_labs and check_text.
+        # Keep the original full-file hash and also verify the current source
+        # outside the two Part VI listing readers changed in 6efcf85b2.
+        frozen=subprocess.check_output(['git','show',REVISION+':'+name],cwd=ROOT)
+        def used(raw):
+            import ast
+            lines=raw.splitlines(keepends=True)
+            functions=[node for node in ast.parse(raw).body if isinstance(node,ast.FunctionDef)
+                       and node.name in ('verify_listings','decoder_fragments')]
+            assert len(functions)==2
+            for node in reversed(functions):
+                del lines[node.lineno-1:node.end_lineno]
+            return b''.join(lines)
+        assert used(p.read_bytes())==used(frozen)
+        return frozen
     if p.is_file():
         return p.read_bytes()
     state=subprocess.check_output(['git','ls-files','-t','--',name],cwd=ROOT)
