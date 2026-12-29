@@ -176,7 +176,7 @@ Lab 28 的注意力只有因果掩码，没有另一个 padding 掩码。当前�
 
 AdamW 的衰减与梯度矩估计分开处理。本实验为了保留一份简单明确的配置，对所有参数使用同一个衰减值，包括偏置和归一化参数；没有声称这就是大模型常用的参数分组方案。本次学习率恒定，因此没有调度器，也不保存一个虚构的调度器状态。[AdamW 2.8 文档](https://docs.pytorch.org/docs/2.8/generated/torch.optim.AdamW.html)
 
-以下小程序请在本项目根目录运行。它独立新建模型，实际更新一步，不改任何正式日志；导入路径只是为了找到 Lab 30。
+先下载本课下方的实验包，解压后在能看到 `labs` 的目录运行以下小程序。它独立新建模型，实际更新一步，不改任何正式日志；导入路径只是为了找到 Lab 30。
 
 ```python
 from pathlib import Path
@@ -197,6 +197,19 @@ print("输入形状:", entry["batch_shape"])
 print("有效目标:", entry["valid_targets"])
 print("更新前这批的平均损失:", round(entry["batch_mean_nll_before_update"], 6))
 ```
+
+### 第一批的 128 格里，为什么只算 94 格？ {#first-batch-count}
+
+打开随包的 `outputs/formal-20260920/report.json`，在 `history` 第一项找到 `sample_indices`。这里从 0 开始编号，10 指第 11 个片段。训练笔记各切成两段，所以它来自第 6 篇。
+
+| 片段编号 | 笔记 | 从哪个输入位置起 | 有效目标 | 补齐的格子 |
+| ---: | --- | ---: | ---: | ---: |
+| 10 | train-06 | 0 | 32 | 0 |
+| 13 | train-07 | 32 | 16 | 16 |
+| 5 | train-03 | 32 | 14 | 18 |
+| 6 | train-04 | 0 | 32 | 0 |
+
+四行合计 94 个目标，另有 34 个标签是 `-100`。模型照样给 128 格各算 283 个分数。求这批的平均损失时，只把 94 个正确标签对应的负对数概率相加，再除以 94。对照上面程序的输出，应当看到约 `5.785858`。
 
 `history` 中这一行的 loss 是更新前、当前小批的损失。验证文件中的第 20 步 loss 则是完成 20 次更新后，对完整验证集计算的损失。比较两者之前，先检查参数时点和数据是否相同。
 
@@ -219,6 +232,8 @@ python -X utf8 labs/30-first-lm-training/train.py --output labs/30-first-lm-trai
 python -X utf8 labs/30-first-lm-training/train.py --until-step 77 --output labs/30-first-lm-training/outputs/my-step77
 python -X utf8 labs/30-first-lm-training/train.py --resume labs/30-first-lm-training/outputs/my-step77/last.pt --until-step 200 --output labs/30-first-lm-training/outputs/my-resumed
 ```
+
+恢复后先看第 78 步，别急着翻到最后一行。一轮 8 步，77 步刚好跑完 9 轮再加 5 步，第 10 轮的排列已经用去 20 个片段。第 78 步应接着取 `[2, 30, 31, 0]`，这一批有 118 个有效目标。若编号先变了，查排列和游标。若编号和更新前损失都对得上，更新后的权重却不同，再查 AdamW 的矩估计和计数。
 
 `--until-step 200` 表示恢复后走到总第 200 步，并非额外训练 200 步。正式复核还提供 `--audit-resume`，自动比较连续 200 步与保存、序列化、加载后的 77＋123 步。比较范围含每步 loss、模型参数、AdamW 状态、采样排列与游标、随机状态、验证记录和最佳快照，不只是两个最终数字“差不多”。
 
@@ -256,7 +271,7 @@ $64V$ 来自输入 Embedding 与独立输出头各 $32V$。在 float64 下，单
 
 | 现象 | 先核对什么 |
 |---|---|
-| 找不到 `train` 或 Lab 28 | 独立代码块是否从项目根运行；是否保留完整目录结构 |
+| 找不到 `train` 或 Lab 28 | 是否在解压后含 `labs` 的目录运行；是否保留完整目录结构 |
 | `output directory already exists` | 换一个新目录；程序有意拒绝覆盖 |
 | 检查点哈希不一致 | 是否修改了语料、词表或程序；回到匹配版本，或明确开始新实验 |
 | 有效目标数不对 | EOS 是否漏算、PAD 是否参与、输入标签是否错位了两次 |

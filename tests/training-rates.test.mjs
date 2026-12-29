@@ -4,7 +4,20 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { summarizeRates } from '../docs/.vitepress/theme/utils/training-rates.mjs'
 
-const bytes = path => readFileSync(new URL('../' + path, import.meta.url))
+import { execFileSync } from 'node:child_process'
+
+const root = new URL('../', import.meta.url)
+function bytes(path) {
+  try {
+    return readFileSync(new URL(path, root))
+  } catch (err) {
+    // Only the author's sparse working tree may omit a tracked report.
+    if (err.code !== 'ENOENT' || !path.startsWith('labs/')) throw err
+    const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 })
+    if (git('ls-files', '-t', '--', path).toString().trim() !== 'S ' + path) throw err
+    return git('show', ':' + path)
+  }
+}
 const reference = bytes('labs/67-training-profiling/results/reference-v1/report.json')
 const review = JSON.parse(bytes('research/first-edition-review/part12-archives.json'))
 const series = JSON.parse(bytes('docs/.vitepress/theme/data/training-rates.json'))
