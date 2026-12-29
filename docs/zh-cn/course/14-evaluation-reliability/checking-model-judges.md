@@ -42,9 +42,13 @@ sources:
     version: 2025-03-10的v2，12页；采用第4–7页长度控制预测、系统相关性与显著性边界，不采用未核源码默认或将其估计解释成无条件因果效应
 ---
 
+<script setup>
+import JudgeOrder from '../../../.vitepress/theme/components/JudgeOrder.vue'
+</script>
+
 # 让另一个模型判卷，怎样检查它
 
-也可以自己判一次真实的 E07 回答。在[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)内先读 `part14-cpu-sheet/E07.json` 的正文，写下每条准则的证据，再打开同目录的 `grades.json` 比较。
+也可以自己判一次真实的 E07 回答。在[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)内先读 `research/first-edition-review/part14-cpu-sheet/E07.json` 的正文，写下每条准则的证据，再打开同目录的 `grades.json` 比较。
 
 ## 1．数字答对，整道题就算答对吗
 
@@ -700,6 +704,18 @@ $$
 |内容记录|解析结果、逐项证据、错误列表、整体标签或无法判断原因|
 
 没有token计数就留未知，不能用字符数补成token。没有实际请求就保留`not_run`，不能把作者的纸面预期复制进响应栏。
+
+#### 先把两个 A 对回原答案
+
+用 J01 做一次纸面演练。先让两次都选 A，再只把反序改成 B。最后让反序解析失败。哪一次在数一致，哪一次必须连分母一起改？
+
+<JudgeOrder />
+
+下载后在编辑器里打开 `judge-plan-v1.json`。先在 `slots` 找 `J01-AB-1` 和 `J01-BA-1`。两条记录的 `payload` 指向 `payloads` 下不同的条目。对照 `candidates` 里的 A、B 原文，再用 `mapping` 把 A、B 对回答案编号。重复编号为 2 的请求复用同一份输入，各自的结果栏仍独立。
+
+这张表只供你在本地核对。若将来实际判卷，按 `mode` 从 `instructions` 取裁判系统消息，把相应的 `payloads` 条目序列化为用户消息。**不要把整张表发给裁判**，其中的 `mapping` 和 `origins` 是核对身份用的。E07 的单答与成对输入可直接对照第 2、3 节，Q05、E11 取自 Lab82 的题目和准则。
+
+例如你看到 `J01-BA-1` 解析失败，它会使两组对照缺一份证据。一组是同次的正反序比较，另一组是固定反序下的两次重复。缺的仍是同一个请求位置。上面的选项不会写进下载表，32 个位置都保持 `not_run`。
 
 ### 8.4 报告先列缺口，再比较标签
 
