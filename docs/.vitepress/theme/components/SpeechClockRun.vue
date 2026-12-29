@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
+import SignalDeltas from './SignalDeltas.vue'
 import results from '../../../../research/first-edition-review/part16-audio-record/lesson.json'
 
 defineProps({ mode: { type: String, required: true } })
@@ -37,6 +38,7 @@ const rate=s=>s.N ? s.distance+' / '+s.N : s.I+' 次插入，参考为空'
       <tbody><tr><td>log-Mel</td><td>{{ pair.mel_frames }}</td><td>{{ pair.mel_mean_abs.toFixed(5) }}</td></tr>
       <tr><td>末层声音编码</td><td>{{ pair.positions }}</td><td>{{ pair.encoder_mean_abs.toFixed(5) }}</td></tr></tbody>
     </table>
+    <SignalDeltas :left="pair.left" :right="pair.right" />
   </section>
   <section v-else class="speech-reading" aria-label="朗读与实测转写">
     <div class="selectors">
