@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 独立读者接收与 Mistral 的两条缓存路径
+
+[独立读者版](research/first-edition-review/reader-standalone-20261228.md)已经接入作者 `cd0f0c446`，读者末端 `abd8ac235`。无替代对象库的接收、完整对象检查、889 项站点测试、28 项发布工具测试、560 页、201 份下载、30 个本地响应和浏览器核查完成。临时接收库和站点已移除。用 `python -B -X utf8 research/first-edition-review/reader-standalone-20261228-finish.py` 可核回执。
+
+此后作者库 `eacd53296` 纳入[三份模型的材料](research/reading/mistral-five-20261229.md)，`aafdddbe5` 记录上一段的接收结果，`7c1ca2bd2` 更新家族专题、报告带读和 Lab162。[修订版检查](research/first-edition-review/mistral-five-20261229-site.md)有 892 项站点测试、28 项发布工具测试、四档屏宽 176 种状态及 10 个新检索词。只查文件与机制，未做大模型推理。下一次独立复验从 `cd0f0c446` 之后的变更接入，需保留原受限清单和读者的附件历史表。
+
+两个临时目录均已移除。作者工作区已恢复按需检出，2,131 份实验文件共 1,369,897,224 字节可从 Git 恢复。旧恢复库的[只读复查](research/first-edition-review/restore-inventory-20261229.md)核对了全部 132,042 个对象，策略拦截了移除操作，10,471,599,192 字节仍在。旧候选读者库含独有对象，另行保留。后续继续在单次临时目录做整站验证。见[首版余项](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-28 两课的输入、15 条补查路径与读者附件合并
 
 私有作者 `fdff735bb7d8a4fcdcb987d0692bd477cb91e67d`，新读者树 `4e25e2903e10610c8ff083522ca9d4880a7a11fd`。[合并与复验](research/first-edition-review/reader-supplements-20261228.md)处理了四份新附件，保留 20 条读者历史。借读作者对象重建 1,966 次提交，核 4,205 个记录文件，889 项站点测试与 28 项发布工具测试通过。新读者树未推送，临时目录已移除。最近一次真正独立的本地接收仍到 `b4374ed94`。新树没有再次整站打包。
