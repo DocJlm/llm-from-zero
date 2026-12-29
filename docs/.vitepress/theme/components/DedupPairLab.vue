@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, useId } from 'vue'
-import details from '../../../../labs/34-data-pipeline/outputs/formal-20260920/details.json'
+import samples from '../data/dedup-pair-texts.json'
 import intent from '../../../../labs/34-data-pipeline/data/oracle.json'
 import config from '../../../../labs/34-data-pipeline/config.json'
 
@@ -12,7 +12,7 @@ const pairs = [
 ]
 const selected = ref(0)
 const threshold = ref(100 * config.near_numerator / config.near_denominator)
-const documents = new Map(details.cleaned.map(doc => [doc.id, doc.text]))
+const documents = new Map(Object.entries(samples))
 const ids = computed(() => pairs[selected.value].ids)
 
 function shingles(text) {
