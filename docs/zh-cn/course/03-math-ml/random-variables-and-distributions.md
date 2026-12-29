@@ -367,7 +367,7 @@ print(np.mean((x - x.mean()) * (y - y.mean())))
 
 </details>
 
-[下载第三编深入练习包](/labs/math-deeper/math-deeper-v1.zip)。在含有 `labs` 的目录运行 `python labs/07-probability/posterior_counts.py`，对照 `mle`、`map`、`predict_one` 和 `predict_both`。加上 `1011 --alpha 1 --beta 1` 可以复算均匀先验的情形。包里的 `posterior-prediction.md` 展开了求极值与积分的步骤。
+[下载第三编深入练习包](/labs/math-deeper/math-deeper-v1.zip)。在含有 `labs` 的目录运行 `python labs/07-probability/posterior_counts.py`，对照 `mle`、`map`、`predict_one` 和 `predict_both`。先加上 `1101 --alpha 1 --beta 1`，保持四张卡的顺序不变，只换成均匀先验。再单独把 `1101` 改成 `1011`。按本题假设，两次都是三张通过、一张未通过，预测仍是 $4/6$。若不同位置的通过率也不同，就要重新检查这条假设。包里的 `posterior-prediction.md` 展开了求极值与积分的步骤。
 
 ## 练习：先决定是在描述还是在估计
 

@@ -52,7 +52,7 @@ sources:
 
 例如“解释矩阵的含义”得到 $[2,1,0]$；“给我 Python 代码”得到 $[0,0,2]$。特征会丢掉词序、否定关系和不在表里的词，只适合观察一个简单分类器怎样计算。
 
-本章每段代码都可独立保存为 `llm-study/binary_demo.py`。Windows 使用 `.\.venv\Scripts\python.exe -X utf8 binary_demo.py`；macOS/Linux 使用 `./.venv/bin/python -X utf8 binary_demo.py`。NumPy 环境沿用前章。
+除最后的[两句对照](#identical-features)要接在训练程序后面，本章各段代码都可以分别保存为 `llm-study/binary_demo.py`。Windows 使用 `.\.venv\Scripts\python.exe -X utf8 binary_demo.py`；macOS/Linux 使用 `./.venv/bin/python -X utf8 binary_demo.py`。NumPy 环境沿用前章。
 
 ```python
 import numpy as np
@@ -350,6 +350,23 @@ print("验证代码概率：", np.round(sigmoid(Xv @ w + b), 6))
 ## 成功分开九条文本，还没有解决什么
 
 “请用 Python 代码解释计算过程”和“请解释不用 Python 代码计算的原因”都编码为 $[1,1,2]$。前者可标为代码请求，后者可能只是在问原因；这个模型对相同特征只能给出同一概率，训练再久也无法找回已经丢掉的信息。
+
+### 给相反的要求打同一个分 {#identical-features}
+
+保留上面的 400 步训练程序，把下面四行接在文件末尾，再从头运行。第二句明确要求省掉代码。
+
+```python
+pair = ["请用 Python 代码解释计算过程", "请解释计算过程，不用 Python 代码"]
+features = encode(pair)
+print(features)
+print(np.round(sigmoid(features @ w + b), 6))
+```
+
+::: details 两次都得到约 0.991076，该先改哪一步？
+“解释”“计算”“python”“代码”在两句里都出现了。出现的先后和“不用”都没进入向量，所以两行都是 `[1., 1., 2.]`。同样的权重和偏置只能给两句相同的分数。
+
+不论把全局阈值调到哪里，两句都会被送往同一个入口。先试着让表示保留“不用代码”这样的意图，再拿没参加改动的新句子检查。单加一个“不”字也未必够用，比如“代码不运行”仍然可能是代码请求。
+:::
 
 样本如果在这些特征上可完全分开，没有正则项时，继续扩大参数可能让交叉熵越来越小，而不是收敛到一个有限的“完美置信度”。本章固定 400 步检查计算流程，不用低损失断言概率已经校准。校准要看相近预测概率在独立数据上是否对应相近发生频率。
 

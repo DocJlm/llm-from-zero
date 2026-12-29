@@ -38,6 +38,10 @@ sources:
     version: NumPy 2.5 文档，2026-09-19 核查
 ---
 
+<script setup>
+import RecordPairing from '../../../.vitepress/theme/components/RecordPairing.vue'
+</script>
+
 # NumPy 数组：形状、轴与广播
 
 三次练习的题目数是 `[10, 10, 5]`，答对数是 `[8, 6, 4]`。逐条做减法，就得到错题数 `[2, 4, 1]`。
@@ -50,7 +54,7 @@ sources:
 
 本编的数组、概率、回归、分类、评测与早停脚本都在[第三编实验包](/labs/math-ml/math-ml-v1.zip)里。想先看数组形状，可以把它解压到独立目录，找到 `labs/05-array-shapes`。已有兼容环境的读者可以直接用同一解释器运行。
 
-沿用[安装 Python](../02-computer-python/python-install-environments)中创建的 `llm-study/.venv`。本组实验固定使用 `numpy==2.5.2`；这个版本要求 Python 3.12 或更新版本，版本要求可在 [NumPy 发布页](https://pypi.org/project/numpy/2.5.2/)核对。
+先用[环境检查命令](../02-computer-python/python-install-environments#检查-现在到底在用谁)确认 `llm-study/.venv` 中的解释器，再用它查看版本。在 `llm-study` 里，Windows 运行 `.\.venv\Scripts\python.exe -V`，macOS 或 Linux 运行 `./.venv/bin/python -V`。若还是前面能跑标准库练习的 3.10 或 3.11，保留旧环境，另选兼容版本在新目录创建环境，后面的命令也在新目录中运行。本组实验固定使用 `numpy==2.5.2`；这个版本要求 Python 3.12 或更新版本，版本要求可在 [NumPy 发布页](https://pypi.org/project/numpy/2.5.2/)核对。
 
 Windows PowerShell，在 `llm-study` 目录运行：
 
@@ -326,6 +330,24 @@ print("正确的形状：", paired_difference.shape)
 后两行得到 `[-1., -1., 0.]` 与 `(3,)`。另一种正确做法是把 `actual` 变成 `(3, 1)`，保留列轴。该选哪种，取决于你的接口约定；关键是两边要一致。
 
 这就是为什么“程序没有报错”不等于“公式实现对了”。想要一一对应相减时，可以先检查 `predicted.shape == actual.shape`，再决定是否计算。不要等最后的平均数看起来异常，才去猜哪里出了问题。
+
+### 只剩三个差，为什么还会配错人？ {#match-by-id}
+
+上面有九个差，其中哪三个才是自己和自己比？沿用这三条记录，每人只有一次练习，小林、小周、小陈的记录编号分别是 `r001`、`r002`、`r003`。下表把编号对应的名字写出来，方便你逐格找人。
+
+1. 先选“按位置减”。看小林的 7 减了谁的数。
+2. 保持预测的顺序，只交换前两条实际记录。结果形状变了吗？小林的差还对吗？
+3. 让程序按记录编号找同一次练习，再减。留意哪两格移出了对角线。
+
+<RecordPairing />
+
+::: details 形状、差值与差的平方，逐项核对
+原顺序按位置相减，三个差是 `−1、−1、0`。交换实际记录后按位置相减，三个差变成 `1、−3、0`。形状同为 `(3,)`，两次的差加起来也都是 −2。
+
+把每个差乘以自己再相加，第一次得到 2，第二次得到 10。模型的预测一个都没有改，只是拿错了对照的记录。按编号配好，三个差和平方和都能恢复。横纵各留三格是为了看清配对关系，程序只收集选中的格子。
+
+真正按编号配对之前，还要查两边的编号是否各自唯一，有没有缺项。[上一课的两轮练习](./tables-vectors-matrices-tensors#row-order)则要按学员对齐，那里一个人有两次不同的记录。
+:::
 
 ## reshape 能改变排法，不能猜字段含义
 

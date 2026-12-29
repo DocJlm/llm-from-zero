@@ -87,7 +87,7 @@ $$
 
 其中 $\ln\sum_k e^{z_k}$ 常叫 **logsumexp**，即“指数求和后取对数”。这不是新的概率模型，而是把同一个损失换一种计算形式。
 
-本章每段 Python 可独立保存为 `llm-study/softmax_demo.py`。Windows 使用 `.\.venv\Scripts\python.exe -X utf8 softmax_demo.py`；macOS/Linux 使用 `./.venv/bin/python -X utf8 softmax_demo.py`。
+本章前四段 Python 各自带有完整输入，可以分别保存为 `llm-study/softmax_demo.py`。Windows 使用 `.\.venv\Scripts\python.exe -X utf8 softmax_demo.py`；macOS/Linux 使用 `./.venv/bin/python -X utf8 softmax_demo.py`。最后的[复算练习](#reopen-prediction)需要先运行实验包里的训练脚本，那里会另行说明文件和位置。
 
 ```python
 import numpy as np
@@ -207,7 +207,7 @@ $$
 \end{aligned}
 $$
 
-同样得到 $p-q$。实现训练时不必构造每行 `C×C` 的完整导数矩阵；利用化简可直接得到需要的损失梯度。
+同样得到 $p-q$。这里每个概率占一行，每个分数占一列，正是[第 308 课的雅可比矩阵](./chain-rule-computation-graphs#two-predictions)。实现训练时不必构造每行 `C×C` 的完整导数矩阵；利用化简可直接得到需要的损失梯度。
 
 </details>
 
@@ -384,7 +384,7 @@ softmax 在本章沿类别轴 `axis=1` 归一化。一行必须形成一个分�
 <details>
 <summary>查看答案</summary>
 
-同加常数不改变概率和损失，稳定计算也应验证这一点。全乘 2 一般会改变概率，使相对分数差距变大；除所有分数相等等特殊情况外，不能当成同样的不变性。
+同加常数不改变概率和损失，稳定计算也应验证这一点。全乘 2 一般会改变概率，使相对分数差距变大；例如把 $[\ln 2,0,0]$ 变成 $[2\ln 2,0,0]$，指数从 $[2,1,1]$ 变成 $[4,1,1]$，第一类概率从 $1/2$ 增加到 $2/3$。
 
 </details>
 
@@ -428,7 +428,7 @@ $W$ 为 `(2,3)`，$Z,G$ 为 `(4,3)`，$g_W=X^\top G$ 为 `(2,3)`。$g_b$ 对应�
 
 [下载六个 CPU 实验](/labs/math-ml/math-ml-v1.zip)，解压后在 `labs/09-classification` 目录打开终端。用已装好本实验 NumPy 的解释器运行 `python -X utf8 classification.py --mode multiclass --output-dir card-run`。目录名请选一个还没有使用的；程序会创建它，保存 `run.json` 和 `history.csv`。第一次训练结束后退出该进程。
 
-在 `labs/09-classification` 里新建 `reopen.py`。从保存文件读出关键词组、类别顺序和最后一步的参数，用第二条验证问题重新走一遍前向计算。这里不需要读取它的正确标签。
+终端仍留在 `labs/09-classification`，确认这里能看到 `card-run`。如果上一步换了输出目录名，下面 `Path` 中的 `card-run` 也要换成同一个名字。再在 `classification.py` 旁新建 `reopen.py`。从保存文件读出关键词组、类别顺序和最后一步的参数，用第二条验证问题重新走一遍前向计算。这里不需要读取它的正确标签。
 
 ```python
 import json
