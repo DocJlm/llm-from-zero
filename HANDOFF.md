@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 奖励模型和直接偏好优化
+
+作者私有版本 `88aaf30e3`。见[第 1006 至 1007 课复核](research/first-edition-review/part10c-goals-20261229.md)。核对五段 Python、两种问题权重、各 192 种连续分批及 Lab55 的一步恢复。修复空比较组静默跳过和 KL 零质量项。运行 `python -B -X utf8 research/first-edition-review/part10c-goals-20261229-check.py --node` 核对版本、目标和 17 项定向测试。8 次页面检查、72 个交互状态、4 次取包通过。临时预览已释放。
+
+逐课累计 85/180 课、368/906 项。下接第 1008 课与 Lab56，再核 1009、1010。整站增量从作者 `3aedd9a12`、读者 `91f04c439` 和 [24 次提交回放](research/first-edition-review/reader-eight-20261229-resume.py) 接续，包含第九编起全部修订。维持私有。
+
 ## 2026-12-29 LoRA 的梯度路径与双量化尾组
 
 作者私有版本 `f81c5dfb8`。见[第 1004、1005 课的 8 项复核](research/first-edition-review/part10b-goals-20261229.md)。Lab53 另测两种底座、三种缩放、分离底座反向路径和 16 个数的误差抵消例。17 种权重数量分别按一张与两张矩阵核算，含 16,385 处的二级尾组。六处 Python、8 次页面检查、240 组交互、6 次取包通过。运行 `python -B -X utf8 research/first-edition-review/part10b-goals-20261229-check.py --node` 核版本和 23 项定向测试。与第十编前三课及第九编末三课的相关测试合并，55 项通过。临时目录已释放。
