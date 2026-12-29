@@ -49,6 +49,7 @@ sources:
 ---
 
 <script setup>
+import TrainingBudget from '../../../.vitepress/theme/components/TrainingBudget.vue'
 import ResumeCursor from '../../../.vitepress/theme/components/ResumeCursor.vue'
 </script>
 
@@ -200,6 +201,14 @@ B最早结束，但占用的设备秒多于A。C容量更低，在这组假设�
 - 每设备仍可用24 MiB，但设备秒最多15：A虽然只用12设备秒，却放不下；B与C都超设备秒。**这组候选没有可行方案。**
 
 遇到后一种情况，答案不必硬选一个。可以重新设计更小的任务、精度、累积或重计算方式，再重新列条件。这样会改变容量或时间，必须重算相应项；不能只把预算不合适的数字删掉。
+
+### 只差 64 字节，放得下吗？ {#training-budget}
+
+先把每台设备的上限调到 15 MiB，保留 11 秒的截止时间。C 只要 10 秒，为什么还选不了？再把容量增加 64 B。最后用 24 MiB，依次试试 15 和 18 设备秒，看看哪一项限制起了作用。
+
+<TrainingBudget />
+
+这里用字节比较容量，等于上限也算符合。刚好放下只代表满足题面。上真机前还要给没有列进来的开销留余量。
 
 ## 5. 保存一份权重，离“接着训练”还差什么
 
@@ -377,7 +386,7 @@ Stateful对象提供 `state_dict()` 和 `load_state_dict()`。DCP可以调用它
 
 自定义stager可能采用不同同步方法。`should_synchronize_after_execute=False` 也不能单独证明复制完成或未完成：默认BlockingAsyncStager设为False，是因为它已经阻塞复制完了；真的异步stager若设为False，则需要调用方在修改原状态前履行同步责任。[staging合同](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/checkpoint/staging.py)
 
-下面只表示**默认stager下的控制顺序**。`train_one_update`、`app`与各rank一致的 `checkpoint_ids` 由完整训练程序提供，不是独立可运行的多进程例子：
+下面用 Python 3.11 及以上版本表示**默认 stager 下的控制顺序**。`train_one_update`、`app`与各rank一致的 `checkpoint_ids` 由完整训练程序提供，不是独立可运行的多进程例子：
 
 ```python
 import torch.distributed.checkpoint as dcp
@@ -386,18 +395,30 @@ pending = None
 try:
     for checkpoint_id in checkpoint_ids:
         train_one_update()
-        # train_one_update已经提交更新号和数据游标，并清理梯度。
+        # 已提交更新号和数据游标，并清理了梯度。
         if pending is not None:
-            pending.result()       # 上一份保存成功后，才复用保存缓冲区。
+            previous, pending = pending, None
+            previous.result()      # 等到成功，才可复用保存缓冲区。
         pending = dcp.async_save(
             {"app": app}, checkpoint_id=checkpoint_id
         )
-finally:
+except BaseException as update_error:
     if pending is not None:
-        pending.result()           # 不能漏掉循环的最后一份保存。
+        try:
+            pending.result()
+        except BaseException as save_error:
+            raise BaseExceptionGroup(
+                "训练和后台保存都失败了", [update_error, save_error]
+            ) from None
+    raise
+else:
+    if pending is not None:
+        pending.result()           # 最后一份没有下一轮替它等。
 ```
 
-每个checkpoint_id对应一个新的保存位置，所有参与rank采用同一份调用顺序。`app`必须实现已经定义的状态合同；代码没有因此自动添加游标或RNG。实际程序还要保留训练异常和保存异常两份诊断，不能让收尾报错掩盖之前的错误。
+每个checkpoint_id对应一个新的保存位置，所有参与rank采用同一份调用顺序。`app` 必须提供应用需要的状态，游标和随机数状态也得自己放进去。
+
+想象第 1 份保存还在写，第 2 步训练报错了。退出前仍要检查第 1 份保存。如果它也失败，`BaseExceptionGroup` 把两条原因一起交给上层。反过来，如果是在 `previous.result()` 处发现上一份保存失败，`pending` 已经清空，同一份结果只检查一次，程序也不会启动下一份保存。这段代码处理单个进程看见的异常。多进程还要协调各个 rank 的退出，否则有的进程可能仍在等待集体通信。
 
 `pending.done()`只表明调用结束，结束也可能是失败。`result()`会拿到结果或抛出保存异常。只在循环开头等待“上一份”、退出时不等最后一份，会留下一个尚未确认成功的保存任务。销毁通信组或退出之前，也需要完成这一步。
 
