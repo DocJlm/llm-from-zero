@@ -2,6 +2,14 @@
 // The reference line clears the default theme's sticky navigation at all breakpoints.
 const referenceY = height => Math.min(128, height / 2)
 
+// Capture the initial router inset only if it actually clears the reading line.
+// A layout shift before the first ResizeObserver callback can already have moved
+// the focused section down into the next line of text.
+export function linkedHeadingInset(top, viewportHeight) {
+  const preferred = Math.min(124, referenceY(viewportHeight))
+  return top >= 96 && top <= preferred ? top : preferred
+}
+
 // destination rounds scrollY to whole CSS pixels. Use that same boundary for
 // both the saved heading and its name, even after fractional layout shifts.
 const reached = (top, y) => Math.round(top - y) <= 0

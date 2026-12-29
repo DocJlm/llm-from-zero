@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {
   getReadingBookmarkKey, createReadingBookmarkSnapshot, readReadingBookmark, writeReadingBookmark
 } from '../docs/.vitepress/theme/utils/readingBookmark.js'
-import { describePosition, destination, normalizePosition, reopenAnswer, readingSection } from '../docs/.vitepress/theme/utils/readingPosition.js'
+import { describePosition, destination, normalizePosition, reopenAnswer, readingSection, linkedHeadingInset } from '../docs/.vitepress/theme/utils/readingPosition.js'
 
 function heading(top, title, { hidden = false, height = 36 } = {}) {
   return {
@@ -42,6 +42,16 @@ test('the active title and stored anchor agree after a fractional search landing
       assert.equal(destination(page, { position: pos, scrollY: 512 }, 915, 512, 900), 512)
     }
   }
+})
+
+test('a focused search result cannot lock in a heading below the reading line', () => {
+  for (const top of [153.890625, 128.359375, 120.5, 757.4, 0]) {
+    const inset = linkedHeadingInset(top, 915)
+    const alignedTop = top - Math.round(top - inset)
+    assert.equal(readingSection([heading(8, '上一节'), heading(alignedTop, '当前标题')], 915), '当前标题')
+    assert.equal(inset, top === 120.5 ? top : 124)
+  }
+  assert.equal(linkedHeadingInset(108, 160), 80)
 })
 
 test('short screens and closed answers do not advance the saved section', () => {

@@ -53,7 +53,7 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import { currentPosition, destination, reopenAnswer, readingSection } from '../utils/readingPosition.js'
+import { currentPosition, destination, reopenAnswer, readingSection, linkedHeadingInset } from '../utils/readingPosition.js'
 import {
   createReadingBookmarkSnapshot,
   articleBookmarks,
@@ -261,7 +261,7 @@ function keepHeadingVisible(path, epoch) {
     return
   }
   const initial = heading.getBoundingClientRect().top
-  const inset = initial >= 96 && initial <= 160 ? initial : Math.min(128, window.innerHeight / 2)
+  const inset = linkedHeadingInset(initial, window.innerHeight)
   const realign = () => {
     if (epoch !== restoreEpoch) return
     if (currentPath() !== path || window.location.hash !== hash ||
