@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 第五编逐课、下载包和滑窗
+
+私有主线 `bd35e9ac8` 加入 Lab21 随包 NumPy 复算，更新第五编 ZIP、大小表和许可索引。现可用 `python -B -X utf8 scripts/experiment-notices.py --git-archives` 逐个读取未检出的 ZIP。与完整目录对照时，201 份现用、20 份历史的结果相同。临时目录都已释放。作者仍按需检出。
+
+`8675fbb6f` 修订第 501 至 506 课，补分段 NFC、合并优先级、复制与共享更新、报告复算及第 4 次随机数核对。新控件逐位置显示滑窗漏计与上下文。[27 项逐课题与记录](research/first-edition-review/part05-goals-20261229.md)含 28 段正常运行、1 段严格配对预期报错，实验包 65 项测试和 170 种切块，六页临时站 192 组交互。复查用 `python -B -X utf8 research/first-edition-review/part05-goals-20261229-check.py --node`，本机加 `--unicode` 可对照两套字素分界测试。
+
+累计逐课 51 课、229 项。下接第六编 601 至 606 的 24 项，连同 Lab25、27、28 和解码器上下文一起查。前五编改动还要接入[读者整站](research/first-edition-review/reader-update-20261229.md)，从作者 `13458a92b` 后接续。这次第五编 ZIP 摘要与标签体积有变化，整站复核要使用新表。旧舍入检查仍保留旧包摘要，当前版本用本批 examples 程序核 Lab23。未上线。
+
 ## 2026-12-29 第四编逐课复核、五个实验和分类项目
 
 作者私有主线 `5963b0d8e` 修订第 401 至 413 课。[第四编 56 项逐课复算](research/first-edition-review/part04-goals-20261229.md)含原十六问的对应关系。新交互用非对称权重暴露方向错误，另加形状不变时的类别轴、等步数训练、验证加载器和参数绑定对照。按指定依赖执行 61 段正文代码，五个实验 115 项检查，分类项目连续 48 步与 17 步后恢复一致。两轮临时站和临时 NumPy 环境已释放。运行 `python -B -X utf8 research/first-edition-review/part04-goals-20261229-check.py --node` 可核回执及 13 项定向测试。
