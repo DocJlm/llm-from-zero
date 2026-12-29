@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 四课与三篇 Mistral 的读者整站结果
+
+作者 `13458a92b631f1491f077cff15a189972d922dd6`，本地读者 `9f8a714b1588d44da550349d109a4be95fcfec9b`。[增量与站点回执说明](research/first-edition-review/reader-update-20261229.md)记录 8 次提交接入、123 个新增对象的单独读回、读者站点 560 页、898 项站点测试、28 项发布工具测试、201 份压缩包和 30 个本机响应。新小节搜索、书签和继续阅读在两档宽度均通过。新增对象独立核对后借用旧对象完成整站测试，完整历史的独立接收仍以 `abd8ac235` 为最近一次。没有推送读者分支或公开网站。
+
+执行 `python -B -X utf8 research/first-edition-review/reader-update-20261229-finish.py` 可核本次回执。临时读者库、依赖和成品目录已释放。旧基线仍用原受限清单重建，作者工作区保持按需检出。下次接续从上述作者版本之后开始。[首版余项](research/first-edition-remaining-20261021.md)保留课程实质审校、外部原件、近期版本和最终发布范围。
+
 ## 2026-12-29 生成、校准与解码器的四课修订
 
 [生成示意图与课件保存值](research/reading/greedy-rounding-20261229.md)对应 `fd6d99dbf`。第 505、1408 课与[贪心选择练习](research/first-edition-review/greedy-rounding-20261229-site.md)对应 `7c6437fd6`。第 605、606 课与[两章配图阅读](research/reading/llms-chapter-figures-20261229.md)、[Lab28 调用检查](research/first-edition-review/decoder-calls-20261229.md)对应 `66d4a818f`。这三个提交均已同步至私有主线。23 项 Lab23 和 24 项 Lab28 原检查通过。浏览器分两批检查了 96 种选择条件与 16 种解码器课文显示条件。没有运行第三方模型，未新增独立教程篇数。

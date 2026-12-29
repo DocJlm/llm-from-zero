@@ -1,0 +1,64 @@
+"""Rebuild a verified reader base once. Keep only one short-lived, local object view."""
+from importlib import import_module
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import shutil
+import sys
+import time
+from part17_reader_zip import ROOT,HERE,read,write,digest
+
+SELF=Path(__file__).resolve()
+PIN='13458a92b631f1491f077cff15a189972d922dd6'
+base=import_module('reader-standalone-20261228')
+old=read(base.SELF.with_suffix('.json'))
+prev,git,h,trial,p=base.prev,base.git,base.h,base.trial,base.p
+prior=old['integrity']
+
+
+def directory(path):
+    work=Path(path).resolve(strict=True)
+    assert work.name.startswith('reader-update-') and not work.is_relative_to(ROOT)
+    assert digest(work.parent/'reader-e99be2bb4-recipe.json')==base.source.PREVIOUS['privateInput']
+    return work
+
+
+def run(config):
+    assert not config.is_relative_to(ROOT)
+    assert digest(config)==base.source.PREVIOUS['privateInput']
+    assert git(ROOT,'rev-parse','HEAD').strip().decode()==PIN
+    assert shutil.disk_usage(config.parent).free>6_000_000_000
+    assert prior['driver']==digest(base.SELF) and prior['independent'] and prior['strict'] and old['released']
+    assert not SELF.with_suffix('.json').exists()
+    with TemporaryDirectory(dir=config.parent,prefix='reader-update-') as name:
+        work=directory(name)
+        print(work.name,flush=True)
+        base.prepare(config,work)
+        start=read(work/'source.json')
+        assert all(prior[k]==v for k,v in start.items())
+        view=work/'view.git'
+        with h.source_only(view):
+            assert trial.summary(p.repo.reachable(view,start['candidate']))==prior['reachable']
+            write(work/'base-ok.json',dict(base=start['candidate'],pin=PIN,program=digest(SELF)))
+            print('verified base',start['candidate'],flush=True)
+            deadline=time.monotonic()+5400
+            while not (work/'complete.json').exists():
+                if time.monotonic()>=deadline or (work/'stop-review').exists():
+                    raise RuntimeError('Temporary review ended before verification')
+                time.sleep(2)
+            result=read(work/'complete.json')
+            assert result['program']==digest(SELF) and result['update']['private']==PIN
+            assert result['update']['start']==prior['candidate'] and result['borrowedBase']
+            assert not result['fullIndependent'] and not result['uploaded']
+        assert not (view/'objects/info/alternates').exists()
+        sizes=[f.stat().st_size for f in work.rglob('*') if f.is_file()]
+        print('closing temporary reader',len(sizes),sum(sizes),flush=True)
+    assert not work.exists()
+    write(SELF.with_suffix('.json'),dict(**result,released=True,removedFiles=len(sizes),removedBytes=sum(sizes)))
+    print('released',flush=True)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise ValueError('Enable assertions')
+    h.b.repo.last.shell()
+    run(Path(sys.argv[1]).resolve(strict=True))
