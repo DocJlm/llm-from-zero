@@ -37,6 +37,7 @@ sources:
 ---
 
 <script setup>
+import QuantizedOutput from '../../../.vitepress/theme/components/QuantizedOutput.vue'
 import IntegerAccumulator from '../../../.vitepress/theme/components/IntegerAccumulator.vue'
 import ScaleRange from '../../../.vitepress/theme/components/ScaleRange.vue'
 </script>
@@ -49,7 +50,7 @@ import ScaleRange from '../../../.vitepress/theme/components/ScaleRange.vue'
 
 数字表示短了，还原值通常也改变了。接下来要弄清刻度怎样定、哪些数共用刻度、误差落在哪，以及程序究竟省下多少存储和计算。
 
-我们先算五个数，再回到一层矩阵乘法。这里的数都是为了看清机制手工给定的，不是从某个大模型抽出来的权重。 第 8 节还可以[把乘积倒过来加](#partial-overflow)，估算[需要多少位](#integer-bound)，再[用实验包逐步复算](#integer-replay)。
+我们先算五个数，再回到一层矩阵乘法。这里的数都是为了看清机制手工给定的，不是从某个大模型抽出来的权重。第 8 节还可以[把乘积倒过来加](#partial-overflow)，估算[需要多少位](#integer-bound)，再[用实验包逐步复算](#integer-replay)。
 
 下载[第十三编推理实验包](/labs/inference-experiments/inference-experiments.zip)，从解压后包含 `labs` 的目录运行。Lab77 保存了矩阵、刻度与还原结果；运行时可以逐行与精确分数对照。
 
@@ -109,7 +110,7 @@ $$
 |\widehat x-x|\le s/2.
 $$
 
-这个界来自“到最近刻度点最多半格”。一旦原数超过尺子能表示的范围，就不能继续用半格保证。真实浮点实现还有除法、倒数和乘法的舍入，实际检查也要考虑这些运算。
+这个界来自“到最近刻度点最多半格”。刚超出端点时，仍可能舍入到端点。例如 2.8 对应坐标 11.2，加上零点后最终仍是码 15，误差只有 −0.05。若舍入后加上零点已经越界，就要单独检查裁剪后的误差。真实浮点实现还有除法、倒数和乘法的舍入，实际检查也要考虑这些运算。
 
 **舍入误差和裁剪误差要分开看。** 减小尺度让小数更精细，同时也可能缩小固定16个码能覆盖的范围，让大数更容易被截断。
 
@@ -369,6 +370,26 @@ $\|\cdot\|_F^2$ 表示把矩阵所有元素的平方相加，$\operatorname{tr}$
 
 </details>
 
+### 权重误差变小，输出反而离得更远？ {#error-direction}
+
+把两份权重中八个误差分别平方、加起来，再除以 8。整张量共用尺度时是 $383/3136$，逐行时是 $195/3136$。逐行的权重均方误差更小。先选“全 1”，看哪种方法的第一个输出更接近原值，再换成“新增反例”。
+
+<QuantizedOutput />
+
+第三条输入 $(2,2,-2,5)^\mathsf T$ 是本课另配的，不在 Lab77 的两条存档输入里。原矩阵第一行给出 8，逐张量还原的第一行也给出 8。看右边两项就能算出来：
+
+$$
+(-8/7)\times(-2)+(8/7)\times5=8.
+$$
+
+逐行方案的第一行误差却是
+
+$$
+(2+4-2+0)/28=1/7.
+$$
+
+于是这条输入下，逐行结果为 $57/7$。切到第二行，两种方法都精确给出 $-56$。只看这次输出，逐张量反而更接近。大矩阵里误差项更多，一组输入上相消的误差，换一组输入就未必还能相消。下一课会用校准输入决定[哪些方向更值得保护](./quantization-methods)。
+
 ## 7．4位整数、NF4和FP4不是一种编码
 
 在[QLoRA一章](/zh-cn/course/10-finetuning/qlora-quantized-base)中，4位保存的是NF4码本的编号。编号7表示精确0，编号15表示码本里的1，再乘所在组的尺度。NF4的代表值间隔不均匀。
@@ -598,13 +619,13 @@ assert encode(Fraction(7, 2), Fraction(1), 0, -7, 7) == 4
 
 完整脚本保留矩阵、两组尺度、每个码、还原权重、两条输入的输出、权重MSE和输出平方误差。分数和便于阅读的小数同时保存；判断是否相等用分数，不拿显示时截短的小数重新计算。
 
-在项目根目录执行：
+回到**第十三编推理实验包**解压后含有 `labs` 的目录。确认 `labs/77-affine-quantization/fixture.json` 在这里。第 4 节的乘数练习包也有同名脚本，但没有这份矩阵输入。运行：
 
 ```bash
-python labs/77-affine-quantization/affine_quantization.py --output /你的输出目录/affine-report.json
+python labs/77-affine-quantization/affine_quantization.py --output my-runs/affine-report.json
 ```
 
-把输出路径换成自己有写入权限的位置，Windows可以使用 `C:/temp/affine-report.json`。脚本拒绝覆盖已有文件，方便保留不同运行的原始结果。完整步骤与字段说明见实验目录的README。
+输出路径可以改到自己有写入权限的位置。脚本拒绝覆盖已有文件，方便保留不同运行的原始结果。完整步骤与字段说明见实验目录的README。
 
 先检查三个具体观察：
 
