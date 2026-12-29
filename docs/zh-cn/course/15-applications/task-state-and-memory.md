@@ -54,6 +54,7 @@ sources:
 ---
 
 <script setup>
+import RecoveryChoice from '../../../.vitepress/theme/components/RecoveryChoice.vue'
 import TaskRecoveryRecord from '../../../.vitepress/theme/components/TaskRecoveryRecord.vue'
 import MessageVisibility from '../../../.vitepress/theme/components/MessageVisibility.vue'
 </script>
@@ -464,6 +465,14 @@ C03场景在dispatch额度已提交、工具体尚未进入时结束第一个进
 
 ### 5.4 十个退出点不是同一种“崩了”
 
+先不看工具库。假设原进程已经退出，新进程核过应用事件、当前权限和资料版本，允许在原任务上继续。现在它能做哪一步？
+
+先试 C03 和 C05。只看应用留下的阶段，这两次退出能区分吗？选一个动作，再看实验结束后工具库里有几张卡。这里从固定记录里取数，点按钮不会真的发出写入。
+
+<RecoveryChoice />
+
+再试 B01 和 U01。B01 查到了可靠的“没有回执”，但派发额度已经用完。U01 还有派发额度，查询却不可用。两次都没有补发。前者缺的是额度，后者缺的是确认原操作结果的依据。
+
 下面把冻结输入中的十个退出边界并列。每一行都实际由worker在指定位置退出，再由父进程确认退出以后启动新worker：
 
 | 场景 | 第一个进程退出的位置 | 恢复的关键依据 |
@@ -647,7 +656,7 @@ Lab94的代码和数据在仓库的`labs/94-task-state`目录。实现前先保�
 | `input-freeze.json` | 哪些输入字节属于这个实验版本 |
 | `runtime.py`、`controller.py` | 怎样验证、保存、重放和继续 |
 | `worker.py`、`harness.py` | 谁创建进程，谁确认退出，何时允许恢复 |
-| `results/reference-v2/` | 本节采用的实际运行结果 |
+| `results/reference-v2/` | 本节采用的历史运行，完整记录保存在项目仓库 |
 | `MODEL-DESIGN.md`、`generation-design.json` | 真实模型路线的完整设计，默认没有执行 |
 
 不要把`expectations.json`当成实际日志。也不要因为一个文件夹名叫`reference`就假定里面已经通过；应查看报告状态、实际子进程记录和产物身份。
@@ -656,7 +665,7 @@ Lab94的代码和数据在仓库的`labs/94-task-state`目录。实现前先保�
 
 ### 7.2 运行入口与输出
 
-在已准备好CPython和`jsonschema`的本书Python环境中，从仓库根目录运行：
+使用下载包时先完整解压，进入能同时看到 `labs`、`research` 和 `dist` 的目录。包里保留四条供页面展示的恢复记录，没有附带 `results/reference-v2/` 的整套数据库。按 `START.txt` 准备 Python 3.13 和 `jsonschema` 4.26.0 后，运行下面的命令会生成你自己的数据库。使用完整仓库时从仓库根目录开始。
 
 ```bash
 python labs/94-task-state/run.py --output results/my-recovery-run
