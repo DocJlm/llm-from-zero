@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 第九、十编读者版输入复查
+
+[两编增量复查](research/first-edition-review/reader-parts09-10-20261229.md)覆盖私有作者 `3aedd9a12` 至 `06e0567c9`。22 次提交、179 份内容、159 个路径，未见待复查字段。核十批预览的 122 份输入和三个压缩包的 222 个文件。十套逐课检查和合并的 88 项定向测试均通过。运行 `python -B -X utf8 research/first-edition-review/reader-parts09-10-20261229.py` 可核固定区间。临时输入已释放。
+
+接下来做第九、十编读者整站演练，仍从前八编作者 `3aedd9a12` 和临时读者 `91f04c439` 起，包含此输入检查及后续所有修订。按[前八编的恢复说明](research/first-edition-review/reader-eight-20261229.md)回放上次 24 次提交，沿用既有历史处理和读者包核验。此轮尚未构建整站或公开。逐课仍为 88/180 课、383/906 项。第十一编接 1101 至 1112。
+
 ## 2026-12-29 第十编逐课复核完成与旧任务逐位置对照
 
 私有作者 `425d5e351`。见[第 1009 与 1010 课十项目标](research/first-edition-review/part10e-goals-20261229.md)。重建 Lab57 选择顺序、测前身份与留出表，六种 TIES 配置逐坐标核算。Lab54 按 24 篇旧笔记重算 4696 个模型与位置组合，分篇检查。运行 `python -B -X utf8 research/first-edition-review/part10e-goals-20261229-check.py --node` 核版本和 17 项定向测试。两课 3 段 Python、8 次页面检查、548 个状态与 4 次取包通过。
