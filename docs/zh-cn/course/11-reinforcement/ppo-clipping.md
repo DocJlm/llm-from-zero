@@ -45,6 +45,7 @@ sources:
 
 <script setup>
 import PpoClipLab from '../../../.vitepress/theme/components/PpoClipLab.vue'
+import PpoChecks from '../../../.vitepress/theme/components/PpoChecks.vue'
 </script>
 
 # PPO究竟截断了什么：旧回答、概率比与裁剪
@@ -599,6 +600,33 @@ $$
 
 这里的优势标准化先减去这批优势的均值，再除以标准差。减均值可能改变某些样本的优势符号，进而改变它进入哪一侧的裁剪平台。因此，这项处理不能一概看成只是在缩放学习率，也不能直接套用未裁剪策略梯度中的基线抵消结论。
 
+### 同样写着 StopIter = 2，究竟更新了几次？ {#last-policy-check}
+
+把循环编号和完成的更新次数分开看。假设只在一台机器上跑，旧策略对 A、B 各给一半概率，保存的数据里 A、B 各有一条。为了读懂控制流程，我们事先写好一串概率。开始时 A 的概率是 0.50，每允许一次更新，就依次读到 0.55、0.625、0.70。这里没有运行优化器，这些数只用来检验日志会记到哪里。
+
+给定当前 A 的概率 $p$，两条记录的平均 KL 估计是
+
+$$
+\tfrac12\log\frac{0.5}{p}
++\tfrac12\log\frac{0.5}{1-p}.
+$$
+
+先把最多尝试次数设为 3，目标 KL 取 0.01。三次检查的编号从 0 到 2。第三次检查得到约 0.03227，超过阈值 0.015，于是停下。**编号 2 进了循环，但没有执行第三次更新。**
+
+<PpoChecks />
+
+把目标 KL 改为 0.03，阈值就变成 0.045。编号 2 看到的仍是 0.03227，这次通过了检查。已经更新了三次，记录的编号仍然是 2。最后的 A 概率变成 0.70，另算一次才知道 KL 约为 0.08718。它超过了阈值，但循环已用完预算。
+
+再看[这份实现的记录语句](https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/spinup/algos/pytorch/ppo/ppo.py#L257-L289)。同一行日志里的字段可能来自不同时刻。
+
+| 字段 | 在这份实现里从哪里读 |
+| --- | --- |
+| `StopIter` | 最后进入的策略循环编号，从 0 起计 |
+| `Entropy` | 进入策略循环之前保存的 `pi_info_old` |
+| `KL`、`ClipFrac` | 最后一次调用策略损失时得到的 `pi_info`，当次若继续更新，还没算入这次变化 |
+
+多进程时还要分清，决定是否停止用的是各进程 KL 的平均值。这里的表按单进程解释。要确认最后保存的参数到底离旧策略多远，就用同一批前缀和同一份旧概率，对保存的参数再算一次。
+
 ## 11. PPO和TRPO到底有什么关系
 
 TRPO 也从旧状态、旧优势的替代目标出发，但它更直接地讨论：允许新策略离旧策略多远。
@@ -645,7 +673,7 @@ $$
 
 三个位置不是一次训练的三个时刻。表格中loss变大或变小，也不能被描述成“训练先收敛后发散”。
 
-在仓库根目录，装好实验requirements中的PyTorch后运行：
+在解压后同时包含 `labs` 和 `research` 的目录里运行下列命令。程序还要核对设计记录和输入清单，别只复制一个 `61-ppo-clipping` 文件夹。使用 Python 3.12 和 PyTorch 2.8.0 的 CPU 版，安装方法可沿用[上一课](./controlling-policy-changes)。
 
 ```bash
 python labs/61-ppo-clipping/run_lab.py --output-dir labs/61-ppo-clipping/outputs/my-run
@@ -657,6 +685,8 @@ python labs/61-ppo-clipping/verify_saved.py labs/61-ppo-clipping/outputs/my-run
 ```bash
 python labs/61-ppo-clipping/verify_saved.py labs/61-ppo-clipping/outputs/cpu-formal-v1
 ```
+
+原报告由当时的工具生成，包里保留了旧验证脚本供核对。用上面的现行入口检查时，查看输出里的 `verifier_identity`，其中 `generating_verifier` 与 `current_verifier` 可以不同。验证器会核对已知旧版本的归档，只在内存中对齐这一项工具身份。其余数值源码和报告仍要逐项匹配。
 
 参考运行通过32项具名检查，使用5次自动求导和6个固定差分坐标，0次优化器更新、价值拟合和rollout抽样。中心差分与解析梯度的最大绝对误差约 $9.67\times10^{-11}$。保存核验用标准库重建公式、检查来源和完整输入，不执行自动求导。
 
