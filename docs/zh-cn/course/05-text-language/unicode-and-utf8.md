@@ -190,7 +190,7 @@ print(repr(first), repr(second), repr(last))
 print(first + second + last)
 ```
 
-输出分段是 `''`、`'我'`、`'学AI'`，拼起来仍是 `我学AI`。`final=True` 表示确实没有后续字节了；这时若还剩不完整序列，严格解码应当报错。
+输出分段是 `''`、`'我'`、`'学AI'`，拼起来仍是 `我学AI`。`final=True` 表示确实没有后续字节了。如果已经把每块都用 `final=False` 送入，最后还要调用一次 `decoder.decode(b"", final=True)`。若还剩不完整序列，严格模式就会报错。[Python 增量解码器的收尾约定](https://docs.python.org/3.12/library/codecs.html#codecs.IncrementalDecoder.decode)
 
 这个增量解码器只负责字节到 Unicode 文本。它没有执行字素簇分割，也没有执行模型分词。不要因为三个过程都在“处理文本”，就把它们当作同一步。
 
@@ -239,11 +239,35 @@ print("Unicode数据库：", ud.unidata_version)
 
 NFKC 会把本例的 `ＡＩ` 变为 `AI`、`x²` 变为 `x2`、`①` 变为 `1`；换行仍然存在。NFC 则保留这三组兼容区别。Python 3.12.10 的数据库版本为 15.0.0。
 
-学习助手若要保留数学排版中的上标意义，把 `x²` 直接改为 `x2` 就可能改变读者的理解；若要比较用户输入的全角英文缩写，统一宽度可能很有用。因此，规则要服务任务，而不是“清洗得越多越好”。[Unicode 规范化的等价类型与形式](https://www.unicode.org/reports/tr15/tr15-53.html#Introduction)
+学习助手若要保留数学排版中的上标意义，把 `x²` 直接改为 `x2` 就可能改变读者的理解；若要比较用户输入的全角英文缩写，统一宽度可能很有用。因此，规则要服务任务，而不是“清洗得越多越好”。[Unicode 规范化的等价类型与形式](https://www.unicode.org/reports/tr15/tr15-58.html#Introduction)
 
 即使采用 NFC，通常也无法从结果精确恢复原始码点序列：两个原本不同的序列已经合到一起了。数据处理中可以同时保留 `raw_text` 和 `normalized_text`，并记录规则、Unicode 版本及处理顺序。保存原文和保存规范化规则解决的是不同问题。
 
 大小写转换、简繁转换、删除标点、合并空格、去除换行，都不是 NFC 自动完成的事情。也不能指望 NFKC 把所有看起来相似、实际来自不同文字系统的符号统一成同一个字符。
+
+### 两段都做了 NFC，拼起来就可以查找了吗？ {#normalization-boundary}
+
+读一条笔记时，第一段刚好以 `e` 结束，第二段开头是组合重音。两边都能单独按 UTF-8 解码。现在要查找 `é`，在每段上分别运行 NFC，拼好后能直接找到吗？
+
+```python
+import unicodedata as ud
+
+parts = ["cafe", "\u0301"]
+separate = "".join(ud.normalize("NFC", part) for part in parts)
+together = ud.normalize("NFC", "".join(parts))
+for text in (separate, together):
+    print(text.encode("utf-8").hex(" "), text.find("\u00e9"))
+```
+
+<details><summary>为什么一行得到 −1，另一行得到 3？</summary>
+
+前一行末尾仍是 `65 cc 81`。单独处理第一段时还没有重音，处理第二段时又看不到前面的字母。拼接得到的码点序列里没有 U+00E9，查找返回 −1。
+
+后一行末尾是 `c3 a9`。先拼接，重音和字母能一起处理，U+00E9 出现在从零开始的第 3 个位置。把 `separate` 整体再做一次 NFC，也能得到相同的结果。
+
+</details>
+
+这里两段属于**同一条笔记**。短文本可以收齐原文后统一处理。长文本若要边收边做规范化，就需要能处理片段交界的实现。别把下一位读者的笔记也接进来。[Unicode 规范化附录第 1.4 节](https://www.unicode.org/reports/tr15/tr15-58.html)专门讨论了拼接。下一课再看[分开编码时错过的空格](./tokenizers-and-bpe#split-merge)。
 
 ## 空格和换行也是数据
 

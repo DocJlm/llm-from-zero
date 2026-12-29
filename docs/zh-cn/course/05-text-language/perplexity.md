@@ -42,6 +42,10 @@ sources:
     version: v4.57.6，尾部补ignore、labels[...,1:]与有效标签mean
 ---
 
+<script setup>
+import WindowScores from '../../../.vitepress/theme/components/WindowScores.vue'
+</script>
+
 # 损失变成 PPL 之前：先数对 token、字节和上下文
 
 模型给三次正确目标的概率分别是 $1/2$、$1/4$、$1/2$。[预测目标一章](./next-token-objective)已经算过，整段指定序列的概率为 $1/16$，负对数似然总和为 $4\log2$。现在想把这段表现压缩成一个便于比较的数字，可以先按有效预测次数求平均，再取指数。
@@ -78,6 +82,12 @@ $$
 $$
 
 这样避免先得到极小、可能下溢为0的概率，再对它取对数。Lab23 的 `nll_from_logits` 采用这一写法。
+
+### 同一个「你」，两张概率表 {#before-filter}
+
+沿用[句号后的抽签](./sampling#after-period)。这次不抽签，要给已写好的「我学AI。你用AI。」打分。来到第一个句号后，参考文本要求下一个词符是「你」。
+
+Lab23 给「你」的原始概率是 0.03，给 EOS 的是 0.90。这一项损失为 $-\ln(0.03)\approx3.506558$。如果生成时只留第一名，「你」已经没有机会被选中，过滤后的概率为 0。若用这张新表评分，光这一项就让总损失变成正无穷。模型原来给的 0.03 并没有消失。下面计分始终用过滤以前的概率。
 
 ## PPL 是平均 NLL 的指数
 
@@ -209,7 +219,7 @@ for piece in pieces:
 
 ## 首 token、EOS和窗口开头，都可能改变分母
 
-第504章用 BOS 预测正文第一个 token。若不加 BOS，直接把 `[我,学,AI,。]` 在内部错开一位，只得到“我→学、学→AI、AI→。”，没有给第一个“我”计分。
+[第 504 课](./next-token-objective#last-target)用 BOS 预测正文第一个 token。若不加 BOS，直接把 `[我,学,AI,。]` 在内部错开一位，只得到“我→学、学→AI、AI→。”，没有给第一个“我”计分。
 
 这不一定是错误，但两种协议不能混作同一个结果。每条文档首位置是否评分、是否给起始条件，都应写出来。EOS也是额外的预测目标。容易预测的EOS加入平均后，PPL甚至可能下降，而正文预测没有改变。
 
@@ -239,15 +249,28 @@ Lab23 的固定八词符例子，正文有8次预测；加入EOS后变成9次，
 
 Lab23 的手写规则刚好能验证这一点：历史以“AI”结尾时，若末尾最多三个词符（含“AI”本身）中有“我”，句号概率为0.9；否则为0.4。因此这一个位置的 NLL 从 $-\log0.9$ 变为 $-\log0.4$。没有模型训练或随机抽样参与这次评测变化。
 
-固定例子的结果为：
+### 移动窗口，找出漏计的位置 {#score-windows}
+
+先选位置 4 的句号，把步长从 1 换成 2、3、4。每次先看它还在不在计分范围内，再看能用的前文里有没有「我」。下方的八个位置对应正文，起始条件 BOS 的位置为 0。计算使用 Lab23 的固定示例，只给正文计分。
+
+<WindowScores />
+
+<details><summary>步长为 4 时，漏计的句号还能用来预测「你」吗？</summary>
+
+可以。选位置 5。这一窗从位置 4 开始，开头没有更早的输入给句号本身打分，句号却是预测「你」时已经读到的前文。位置 5 仍计入 $-\ln(0.03)$。能当作前文和自己能否计分，正是[输入与损失掩码](./next-token-objective#shifted-windows)要分开看的两件事。
+
+</details>
+
+把同一组结果按步长抄在一起。
 
 | 步长 | 正文有效目标 | PPL | 解释 |
 |---|---:|---:|---|
 | 1 | 8 | 2.531810 | 逐步滑窗，位置4有三个历史词符 |
-| 3 | 8 | 2.801909 | 同样8项目标，部分位置上下文更短 |
+| 2 | 8 | 2.801909 | 位置 4 能看到「学、AI」 |
+| 3 | 8 | 2.801909 | 位置 4 只看到「AI」 |
 | 4 | 6 | 2.910440 | 无重叠，位置4、8没有被评分 |
 
-第三行与前两行连目标覆盖都不同，不能把差额只归因于上下文。若每个新块重新添加BOS，也能给块首评分，但会把它当成新的开头，仍是另一种条件。
+步长 2 和 3 得到同一个 PPL，窗口却不同。两次在位置 4 都看不到「我」，句号的概率同为 0.4。这份手写条件表在其余七个目标上也给出相同概率。步长 4 连目标覆盖都变了，不能把差额只归因于上下文。若每个新块重新添加BOS，也能给块首评分，但会把它当成新的开头，仍是另一种条件。
 
 更多上下文通常有助于已训练模型利用信息，却不是任意模型上必然降低损失的数学定理。这里的数值来自公开写出的条件表。真实模型还需固定窗口大小、步长、位置编号、文档隔离和目标集合再比较。[固定版本滑窗说明](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/perplexity.md)
 
@@ -289,7 +312,23 @@ python -X utf8 labs/23-language-generation/language_generation.py --out labs/run
 python -X utf8 labs/23-language-generation/check_examples.py
 ```
 
-查看报告中的 `aggregation`、`tokenization_units`、`shift_boundary`、`windows`、`no_bos` 与 `with_eos`。23项检查包含已知联合概率、正确分母、每目标只计一次、上下文的具体变化与输出保护。这个实验没有训练模型，所以其文本也不承担真实泛化基准的角色。
+查看报告中的 `aggregation`、`tokenization_units`、`shift_boundary`、`windows`、`no_bos` 与 `with_eos`。默认报告列出步长 1、3、4。要补算交互里的步长 2，可以在同一目录单独运行下面这段程序。
+
+```python
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path("labs/23-language-generation").resolve()))
+from language_generation import evaluate_windows
+
+words = ["我", "学", "AI", "。", "你", "用", "AI", "。"]
+for stride in (2, 3):
+    result = evaluate_windows(words, window_size=4, stride=stride)
+    row = next(r for r in result["rows"] if r["position"] == 4)
+    print(stride, row["context"], round(result["stats"]["perplexity"], 6))
+```
+
+23项检查包含已知联合概率、正确分母、每目标只计一次、上下文的具体变化与输出保护。这个实验没有训练模型，所以其文本也不承担真实泛化基准的角色。
 
 ## 练习
 

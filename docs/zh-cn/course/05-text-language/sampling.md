@@ -237,15 +237,45 @@ python -X utf8 labs/23-language-generation/language_generation.py --out labs/run
 python -X utf8 labs/23-language-generation/check_examples.py
 ```
 
-只需要 Python 3.12 标准库。`report.json` 包含采样轨迹，以及下一章的 NLL/PPL 计算。输出目录需要是新目录，避免覆盖已有结果。
+只需要 Python 3.12 标准库。`report.json` 包含采样轨迹，以及下一章的 NLL/PPL 计算。若已照 `START.txt` 跑过第一条命令，可沿用那份报告。重新生成时请改用新目录，避免覆盖已有结果。
 
 Lab23 使用七个完整词符：“我、学、用、AI、。、你、EOS”。这些编号仅在本实验中有效，与 Lab21 的字节编号不同。每个可见词符都是完整 Unicode 字符串，因此直接拼接不会切断 UTF-8 字节。若接入字节级分词器，就需要增量解码与结束时的完整性检查，不能把这里的拼接原样照搬。
 
 条件概率表写在 `model_logits` 中。例如前一个词符是“我”时，“学”的概率为 0.6；前一个是“学”时，“AI”的概率为 0.75。当前缀以“AI”结尾，就从这个“AI”起向前数，最多看三个词符。前缀“我、用、AI”的三个位置里有“我”，下一步句号的概率是 0.9。把前缀换成“我、用、用、AI”，窗口里只剩“用、用、AI”，句号概率降到 0.4。这两个数来自实验里的手写规则。
 
-默认 seed 为7，纯采样的前三个随机数约为0.323833、0.150849、0.650934，依次选出“学、AI、。”。接下来句号后的 EOS 概率虽为0.9，第四个随机数约0.072437却选到“你”。这次最终因达到新增长度上限才停下。
+默认 seed 为7，纯采样的前三个随机数约为0.323833、0.150849、0.650934，依次选出“学、AI、。”。接下来句号后的 EOS 概率虽为0.9，第四个随机数约为 0.072436，却选到“你”。这次最终因达到新增长度上限才停下。
 
 贪心路径则是“学→AI→。→EOS”，显示为“我学AI。”。这些输出是代码真实执行的结果，只验证给定条件表和采样过程，不代表任何模型的语言能力。
+
+### 句号后真的抽到了“你”吗？ {#after-period}
+
+现在只读刚才生成的报告，不再抽一次。把下面的程序放在与 `labs` 同级的位置，核对纯采样的第 4 步。若你换过输出目录，先改第一行路径。
+
+```python
+import json
+from pathlib import Path
+from math import fsum
+
+path = Path("labs/runs/generation-first/report.json")
+report = json.loads(path.read_bytes())
+row = report["sampling"]["base"]["trace"][3]
+probs = row["probabilities"]["final"]
+i = row["selected_id"]
+u = row["uniform_draw"]
+left, right = fsum(probs[:i]), fsum(probs[:i + 1])
+print(row["prefix"], row["selected_token"])
+print(round(left, 6), round(u, 6), round(right, 6), left <= u < right)
+```
+
+<details><summary>EOS 有九成概率，为什么这次没有停？</summary>
+
+此时已经有了「我学AI。」。按编号排列，前五项概率加起来是 0.07，编号 5 的「你」占 0.03，所以它分到区间 $[0.07,0.10)$。默认种子下，这次随机数约为 0.072436，正好落在里面。编号 6 的 EOS 对应区间从 0.10 才开始。
+
+区间按编号排。前面用 top-p 按概率排序，是为了决定留下谁。留下哪些候选和用什么顺序分配抽签区间要分开看。
+
+</details>
+
+如果此时要给参考答案中的「你」计分，该看报告里的 `raw` 还是 `final`？下一课用[同一位置的两种概率](./perplexity#before-filter)检查。
 
 ## 随机种子与停止条件要分别记录
 

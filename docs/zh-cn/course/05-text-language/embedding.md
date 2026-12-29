@@ -37,7 +37,7 @@ import TiedTables from '../../../.vitepress/theme/components/TiedTables.vue'
 
 上一章把 `AI AI` 编码为 `[258,257]`。这两个整数能定位词表中的字节片段，但还不能直接拿来表示“AI 比别的词大多少”。
 
-假设把同一个 token 的编号从 257 改为 17，同时更新所有相关映射，它的文字含义不该改变。因此，不能把编号本身当作有大小关系的连续特征，直接认为 258 与 257 很相似、与 65 差得远。
+假设把编号 257 和 17 所指的两个 token 对调，同时更新所有相关映射，它的文字含义不该改变。因此，不能把编号本身当作有大小关系的连续特征，直接认为 258 与 257 很相似、与 65 差得远。
 
 常见做法是为每个编号准备一行可训练的数字。输入哪个编号，就取哪一行。这张表叫**嵌入表（embedding table）**，取出的向量叫**嵌入（embedding）**。先从四行、每行两个数开始。
 
@@ -275,21 +275,63 @@ print("输出形状：", head(embedding(torch.tensor([[1,2]], dtype=torch.long))
 
 <TiedTables />
 
-你可以把下面三行接在刚才的 Python 代码后面。看看哪一行能证明绑定，再把赋值那行换成 `with torch.no_grad(): head.weight.copy_(embedding.weight)`，从头跑一遍。
+下面的程序重新建两次模型。每次都先给两张表填入相同的数。要分辨它们有没有绑定，应该看哪一项？
 
 ```python
-print(head.weight is embedding.weight)
-print(sum(t.numel() for t in model.state_dict().values()))
-print(sum(p.numel() for p in model.parameters()))
+import torch
+from torch import nn
+
+for tied in (True, False):
+    embedding = nn.Embedding(4, 2)
+    head = nn.Linear(2, 4, bias=False)
+    if tied:
+        head.weight = embedding.weight
+    else:
+        with torch.no_grad():
+            head.weight.copy_(embedding.weight)
+    model = nn.ModuleDict({"embedding": embedding, "head": head})
+    print(head.weight is embedding.weight,
+          sum(t.numel() for t in model.state_dict().values()),
+          sum(p.numel() for p in model.parameters()))
 ```
 
-绑定时得到 `True、16、8`，只复制数值时得到 `False、16、16`。第一行直接检查身份。第二行遍历保存状态时的名字，输入和输出各占一个名字。第三行遍历模型参数，默认去掉重复对象。一般模型的状态字典还可能有不参与训练的缓冲区，不能一律把两个总数之差都归到绑定上。
+绑定时得到 `True 16 8`，只复制数值时得到 `False 16 16`。第一项直接检查身份。第二项遍历保存状态时的名字，输入和输出各占一个名字。第三项遍历模型参数，默认去掉重复对象。一般模型的状态字典还可能有不参与训练的缓冲区，不能一律把两个总数之差都归到绑定上。
 
 [Qwen1.5-0.5B 的配置](https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/8f445e3628f3500ee69f24e1303c9f10f5342a39/config.json)给出一个大得多的例子。词表有 151,936 行，每行 1,024 个数。把[这版文件](https://huggingface.co/Qwen/Qwen1.5-0.5B/tree/8f445e3628f3500ee69f24e1303c9f10f5342a39)头部列出的 291 个张量按形状加起来，得到 619,570,176 个数。用 Transformers 4.57.3 按配置建出模型结构，逐个核对名字和形状，再按参数对象计数，只剩 463,987,712 个。差的 155,582,464 正好等于一张表。练习中的第二种接法是特意关掉绑定的对照。
 
 ::: details 文件大小和所有张量形状都一样，能认出是哪一版吗？
 还不能。[同系列聊天版](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat/tree/4d14e384a4b037942bb3f3016665157c8bcb70ea)和上面的底座版文件都长 1,239,173,352 字节，连列出形状和位置的文件头都逐字节相同。分别取第零层 Q 投影开头的 4,096 字节，两段内容却不同。核对版本要追到来源和文件摘要。
 :::
+
+### 两张表从哪一步开始不同？ {#copy-update}
+
+如果输入表和输出表是两份，刚复制完时每格都相同。给它们不同的梯度，执行完 `backward()` 就能从权重里看出差别吗？
+
+先做一个只有一个编号的例子。输入和输出各只有一个数，初值都是 2。我们用两者乘积再加上输入值作为求导练习，暂时不做分类。
+
+```python
+import torch
+from torch import nn
+
+for tied in (False, True):
+    a = nn.Parameter(torch.tensor(2., dtype=torch.float64))
+    b = a if tied else nn.Parameter(a.detach().clone())
+    params = [a] if tied else [a, b]
+    opt = torch.optim.SGD(params, lr=0.1)
+    loss = a * b + a
+    loss.backward()
+    print(a is b, a.item(), b.item(), a.grad.item(), b.grad.item())
+    opt.step()
+    print(round(a.item(), 1), round(b.item(), 1))
+```
+
+<details><summary>两次都从 2 出发，为什么有一个数走到了 1.5？</summary>
+
+分开时，对输入一侧求导得到 $b+1=3$，对输出一侧得到 $a=2$。反传结束，两份参数还都是 2。等到执行更新，它们才分别走到 1.7 和 1.8。
+
+绑定时，实际算的是 $a^2+a$，导数为 $2a+1=5$。两个名字都能读到 5，因为它们指向同一份梯度。更新列表只放一次这个参数，所以它只走一步，得到 1.5。对照[第四编的更新顺序](../04-neural-networks/training-step#read-regression-log)，就能分清该在哪个时点查梯度，在哪个时点查权重。
+
+</details>
 
 ## padding 行与“永远不更新”之间的距离
 
@@ -368,12 +410,12 @@ print("绑定输出头后第0行有梯度：", bool((embedding.weight.grad[0] !=
 
 ### 4. 复制为什么不是绑定
 
-输入表与输出头最初数值完全相同，但它们是两个独立Parameter。一次反向后是否保证仍相同？
+输入表与输出头最初数值完全相同，但它们是两个独立参数。本课的普通反传结束时和执行一次 SGD 以后，哪一步可能让权重开始不同？
 
 <details>
 <summary>展开解答</summary>
 
-不保证。输入表收到查表路径的梯度，输出头收到为候选打分的梯度，两者一般不同。复制只使某个时刻数值相等；绑定要求两条路径真正引用同一个Parameter，并把梯度相加后更新一次。
+普通反传结束时，两份权重仍然相等。输入表收到查表路径的梯度，输出头收到为候选打分的梯度，两者可能不同。用这些梯度更新以后，权重才可能分开。绑定时两条路径引用同一个参数，合起来只更新一次。
 
 </details>
 

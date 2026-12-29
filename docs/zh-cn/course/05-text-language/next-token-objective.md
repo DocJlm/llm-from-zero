@@ -169,7 +169,7 @@ logits.reshape(B*T, V)
 labels.reshape(B*T)
 ```
 
-不要直接把$(B,T,V)$传给默认认为类别位于第1轴的接口，然后碰运气。如果选择另一种写法，也可以显式将logits转为$(B,V,T)$并配上$(B,T)$标签；两种布局应计算相同的量。
+先确认[类别轴和位置轴](../04-neural-networks/loss-input-contracts#equal-axes)。当位置数和候选数相等时，即使沿错了轴，损失也可能是个有限的数。如果选择另一种写法，也可以显式将logits转为$(B,V,T)$并配上$(B,T)$标签；两种布局应计算相同的量。
 
 softmax只是把一个位置的候选分数归一化：
 
@@ -358,7 +358,7 @@ python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-ta
 python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-tail --lookback 2
 ```
 
-## 跑一次真的更新，但不把它当成能力测试
+## 先复算一次更新 {#verify-step}
 
 Lab21把三条文档 `AI`、`AI A`、`我学AI` 放在同一批中，形状为$(3,8)$，有效目标数为$2+3+8=13$。
 
@@ -378,7 +378,28 @@ python -X utf8 labs/21-language-objectives/check_examples.py
 python -X utf8 labs/21-language-objectives/language_objectives.py --output labs/runs/language-objectives-first
 ```
 
-程序使用代码中完整给出的初值、float64 CPU、学习率0.1的普通SGD，执行且只执行一次真实更新。参考结果的损失由约5.604626变为5.601323，报告同时保存更新前后参数、梯度、logits、标签和分母，可独立复算。
+第三条命令把这一次计算写到新目录里。如果之前已经照包里的 `START.txt` 运行过，可以直接复算已有报告，也可以换个新目录重新运行。接着运行下方命令，读回你自己的 `report.json`。如果上一步换了目录名，这里也要改成同一个名字。
+
+```text
+python -X utf8 labs/21-language-objectives/verify_step.py labs/runs/language-objectives-first/report.json
+```
+
+实验在 CPU 上使用 float64，学习率为 0.1，做一次普通 SGD 更新。复算程序按规则重建输入、目标与初始权重，再用 NumPy 逐个位置算损失和梯度，不调用训练程序。先在输出里找四个数。
+
+| 字段 | 应看到的值 | 怎么核对 |
+| --- | ---: | --- |
+| `valid_targets` | 13 | 只数标签中没有被忽略的位置 |
+| `parameter_count` | 1566 | 输入表和输出头没有绑定，各有 261 × 3 个数 |
+| `loss_before` | 约 5.604626 | 按初始参数算每个有效目标的负对数概率，再求平均 |
+| `loss_after` | 约 5.601323 | 用更新后的两张表重新算一遍 |
+
+<details><summary>为什么输入编号 260 出现三次，报告却只给它一行梯度？</summary>
+
+检查 `input_bos_count` 和 `input_bos_gradient`。三篇文档都从 BOS 开始，分别要预测 257、258、230。它们查的是[同一张嵌入表的同一行](./embedding)，传回来的三份贡献要相加。这一行有三个分量，合计约为 `[0.004861, -0.028119, -0.052309]`。
+
+再试一次。把报告复制成 `wrong.json`，只把副本里 `one_step` 下的 `count` 从 13 改成 12。最后一条命令改为读同目录的 `wrong.json`。即使两个损失小数一字没动，程序仍应指出 `one_step.count` 对不上。保留原报告，可以回到上一步复核。
+
+</details>
 
 词表有261类，均匀预测的每目标损失是$\log261\approx5.564520$。这次更新后的损失仍比这个基线高。记录损失变化是为了核对计算，不是把一次更新包装成模型已经有用；本实验没有做验证集选择或声称泛化能力。
 
