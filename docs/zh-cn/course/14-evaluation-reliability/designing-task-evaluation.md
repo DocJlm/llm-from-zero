@@ -36,6 +36,7 @@ sources:
 
 <script setup>
 import TaskWeights from '../../../.vitepress/theme/components/TaskWeights.vue'
+import PaperReview from '../../../.vitepress/theme/components/PaperReview.vue'
 </script>
 
 # 为学习助手写一份可执行的考卷
@@ -777,7 +778,27 @@ HELM 把任务场景、接到模型的适配方式、评价指标分开。相同
 
 这份评分由 Codex 逐题作出。Q06 是一个会影响总数的判断：模型要求查错误信息、响应完整性以及内容“是否符合预期”。本轮把最后一句算作检查答案内容。如果你认为这句话太笼统，应记下判据分歧；改判后有效数会从 3/12 变为 2/12。这里用的是公开练习题，同一知识点还可能重复出现。
 
-下载[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)，从解压目录运行 `python -X utf8 research/first-edition-review/part14-score-sheet.py`。程序按原始结束原因和逐题判断重算上表。打开同目录的 `part14-cpu-sheet`，可以逐字检查全部十二份响应。
+下载[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)，在解压后同时包含 `labs` 和 `research` 的目录运行下面的命令。
+
+```bash
+python -X utf8 research/first-edition-review/part14-score-sheet.py
+```
+
+程序按原始结束原因和逐题判断重算上表。打开同目录的 `part14-cpu-sheet`，可以逐字检查全部十二份响应。
+
+### 只搁下一张答卷，哪一张会让总分定不下来？ {#pending-grade}
+
+先读 Q06 的原话。它要求检查“响应内容是否完整、是否有错误信息，以及是否符合预期”。前两件事指向响应本身。最后半句有没有要求回到题目核对答案？先把你认为能支持判断的原句记下来。要是两位判卷人还没达成一致，可以暂时搁下这一题。
+
+试两次。先让 Q06 待判，保持 E12 的原判。再把 Q06 恢复为通过，只把 E12 留到明天判。两次都剩十一份已评。哪一次还能在今天交出确定的有效交付率？
+
+<PaperReview />
+
+两次搁下的题不同。Q06 已经完整交付，最终可能让分子从 2 变到 3。E12 写到一半触及上限，在这轮事先写定的交付规则下，内容判得再好也补不回正常结束的记录。
+
+这里还有两个容易混淆的 11。搁下 Q06 时，**已评分**的十一份含 E12、缺 Q06，**完整交付**的十一份含 Q06、缺 E12。有人写出一个分母 11，先请他列出题号。
+
+如果要改判 Q06，另存一条判断，注明原始作答、采用的准则和分歧所在。比如把“需要明确提到核对知识点”设为新要求，会改变准则。需要给它新版本，再检查所有受影响的回答。下载包的复算程序只接受完整的布尔判断，页面上的“暂不判”用来练习如何报告未定结果。
 
 ### 多加一道要求，通过率怎么反而高了？ {#same-paper-two-rates}
 
