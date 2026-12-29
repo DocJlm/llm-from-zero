@@ -57,7 +57,7 @@ import TrainingStorageLab from '../../../.vitepress/theme/components/TrainingSto
 
 ## 1. 更新参数，还要带着哪些数据
 
-先挑学习助手里的一个权重矩阵。训练开始时，它是一张装着参数的表。算完 loss 后，还会出现与它同形状的梯度表；Adam 又要为它保留两张历史表。
+先挑学习助手里的一个权重矩阵。训练开始时，它是一张装着参数的表。算出 loss 并执行反向传播后，参与求导的权重会收到与它同形状的梯度表；Adam 又要为它保留两张历史表。
 
 | 记号 | 是什么 | 为什么需要它 |
 | --- | --- | --- |
@@ -201,6 +201,29 @@ optimizer.zero_grad(set_to_none=False)
 Lab66 的 weight decay 为0，且每步实际都计算了梯度。这个算例是在解释 API 的区别，不是声称 Lab66 做了另一个零梯度更新分支。
 
 最后，清梯度不会清 Adam 状态。想让一次真正的续训接着旧优化轨迹走，正需要保留这些历史。手动删掉状态后再训练，会改变更新过程。
+
+### 第二次没有新梯度，计数器会走吗？ {#none-or-zero}
+
+用一个只有一个数的参数试试。第一次手动填入梯度 2，让两条路线有完全一样的历史。第二次不再做反向传播，只改清理办法。先猜一猜两次 `step()` 之后，计数器会写 1 还是 2。
+
+```python
+import torch
+
+for clear_to_none in (True, False):
+    p = torch.nn.Parameter(torch.tensor(1.0, dtype=torch.float64))
+    opt = torch.optim.AdamW([p], lr=0.01, betas=(0.9, 0.95),
+                            weight_decay=0.0, foreach=False, fused=False)
+    p.grad = torch.tensor(2.0, dtype=p.dtype)
+    opt.step()
+    previous = p.item()
+    opt.zero_grad(set_to_none=clear_to_none)
+    opt.step()
+    state = opt.state[p]
+    print(clear_to_none, int(state["step"]), round(state["exp_avg"].item(), 2),
+          p.item() != previous)
+```
+
+用本节指定的 CPU 环境，第一行是 `True 1 0.2 False`，第二行是 `False 2 0.18 True`。最后一列只比较第二次调用前后参数有没有动。两次都关闭了权重衰减，可以把差别追到已有梯度被设为 `None`，还是保留了一张值为零的表。这个单参数例子与 Lab66 的两轮解码器训练分开计数。
 
 ## 6. 看Lab66：能观察到的集合，不是整个程序的峰值
 
