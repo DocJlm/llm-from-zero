@@ -58,7 +58,9 @@ import DeliveryClock from '../../../.vitepress/theme/components/DeliveryClock.vu
 
 下面使用同一道梯度题，逐步设计外面的调用层。示例消息、编号和返回都是作者给定的讲解材料；涉及运行记录的JSON会写明`origin: authored_example`与`executed: false`。它们用于说明字段怎样对应事实，不是截取的模型实测输出。
 
-想先看请求实际长什么样，可以下载[第十三编 CPU 服务记录](/labs/inference-cpu-record/inference-cpu-record.zip)。第 1503 节再用同一张资料卡，逐份打开服务发回的正文。
+想先看请求实际长什么样，可以下载[第十三编 CPU 服务记录](/labs/inference-cpu-record/inference-cpu-record.zip)。包里问的是“梯度是不是每次都指向最低点”，本章用的是从 $w=2$ 出发的一步更新题。两者都能用来练习读请求记录，答案要按各自的问题核对。
+
+从[下一课的提示组装](/zh-cn/course/15-applications/organizing-prompts)起，我们换用一张叫 C01 的记录卡。它的初值是 5，学习率是 0.25。[结构化输出](/zh-cn/course/15-applications/structured-output)会逐份打开针对这张卡的服务回答，[工具调用](/zh-cn/course/15-applications/limited-tools)再让程序自己查卡、计算。
 
 ## 1．一次点击，为什么会留下不止一个编号
 
