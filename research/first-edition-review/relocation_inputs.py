@@ -33,6 +33,18 @@ assert DIGEST[voice['path']]==voice['current'] and voice['current']!=voice['prev
 # Reconstruct only the earlier checksum table. Keep DIGEST on the live ZIPs.
 supplements=json.loads((ROOT/'docs/.vitepress/notice-versions.json').read_bytes())
 assert len(supplements)==4
+# Reverse only the three recorded ZIP substitutions when checking older manifests.
+# The active lookups keep the current masked downloads.
+assert sha256(text.encode()).hexdigest()=='e9365b06ce60aff850d2154b3aaa0d2a9e1d5802f9f8479f776e53c6ff322a74'
+archive_proof=(HERE/'reader-packages-20261229.json').read_bytes()
+assert sha256(archive_proof).hexdigest()=='7677d66f61caefe9356e493fcc8493a8e7bf6c48ef0bba02dbcbd0e30893c9ef'
+archive_updates=json.loads(archive_proof)['archives']
+assert len(archive_updates)==3
+for path,row in archive_updates.items():
+    assert DIGEST[path]==row['after'] and row['before']!=row['after']
+    latest=row['after']+'  '+path+'\n'
+    assert text.count(latest)==1
+    text=text.replace(latest,row['before']+'  '+path+'\n')
 # The Part V download acquired a NumPy verification script. Undo just
 # this substitution for the previous table checks, never for DIGEST.
 TEXT_ZIP='labs/text-language/text-language.zip'

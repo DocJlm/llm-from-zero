@@ -120,7 +120,7 @@ test('show content guidance only for reviewed current bytes, including renamed d
 test('same name before revision, retired names, and ZIPs also inside a live package',()=>{
   const pathChanges=read('docs/public/notices/reader-versions.txt').toString()
   const revisions=[...pathChanges.matchAll(/路径修订版 +([a-f0-9]{64})\r?\n  原包 +([a-f0-9]{64})/g)]
-  assert.equal(revisions.length,16)
+  assert.equal(revisions.length,19)
   for(const [,now,old] of revisions){
     const active=byHash.get(previousToCurrent.get(now) ?? now)
     const original=find(old,active.name)

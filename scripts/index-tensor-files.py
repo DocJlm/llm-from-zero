@@ -155,6 +155,36 @@ def check_blobs(hits):
         require(proc.wait() == 0, "git cat-file")
 
 
+def check_reader_trace(z, pin, name, data):
+    # Only the two Lab67 S5 checkpoints rebind their recovery source identity.
+    # Compare every storage member without loading or unpickling the model.
+    root = "training-systems/labs/67-training-profiling/"
+    marker = root + "results/trace-recovery-v1/"
+    require(name in {marker + tag + "/recovered-S5.pt" for tag in ("T4", "T8")}, name)
+    src = name.removeprefix("training-systems/")
+    driver = root + "recover_trace.py"
+    previous = git("show", pin + ":" + src)
+    old_script = git("show", pin + ":" + driver.removeprefix("training-systems/"))
+    script = z.read(driver)
+    original = digest(git("show", pin + ":labs/67-training-profiling/results/reference-v1/report.json")).encode()
+    revised = digest(z.read(root + "results/reference-v1/report.json")).encode()
+    require(original != revised and old_script.count(original) == 1 and
+            old_script.replace(original, revised) == script, driver)
+    old_hash, new_hash = digest(old_script).encode(), digest(script).encode()
+    with ZipFile(BytesIO(previous)) as author, ZipFile(BytesIO(data)) as reader:
+        files = author.namelist()
+        require(files == reader.namelist() and len(files) == len(set(files)) and "archive/data.pkl" in files, name)
+        for member in files:
+            a, b = author.read(member), reader.read(member)
+            if member == "archive/data.pkl":
+                require(a.count(old_hash) == 1 and a.replace(old_hash, new_hash) == b, name)
+            elif member == "archive/.data/serialization_id":
+                require(len(a) == len(b) == 40 and a.isdigit() and b.isdigit(), name)
+            else:
+                require(a == b, name + "!" + member)
+    return src
+
+
 def scan(pin=None):
     counts = {k: Counter() for k in ("files", "containers", "outside", "formats", "archive_only")}
     table = LIST.read_text("utf8").removeprefix("\ufeff")
@@ -163,6 +193,7 @@ def scan(pin=None):
     catalog = {"listSHA256": digest(table.encode()), "packages": {}}
     tree = index_git(pin) if pin else set()
     hits, unique, evidence = {}, set(), sha256()
+    rebound = set()
     for expected, path in rows:
         f = ROOT / "docs/public" / path
         raw = f.read_bytes() if f.is_file() else git("show", "HEAD:docs/public/" + path)
@@ -181,6 +212,8 @@ def scan(pin=None):
                     oid = sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
                     if oid in tree:
                         hits[oid] = (len(data), h)
+                    elif path == "labs/training-systems/training-systems.zip":
+                        rebound.add(check_reader_trace(z, pin, name, data))
                     else:
                         counts["archive_only"][f.name] += 1
             if f.name in CHECKS:
@@ -190,10 +223,14 @@ def scan(pin=None):
                 distinct=len(set(entries.values())), nested=sum("!" in p for p in entries))
     if pin:
         check_blobs(hits)
+        require(rebound == {"labs/67-training-profiling/results/trace-recovery-v1/" + tag + "/recovered-S5.pt"
+                            for tag in ("T4", "T8")}, "expected the two reader S5 copies")
         require(counts["archive_only"] == {"checkpoint-selection.zip": 2890, "answer-windows.zip": 6},
                 counts["archive_only"])
     report = dict(tree=pin, archives=len(rows), matched=len(catalog["packages"]), counts=counts,
                   distinct=len(unique), gitBlobs=len(hits), sequenceSHA256=evidence.hexdigest())
+    if pin:
+        report["rebound"] = sorted(rebound)
     return catalog, report
 
 

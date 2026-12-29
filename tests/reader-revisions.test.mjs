@@ -15,6 +15,12 @@ const entries = new Map(Object.entries(revisions.archives))
 entries.set('labs/122-capability-project/capability-project-v2.zip', {
   original:first.source, reader:first.archive, bytes:first.bytes
 })
+const homes = json(dir+'reader-packages-20261229.json').archives
+const homeAppendix = Object.entries(homes).map(([path,r]) => {
+  assert.ok(!entries.has(path))
+  entries.set(path,{ original:r.before, reader:r.after, bytes:r.bytes })
+  return '\n\n'+path+'\n  路径修订版  '+r.after+'\n  原包        '+r.before
+}).join('')
 const publicDir = 'docs/public/'
 const guide = read(publicDir+'notices/reader-versions.txt').toString().replace(/^\uFEFF/, '')
 const chart = new Map(read(publicDir+'labs/archive-checksums.txt').toString().trim().split('\n')
@@ -38,8 +44,9 @@ test('the reader version list matches the active downloads, retaining distinct o
   const [title, instructions, ...sections] = guide.trim().split('\n\n')
   assert.equal(title,'《零基础入门大模型》实验下载版本对照')
   assert.match(instructions,/answer-pairs\.zip/)
-  assert.equal(sections.length,16)
-  assert.equal(entries.size,16)
+  assert.equal(Object.keys(homes).length,3)
+  assert.equal(sections.length,19)
+  assert.equal(entries.size,19)
   const seen = new Set()
   for (const section of sections) {
     const [name, current, original] = section.split('\n')
@@ -62,7 +69,7 @@ test('the reader version list matches the active downloads, retaining distinct o
     assert.ok(!routes.history.some(x=>x.path===name))
   }
   const attachments = routes.release.filter(r=>entries.has(r.path))
-  assert.equal(attachments.length,4)
+  assert.equal(attachments.length,5)
   for (const item of attachments) {
     const r = current(item.path,entries.get(item.path))
     assert.equal(item.bytes,r.bytes)
@@ -79,7 +86,10 @@ test('all revised sidecars and the two warehouse download tables identify their 
       const note = 'speech-generation.zip 现用版仅附合成记录与本地复现代码，不附录音。下列两版仅供对照，现用版 SHA-256 为 '+voice.current+'。\n'
       const added = '星形曲面工作流、门洞推理资产、门洞评估和预约翻译源码包已补入 THIRD_PARTY_NOTICES.md。下列 star-surface-workflow-v1.zip 的路径修订版也已更新。四份包补入前后的 SHA-256 见 experiment-packages.txt。\n'
       assert.ok(guide.includes(added) && guide.includes(note))
-      const earlier = read(name).toString().replace(note,'').replace(added,'')
+      const newer = read(name).toString()
+      assert.ok(newer.endsWith(homeAppendix+'\n'))
+      const earlier = newer.replace(homeAppendix,'').replace(note,'').replace(added,'')
+        .replace('两版的数据样例、模型权重、作答和评分保持原样。训练系统包的 Lab67 恢复程序还更新了原报告的校验值，两份检查点中的程序摘要随之改变。各包所含材料不同，详见包内说明。','两版的实验程序、数据样例、模型权重、作答和评分保持原样。各包所含材料不同，详见包内说明。')
       assert.equal(hex(earlier),patch.guide)
       assert.equal(hex(earlier.replace(updated.current,patch.previous)),revision.guide)
       assert.ok(revision.update.includes(patch.previous))
@@ -117,8 +127,15 @@ test('all revised sidecars and the two warehouse download tables identify their 
       assert.equal(sha(name),record.reader,name)
       continue
     }
-    // Reverse exactly the four release rows, preserving this checkout's history.
-    let beforeNotices = read(name).toString()
+    // Recover the exact delivery plan before the reader-only log adjustments.
+    const [rl] = Object.keys(homes).filter(path => routes.release.some(row=>row.path===path))
+    assert.equal(rl,'labs/reinforcement-experiments/reinforcement-experiments.zip')
+    const row = homes[rl]
+    const render = (bytes,sha256) => JSON.stringify({path:rl,bytes,sha256},null,2).replaceAll('\n','\n    ')
+    const currentPlan = read(name).toString()
+    const newRow = render(row.bytes,row.after)
+    assert.equal(currentPlan.split(newRow).length,2)
+    let beforeNotices = currentPlan.replace(newRow,render(row.oldBytes,row.before))
     for(const s of supplements){
       const after = JSON.stringify({path:s.path,bytes:s.bytes,sha256:s.current},null,2).replaceAll('\n','\n    ')
       const prior = JSON.stringify({path:s.path,bytes:s.previousBytes,sha256:s.previous},null,2).replaceAll('\n','\n    ')
