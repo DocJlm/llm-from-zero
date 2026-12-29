@@ -51,6 +51,7 @@ sources:
 ---
 
 <script setup>
+import ImageResolutionExplorer from '../../../.vitepress/theme/components/ImageResolutionExplorer.vue'
 import VisionBudgetAnswers from '../../../.vitepress/theme/components/VisionBudgetAnswers.vue'
 </script>
 
@@ -436,7 +437,11 @@ python check_tiny_model.py --prepared results/my-model-inputs --output results/m
 
 选 T01 看一张横卡，再换到 H04 看同一张图在两轮消息中各出现一次。每次出现都要占视觉位置；输入总长度还要加上问题、历史回答和模板标记。切换像素上限，可以直接查看这份请求实际收到的像素。表中的参考答案来自图卡标注。
 
+先选 T01，把像素上限从 50176 调到 200704。输入里的视觉位置从 55 个增加到 242 个，总长度从 87 变为 274。两次相减都剩 32 个位置，说明这一例增加的 187 个位置都来自图像。至于多花这些位置能不能让模型只回答 `A1`，还要等这档的实际输出。
+
 <VisionBudgetAnswers />
+
+表格上方的统计按同一档预算下的 16 份请求计算。三档一共准备了 48 份输入，其中 46 份还没有生成记录。最低档已有两份回答，逐字相符的有 0 份。中、高档的回答数都是 0，不能把它们的相符率写成 0%。
 
 实测留下了两条低预算回答。T01 要求只回答编号，图上写着 `ID A1`，模型也输出了 `ID A1`；参考答案只有 `A1`。T02 要求只抄数值和单位，模型输出 `VALUE 18 ML`，参考答案是 `18 ML`。两次都正常生成到结束标记，按整段匹配都判错。换句话说，读出字符与遵守指定格式可以产生不同的结果。这两条记录来自固定 Qwen2-VL-2B-Instruct 的 CPU BF16 贪心生成；中、高档在这里仅展示输入，不能据此比较三档识字率。
 
