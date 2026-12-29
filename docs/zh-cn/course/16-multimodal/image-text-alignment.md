@@ -48,6 +48,8 @@ sources:
 ---
 
 <script setup>
+import ImageTextAlignment from '../../../.vitepress/theme/components/ImageTextAlignment.vue'
+import TextImageRanks from '../../../.vitepress/theme/components/TextImageRanks.vue'
 import VisionPairScores from '../../../.vitepress/theme/components/VisionPairScores.vue'
 </script>
 
@@ -545,7 +547,7 @@ print(float(loss))
 
 结果约为0.269145492246916。布尔索引取出了每个正pair的项，两个方向再各求均值；列loss数组在这里按正pair的遍历顺序排，不是另行重排为文字ID顺序，标量均值不受影响。若要保存逐文诊断，就要连同相应文字ID一起保存。
 
-完整实验在`labs/99-image-text-alignment/`运行，例如：
+先把下载包完整解压。进入能看到 `labs` 和 `research` 的目录，再进入 `labs/99-image-text-alignment/`。在这个目录里，用已经激活的 Python 环境执行下面三行。
 
 ```shell
 python -m pip install -r requirements.txt
@@ -606,6 +608,14 @@ CPU能检查输入和数值链；单GPU可以在这些条件固定后增加设�
 
 按图找文，两模型在这 12 幅图上各有 12 幅首位命中。反过来，每句话对应两张正确图。CLIP 有 5/6 句的首图命中，SigLIP 为 6/6；即便六句都命中，首位最多也只能覆盖十二个正对中的六个。原始句子、向量、正对和排名都能在下载包中核对，样本只覆盖本书的六种几何概念。[CLIP 固定模型](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) · [SigLIP 固定模型](https://huggingface.co/google/siglip-base-patch16-224/tree/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed)
 
+
+#### 一句话找回两张图，怎么数才不重不漏？
+
+选 CLIP 和“红色圆形”。只取第一张，排在前面的是靠左的蓝圆。把范围放到前两张，红圆出现了。这时对“这句有没有找到正确图”已经可以回答“有”，但另一张居中的红圆还在第三名。
+
+<TextImageRanks />
+
+再看六句话加在一起的结果。CLIP 取前两张时，六句话都至少找到了一张匹配图，十二个正确配对里却只找回九个。选前四张，句子命中数没有变化，找回的配对增加到十二个。换成 SigLIP，再看看是哪一档就把十二个配对找全了。这里同一张图可以出现在多句的候选中，计数时只认事先给定的“这句话与这张图”关系。
 
 ## 8．六道练习：把配对、梯度和计算范围一起核对
 
