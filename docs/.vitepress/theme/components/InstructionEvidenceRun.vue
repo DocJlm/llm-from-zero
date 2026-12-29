@@ -1,11 +1,13 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
+import { compareWindow } from '../utils/window-loss.mjs'
 import data from '../../../../research/first-edition-review/part16-instruction-record/lesson-observations.json'
 
 const props = defineProps({ mode: { type: String, required: true } })
 const step = ref(1)
 const policy = ref('last_assistant')
+const reduction = computed(()=>compareWindow(data.training,policy.value,step.value))
 const windowData = computed(() => data.training[policy.value].windows[step.value-1])
 const groups = [...new Set(data.evidence.rows.map(r => r.group))]
 const group = ref(groups[0])
@@ -27,8 +29,19 @@ const describe = output => output.state === 'invalid' ? '整段格式不合规' 
       </label>
     </div>
     <p>这一窗的损失除以 <strong>{{ windowData.targets }}</strong> 个目标。平均负对数似然为 {{ windowData.mean_nll.toFixed(5) }}，裁剪前梯度范数为 {{ windowData.gradient_norm.toFixed(5) }}。</p>
-    <table><thead><tr><th scope="col">记录</th><th scope="col">监督位置数</th><th scope="col">损失和</th></tr></thead>
-      <tbody><tr v-for="(r,i) in windowData.microbatches" :key="i"><td>{{ r.id }}</td><td>{{ r.tokens }}</td><td>{{ r.nll.toFixed(4) }}</td></tr></tbody>
+    <div class="means" role="status" aria-atomic="true">
+      <div>每个目标等权<b>{{ reduction.tokenMean.toFixed(5) }}</b></div>
+      <div>每次抽取等权<b>{{ reduction.recordMean.toFixed(5) }}</b></div>
+    </div>
+    <p class="comparison">监督所有助手轮比只监督末轮多 {{ reduction.extra }} 个目标。下表沿用本步的抽取顺序。</p>
+    <table>
+      <thead><tr><th scope="col">记录</th><th scope="col">当前目标</th><th scope="col">历史新增</th><th scope="col">损失和</th></tr></thead>
+      <tbody><tr v-for="(r,i) in reduction.rows" :key="i">
+        <th scope="row">{{ r.id }}</th>
+        <td data-label="当前目标">{{ r.tokens }}</td>
+        <td data-label="历史新增" :class="{changed:r.extra>0}">{{ r.extra }}</td>
+        <td data-label="损失和">{{ r.nll.toFixed(4) }}</td>
+      </tr></tbody>
     </table>
   </section>
   <section v-else class="observed-evidence" aria-label="图像与模型原始回答">
@@ -51,6 +64,20 @@ const describe = output => output.state === 'invalid' ? '整段格式不合规' 
 </template>
 
 <style scoped>
+.instruction-window { container-type:inline-size; }
+.instruction-window select { min-height:44px; font-size:1em; }
+.means { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(11em,100%),1fr)); gap:.6em; }
+.means div { padding:.7em; background:var(--vp-c-bg-soft); border-radius:.4em; }
+.means b { display:block; color:var(--vp-c-brand-1); font-size:1.2em; font-variant-numeric:tabular-nums; }
+.instruction-window td { font-variant-numeric:tabular-nums; text-align:right; }
+.changed { color:var(--vp-c-brand-1); font-weight:bold; background:var(--vp-c-brand-soft); }
+@container (max-width:28em) {
+  .instruction-window table, .instruction-window tbody { width:100%; display:block; }
+  .instruction-window thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .instruction-window tbody tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin:.55em 0; border:1px solid var(--vp-c-divider); }
+  .instruction-window tbody th, .instruction-window td { display:block; border:none; font-size:.85em; padding:.35em; text-align:left; overflow-wrap:anywhere; }
+  .instruction-window td:before { display:block; font-size:.9em; content:attr(data-label); }
+}
 .selectors,.pictures { display:flex; flex-wrap:wrap; gap:.8rem 1.3rem; }
 label { display:grid; gap:.25rem; font-weight:600; }
 select { color:var(--vp-c-text-1); background:var(--vp-c-bg-soft); padding:.4rem .65rem; border:1px solid var(--vp-c-divider); border-radius:5px; }
