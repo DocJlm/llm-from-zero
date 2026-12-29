@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-29 专家容量与多 token 预测
+
+作者私有主线 `eefb2f4ea`。核[第 907、908 课的八项复算](research/first-edition-review/part09d-goals-20261229.md)。Lab49 测六行的 720 种顺序，保留 v1 旧分组系数与 v2 修正的三档对照。逐位置改动连续输入，核 96 种标签和教师输入情形。六段代码、8 次页面检查、392 组交互、4 次取包通过，预览目录已释放。运行 `python -B -X utf8 research/first-edition-review/part09d-goals-20261229-check.py --node` 复查，含 19 项定向测试。
+
+累计 75/180 课、326/906 项。第九编余 909 至 911 共 14 项，接 Lab50 至 52。整站增量仍从作者 `3aedd9a12` 和读者 `91f04c439` 接续。未公开。
+
 ## 2026-12-29 潜表示与混合注意力
 
 私有主线 `6caa6579d`。核对[第 905、906 课的 8 项复算](research/first-edition-review/part09c-goals-20261229.md)。Lab44 三种顺序各跑三种切法核算矩阵与梯度。逐位置的第一个单项内积另外核对了逐元素乘法。混合注意力按七种设置回放路径，附全局层输出投影清零反例。7 段代码、8 次页面检查、208 组交互、4 次取包通过。复验用 `python -B -X utf8 research/first-edition-review/part09c-goals-20261229-check.py --node`，含 17 项定向测试。临时预览均已释放。
