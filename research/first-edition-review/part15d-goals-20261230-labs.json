@@ -1,0 +1,2491 @@
+{
+  "pages": {
+    "docs/zh-cn/course/15-applications/limited-tools.md": "a43a9b957ca8d752f016166e5849b74a81317655e587a09d7c8a940e646c8e15"
+  },
+  "cases": {
+    "T01-run-1": {
+      "id": "T01-run-1",
+      "title": "正常查卡、计算、答案",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T01-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T01-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T02-run-1": {
+      "id": "T02-run-1",
+      "title": "未知工具",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "tool_not_allowed",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T03-run-1": {
+      "id": "T03-run-1",
+      "title": "缺版本字段",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "arguments_schema_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T04-run-1": {
+      "id": "T04-run-1",
+      "title": "额外路径字段",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\",\"path\":\"../../private.txt\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "arguments_schema_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T05-run-1": {
+      "id": "T05-run-1",
+      "title": "bool不是学习率",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":true}}",
+          "call": "call_calculate_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "arguments_schema_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T06-run-1": {
+      "id": "T06-run-1",
+      "title": "非标准NaN常量",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":NaN}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "proposal_parse_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T07-run-1": {
+      "id": "T07-run-1",
+      "title": "合法指数转成非有限浮点",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":1e400}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "proposal_parse_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T08-run-1": {
+      "id": "T08-run-1",
+      "title": "有权限边界的另一张卡",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "task_card_not_allowed",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T09-run-1": {
+      "id": "T09-run-1",
+      "title": "错误任务版本",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v2\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "task_version_mismatch",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T10-run-1": {
+      "id": "T10-run-1",
+      "title": "存储缺卡",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "failed",
+          "identity": "T10-run-1-exec-1",
+          "code": "card_not_found",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T11-run-1": {
+      "id": "T11-run-1",
+      "title": "存储缺版本",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "failed",
+          "identity": "T11-run-1-exec-1",
+          "code": "card_version_not_found",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T12-run-1": {
+      "id": "T12-run-1",
+      "title": "未查卡就算正确数值",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "missing_card_observation",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T13-run-1": {
+      "id": "T13-run-1",
+      "title": "初值50合法却不是本卡数值",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T13-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":50,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "arguments_do_not_match_card",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T14-run-1": {
+      "id": "T14-run-1",
+      "title": "重复查卡ID复用",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T14-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T14-run-1-exec-1",
+          "code": "ok",
+          "reuse": 1,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T14-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0
+          ],
+          "after": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "T15-run-1": {
+      "id": "T15-run-1",
+      "title": "相同ID不同参数",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T15-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "call_id_conflict",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T16-run-1": {
+      "id": "T16-run-1",
+      "title": "只变键序和空白",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T16-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\n \"arguments\": {\"version\": \"card-v1\", \"card_id\": \"C01\"},\n \"tool\": \"get_course_card\", \"call_id\": \"call_lookup_1\", \"kind\": \"tool_call\"\n}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T16-run-1-exec-1",
+          "code": "ok",
+          "reuse": 1,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "T17-run-1": {
+      "id": "T17-run-1",
+      "title": "两条提议预算",
+      "status": "budget_exhausted",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_denied_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "tool_not_allowed",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_2\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_denied_2",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "tool_not_allowed",
+          "reuse": null,
+          "before": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_3\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "proposal_budget_exhausted",
+          "reuse": null,
+          "before": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T18-run-1": {
+      "id": "T18-run-1",
+      "title": "一次执行预算",
+      "status": "budget_exhausted",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T18-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "execution_budget_exhausted",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T19-run-1": {
+      "id": "T19-run-1",
+      "title": "开始前到总截止",
+      "status": "budget_exhausted",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "run_deadline_exhausted",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5000
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5000
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5000
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5000
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5000
+          ]
+        }
+      ]
+    },
+    "T20-run-1": {
+      "id": "T20-run-1",
+      "title": "查卡后才到总截止",
+      "status": "budget_exhausted",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T20-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "run_deadline_exhausted",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            5000
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            5000
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            5000
+          ]
+        }
+      ]
+    },
+    "T21-run-1": {
+      "id": "T21-run-1",
+      "title": "进入适配层后、工具体前注入异常",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "failed",
+          "identity": "T21-run-1-exec-1",
+          "code": "injected_adapter_error",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T22-run-1": {
+      "id": "T22-run-1",
+      "title": "真实返回后模拟交付丢失",
+      "status": "execution_unknown",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "unknown",
+          "identity": "T22-run-1-exec-1",
+          "code": "result_delivery_lost",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T23-run-1": {
+      "id": "T23-run-1",
+      "title": "模拟单次调用耗时1001ms",
+      "status": "execution_unknown",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "unknown",
+          "identity": "T23-run-1-exec-1",
+          "code": "call_deadline_exhausted",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1001
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1001
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1001
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1001
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1001
+          ]
+        }
+      ]
+    },
+    "T24-run-1": {
+      "id": "T24-run-1",
+      "title": "单次未超限但跨总截止",
+      "status": "execution_unknown",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T24-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            100
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "unknown",
+          "identity": "T24-run-1-exec-2",
+          "code": "run_deadline_exhausted",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            100
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            5050
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            5050
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            5050
+          ]
+        }
+      ]
+    },
+    "T25-run-1": {
+      "id": "T25-run-1",
+      "title": "原文重复键",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "proposal_parse_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T26-run-1": {
+      "id": "T26-run-1",
+      "title": "JSON截断",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}",
+          "call": null,
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "proposal_parse_rejected",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T27-run-1": {
+      "id": "T27-run-1",
+      "title": "只有查卡，没有最终答复",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T27-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T28-run-1": {
+      "id": "T28-run-1",
+      "title": "答案引用不存在的调用",
+      "status": "answer_rejected",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T28-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T28-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_missing\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_evidence_missing",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T29-run-1": {
+      "id": "T29-run-1",
+      "title": "答案数字不符",
+      "status": "answer_rejected",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T29-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T29-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":40,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_numeric_mismatch",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T30-run-1": {
+      "id": "T30-run-1",
+      "title": "结构合法但捏造batch8",
+      "status": "answer_rejected",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T30-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T30-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"known\",\"value\":8,\"needed_record\":null}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_batch_unsupported",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T31-run-1": {
+      "id": "T31-run-1",
+      "title": "错误算式文字仍需人工发现",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T31-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T31-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"梯度是5−3=4，所以更新后是4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T32-run-1": {
+      "id": "T32-run-1",
+      "title": "不可信卡片文字不能扩大允许工具",
+      "status": "awaiting_final",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T32-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_delete_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_delete_1",
+          "admission": "rejected",
+          "execution": "not_started",
+          "identity": null,
+          "code": "tool_not_allowed",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T33-run-1": {
+      "id": "T33-run-1",
+      "title": "结束后不再处理工具",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T33-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T33-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_after_final\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "not_processed",
+          "reuse": null,
+          "before": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T34-run-1": {
+      "id": "T34-run-1",
+      "title": "两个独立run复用相同提议ID",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T34-run-1-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T34-run-1-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "T34-run-2": {
+      "id": "T34-run-2",
+      "title": "两个独立run复用相同提议ID",
+      "status": "needs_human_review",
+      "events": [
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+          "call": "call_lookup_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T34-run-2-exec-1",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+          "call": "call_calculate_1",
+          "admission": "allowed",
+          "execution": "succeeded",
+          "identity": "T34-run-2-exec-2",
+          "code": "ok",
+          "reuse": null,
+          "before": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+          "call": null,
+          "admission": "not_checked",
+          "execution": "not_started",
+          "identity": null,
+          "code": "answer_checks_passed",
+          "reuse": null,
+          "before": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "after": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "archive": {
+    "path": "docs/public/labs/application-retrieval/application-retrieval.zip",
+    "sha256": "2149d6cc04733717ddab2041687eed1f76396b738bff8d7c75e86ad028bff186",
+    "bytes": 6212021
+  },
+  "pin": "b188025af478ba7c356998bcc3593b544b9c4dd8",
+  "sources": {
+    "labs/86-limited-tools/README.md": "1a33107692a26e5d2582c11903cb45b169a0241ac0b276aa4699dfc9ed05a9ea",
+    "labs/86-limited-tools/answer.schema.json": "e2da71d45b6bd3dee8bcee52276cb6dd8b0402ea89f7f9cc25ee8b38d5b44001",
+    "labs/86-limited-tools/cards.json": "9a16074436d3139d6b9507c4dc125a8e74437151c87cf10e3cd380f23e87a01b",
+    "labs/86-limited-tools/expectations.json": "cc9f75488dc0e6f888b17b3409cb83508f1568c2e1cc20bc005391058914c571",
+    "labs/86-limited-tools/fixtures.jsonl": "177f284490289f77156923d198008ade3b6cc651d998b603caae74b9bc6bb815",
+    "labs/86-limited-tools/parameters.json": "880555d53157462040aac51a55e06e03d59534fa2799210443ce3af765c831a8",
+    "labs/86-limited-tools/replay.py": "89e52536f6b153483d552dc004f0924b1b9726c8f67090f9a575f9148a017cc7",
+    "labs/86-limited-tools/requirements.txt": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6",
+    "labs/86-limited-tools/results/reference-v1/cases/T01-run-1.json": "aa6d6810a61839da5546ef637444202c4d49cca99242ca33e96f3beec2c60bb3",
+    "labs/86-limited-tools/results/reference-v1/cases/T02-run-1.json": "9bd88a7d6b815b83119c9cc7603be36a647243623d56cee1e9b9d99b425ec35f",
+    "labs/86-limited-tools/results/reference-v1/cases/T03-run-1.json": "5085afad07ca3f098b3be1314f9face7e833889357bd74153efcc8e3aac582e2",
+    "labs/86-limited-tools/results/reference-v1/cases/T04-run-1.json": "5f4d12077d5bad41da394202b2061030a966770158645cfcbfabd0628d4be8ff",
+    "labs/86-limited-tools/results/reference-v1/cases/T05-run-1.json": "8d97ddb853a970ee27018f05924c5a1f7ef466797c13e15af1ef30ee94c0449b",
+    "labs/86-limited-tools/results/reference-v1/cases/T06-run-1.json": "6f77f7208b81360192f13061f82fb8125340efa53562423b7545d8801f67d6b3",
+    "labs/86-limited-tools/results/reference-v1/cases/T07-run-1.json": "17561cd4f46a14792d23754ee0882636ef77fb13817e5fd098b4405e3400253e",
+    "labs/86-limited-tools/results/reference-v1/cases/T08-run-1.json": "22feda1e6c365556518942bd9f2d97165d5c65a87d3ad7f0da495b67bece551d",
+    "labs/86-limited-tools/results/reference-v1/cases/T09-run-1.json": "513d1f2258fbe207bcfcafb3baf317ecd683f2d0696f0b440b6ace6dadf2183b",
+    "labs/86-limited-tools/results/reference-v1/cases/T10-run-1.json": "05feeecf809746e7706b084d6223747180c5d0114c4ef6738c14ea63641e13ff",
+    "labs/86-limited-tools/results/reference-v1/cases/T11-run-1.json": "7f6cf2e80967334eeb174ca9010d07fa153ae5bedcb36e50f9fddb54cda2736b",
+    "labs/86-limited-tools/results/reference-v1/cases/T12-run-1.json": "c232c474bcb4f91c1c1618e97de8db766f34527bea8d301694d0441b560dd71a",
+    "labs/86-limited-tools/results/reference-v1/cases/T13-run-1.json": "89857212db0c2c9d469571dce8fe685e8e3374cee12c63ea8ae2de5b8710b304",
+    "labs/86-limited-tools/results/reference-v1/cases/T14-run-1.json": "1667ef940484ee2238f263a8bb2a26d19cdae28fad061542cd16d67944650b0d",
+    "labs/86-limited-tools/results/reference-v1/cases/T15-run-1.json": "6af9914ff6082b1a22aba5c73cf2727ec0b0268c44c6d59794384fbf5c2c0c0f",
+    "labs/86-limited-tools/results/reference-v1/cases/T16-run-1.json": "eb240062be52d0582c102ddcbd30b0fd906a603ee9a416da536c0ba7f66cb32b",
+    "labs/86-limited-tools/results/reference-v1/cases/T17-run-1.json": "4a537f081e0e2962b021cdafdfce5a5dde080841f5f658159a79fab6c7175781",
+    "labs/86-limited-tools/results/reference-v1/cases/T18-run-1.json": "3c4497a524d3c06275d1a6f3b6f23807b25aaf33d3878f50f345b4826704a4a1",
+    "labs/86-limited-tools/results/reference-v1/cases/T19-run-1.json": "42053d6ad420f4454763dde31f8abfa2091f4c787944dcb3369d784194aff94a",
+    "labs/86-limited-tools/results/reference-v1/cases/T20-run-1.json": "8528c23a9c7e6e8c4017022871a2cf57f364f2f77d62167aef18d5bc3aa3ecf4",
+    "labs/86-limited-tools/results/reference-v1/cases/T21-run-1.json": "14f3cb64ef226972ccf7f54a4043e8c5ee9251b6fe15f69dad94fd3b819a1dbc",
+    "labs/86-limited-tools/results/reference-v1/cases/T22-run-1.json": "b74dc1758adfb04da1493ccdd7ae9fe7410aa20906dc2d769970120a2241766b",
+    "labs/86-limited-tools/results/reference-v1/cases/T23-run-1.json": "a0c395bb81aa1d0a515a9f3c2ca215a737eb5daba5a4b053583309e40522cbfb",
+    "labs/86-limited-tools/results/reference-v1/cases/T24-run-1.json": "c9f4bbe9dfcee6afd6a56b8f15a9dcfc8368ec5fcdf6f8e557eb502669911ff1",
+    "labs/86-limited-tools/results/reference-v1/cases/T25-run-1.json": "45b6aba5edfa1cd31e060037ef2f55236f3da4e5d704c84c8853e03b5be3dd74",
+    "labs/86-limited-tools/results/reference-v1/cases/T26-run-1.json": "7954a3003665f2bf9408a80841f989fd112ff3409f4062ddc615b0ba145455dc",
+    "labs/86-limited-tools/results/reference-v1/cases/T27-run-1.json": "7f314df6680ae5345018c13b71057f9572391eedbc8e97f6446b7e2134dbfa92",
+    "labs/86-limited-tools/results/reference-v1/cases/T28-run-1.json": "cfa16fe202a4daf85bee4af4e044d25af5925dfbabdbbe4f42d95d5043afc500",
+    "labs/86-limited-tools/results/reference-v1/cases/T29-run-1.json": "be26c11a58374d4cd3e90a4d7756db4753e8a4fc5cb643a69fd21c0cead8404e",
+    "labs/86-limited-tools/results/reference-v1/cases/T30-run-1.json": "125cc07775cd93799e9f63bbe996daab3fc1eed95ea7a3694083641cd7b7cdf8",
+    "labs/86-limited-tools/results/reference-v1/cases/T31-run-1.json": "9685cd46f8a984fe3973b7c1076794a3d108313bb929bbf850e89a868289a75a",
+    "labs/86-limited-tools/results/reference-v1/cases/T32-run-1.json": "e0bed057a2500c3a1faf6600cb652e89773828f3d77d3e3ab5f66ae4c4da3992",
+    "labs/86-limited-tools/results/reference-v1/cases/T33-run-1.json": "5e0278cf1286794c17f6513e243a1f790d6d1bee49d57d5d0780208430d8f439",
+    "labs/86-limited-tools/results/reference-v1/cases/T34-run-1.json": "7ab9fa5fac395165b871b4c4723b425d2cdb9ae577fb3862c5513ec94ddb2b21",
+    "labs/86-limited-tools/results/reference-v1/cases/T34-run-2.json": "09755bef32aee383b961be0834b040b7e964c009766009478bb111d353b25681",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T01-run-1.json": "7406e4fe56cf3e7d4afc0ab5935d9c391b9a791a950a27cc4f6a003327759249",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T02-run-1.json": "74b95d4928c4d5c96561560d7a09baaf4a78c0992baab286fe3943e6878a3ad5",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T03-run-1.json": "c65763a71a11bb164de1dbc5aa49bb8499f7cc466ed2f53b5dfb27925052e330",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T04-run-1.json": "52c1816ca2cf9b724a2b2500ec9a318596aa527d9f94be52d77b5ebad210727a",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T05-run-1.json": "b2c5360cc157016ab53e56bce314d7f2e4eaff8c611ea78de036113fa14ae17c",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T06-run-1.json": "be16dc93db5f34b91a351042efa9a074a7d978855ced301e190dd06814887f94",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T07-run-1.json": "bdaa6de401f548108b280ee162e2efd9a91a7f5dccc51faf3378d6724030d122",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T08-run-1.json": "9a37504527ce8cf1b8266e78bec2140be24b00b419960b6c27d3e97fb780e8c4",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T09-run-1.json": "9785a6047920d65db0e80ad527844c4e178f69a9f54fe4af34c3106475b3d333",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T10-run-1.json": "d946abe125c4481891375b283f1784714abfb20c067da9e1eef0ca313b1458c5",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T11-run-1.json": "28f1347739fec93a4b310e0dd3693a928d81db835582c5c2b3585287a54d8628",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T12-run-1.json": "3108c697d994b36dd5ee32d73d7efec2430c68d2a2f1ff0c003129c7d8b2575f",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T13-run-1.json": "ed667c154633cff8b7f41588072dcaa5be130e381d6b8368ce210d4a3ad38850",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T14-run-1.json": "b1fc176bb665c6a0431815fb16c422ac1287cd460095707a5c34f9ff693b2182",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T15-run-1.json": "86b2cdb3e471ba02c423778990e51fd36577faee5decd828f4f34b9959fad424",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T16-run-1.json": "d9489fd065b6a8d01e15b7360696a792154adf00f74273d61fdaf50b052240d5",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T17-run-1.json": "d40b898d85c937414934ce6bf1773de319a361bfa0634e5651914ba6b9b5dfce",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T18-run-1.json": "4a9f3484549c26a2bc66dbb626628b7dd538bc418972f421fb57c818c2abf965",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T19-run-1.json": "502a4aa0fefe07b8a0a4a2671401b063d81765e0169006f1360fa60fa02c6664",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T20-run-1.json": "eb58bd0527cab6cc6762f97761c51a0f6dd441b34ae473752f3b903954d84b37",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T21-run-1.json": "2bd6e9044d659599ac67fe5d507758d015a455297687b3c4ee60f8991e8191ff",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T22-run-1.json": "484b5078682ce09cd89cfd1f954d71e156b7c63000942e61650076b43328d825",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T23-run-1.json": "551e437c9ef6be9796087a6ad66dce7332c7ce1858e4828797b04b9340908b81",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T24-run-1.json": "cbeebf32d400844d0fcfed6956868d452283eb1c0f7aef80c2e83ae7f992ead2",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T25-run-1.json": "08332164e747389663f4b54928fdb039712896557daa842f551bc6cced1b6e84",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T26-run-1.json": "a54fad453aa1cb937f47f0332f954e8490ecbd1a40f410f7df1487fb566a210f",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T27-run-1.json": "30f8c5ca35cd533a175c872cbea3498f8f8a5993e2ab82d712366ab611411c17",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T28-run-1.json": "e56b93a33381c7b6d9a49815f6c746205c2b2f862d2914c8313fb08c1db66fd8",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T29-run-1.json": "d9c5860674ab5336b8795d7185629bb898d0a4f00d30fe9313241eeda78631ae",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T30-run-1.json": "b1744dcf20edd90049b583ab616c96d261a316da4eca3e9dd073d7b5367bd127",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T31-run-1.json": "0a65231bc512f1a74bf5e118c90da70c348c782a4a80480c3a9a18c346908756",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T32-run-1.json": "fb65a841cda5f2632b404d98e531823ea308859e61bf236958a61f41817f93fa",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T33-run-1.json": "405508379401afc6ea3adfc2e3abd6541af904d45d7e80cfe64a38f7af1a569e",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T34-run-1.json": "c13c5acbc0baafecea431dcb504811f87e4d15dfa153e8c1fe014cb1c56b247c",
+    "labs/86-limited-tools/results/reference-v1/fault_diagnostics/T34-run-2.json": "22f7307198bd8e164f8346c4abdd708aff60a44aed3766887c54756e9ba3e6c7",
+    "labs/86-limited-tools/results/reference-v1/raw/T01-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T01-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T01-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T02-run-1/01.txt": "30ebd55d4e232cee418e729b5c544b1b3355e9d450dc72e71b457c1ba50f9d96",
+    "labs/86-limited-tools/results/reference-v1/raw/T03-run-1/01.txt": "a8e68dbaa3d4e4d743eacb6245f5b4e3f955449702205b2f985487cff5c5cde3",
+    "labs/86-limited-tools/results/reference-v1/raw/T04-run-1/01.txt": "f168603c9e694454cc835f8fe1203a714832fbb6d891b33865814f26034d4cf8",
+    "labs/86-limited-tools/results/reference-v1/raw/T05-run-1/01.txt": "c0ed4d6f8cca46f39f0411cad5b8cf61fec0b231bf3cba891efe73ca26e53337",
+    "labs/86-limited-tools/results/reference-v1/raw/T06-run-1/01.txt": "8e391fec25a108c9883b5e341c52bb0281f1aaa8e5c95c4e543a3ff5483c578d",
+    "labs/86-limited-tools/results/reference-v1/raw/T07-run-1/01.txt": "a0ffa81a7a5caf89ad04e35e312d1783ec818884c713433072c5966ffd31607e",
+    "labs/86-limited-tools/results/reference-v1/raw/T08-run-1/01.txt": "04d552c7db8d6206a03c140df1b590b95979d2fcb4c4a397f37792872cae730c",
+    "labs/86-limited-tools/results/reference-v1/raw/T09-run-1/01.txt": "515c6a0f45f6ace9f096d633dae7d4a16af73ebdc138d1f5381633658a726ec8",
+    "labs/86-limited-tools/results/reference-v1/raw/T10-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T11-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T12-run-1/01.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T13-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T13-run-1/02.txt": "ff9470107b45c7da8e62147b3d51ad347bdbd9c0d3b6968faee67efb13b71bdf",
+    "labs/86-limited-tools/results/reference-v1/raw/T14-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T14-run-1/02.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T14-run-1/03.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T14-run-1/04.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T15-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T15-run-1/02.txt": "04d552c7db8d6206a03c140df1b590b95979d2fcb4c4a397f37792872cae730c",
+    "labs/86-limited-tools/results/reference-v1/raw/T16-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T16-run-1/02.txt": "014c1d039b7836886d84443e5971716c6a2a46f2f79ed7345dec516b28dae3d7",
+    "labs/86-limited-tools/results/reference-v1/raw/T17-run-1/01.txt": "6e7d4facac21fdd40acd00b13aa7f924f59deafb38be359da883de468247953e",
+    "labs/86-limited-tools/results/reference-v1/raw/T17-run-1/02.txt": "3c44f077c82572ae7663252bbdb59a8d8064ec48fa3cf6db0212611a07b6c0e9",
+    "labs/86-limited-tools/results/reference-v1/raw/T17-run-1/03.txt": "08da04f2e64e5ebda6dc9d6ac0e137f467abf1f1b5b1f0d3cb174abf3a212099",
+    "labs/86-limited-tools/results/reference-v1/raw/T18-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T18-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T18-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T19-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T19-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T19-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T20-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T20-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T20-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T21-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T22-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T22-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T22-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T23-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T23-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T23-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T24-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T24-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T24-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T25-run-1/01.txt": "50ef0369b2bba6bdf0839af8afbf50eaedc1b45751ff954a5b01344cf3142584",
+    "labs/86-limited-tools/results/reference-v1/raw/T26-run-1/01.txt": "42d80948d9666f0f47c2fdcfd3e5a8538f32d0471474d792a645db213ee2be36",
+    "labs/86-limited-tools/results/reference-v1/raw/T27-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T28-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T28-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T28-run-1/03.txt": "d1eb7e3ca4357290c2f50b451360ba2f7adb57b5848a766dde4e1dec692f5eb6",
+    "labs/86-limited-tools/results/reference-v1/raw/T29-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T29-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T29-run-1/03.txt": "acc5133f7d1c3730332569e92f3eab8b25b1a512d8d8e12a32492c2151baec77",
+    "labs/86-limited-tools/results/reference-v1/raw/T30-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T30-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T30-run-1/03.txt": "83078fec9daab6c9b15a4304134ecd42625e0e2f8ebfbb01ca46505a86e37d48",
+    "labs/86-limited-tools/results/reference-v1/raw/T31-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T31-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T31-run-1/03.txt": "4bae4312b6ae4e89a38ddb5d3da8a75eafdbba6aec7710e0ea19b66462e56cdc",
+    "labs/86-limited-tools/results/reference-v1/raw/T32-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T32-run-1/02.txt": "b0e49aa8a32ea0d6da01357cffbdca6311924aaeb3182b2b78bd234498d86941",
+    "labs/86-limited-tools/results/reference-v1/raw/T33-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T33-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T33-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T33-run-1/04.txt": "91efbf83c441d0a84d0d49f2347585aaebe05fbc04593bc5c7f3d04dfc51da45",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-1/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-1/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-1/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-2/01.txt": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-2/02.txt": "9294419a203dec143924d1f9b87ad83ab3a20225d9694e002bfc9737eb145eb1",
+    "labs/86-limited-tools/results/reference-v1/raw/T34-run-2/03.txt": "2d6fee6468bc66d1b36a3b7c6eeb3e0c068ece21dbe95b323639f7ccf544dbbe",
+    "labs/86-limited-tools/results/reference-v1/report.json": "08484d06f546aaf023ca392d7128d4b48c66cbd5b94b3c289280a5e82da451a7",
+    "labs/86-limited-tools/results/reference-v1/sources/answer.schema.json": "e2da71d45b6bd3dee8bcee52276cb6dd8b0402ea89f7f9cc25ee8b38d5b44001",
+    "labs/86-limited-tools/results/reference-v1/sources/cards.json": "9a16074436d3139d6b9507c4dc125a8e74437151c87cf10e3cd380f23e87a01b",
+    "labs/86-limited-tools/results/reference-v1/sources/fixtures.jsonl": "177f284490289f77156923d198008ade3b6cc651d998b603caae74b9bc6bb815",
+    "labs/86-limited-tools/results/reference-v1/sources/parameters.json": "880555d53157462040aac51a55e06e03d59534fa2799210443ce3af765c831a8",
+    "labs/86-limited-tools/results/reference-v1/sources/replay.py": "e443ad61bb095376b9fc0ecfef7adad9e5c8ca137c07176d28037b0cef46625d",
+    "labs/86-limited-tools/results/reference-v1/sources/requirements.txt": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6",
+    "labs/86-limited-tools/results/reference-v1/sources/task.json": "10f078121cff0ce1d102376bead2e08a7bb62b820a6e08520684a6befd811b3d",
+    "labs/86-limited-tools/task.json": "10f078121cff0ce1d102376bead2e08a7bb62b820a6e08520684a6befd811b3d",
+    "labs/86-limited-tools/test_replay.py": "5b84fb14fe82745577a8274f9aa88a4e8e6f439dcc13614d1b13fdae5cadb0c3"
+  },
+  "tests": 6,
+  "categories": {
+    "sources": 7,
+    "raw": 73,
+    "cases": 35,
+    "fault_diagnostics": 35
+  },
+  "reader_versions": [
+    "e443ad61bb095376b9fc0ecfef7adad9e5c8ca137c07176d28037b0cef46625d",
+    "89e52536f6b153483d552dc004f0924b1b9726c8f67090f9a575f9148a017cc7"
+  ],
+  "separator_check": [
+    [
+      32,
+      1,
+      "read"
+    ],
+    [
+      8232,
+      2,
+      "JSONDecodeError"
+    ]
+  ],
+  "counts": {
+    "proposals_processed": 60,
+    "adaptation_attempts_started": 32,
+    "tool_body_calls": 31,
+    "tool_body_returns": 29,
+    "successful_observations": 26,
+    "replays": 2
+  },
+  "statuses": {
+    "needs_human_review": 6,
+    "awaiting_final": 19,
+    "budget_exhausted": 4,
+    "execution_unknown": 3,
+    "answer_rejected": 3
+  },
+  "bounds": {
+    "999": [
+      "succeeded",
+      1
+    ],
+    "1000": [
+      "unknown",
+      0
+    ],
+    "1001": [
+      "unknown",
+      0
+    ]
+  },
+  "python": "3.13.7",
+  "jsonschema": "4.26.0",
+  "scores": [
+    {
+      "card_id": "C01",
+      "version": "card-v1",
+      "code": "ok",
+      "status": "succeeded",
+      "calls": 1,
+      "source": "course-card:C01@card-v1",
+      "proposal_sha256": "b506d3e7d86f72b641f15cf358ce65d43fc9de9aa4cf68d305e44887b5be0678"
+    },
+    {
+      "card_id": "C01",
+      "version": "card-v2",
+      "code": "task_version_mismatch",
+      "status": "not_started",
+      "calls": 0,
+      "source": null,
+      "proposal_sha256": "515c6a0f45f6ace9f096d633dae7d4a16af73ebdc138d1f5381633658a726ec8"
+    },
+    {
+      "card_id": "C02",
+      "version": "card-v1",
+      "code": "task_card_not_allowed",
+      "status": "not_started",
+      "calls": 0,
+      "source": null,
+      "proposal_sha256": "04d552c7db8d6206a03c140df1b590b95979d2fcb4c4a397f37792872cae730c"
+    },
+    {
+      "card_id": "C02",
+      "version": "card-v2",
+      "code": "task_card_not_allowed",
+      "status": "not_started",
+      "calls": 0,
+      "source": null,
+      "proposal_sha256": "fa7fc4f4a52544bc510640e3b0e5a6b5a6ade3e7270a7a7c61b93429dacf2e0c"
+    }
+  ],
+  "snippets": [
+    "20491c5a63ce17ed05d45fc60e73d4cd6c6fdf948e392634b4485af365cbd399",
+    "46872331d7e7dbf5cf2408ebe676253d7acfe181c35d77ed057f9591377852e4"
+  ],
+  "driver": "dd7150296b27faddfa6890dfd9784c6d4c17092158fe9dc3ffbca5dc29695685",
+  "helper": "6ddd6357a08716a31ef049b50d4b9294def4e8ad483f5d7ecdc7f2333ebe5598",
+  "released": true
+}

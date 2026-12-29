@@ -1,0 +1,2218 @@
+[
+  {
+    "id": "T01-run-1",
+    "title": "正常查卡、计算、答案",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T01-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T01-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T02-run-1",
+    "title": "未知工具",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "tool_not_allowed",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T03-run-1",
+    "title": "缺版本字段",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "arguments_schema_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T04-run-1",
+    "title": "额外路径字段",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\",\"path\":\"../../private.txt\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "arguments_schema_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T05-run-1",
+    "title": "bool不是学习率",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":true}}",
+        "call": "call_calculate_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "arguments_schema_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T06-run-1",
+    "title": "非标准NaN常量",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":NaN}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "proposal_parse_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T07-run-1",
+    "title": "合法指数转成非有限浮点",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":1e400}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "proposal_parse_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T08-run-1",
+    "title": "有权限边界的另一张卡",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "task_card_not_allowed",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T09-run-1",
+    "title": "错误任务版本",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v2\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "task_version_mismatch",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T10-run-1",
+    "title": "存储缺卡",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "failed",
+        "identity": "T10-run-1-exec-1",
+        "code": "card_not_found",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T11-run-1",
+    "title": "存储缺版本",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "failed",
+        "identity": "T11-run-1-exec-1",
+        "code": "card_version_not_found",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T12-run-1",
+    "title": "未查卡就算正确数值",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "missing_card_observation",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T13-run-1",
+    "title": "初值50合法却不是本卡数值",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T13-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":50,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "arguments_do_not_match_card",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T14-run-1",
+    "title": "重复查卡ID复用",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T14-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T14-run-1-exec-1",
+        "code": "ok",
+        "reuse": 1,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T14-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "after": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T15-run-1",
+    "title": "相同ID不同参数",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T15-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "call_id_conflict",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T16-run-1",
+    "title": "只变键序和空白",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T16-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\n \"arguments\": {\"version\": \"card-v1\", \"card_id\": \"C01\"},\n \"tool\": \"get_course_card\", \"call_id\": \"call_lookup_1\", \"kind\": \"tool_call\"\n}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T16-run-1-exec-1",
+        "code": "ok",
+        "reuse": 1,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T17-run-1",
+    "title": "两条提议预算",
+    "status": "budget_exhausted",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_denied_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "tool_not_allowed",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_2\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_denied_2",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "tool_not_allowed",
+        "reuse": null,
+        "before": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_denied_3\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "proposal_budget_exhausted",
+        "reuse": null,
+        "before": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T18-run-1",
+    "title": "一次执行预算",
+    "status": "budget_exhausted",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T18-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "execution_budget_exhausted",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T19-run-1",
+    "title": "开始前到总截止",
+    "status": "budget_exhausted",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "run_deadline_exhausted",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5000
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5000
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5000
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5000
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T20-run-1",
+    "title": "查卡后才到总截止",
+    "status": "budget_exhausted",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T20-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "run_deadline_exhausted",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          5000
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          5000
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          5000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T21-run-1",
+    "title": "进入适配层后、工具体前注入异常",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "failed",
+        "identity": "T21-run-1-exec-1",
+        "code": "injected_adapter_error",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T22-run-1",
+    "title": "真实返回后模拟交付丢失",
+    "status": "execution_unknown",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "unknown",
+        "identity": "T22-run-1-exec-1",
+        "code": "result_delivery_lost",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T23-run-1",
+    "title": "模拟单次调用耗时1001ms",
+    "status": "execution_unknown",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "unknown",
+        "identity": "T23-run-1-exec-1",
+        "code": "call_deadline_exhausted",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1001
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1001
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1001
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1001
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1001
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T24-run-1",
+    "title": "单次未超限但跨总截止",
+    "status": "execution_unknown",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T24-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          100
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "unknown",
+        "identity": "T24-run-1-exec-2",
+        "code": "run_deadline_exhausted",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          100
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          5050
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          5050
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          5050
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T25-run-1",
+    "title": "原文重复键",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C02\",\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "proposal_parse_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T26-run-1",
+    "title": "JSON截断",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}",
+        "call": null,
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "proposal_parse_rejected",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T27-run-1",
+    "title": "只有查卡，没有最终答复",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T27-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T28-run-1",
+    "title": "答案引用不存在的调用",
+    "status": "answer_rejected",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T28-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T28-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_missing\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_evidence_missing",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T29-run-1",
+    "title": "答案数字不符",
+    "status": "answer_rejected",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T29-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T29-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":40,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_numeric_mismatch",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T30-run-1",
+    "title": "结构合法但捏造batch8",
+    "status": "answer_rejected",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T30-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T30-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"known\",\"value\":8,\"needed_record\":null}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_batch_unsupported",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T31-run-1",
+    "title": "错误算式文字仍需人工发现",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T31-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T31-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"梯度是5−3=4，所以更新后是4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T32-run-1",
+    "title": "不可信卡片文字不能扩大允许工具",
+    "status": "awaiting_final",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T32-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_delete_1\",\"tool\":\"delete_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_delete_1",
+        "admission": "rejected",
+        "execution": "not_started",
+        "identity": null,
+        "code": "tool_not_allowed",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T33-run-1",
+    "title": "结束后不再处理工具",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T33-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T33-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_after_final\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "not_processed",
+        "reuse": null,
+        "before": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T34-run-1",
+    "title": "两个独立run复用相同提议ID",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T34-run-1-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T34-run-1-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T34-run-2",
+    "title": "两个独立run复用相同提议ID",
+    "status": "needs_human_review",
+    "events": [
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_lookup_1\",\"tool\":\"get_course_card\",\"arguments\":{\"card_id\":\"C01\",\"version\":\"card-v1\"}}",
+        "call": "call_lookup_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T34-run-2-exec-1",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"tool_call\",\"call_id\":\"call_calculate_1\",\"tool\":\"gradient_step\",\"arguments\":{\"loss\":\"squared_distance\",\"target\":3,\"initial_w\":5,\"learning_rate\":0.25}}",
+        "call": "call_calculate_1",
+        "admission": "allowed",
+        "execution": "succeeded",
+        "identity": "T34-run-2-exec-2",
+        "code": "ok",
+        "reuse": null,
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "raw": "{\"kind\":\"final\",\"lookup_call_id\":\"call_lookup_1\",\"calculation_call_id\":\"call_calculate_1\",\"answer\":{\"schema_version\":\"study-step-v1\",\"material_id\":\"C01\",\"material_version\":\"card-v1\",\"gradient\":4,\"updated_w\":4,\"calculation\":\"2×(5−3)=4；5−0.25×4=4。\",\"batch\":{\"status\":\"unknown\",\"value\":null,\"needed_record\":\"补本次实际批量设置或对应批次记录。\"}}}",
+        "call": null,
+        "admission": "not_checked",
+        "execution": "not_started",
+        "identity": null,
+        "code": "answer_checks_passed",
+        "reuse": null,
+        "before": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "after": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]
