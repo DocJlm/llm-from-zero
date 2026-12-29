@@ -61,7 +61,8 @@ def verify(source,rev,orders,tests,checks):
         entry=articles[i]
         path='docs/zh-cn/'+entry['slug']+'.md'
         assert path in lab['pages'] and path in site['inputs']
-        content=files[path].decode()
+        # Normalize line endings only for parsing. The byte hashes above remain exact.
+        content=files[path].decode().replace('\r\n','\n')
         header=re.split(r'\n\S',content.split('goals:\n',1)[1],maxsplit=1)[0].splitlines()
         assert header==['  - '+goal for goal in entry['goals']]
         goals.extend((f'[{i}.{j}](../../{path})',goal) for j,goal in enumerate(entry['goals'],1))
