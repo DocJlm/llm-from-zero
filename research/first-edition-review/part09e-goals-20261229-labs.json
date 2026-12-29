@@ -1,0 +1,1648 @@
+{
+  "driver": "4fcc470968d3786bb1c554dc9c105eb70a791efdec8b1709409e7042a2172aed",
+  "python": "3.12.10",
+  "torch": "2.8.0+cpu",
+  "pages": {
+    "docs/zh-cn/course/09-modern-architectures/linear-attention-and-state.md": "8017d0be415b2b1cc999bb2906f381390a9351c93686adad3fbd28021d57fa7a",
+    "docs/zh-cn/course/09-modern-architectures/selective-state-spaces.md": "1c89cbaf6bfb7615ef62a7015bf09d1698da992b2e4edaf08fc467ffe6e93e39",
+    "docs/zh-cn/course/09-modern-architectures/diffusion-language-models.md": "034e7bdda7c5386948bdef726cfa7103e6a0488b5984adf0b882d815280fb53a"
+  },
+  "archive": {
+    "path": "docs/public/labs/architecture-experiments/architecture-experiments.zip",
+    "sha256": "44125ee680b509f390fa702751f9581ab8bc230704d3e237a5524c82100169eb",
+    "bytes": 504772
+  },
+  "packages": {
+    "50": {
+      "path": "architecture-experiments/labs/50-linear-state/runs/cpu-fixed-v2/report.json",
+      "files": {
+        "labs/50-linear-state/check_examples.py": "80b32b73c2b43885ae4be0fab73014c68ddec384d3d3f3098709149ec10bdde7",
+        "labs/50-linear-state/fixture.json": "a07518e869f0b2dbc9bc0b54bba943de3db6c9036ae0e60c927f7e80ac994323",
+        "labs/50-linear-state/linear_state.py": "f2d25060b7a6f394d6bdd0f5dc176752744a2e6e5e5519d15fabea04cd334ae6",
+        "labs/50-linear-state/oracle.py": "f3240ff41cbe702907e8b5dc151b73e6ae74e8bbdf63aa423d101881732b2b88",
+        "labs/50-linear-state/verify_saved.py": "fac76b4db39b669291a791bdcf3b64d520c16ab581c44084cf5b672809e91748"
+      },
+      "sha256": "e4940ff1a8b0f46d67136f864efbcd133c769743a1224be51476d421df386e18"
+    },
+    "51": {
+      "path": "architecture-experiments/labs/51-selective-state/runs/cpu-fixed-v2/report.json",
+      "files": {
+        "labs/51-selective-state/check_examples.py": "30b3f35cf3ce5971f77062704d1120e2ffec73c60e2d3fd338267ce9091a14d9",
+        "labs/51-selective-state/fixture.json": "f05b22373a8e75633c50180175930ac220ad414dc0349e7661e97c547207765a",
+        "labs/51-selective-state/mechanisms.py": "a8e825c33d7734f620003a451d24bf98e5581e4be6337aeb4eaaf2a46be403f4",
+        "labs/51-selective-state/oracle.py": "255cfa16f2d85dc0949702550d311340030225b501e8bbb80c88b36280707110",
+        "labs/51-selective-state/run.py": "bb19d7509747e5d938036de356362aaaf83d96b3e7c96184efc76de27400d446",
+        "labs/51-selective-state/state_io.py": "c70d2a7699ae90b5f442399cab86857b5e76f664eab99063580138bd0b23ef5e",
+        "labs/51-selective-state/verify_saved.py": "6c2c4bd11f3676ebdccd7de61bd0407a08ea621e62879e32a57bc006907d1dda"
+      },
+      "sha256": "316da6106bc435c307643f5d4bb62bc4ecb31373e722c8ea790e5b3905f193cf"
+    },
+    "52": {
+      "path": "architecture-experiments/labs/52-diffusion-language/runs/cpu-fixed-v1/report.json",
+      "files": {
+        "labs/52-diffusion-language/checks.py": "20b904a35e1181c288bae7ab01c9f176944ab26e9e6068f279e5d100b3cf4a32",
+        "labs/52-diffusion-language/fixture.json": "2ca153f9fecf8a161a07b87062253c6584e1d53a9e5987551e0da9907a42b42e",
+        "labs/52-diffusion-language/mechanisms.py": "7403381f0dbf00a12daf4968bed5141d62eb43d6ff6a4693e35c51551cfbf61c",
+        "labs/52-diffusion-language/oracle.py": "52e51ccd2d56796d469dcc12f0aa5841535c83121c1ee7a02fd5f6793c8d037f",
+        "labs/52-diffusion-language/report-contract.json": "5aba086d610d6f632db0f2af5af4eed9ccff38e7614b3fd2cf097fce5197ba31",
+        "labs/52-diffusion-language/run.py": "a37252939e5f2a3355d5c07620360394485aa9e5a2825916ee51c92328301bd6",
+        "labs/52-diffusion-language/verify_saved.py": "549127d247d89364dae43bc10064b783155fb5404fee675a425bc3602f7411cf"
+      },
+      "sha256": "b0a1758af01d671b09103f55b73b1a29063d5115ecfd8604ba28337264345fb5"
+    }
+  },
+  "linear": {
+    "plans": [
+      {
+        "mode": "linear",
+        "mapping": "positive",
+        "epsilon": 0.0,
+        "method": "error",
+        "count": 32,
+        "errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "linear",
+        "mapping": "positive",
+        "epsilon": 1e-06,
+        "method": "error",
+        "count": 32,
+        "errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "linear",
+        "mapping": "elu_plus_one",
+        "epsilon": 0.0,
+        "method": "error",
+        "count": 32,
+        "errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "linear",
+        "mapping": "elu_plus_one",
+        "epsilon": 1e-06,
+        "method": "error",
+        "count": 32,
+        "errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "kda",
+        "mapping": "positive",
+        "epsilon": 0.0,
+        "method": "error",
+        "count": 32,
+        "errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "kda",
+        "mapping": "positive",
+        "epsilon": 0.0,
+        "method": "transition",
+        "count": 32,
+        "errors": [
+          1.1102230246251565e-16,
+          2.7755575615628914e-17,
+          4.336808689942018e-18
+        ]
+      },
+      {
+        "mode": "kda",
+        "mapping": "positive",
+        "epsilon": 0.0,
+        "method": "ut",
+        "count": 32,
+        "errors": [
+          1.1102230246251565e-16,
+          5.551115123125783e-17,
+          6.938893903907228e-18
+        ]
+      }
+    ],
+    "restored": [
+      [
+        "linear",
+        1
+      ],
+      [
+        "linear",
+        2
+      ],
+      [
+        "linear",
+        3
+      ],
+      [
+        "linear",
+        4
+      ],
+      [
+        "linear",
+        5
+      ],
+      [
+        "kda",
+        1
+      ],
+      [
+        "kda",
+        2
+      ],
+      [
+        "kda",
+        3
+      ],
+      [
+        "kda",
+        4
+      ],
+      [
+        "kda",
+        5
+      ]
+    ],
+    "normal": [
+      [
+        0.8333333333333334,
+        1.5833333333333333,
+        1.3333333333333333
+      ],
+      [
+        1.0,
+        -1.0,
+        2.0
+      ],
+      [
+        2.142857142857143,
+        0.7142857142857143,
+        0.8571428571428571
+      ]
+    ],
+    "reset": [
+      [
+        1.0,
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        -1.0,
+        2.0
+      ],
+      [
+        2.142857142857143,
+        0.7142857142857143,
+        0.8571428571428571
+      ]
+    ]
+  },
+  "ssd": {
+    "count": 64,
+    "worst": [
+      4.440892098500626e-16,
+      8.881784197001252e-16,
+      5.551115123125783e-17
+    ],
+    "restored": [
+      {
+        "cut": 1,
+        "docs": [
+          31,
+          41
+        ],
+        "counts": [
+          1,
+          1
+        ],
+        "cleared": [
+          1.095,
+          0.28679687499999995
+        ]
+      },
+      {
+        "cut": 2,
+        "docs": [
+          31,
+          41
+        ],
+        "counts": [
+          2,
+          2
+        ],
+        "cleared": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cut": 3,
+        "docs": [
+          31,
+          42
+        ],
+        "counts": [
+          2,
+          1
+        ],
+        "cleared": [
+          0.0,
+          0.39375
+        ]
+      },
+      {
+        "cut": 4,
+        "docs": [
+          32,
+          42
+        ],
+        "counts": [
+          1,
+          2
+        ],
+        "cleared": [
+          0.6599999999999999,
+          0.4455
+        ]
+      },
+      {
+        "cut": 5,
+        "docs": [
+          32,
+          42
+        ],
+        "counts": [
+          2,
+          2
+        ],
+        "cleared": [
+          1.9850000000000003,
+          0.4455
+        ]
+      },
+      {
+        "cut": 6,
+        "docs": [
+          32,
+          42
+        ],
+        "counts": [
+          3,
+          3
+        ],
+        "cleared": [
+          0.70675,
+          1.068
+        ]
+      }
+    ]
+  },
+  "diffusion": {
+    "tv": {
+      "1": "1/2",
+      "2": "1/4",
+      "3": "1/6",
+      "4": "1/8",
+      "5": "1/10",
+      "6": "1/12",
+      "7": "1/14",
+      "8": "1/16",
+      "9": "1/18",
+      "10": "1/20",
+      "11": "1/22",
+      "12": "1/24",
+      "13": "1/26",
+      "14": "1/28",
+      "15": "1/30",
+      "16": "1/32"
+    },
+    "grouped": [
+      1.664748349363047,
+      1.6646783725190322,
+      1.664608426577395
+    ],
+    "losses": [
+      2.5582726251882373,
+      2.727546569258717,
+      3.581581675263532,
+      0.12076108584890101,
+      2.52511451813634,
+      2.6906761639062604,
+      3.5351603253908754,
+      0.1192587479008426
+    ],
+    "trajectories": 11
+  },
+  "cases": {
+    "tokens": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "EOS",
+      "MASK",
+      "BOS",
+      "PAD"
+    ],
+    "variants": [
+      {
+        "index": 0,
+        "steps": [
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                4,
+                1,
+                4,
+                3,
+                1,
+                1,
+                4
+              ],
+              [
+                -1,
+                -1,
+                1,
+                2,
+                1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                4,
+                5
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                3,
+                1,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                0,
+                0,
+                3,
+                -1,
+                -1,
+                3,
+                4
+              ],
+              [
+                -1,
+                -1,
+                3,
+                -1,
+                2,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                6,
+                7
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                2,
+                1
+              ],
+              [
+                4
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                0,
+                0,
+                5,
+                3,
+                1,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                -1,
+                -1,
+                4,
+                -1,
+                -1,
+                4,
+                0
+              ],
+              [
+                -1,
+                -1,
+                2,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                3,
+                6,
+                7
+              ],
+              [
+                2
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                7,
+                3
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                0,
+                0,
+                4,
+                3,
+                1,
+                5,
+                0
+              ],
+              [
+                6,
+                0,
+                2,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                0,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                6
+              ],
+              []
+            ],
+            "budgets": [
+              1,
+              0
+            ],
+            "selected": [
+              [
+                6
+              ],
+              []
+            ]
+          }
+        ],
+        "display": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "candidates": 22
+      },
+      {
+        "index": 1,
+        "steps": [
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                4,
+                1,
+                4,
+                3,
+                1,
+                1,
+                4
+              ],
+              [
+                -1,
+                -1,
+                1,
+                2,
+                1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                5,
+                3
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                4,
+                5,
+                1,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                0,
+                0,
+                -1,
+                0,
+                -1,
+                3,
+                4
+              ],
+              [
+                -1,
+                -1,
+                3,
+                -1,
+                2,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                4,
+                6,
+                7
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                2,
+                7
+              ],
+              [
+                4
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                0,
+                4,
+                5,
+                1,
+                5,
+                4
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                3,
+                -1,
+                -1,
+                2,
+                -1,
+                4,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                2,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                4,
+                6
+              ],
+              [
+                2
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                6,
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                3,
+                0,
+                4,
+                5,
+                1,
+                4,
+                4
+              ],
+              [
+                6,
+                0,
+                2,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                0,
+                -1,
+                -1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                4
+              ],
+              []
+            ],
+            "budgets": [
+              1,
+              0
+            ],
+            "selected": [
+              [
+                4
+              ],
+              []
+            ]
+          }
+        ],
+        "display": [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "candidates": 22
+      },
+      {
+        "index": 2,
+        "steps": [
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                4,
+                1,
+                4,
+                3,
+                1,
+                1,
+                4
+              ],
+              [
+                -1,
+                -1,
+                1,
+                2,
+                1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              1,
+              0
+            ],
+            "selected": [
+              [
+                4
+              ],
+              []
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                3,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                0,
+                0,
+                3,
+                -1,
+                0,
+                3,
+                4
+              ],
+              [
+                -1,
+                -1,
+                3,
+                4,
+                2,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              1,
+              0
+            ],
+            "selected": [
+              [
+                2
+              ],
+              []
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                0,
+                5,
+                3,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                3,
+                -1,
+                4,
+                -1,
+                2,
+                4,
+                0
+              ],
+              [
+                -1,
+                -1,
+                2,
+                0,
+                2,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                3,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                5,
+                7
+              ],
+              [
+                4
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                0,
+                5,
+                3,
+                2,
+                5,
+                0
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                4,
+                -1,
+                4,
+                -1,
+                -1,
+                0,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                3,
+                0,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                3,
+                6
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "budgets": [
+              3,
+              2
+            ],
+            "selected": [
+              [
+                6,
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        ],
+        "display": [
+          [],
+          [
+            3,
+            0,
+            2
+          ]
+        ],
+        "candidates": 32
+      },
+      {
+        "index": 5,
+        "steps": [
+          {
+            "before": [
+              [
+                6,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                5,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                4,
+                1,
+                4,
+                3,
+                1,
+                1,
+                4
+              ],
+              [
+                -1,
+                -1,
+                1,
+                2,
+                1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                4,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                5,
+                1,
+                5,
+                3,
+                5,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                5,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                0,
+                -1,
+                3,
+                -1,
+                0,
+                3,
+                4
+              ],
+              [
+                -1,
+                -1,
+                3,
+                -1,
+                2,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                1,
+                3,
+                5,
+                6,
+                7
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                5,
+                1
+              ],
+              [
+                4
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                0,
+                1,
+                5,
+                3,
+                0,
+                5,
+                5
+              ],
+              [
+                6,
+                0,
+                5,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                -1,
+                -1,
+                4,
+                -1,
+                -1,
+                4,
+                0
+              ],
+              [
+                -1,
+                -1,
+                2,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                3,
+                6,
+                7
+              ],
+              [
+                2
+              ]
+            ],
+            "budgets": [
+              2,
+              1
+            ],
+            "selected": [
+              [
+                7,
+                3
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                6,
+                0,
+                1,
+                4,
+                3,
+                0,
+                5,
+                0
+              ],
+              [
+                6,
+                0,
+                2,
+                2,
+                2,
+                4,
+                7,
+                7
+              ]
+            ],
+            "candidates": [
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                0,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            ],
+            "remaining": [
+              [
+                6
+              ],
+              []
+            ],
+            "budgets": [
+              1,
+              0
+            ],
+            "selected": [
+              [
+                6
+              ],
+              []
+            ]
+          }
+        ],
+        "display": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "candidates": 22
+      }
+    ]
+  },
+  "listings": [
+    {
+      "page": "linear-attention-and-state",
+      "sha256": "2262ea33b9db701b2d2f452526baeaf5196b02baa7d9deabed00f3fcaba86ba1",
+      "stdout": [
+        "tensor([[2.0000, 0.0000, 1.0000],",
+        "        [0.8571, 1.7143, 1.0000],",
+        "        [0.8333, 1.5833, 1.3333]], dtype=torch.float64)",
+        "tensor([[4., 5., 6.],",
+        "        [3., 7., 5.]], dtype=torch.float64) tensor([4., 4.], dtype=torch.float64)"
+      ]
+    },
+    {
+      "page": "linear-attention-and-state",
+      "sha256": "010788d7f2fa3c074a452b4fd71b5183515a634a4ec5e115cd37359f135677f4",
+      "stdout": [
+        "0.857143 0.537883"
+      ]
+    },
+    {
+      "page": "linear-attention-and-state",
+      "sha256": "d3823c2ea7df3da6257d6821a3e715a46070b769c06819f373f20674968b6807",
+      "stdout": [
+        "[0.666667, 0.0, 0.0]"
+      ]
+    },
+    {
+      "page": "linear-attention-and-state",
+      "sha256": "a81f11924895b08df0ff89d0c68c5d33f0841155a0671821c6fd7bfd065e9fbb",
+      "stdout": [
+        "tensor([[-0.1240, -0.3664],",
+        "        [-0.3320,  2.7448]], dtype=torch.float64)",
+        "0.5040000000000001"
+      ]
+    },
+    {
+      "page": "linear-attention-and-state",
+      "sha256": "69f80df17e53ceee521df906fdef3f2178e6604ee39ad590d1d3a8165dfdb4ef",
+      "stdout": [
+        "0.0 0.0",
+        "先分别指数再相除，分母已经变成0",
+        "0.36787944117144233"
+      ]
+    },
+    {
+      "page": "selective-state-spaces",
+      "sha256": "483d6e8e947cf1a222e8865b28ba6709a48feb37ea2ab58c28b15e3b252f4b71",
+      "stdout": [
+        "[2.0, 1.0, 3.25]"
+      ]
+    },
+    {
+      "page": "selective-state-spaces",
+      "sha256": "99460741f8a38d9fe24127a9bba0486fa62b8bcfb22d96052fbe89c9d334e305",
+      "stdout": [
+        "1.5 1.8862943611198906"
+      ]
+    },
+    {
+      "page": "selective-state-spaces",
+      "sha256": "342b89810e9724fb0b5d84d9aab16f33d9ed7f2b6b80f3d836d6fe519b78df67",
+      "stdout": [
+        "[0.25, -0.17, 0.365]"
+      ]
+    },
+    {
+      "page": "diffusion-language-models",
+      "sha256": "db1ed75eeb2d0711d0f17bab30085b1db5b84efaf1c63f64e3b7e6579df9845f",
+      "stdout": [
+        "{'AA': Fraction(1, 4), 'AB': Fraction(1, 4), 'BA': Fraction(1, 4), 'BB': Fraction(1, 4)}",
+        "总变差： 1/2"
+      ]
+    },
+    {
+      "page": "diffusion-language-models",
+      "sha256": "6be0e36ac958df7e142442f2fa98494b9befa67ef0c232b39dce5d7418e1f147",
+      "stdout": [
+        "1 1/2",
+        "2 1/4",
+        "3 1/6",
+        "4 1/8",
+        "8 1/16"
+      ]
+    },
+    {
+      "page": "diffusion-language-models",
+      "sha256": "f54381df40350eefd43efdb857d061c450c18bea9bde96913eb2ba3b69262f93",
+      "stdout": [
+        "[2, 2, 2, 1] [1, 1, 1, 0]"
+      ]
+    }
+  ],
+  "inMemory": true
+}
