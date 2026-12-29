@@ -1,0 +1,413 @@
+{
+  "pin": "2bd343f569c6c538bf3349387f832f2cab61ec5e",
+  "archive": {
+    "path": "docs/public/labs/reinforcement-experiments/reinforcement-experiments.zip",
+    "sha256": "0e0e6c1195612adb68a2fad02d448e83a228fa6c903ebbab21d2833d96ac9424",
+    "bytes": 8848137
+  },
+  "sources": {
+    "labs/60-policy-divergence/README.md": "18c174f773ec548c1d6344df643971d06e07e9fe7125e8de457f9d13df69dd9b",
+    "labs/60-policy-divergence/checks.py": "0c38a93d09959a25e2bc80194530c06d2d647652436104c364876af0f64063e2",
+    "labs/60-policy-divergence/fixture.json": "f1685eef78aed4cffd38a7e8525056d1e1a80f250c4fdfc388a9fd5c52e28ae7",
+    "labs/60-policy-divergence/mechanisms.py": "6eda8470deb59cd2f3acb7aca5ce34a33510d570d695a285666c97d61e339d52",
+    "labs/60-policy-divergence/oracle.py": "662bc56c5762cddd8a05a6d8ae3a14335269c2717fddcf19c6f2caae87502fe0",
+    "labs/60-policy-divergence/outputs/cpu-formal-v1/identity.json": "78fc26014126bed1bd1328a13b10ff175ed68a92a52ca88ebce013943311f3a0",
+    "labs/60-policy-divergence/outputs/cpu-formal-v1/report.json": "c2cdff97827e2b0de47ef75b18670c53f6d3956a236212260dd767435093bfc6",
+    "labs/60-policy-divergence/requirements.txt": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45",
+    "labs/60-policy-divergence/run_lab.py": "ad53d6a6a25898e0cf7d40bd581bc60c8c49c332b36a16acdca73aef9565b627",
+    "labs/60-policy-divergence/sources.json": "66ec9c554e27f074f221ea5cb808772694fceda98bb2ac2be0ca4ae9bce93190",
+    "labs/60-policy-divergence/verify_saved.py": "61a082d8e1c96171f756e11c07a76da5ec6717ee055d2776f05c3995c6afd430"
+  },
+  "pages": {
+    "docs/zh-cn/course/11-reinforcement/controlling-policy-changes.md": "f92fa78755997bcc9621f06f333c87611f9585e535e2f5b901ed0f1933899a4d"
+  },
+  "listings": [
+    {
+      "sha256": "5a09e1556a20ed8e40b4b5a69bd8663e307698023659c563f4ddc252b15e1629",
+      "output": [
+        "完整KL [0.10140981734658883, -0.2637735823160839, 0.162363764969495]",
+        "直接k1 [0.0, 0.0, 0.0]",
+        "直接k3 [0.09999999999999999, -0.3, 0.2]",
+        "k3补score项 [0.10140981734658885, -0.26377358231608383, 0.162363764969495]"
+      ]
+    }
+  ],
+  "python": "3.12.14",
+  "torch": "2.8.0+cpu",
+  "cases": [
+    {
+      "key": "table",
+      "k": 1,
+      "attached": false,
+      "mean": 0.1860980938270009,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.0,
+        -5.551115123125783e-17,
+        0.0
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": true,
+      "sameGradient": false
+    },
+    {
+      "key": "table",
+      "k": 1,
+      "attached": true,
+      "mean": 0.1860980938270009,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.10140981734658885,
+        -0.2637735823160839,
+        0.16236376496949495
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "table",
+      "k": 2,
+      "attached": false,
+      "mean": 0.18534895795352874,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.10140981734658887,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": false,
+      "sameGradient": true
+    },
+    {
+      "key": "table",
+      "k": 2,
+      "attached": true,
+      "mean": 0.18534895795352874,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.11238532714770325,
+        -0.24731031761441222,
+        0.13492499046670897
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": false,
+      "sameGradient": false
+    },
+    {
+      "key": "table",
+      "k": 3,
+      "attached": false,
+      "mean": 0.18609809382700085,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.09999999999999998,
+        -0.3,
+        0.2
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": true,
+      "sameGradient": false
+    },
+    {
+      "key": "table",
+      "k": 3,
+      "attached": true,
+      "mean": 0.18609809382700085,
+      "kl": 0.18609809382700082,
+      "gradient": [
+        0.10140981734658885,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "target": [
+        0.1014098173465889,
+        -0.26377358231608383,
+        0.16236376496949495
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "swap",
+      "k": 1,
+      "attached": false,
+      "mean": 0.5156817804274336,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.0,
+        -5.551115123125783e-17,
+        0.0
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": true,
+      "sameGradient": false
+    },
+    {
+      "key": "swap",
+      "k": 1,
+      "attached": true,
+      "mean": 0.5156817804274336,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.5468780660033332,
+        -0.36264868829621366,
+        -0.18422937770711956
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "swap",
+      "k": 2,
+      "attached": false,
+      "mean": 0.7360807459721052,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.5468780660033332,
+        -0.36264868829621366,
+        -0.18422937770711956
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": false,
+      "sameGradient": true
+    },
+    {
+      "key": "swap",
+      "k": 2,
+      "attached": true,
+      "mean": 0.7360807459721052,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.826410291512339,
+        -0.5114049600001149,
+        -0.3150053315122241
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": false,
+      "sameGradient": false
+    },
+    {
+      "key": "swap",
+      "k": 3,
+      "attached": false,
+      "mean": 0.5156817804274336,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.3999999999999999,
+        -0.3,
+        -0.09999999999999995
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": true,
+      "sameGradient": false
+    },
+    {
+      "key": "swap",
+      "k": 3,
+      "attached": true,
+      "mean": 0.5156817804274336,
+      "kl": 0.5156817804274337,
+      "gradient": [
+        0.5468780660033332,
+        -0.3626486882962136,
+        -0.18422937770711958
+      ],
+      "target": [
+        0.5468780660033332,
+        -0.3626486882962137,
+        -0.1842293777071196
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 1,
+      "attached": false,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        1.3877787807814457e-17,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 1,
+      "attached": true,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        1.3877787807814457e-17,
+        1.1102230246251565e-16,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 2,
+      "attached": false,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 2,
+      "attached": true,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 3,
+      "attached": false,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    },
+    {
+      "key": "equal",
+      "k": 3,
+      "attached": true,
+      "mean": 0.0,
+      "kl": 0.0,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sameValue": true,
+      "sameGradient": true
+    }
+  ],
+  "maxGradientError": 1.4177825580219405e-11,
+  "onlyPythonVersionDiffers": true,
+  "oldRejected": true,
+  "checks": {
+    "status": "passed",
+    "core_checks": 28,
+    "autograd_calls": 15,
+    "finite_difference_coordinates": 6,
+    "max_finite_difference_error": 4.660971608672071e-11
+  },
+  "foreignVerified": true,
+  "refusedOverwrite": true,
+  "rejected": [
+    "number",
+    "events",
+    "roles",
+    "reduction",
+    "dtype",
+    "source",
+    "software",
+    "schema"
+  ],
+  "rootTerm": -0.014915367589047056,
+  "scaled": [
+    0.8627803812346,
+    6.0394626686422,
+    6.262780381234601
+  ],
+  "corrected": -0.025315554372150988,
+  "driver": "19d01162ff3a7c081a3091fad4fd0ffc35432c8f4337475c6fe1a819b0b998e0",
+  "helper": "6ddd6357a08716a31ef049b50d4b9294def4e8ad483f5d7ecdc7f2333ebe5598",
+  "released": true
+}

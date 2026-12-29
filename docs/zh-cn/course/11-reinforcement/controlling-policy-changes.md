@@ -38,6 +38,10 @@ sources:
     version: cpu-formal-v1；固定三事件与两步树，0训练、0抽样
 ---
 
+<script setup>
+import KlGradient from '../../../.vitepress/theme/components/KlGradient.vue'
+</script>
+
 # 为什么不让策略一次变太多
 
 学习助手先回答了一批题，然后根据分数调整参数。调整一次以后，我们还想继续利用这批回答，再训练几步。
@@ -309,6 +313,35 @@ Lab60在同一个参数点得到：
 
 这不是说训练中不能使用k3，或者所有停止梯度都不对。它说明：数值无偏只解决“平均算出来是什么”；梯度还要看采样分布与计算图中的每条路径。
 
+### k2 的数值有偏，直接求导却能对上？ {#square-log-gradient}
+
+先看一个反常的组合。保留上面三行概率，选 k2，固定外层权重。你会看到，按 current 加权的 k2 约为 0.185349，与完整 KL 不相等。可对三个 logit 求出的导数，竟然都对上了。再把外层权重也接进计算图，数值没动，导数却变了。
+
+<KlGradient />
+
+要解释这件事，先把 $d_i=\log c_i-\log r_i$ 写在纸上。k2 就是 $d_i^2/2$。给定抽到的事件 $i$，对它单独求导：
+
+$$
+\nabla_\theta k_2(i)
+=d_i\nabla_\theta\log c_i.
+$$
+
+因为 reference 固定，右边正好是 k1 的数值乘上 current 的 score。按当前概率对三项求平均：
+
+$$
+\begin{aligned}
+\sum_i c_i\nabla_\theta k_2(i)
+&=\sum_i d_i\nabla_\theta c_i\\
+&=\nabla_\theta D_{\rm KL}(c\|r).
+\end{aligned}
+$$
+
+最后一个等号里，完整 KL 求导本来还会出现 $\sum_i c_i\nabla_\theta\log c_i$，但这项等于 $\nabla_\theta 1=0$。所以这一次，固定外层权重计算出的 k2 梯度正好给出了想要的方向。若外层权重也跟着求导，就又多出 $\sum_i k_2(i)\nabla_\theta c_i$，求的是 k2 均值的梯度。
+
+可以再试两次。保持 k2，交换 A 和 C 的概率，看看这个关系是否还在。然后让 current 和 reference 相同。此时三种写法的值和梯度都为零，只用这一个测试点，根本看不出有没有漏掉一条求导路径。
+
+这里有三个前提。两行概率对应同一组事件且都为正，reference 固定，外层使用**求导点的 current 概率**。若拿 old 的记录反复更新，不能直接套这个结论。即使用 current 抽样，单次抽到的一个词也未必给出整行的精确梯度。
+
 ## 用几行代码看见这两条路径
 
 下面遍历三个事件并按current精确加权，用来代表相应样本梯度的期望。它没有真的随机抽token。
@@ -514,14 +547,17 @@ EOS作为被选动作出现时，应进入轨迹概率。PAD只为补齐数组�
 
 实验使用CPU、float64和单线程，直接构造固定logits，按有限词表与四条路径精确枚举。它没有优化器、critic或随机采样。
 
-在仓库根目录运行：
+进入解压后包含 `labs` 的目录，在 Python 3.12 环境中运行。已有 PyTorch 2.8.0 的 CPU 版本时跳过第一条安装命令。后两条要使用同一个 Python。
 
 ```bash
-python -m pip install -r labs/60-policy-divergence/requirements.txt
+python -m pip install -r labs/60-policy-divergence/requirements.txt --index-url https://download.pytorch.org/whl/cpu
 python labs/60-policy-divergence/run_lab.py --output-dir labs/60-policy-divergence/outputs/my-run
+python labs/60-policy-divergence/verify_saved.py labs/60-policy-divergence/outputs/my-run
 ```
 
-输出目录必须不存在。报告保存输入的完整事件顺序、三套分布角色、各个中间值、梯度、归约方式、精度与来源。只复核已保存的作者结果时使用：
+`my-run` 必须是新目录。报告保存事件顺序、三套分布的角色、梯度和归约方式。验证器会先比较运行身份。用 Python 3.12.14 检查自己刚生成的报告可以通过。若改去检查用 3.12.10 保存的报告，版本比较就会拦下这次检查，还没走到梯度核对。
+
+要复核随包保存的那份报告，先确认 Python 为 3.12.10、PyTorch 为 2.8.0+cpu，再运行下面这条命令。
 
 ```bash
 python labs/60-policy-divergence/verify_saved.py labs/60-policy-divergence/outputs/cpu-formal-v1
