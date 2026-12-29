@@ -47,6 +47,7 @@ sources:
 ---
 
 <script setup>
+import DdpCoordinate from '../../../.vitepress/theme/components/DdpCoordinate.vue'
 import RankShares from '../../../.vitepress/theme/components/RankShares.vue'
 </script>
 
@@ -574,13 +575,13 @@ python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.
 python labs/72-data-parallel-training/run_lab.py --output labs/72-data-parallel-training/results/my-run
 ```
 
-想核对仓库中已经保存的成功包，可以在 Linux 下运行：
+只核对随书保存的成功包，在 Windows 或 Linux 上都可以运行下面的命令。
 
 ```bash
 python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-training/results/reference-linux-v1
 ```
 
-`--verify` 只读 JSON、校验文件身份和保存数字的关系，不导入模型，不启动进程组，也不重新做前后向。它不会把一次已保存的实验悄悄变成第二次训练。结果含运行系统的路径和文件 URI，核验时使用同类系统；从别的工作目录运行则传脚本和结果的绝对路径。
+`--verify` 只读 JSON、校验文件身份和保存数字的关系，不导入模型，不启动进程组，也不重新做前后向。它不会把一次已保存的实验悄悄变成第二次训练。当前核验器按结果里记录的系统解释 FileStore 路径和文件 URI。从别的工作目录运行时，传脚本和结果的绝对路径。
 
 先打开成功包里的 `run.json`。`validation.actual_completed` 应对应 8.4 节的次数；`validation.comparisons` 按案例、rank 和字段，记录全部坐标的比较。已保存结果如下，表中取两个 rank 的最大绝对差：
 
@@ -596,6 +597,18 @@ python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-
 还有两个值得自己翻看的字段：`initial_before_ddp` 保留了 rank 1 特意加上的 1/8，`initial_after_ddp` 显示广播后已与 rank 0 一致；`optimizer.state` 是空字典，对应本例没有动量的 SGD。看到空字典不代表所有优化器都没有额外状态。
 
 成功包的参照、两个 rank、退出和临时目录清理均完整结束。仓库还保留了另一次初始化失败的包，不能拿里面完成的参照冒充 DDP 成功。失败停在哪一步、已经做了多少计算，同样是可以检查的实验记录。
+
+#### 空进程怎样从零梯度走到新的参数？ {#ddp-coordinate}
+
+先选例 B 和编号 53。它是输出层最后一个偏置，影响模型给 EOS 的分数。只看进程 1，前三行分别告诉你三件事。这个参数起先是 0.1875，构造 DDP 后变为 0.0625。第一次反向结束，这个进程的本地梯度是 0。
+
+<DdpCoordinate />
+
+例 B 中，进程 1 的第二个微批也没有有效目标。它仍然执行同步，收到的梯度约为 $-0.22053598$。学习率为 0.1，所以更新后的参数约为 $0.0625-0.1\times(-0.22053598)=0.08455360$。若把第一次反向后的零误当作最终梯度，这个数就对不上了。
+
+再看编号 0。两边同步后的梯度的确都是 0。它对应 PAD 的嵌入分量，本例中输入为 PAD 的位置都没计分。把编号换成 48，它是输出层给 PAD 的偏置，梯度却不为零。因为在有监督的位置上，即使正确答案不是 PAD，预测 PAD 的分数仍参与了 softmax 分母。这里输入嵌入和输出权重也没有共享。
+
+最后保持编号 53，把 B 换成 A。进程 0 的第一批内容完全一样，为什么第一次反向后的梯度却变了？回到整轮分母。B 用 $2/5$，A 用 $2/6$，差别在第一次反向之前便已经出现。
 
 ### 8.7 四个目标全在一端，梯度为什么少了一半？ {#half-on-one-side}
 
@@ -629,7 +642,7 @@ python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-
 
 </details>
 
-上方显示的是 CPU 上两份完整副本使用 [PyTorch DDP](https://docs.pytorch.org/docs/2.7/generated/torch.nn.parallel.DistributedDataParallel.html) 的读数，两个进程使用 Gloo 通信。每次只改有效目标或平均规则，起始权重保持不变。下载[两份副本复算包](/labs/rank-shares/rank-shares.zip)，从解压后含 `labs` 的目录运行下面一行，就能用 Python 标准库查看各端的份额并核验全部保存结果。
+上方的十二参数实验使用 PyTorch 2.7.1+cpu，与 Lab72 的 2.8.0+cpu 分开记录。这是两份完整副本使用 [PyTorch DDP](https://docs.pytorch.org/docs/2.7/generated/torch.nn.parallel.DistributedDataParallel.html) 的读数，两个进程使用 Gloo 通信。每次只改有效目标或平均规则，起始权重保持不变。下载[两份副本复算包](/labs/rank-shares/rank-shares.zip)，从解压后含 `labs` 的目录运行下面一行，就能用 Python 标准库查看各端的份额并核验全部保存结果。
 
 ~~~bash
 python -B -I -S labs/193-microbatch-reduction/rank_shares.py 11110000 --check
