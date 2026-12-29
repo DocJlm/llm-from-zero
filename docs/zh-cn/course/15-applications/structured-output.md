@@ -40,6 +40,7 @@ sources:
 ---
 
 <script setup>
+import SuffixMask from '../../../.vitepress/theme/components/SuffixMask.vue'
 import StructuredResponseLab from '../../../.vitepress/theme/components/StructuredResponseLab.vue'
 import FieldEvidence from '../../../.vitepress/theme/components/FieldEvidence.vue'
 </script>
@@ -544,6 +545,12 @@ $\mathbf 1[\cdot]$ 是指示函数：条件成立取1，不成立取0。上式�
 不要把token理解成“一个字符”。一个token可能同时包含字符串结束引号、逗号和下一个字段的一部分，也可能只覆盖一个UTF-8字符的部分字节。检查它是否可用，需要考虑整个片段怎样推动语法状态；只看首字符是不是数字不够。
 
 有嵌套对象时，还需要知道当前处在哪一层。例如刚刚结束的是内层batch对象，还是整份回答？因此解析状态常常包含用于返回外层的栈；若存在多条仍可能成立的解析路径，要保留能接受候选的路径，不能因另一条路径失败就将它全局屏蔽。
+
+试着先写两个字母 `un`，再接上候选表的第二项 `known"}`。合在一起，字段值究竟是 `known` 还是 `unknown`？下图把新接的片段加粗。为了单独观察前缀的作用，换前缀时仍沿用原来的三项假设概率。
+
+<SuffixMask />
+
+只写了 `k` 时，值仍有办法补成 `known`，但这张小表提供的三个片段都接不上。换回“还没写”，再勾选预筛开关。这一次明明有两种写法符合格式，却在做格式检查之前就都被筛掉了。两次都不能抽样，排查时却要分别看候选表和过滤顺序。若先做格式检查再选其中概率最高的一项，在这个空值前缀上就会选中 `unknown"}`。
 
 ### 5.3 逐步合法，不等于已经完成
 
