@@ -13,6 +13,7 @@ import time
 SELF=Path(__file__).resolve()
 ROOT=SELF.parents[2]
 PIN='de382163b3a34656085da2845ded018fe57f3e3f'
+MIN_BYTES=65536
 CHART=SELF.with_suffix('.txt')
 ARCHIVE=import_module('archived-records-20261229')
 WORKBOOK=import_module('workbook-space-20261227')
@@ -63,7 +64,7 @@ def proposal():
     names=[]
     for m in re.finditer(rb'(?:^|\n)H 100644 [0-9a-f]{40} 0\t([^\x00]+)\x00(?:  [^\n]+\n){4}  size: (\d+)\tflags:',before):
         n=m[1].decode()
-        if int(m[2])<65536 or not allowed(n):continue
+        if int(m[2])<MIN_BYTES or not allowed(n):continue
         p=ROOT/n
         if p.name.encode() in refs or n.encode() in refs:continue
         if safe(p) and p.stat().st_mtime<time.time()-72*3600:names.append(n)
@@ -88,7 +89,7 @@ def compare(names,tracked,hidden):
             assert (('S' if hidden else 'H'),oid.decode())==tracked[k] and kind==b'blob'
             start=end+1
             data=raw[start:start+int(length)]
-            assert len(data)==int(length) and int(length)>=65536
+            assert len(data)==int(length) and int(length)>=MIN_BYTES
             total+=int(length)
             start+=int(length)+1
             p=ROOT/k
