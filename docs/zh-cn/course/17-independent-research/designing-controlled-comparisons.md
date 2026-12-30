@@ -48,6 +48,7 @@ sources:
 ---
 
 <script setup>
+import ControlledComparisonLab from '../../../.vitepress/theme/components/ControlledComparisonLab.vue'
 import MissingCondition from '../../../.vitepress/theme/components/MissingCondition.vue'
 </script>
 
@@ -279,7 +280,16 @@ $$
 
 按材料等权时，要得到零，就得拿到十票。前四题若成功三题，后四题必须全成功，共有 4 种填法。前四题若全成功，后四题只需成功两题，有 6 种填法。前四题若成功不到三题，最多只能拿八票。所以第二张图的零点只对应 10 种填法。
 
-这两个计数都没有告诉我们哪份答卷更可能发生。试着把遮住的组换成 01，从“全失败”切到“全成功”。为什么这次橙柱会向左走？可以到[缺格复算练习](/zh-cn/labs/controlled-comparisons#missing-reader)核对两端的数值。
+这两个计数都没有告诉我们哪份答卷更可能发生。试着把遮住的组换成 01，从“全失败”切到“全成功”。为什么这次橙柱会向左走？把式子里的 01 单独圈出来。它前面带着减号，所以 01 组的成功率每增加一点，差中之差就减少同样多。
+
+[下载缺格复算包](/labs/missing-condition/missing-condition.zip)，在这个包的解压目录试试两端。第一条命令重算刚才的六题甲和六题乙。第二条遮住 01 组，分别假设八道题都失败、都成功。
+
+~~~powershell
+python -B -X utf8 labs/118-controlled-comparisons/missing_cell.py --hide 11 --example 11001111 --example 11111100
+python -B -X utf8 labs/118-controlled-comparisons/missing_cell.py --hide 01 --example 00000000 --example 11111111
+~~~
+
+查第二条输出的 `examples`。按题等权时，另外三格合起来是 $(7-5+4)/8=3/4$。减去 0 得 $3/4$，减去 1 得 $-1/4$。再按[缺格复算练习](/zh-cn/labs/controlled-comparisons#missing-reader)换成材料等权。
 
 ### 4.4 执行顺序可以随机，条件身份不能随机丢失
 
@@ -427,7 +437,7 @@ Lab118中的 `author-table-v1.json`是上面八题四格的教学输入，`study
 
 ### 8.2 用一个小程序核对手算和随机状态
 
-从项目根目录运行，选择尚不存在的输出目录：
+[下载四条件练习包](/labs/118-controlled-comparisons/controlled-comparisons-v1.zip)。在解压后能看见 `labs` 的目录运行，输出目录请用一个新名字。
 
 ~~~powershell
 python -X utf8 labs/118-controlled-comparisons/compare_v1.py --input labs/118-controlled-comparisons/author-table-v1.json --output labs/118-controlled-comparisons/results/my-comparison
