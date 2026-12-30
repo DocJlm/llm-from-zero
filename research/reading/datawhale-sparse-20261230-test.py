@@ -32,6 +32,12 @@ class InputChecks(TestCase):
                 with self.assertRaises(ValueError):
                     audit.tracked(p,BODY,flag,OID)
 
+    def test_supplement_keeps_the_upstream_version_and_path(self):
+        key='datawhalechina/diy-llm'
+        path='coursework/assignment3-scaling/tokenizer.json'
+        for repo,pin,file in [(key,'0'*40,path),('other/repo',audit.DIY,path),(key,audit.DIY,'tokenizer.json')]:
+            self.assertIsNone(audit.companion(repo,pin,file))
+
     def test_link(self):
         p = Mock(spec=Path)
         p.is_symlink.return_value = True

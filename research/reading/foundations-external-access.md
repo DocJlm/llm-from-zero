@@ -1,5 +1,9 @@
 # 基础组外部入口核查
 
+2026-12-30 补核原件与教材的直接联系。依照[课程进度表](https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/)和[当期公告](https://github.com/datawhalechina/learn-python-the-smart-way-v2/discussions/10)区分课表、题库和作业。网页工具对六组 Hydro、调试文章与第十份课堂 Colab 的原网址均未返回正文。对课堂文件号另查已连接的 Drive，元数据请求仍为 404 notFound。未注册、入域或认领作业。保留[已读的讲者博客](p2s-talk2-20261213.md)和[作业文件比对](leedl-axis-20261227.md)原范围，没有用其他网页补写题干。
+
+[回查脚本](foundations-boundaries-20261230.py)从 Git 读取 `24a7295db` 的 560 个中文页面、主题文件、实验、脚本和两份入口文档，限[记录所列的后缀](foundations-boundaries-20261230.json)，共 23,215 个位置。先在旧台账核八个编号和课程地址中的 `datawhale_p2s` 路径段都存在，再按这九个原样字符串逐项搜索。未在所查范围发现直接引用。此项能检查显式链接风险，不能据此断言没有间接引用、关闭阅读缺口或推断原站内容。压缩包内部、截图文字及分拆拼写不在范围内。
+
 2026-12-30。用[先前记录的六个 Hydro 作业地址](foundations-hydro-20261213.json)逐个请求，当前路径均返回 HTTP 403。[CSDN 原文](https://blog.csdn.net/limafang/article/details/133146469)本次返回 521。[课堂 Colab](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO)的普通页面请求返回 200，但 100,125 字节页面只有网页框架，未见 Notebook 的单元或格式字段。用同一文件号查已连接的 Drive，元数据请求仍返回 404 notFound。网页检索可定位到[当期课程公告](https://github.com/datawhalechina/learn-python-the-smart-way-v2/discussions/10)，未据公告补写作业题干。以上只描述本次访问，八份原件均未计入通读。
 
 2026-12-29。按[六个原作业地址](foundations-hydro-20261213.json)、[指定调试文章](https://blog.csdn.net/limafang/article/details/133146469)与[课堂文件](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO)再次从网页读取，当前途径均未取得正文。对课堂文件号另从连接的 Drive 查元数据，返回 404 notFound。不能据此断言文件已被删除。本周的[生成小节](greedy-rounding-20261229.md)与[仓库内 20 幅 WebP](llms-chapter-figures-20261229.md)另记范围，不抵作此处原件。

@@ -67,6 +67,40 @@ def collect():
         summarySHA256=hashlib.sha256(actual).hexdigest())
 
 
+# Follow-up evidence is separate from the 34 inputs and historical status counts.
+FOLLOW_UP='6abc6cb102c73823873f342b707a9912c039f345'
+DIY='3afe8d3883167c1417d796f50c24e1f039f34a01'
+
+
+def companion(repository, commit, path):
+    if repository!='datawhalechina/diy-llm' or commit!=DIY:
+        return None
+    if path=='coursework/assignment2-systems/requirements.txt':
+        stem='diy-platform-20261230'
+        scope_note='逐行核固定声明、注释和本地项目，程序核 551 个哈希与四组环境标记。未逐字抄读哈希或安装依赖。'
+    elif path in ('coursework/assignment3-scaling/tokenizer.json',
+                  'coursework/assignment1-basics/Assignment1_Ablations/tokenizer.json'):
+        stem='scaling-batch-20261230'
+        scope_note='两份原件逐字节相同，程序核编号和全部合并项的结构。未按词义通读词表。'
+    elif path=='coursework/assignment3-scaling/train.py':
+        stem='scaling-batch-20261230'
+        scope_note='局部运行数据读取与验证计分，390 种分批安排。使用固定概率，未训练原模型。'
+    else:
+        return None
+    name='research/reading/'+stem
+    receipt=json.loads(git('show',FOLLOW_UP+':'+name+'.json'))
+    if receipt.get('source',receipt.get('reference'))!=commit:
+        raise ValueError('补查记录的上游版本不符')
+    if receipt['program']!=hashlib.sha256(git('show',FOLLOW_UP+':'+name+'.py')).hexdigest():
+        raise ValueError('补查程序与回执不符')
+    if stem=='diy-platform-20261230':
+        source_sha=receipt['inputs']['requirements.txt']['sha256']
+    else:
+        source_sha=receipt['train' if path.endswith('train.py') else 'tokenizer']
+    return dict(review=FOLLOW_UP,note=name+'.md',receipt=name+'.json',
+                sourceSHA256=source_sha,scope=scope_note)
+
+
 def main():
     if not __debug__:
         raise ValueError('Enable assertions')
@@ -84,7 +118,8 @@ def main():
         result['found'].append(dict(repository=repository,path=path,
             upstream=summary['repositories'][repository]['commit'],status=status[key],
             notes=[[file,n,rec['status'],rec['read_scope']] for rec,file,n in lines.get(key,())],
-            additional=extra.get(key)))
+            additional=extra.get(key),
+            companion=companion(repository,summary['repositories'][repository]['commit'],path)))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 
