@@ -169,8 +169,20 @@ test('all revised sidecars and the two warehouse download tables identify their 
     const lastTable = beforeNotices.replace(updated.current,patch.previous)
       .replace('"bytes": '+updated.bytes+',','"bytes": '+patch.previousBytes+',')
     assert.equal(hex(lastTable),pins.get(record.reader))
-    assert.equal(sha('docs/.vitepress/application-versions.json'),patch.index)
-    const first = workbooks.map(row=>row.path===updated.path
+    // Reconstruct the two original entries, including the older Lab95 fixture refresh.
+    const [retrieval,study,evidence]=workbooks
+    assert.equal(retrieval,updated)
+    assert.equal(study.retired.length,1)
+    for (const row of [study,evidence]) {
+      assert.equal(chart.get(row.path),row.current)
+      assert.equal(sha(publicDir+row.path),row.current)
+      assert.equal(statSync(url(publicDir+row.path)).size,row.bytes)
+    }
+    const previousWorkbooks=[retrieval,{
+      path:study.path,previous:study.retired[0],current:study.previous,bytes:study.previousBytes
+    }]
+    assert.equal(hex(JSON.stringify(previousWorkbooks,null,2)+'\n'),patch.index)
+    const first = previousWorkbooks.map(row=>row.path===updated.path
       ? {path:row.path,previous:row.previous,current:patch.previous,bytes:patch.previousBytes} : row)
     assert.equal(hex(JSON.stringify(first,null,2)+'\n'),revision.index)
   }

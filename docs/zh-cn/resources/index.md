@@ -106,7 +106,7 @@ const builtSite = import.meta.env.PROD
 
 修订版把两份运行记录里的本机用户名改成下划线，题目、权重、作答和评分保持原样。改动哪怕只在日志里，整份 ZIP 的摘要也会变。用[第 1708 节的配对程序](/zh-cn/labs/capability-project)重算时，两份主包都可以用，请选新版补充包里的程序。
 
-再看第十五编的两个同名旧包。`application-retrieval.zip` 在路径修订后又更新了[引文次数的检查](/zh-cn/course/15-applications/retrieval-grounded-answers)。遇到 `1.99999999999999999`，旧程序可能把它当成第 2 处。`assistant-workbook.zip` 的旧版只有五份 Lab95 复评样例。要跑[三种权限设置的完整对照](/zh-cn/course/15-applications/untrusted-data-and-permissions#permission-replay)，请核对现用包。
+再看第十五编的两个同名旧包。`application-retrieval.zip` 在路径修订后又更新了[引文次数的检查](/zh-cn/course/15-applications/retrieval-grounded-answers)。遇到 `1.99999999999999999`，旧程序可能把它当成第 2 处。`assistant-workbook.zip` 有两种旧版。更早的一版只有五份 Lab95 复评样例。后来的一版已补齐样例，安装文件旁还没有单独的浏览器代码许可。要跑[三种权限设置的完整对照](/zh-cn/course/15-applications/untrusted-data-and-permissions#permission-replay)，请核对现用包。
 
 另有一种情况。你只下载了[逐题查段练习](/zh-cn/labs/assistant-research)，却在里面看到另一份 ZIP 的摘要。那是制作练习时取材的主包。核对自己的下载时，用校验总表里 `paragraph-coverage.zip` 那一行即可。
 
@@ -143,6 +143,8 @@ const builtSite = import.meta.env.PROD
 <p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。两份 Markdown 文件保留原始字节，请用 UTF-8 打开。</p>
 
 手里的 `doorway-assets-v1.zip` 解压后只有 80 个文件，现用版有 81 个，少了一个文件还能做实验吗？把原 ZIP 交给[核对工具](#check-lab-zip)。如果摘要匹配补入来源说明前的版本，可以继续用原来的观测和权重。把上面的 `THIRD_PARTY_NOTICES.md` 保存到解压后 `BOOK-LICENSE.txt` 所在的目录，保留原 ZIP 供日后核对。星形曲面工作流、门洞评估和预约翻译源码包也能这样检查。只凭数量或文件名，无法判断少的是哪一个文件。
+
+拿到旧的学习助手安装包，怎样判断要不要重新下载？把外层 ZIP 交给[核对工具](#check-lab-zip)。如果结果只提示补入浏览器代码许可，你手里的安装文件与现用版相同。请把<a :href="withBase('/notices/browser-MIT.txt')" download="browser-MIT.txt">浏览器代码许可 browser-MIT.txt</a> 单独保存到安装文件旁。第十五编的安装文件在 `dist` 里，第十六编的在解压目录的顶层。保留原来的 ZIP 和清单，重新打包会改变摘要。
 
 如果原包里已经有同名说明，请保留原件。例如 `neural-networks-v1.zip` 的说明写了五个实验的材料来源和依赖，换成全书版反而会丢掉这些信息。
 
@@ -183,6 +185,6 @@ const builtSite = import.meta.env.PROD
 
 网页上的西文字体 Inter 和公式里的 KaTeX 字体各有自己的版权声明，采用 SIL Open Font License 1.1。[Inter 字体许可全文](/notices/Inter-OFL.txt) · [KaTeX 字体许可与保留名称](/notices/KaTeX-fonts-OFL.txt)
 
-<p v-if="builtSite">构建工具会收集网页客户端引用的依赖版本和许可。<a :href="withBase('/notices/dependencies.txt')">查看这次构建的依赖声明</a>。其中 fastdom 将 MIT 全文放在软件包的 README 中，本站另附<a :href="withBase('/notices/fastdom-MIT.txt')">fastdom 的原始许可声明</a>。</p>
+<p v-if="builtSite">构建工具会收集网页客户端引用的依赖版本和许可。<a :href="withBase('/notices/dependencies.txt')">查看这次构建的依赖声明</a>。其中 fastdom 将 MIT 全文放在软件包的 README 中，本站另附<a :href="withBase('/notices/fastdom-MIT.txt')">fastdom 的原始许可声明</a>。Vite 生成的浏览器辅助代码另有<a :href="withBase('/notices/browser-MIT.txt')">来源和许可</a>。</p>
 
 第 1207 节的向量加法与逐行 softmax 示例改编自 Triton 官方教程。[代码来源与修改说明](/zh-cn/course/12-training-systems/kernel-tiles#triton-sources) · [Triton 原始 MIT 许可全文](/notices/Triton-MIT.txt)

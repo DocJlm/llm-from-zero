@@ -40,7 +40,17 @@ sources:
 
 下载[本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)，解压到一个新目录，在其中打开PowerShell。需要可用的Python；基础包要求Python 3.12或更新版本，依赖版本由包内约束文件固定。
 
-先确认两个 `.whl` 文件都来自刚解压的目录。基础包和第十五编那一份文件同名，若曾把它们移到一起，可以[查安装文件的 SHA-256](/zh-cn/resources/#lab-package-notices)。包内的 `SHA256SUMS.json` 也列出了本次安装所用文件的摘要。
+先确认两个 `.whl` 文件都来自刚解压的目录。基础包和第十五编那一份文件同名，若曾把它们移到一起，可以[查安装文件的 SHA-256](/zh-cn/resources/#lab-package-notices)。包内的 `SHA256SUMS.json` 也列出了本次安装所用文件的摘要。复制这两个文件时，把旁边的 `browser-MIT.txt` 一起保留。
+
+<details class="check-question"><summary>为什么保存后有两个按钮会暂时变灰？</summary>
+
+刚保存完，页面会显示“重新打开这份笔记”和“编辑下一修订”。如果重新打开的请求还没返回，这时就开始改下一版，你改的是哪一次读到的内容？
+
+在仓库的 `labs/114-multimodal-evidence/ui/src/EvidenceApp.vue` 里搜这两个按钮。这里用的 `dev2` 给两者都加了 `:disabled="busy"`。执行 `action` 时先把 `busy` 设为真，等操作结束，在 `finally` 中恢复。哪怕读取失败，按钮也能恢复。按钮变灰只能说明界面正在等，保存是否成功仍要查回执。
+
+`distribution-v1/ui` 里的同名文件属于早期界面。这两个按钮当时还没有上述绑定。只看文件名，很容易把旧代码当成手里这份安装包的实现。
+
+</details>
 
 ~~~powershell
 python -m venv .venv-evidence

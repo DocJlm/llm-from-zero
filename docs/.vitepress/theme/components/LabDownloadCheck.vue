@@ -177,6 +177,10 @@ async function checkFile(files) {
         <template v-if="result.kind==='member'">
           <div>来自 <b>{{ source.name }}</b></div>
           <div v-if="result.member.path !== selected">包内位置 <span class="filename">{{ result.member.path }}</span></div>
+          <div v-if="source.browserMember">保留这份文件时，也请保留
+            <a :href="withBase('/notices/browser-MIT.txt')" download="browser-MIT.txt">浏览器代码许可</a>。
+            它在外层包的 <span class="filename">{{ source.browserMember }}</span>。
+          </div>
           <div v-if="result.member.retired">这份文件也曾单独提供。单独下载时请查 {{ result.member.retired }}。</div>
         </template>
         <div v-if="result.kind==='unknown'">
@@ -186,6 +190,10 @@ async function checkFile(files) {
         <div v-if="result.kind==='retired' && source.beforeNotice===result.hash">
           这份旧包只缺来源说明，实验内容与现用版相同。请把<a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')"
             download="THIRD_PARTY_NOTICES.md">来源与修改说明</a>保存在解压后的 <span class="filename">BOOK-LICENSE.txt</span> 旁边。
+        </div>
+        <div v-else-if="result.kind==='retired' && source.beforeBrowser===result.hash">
+          这份旧包里的安装文件与现用版相同。可单独保存<a :href="withBase('/notices/browser-MIT.txt')"
+            download="browser-MIT.txt">浏览器代码许可</a>，和安装文件放在一起。原 ZIP 和包内清单请照旧保留。
         </div>
         <div v-else-if="result.kind==='retired'">现用包为 {{ source.name }}。请回实验页核对版本和用法。</div>
         <div v-if="result.kind==='original'">同名现用包的摘要已经改变。请先看<a href="#lab-package-revisions">版本说明</a>。</div>

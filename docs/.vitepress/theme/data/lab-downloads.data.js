@@ -105,6 +105,10 @@ function load() {
         owners.set(file.hash,file)
       } else if (line.startsWith('    内部说明  ')) {
         item.inside.at(-1).notice=line.trim().slice('内部说明  '.length)
+      } else if (line.startsWith('  补入浏览器代码许可前的 SHA-256  ')) {
+        check(!item.beforeBrowser,name)
+        item.beforeBrowser = line.slice('  补入浏览器代码许可前的 SHA-256  '.length)
+        check(validHash(item.beforeBrowser),name)
       } else if (line.startsWith('  补入来源说明前的 SHA-256  ')) {
         check(!item.beforeNotice, name)
         item.beforeNotice = line.slice('  补入来源说明前的 SHA-256  '.length)
@@ -119,11 +123,19 @@ function load() {
 
   const supplements = JSON.parse(read(noticeVersions))
   check(packages.filter(p=>p.beforeNotice).length===supplements.length,'notice revisions')
-  for (const {path,previous,current,bytes,retired=[],member} of [
-    ...JSON.parse(read(updateFile)), JSON.parse(read('docs/.vitepress/voice-version.json')), ...supplements
+  const applications = JSON.parse(read(updateFile))
+  check(packages.filter(p=>p.beforeBrowser).length===applications.filter(r=>r.browserMember).length,
+    'browser notice revisions')
+  for (const {path,previous,current,bytes,retired=[],member,browserMember} of [
+    ...applications, JSON.parse(read('docs/.vitepress/voice-version.json')), ...supplements
   ]) {
     const item = active.get(path)
     check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
+    if (browserMember || item.beforeBrowser) {
+      check(browserMember && item.beforeBrowser===previous && item.notes.includes('另见  '+browserMember),
+        'browser notice mismatch for '+path)
+      item.browserMember=browserMember
+    }
     if (member || item.beforeNotice) {
       check(item.beforeNotice===previous && item.notes.includes('另见  '+member),'notice mismatch for '+path)
     }

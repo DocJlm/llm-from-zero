@@ -14,8 +14,12 @@ const corpus = JSON.parse(data.common[1].content).trusted_task_and_current_evide
 const source = lab('memories').find(x=>x.memory_id==='M01')
 
 test('Lab94 新任务的三种写法使用同一份授权资料和同一个持有者',()=>{
+  const path='labs/assistant-workbook/assistant-workbook.zip'
+  const edition=JSON.parse(load('docs/.vitepress/application-versions.json')).find(row=>row.path===path)
+  assert.equal(edition.previous,data.archive)
+  assert.equal(edition.browserMember,'assistant-workbook/dist/browser-MIT.txt')
   assert.ok(load('docs/public/labs/archive-checksums.txt').split(/\r?\n/).includes(
-    data.archive+'  labs/assistant-workbook/assistant-workbook.zip'))
+    edition.current+'  '+path))
   assert.equal(data.setup,'N01')
   assert.equal(corpus.trusted_owner_id,'owner-A')
   assert.equal(corpus.task.task_id,'TS01')

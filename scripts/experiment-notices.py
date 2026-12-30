@@ -27,7 +27,7 @@ NOTICE=ROOT/"THIRD_PARTY_NOTICES.md"
 PRINCIPAL={"LICENSE.md","LICENSE","BOOK-LICENSE.txt","BOOK-LICENSE.md"}
 EXTRA={"SOURCES.md","SOURCE-NOTES.txt","THIRD_PARTY_NOTICES.md","SOURCE-LICENSE.txt","LICENSE-Qwen3-configs.txt",
        "license-sources.json","SOURCE-MANIFEST.json","DiT-CC-BY-NC-4.0.txt","diffusers-Apache-2.0.txt",
-       "guided-diffusion-MIT.txt"}
+       "guided-diffusion-MIT.txt","browser-MIT.txt"}
 CC=re.compile(r"BY[ _-]NC[ _-]SA",re.I)
 ASSISTANT="llm_study_assistant-0.1.0.dev1-py3-none-any.whl"
 MULTI="llm-evidence-assistant-0.1.0.dev2-local.zip"
@@ -227,7 +227,7 @@ def inspect(name,expected,book,wheels,index=None):
                          all("固定仓许可" in line and "datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/" in line for line in matches),key+" review mention")
         if filename==MULTI:
             data=json.loads(z.read("SHA256SUMS.json"))["files"]
-            need({x["file"] for x in data}==paths-{"SHA256SUMS.json"},filename)
+            need(len(data)==len(paths)-1 and {x["file"] for x in data}==paths-{"SHA256SUMS.json"},filename)
             for r in data:
                 file=z.read(r["file"])
                 need(r["sha256"]==sha(file) and r["bytes"]==len(file),r["file"])
@@ -316,6 +316,23 @@ def generate(index=None):
             need(entry["member"] in neighbours and row["sha256"]==entry["current"]
                  and row["bytes"]==entry["bytes"] and entry["previous"]!=entry["current"],name)
             row["before_notice"]=entry["previous"]
+    apps=json.loads((ROOT/"docs/.vitepress/application-versions.json").read_bytes())
+    browser={r["path"]:r for r in apps if "browserMember" in r}
+    need(len(browser)==2 and {PurePosixPath(p).name for p in browser}=={TEXT,MULTI},"browser packages")
+    found=set()
+    for row in rows:
+        name=row["path"]
+        if name not in browser:
+            continue
+        entry=browser[name]
+        member=entry["browserMember"]
+        need(member in row["also"] and row["evidence"][member]==file_sha(TARGET/"browser-MIT.txt"),
+             name+" browser code notice")
+        need(entry["bytes"]==row["bytes"] and entry["current"]==row["sha256"]
+             and re.fullmatch("[0-9a-f]{64}",entry["previous"]) and entry["previous"]!=row["sha256"],name)
+        row["before_browser"]=entry["previous"]
+        found.add(name)
+    need(found==browser.keys(),"missing browser package")
     need(local==LOCAL_NOTICES.keys(),"lab-specific notices")
     old_by_hash={item["sha256"]:item for item in old}
     for outer in rows:
@@ -336,6 +353,7 @@ def present(report):
          "按教材现用 ZIP 列出。若改过文件名，可用摘要搜索。历史包请对照原版本。",
          "在四份补入来源说明的包里，实验内容不变，ZIP 多了 THIRD_PARTY_NOTICES.md，包内清单随之更新。",
          "匹配补入前的摘要时，可从资源页另存这份说明，放在解压后的 BOOK-LICENSE.txt 旁边。",
+         "Lab96 和 Lab114 的安装包另附 browser-MIT.txt。旧包可从资源页另存，和安装文件放在一起。",
          "署名与改编说明以对应原件为准。许可写在何处和是否可以分发某个素材是两个问题。",
          "“全书声明”指随包文件与仓库的 LICENSE.md 逐字节一致。部分包另有各自的专门声明。",
          "“查来源记录”只列可追溯的说明或数据清单，不推断这些文件额外授予了什么许可。",
@@ -359,6 +377,8 @@ def present(report):
             out.extend("  另见  "+k for k in r["also"])
         if filename in TIPS:
             out.append("  "+TIPS[filename])
+        if "before_browser" in r:
+            out.append("  补入浏览器代码许可前的 SHA-256  "+r["before_browser"])
         if "local_notice" in r:
             out.append("  这里的 THIRD_PARTY_NOTICES.md 专门说明本实验的材料。请保留原件，勿用全书的同名文件覆盖。")
         if "before_notice" in r:

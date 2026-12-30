@@ -33,6 +33,17 @@ assert DIGEST[voice['path']]==voice['current'] and voice['current']!=voice['prev
 # Reconstruct only the earlier checksum table. Keep DIGEST on the live ZIPs.
 supplements=json.loads((ROOT/'docs/.vitepress/notice-versions.json').read_bytes())
 assert len(supplements)==4
+# Undo the two browser-notice editions for older checks only. Keep DIGEST current.
+assert sha256(text.encode()).hexdigest()=='638e701d9f0a043e747e27e0523e6d7ce71dd8120a9969df3383c2dc1e3fe4c8'
+app_index=(ROOT/'docs/.vitepress/application-versions.json').read_bytes()
+assert sha256(app_index).hexdigest()=='ee63693a2e7105e461cc02e53d5cd91f716ef0b12f6620427a6831ff60355c0f'
+browser_rows=[r for r in json.loads(app_index) if 'browserMember' in r]
+assert len(browser_rows)==2
+for row in browser_rows:
+    assert DIGEST[row['path']]==row['current'] and row['path'] not in EXTERNAL.values()
+    exact=row['current']+'  '+row['path']+'\n'
+    assert text.count(exact)==1
+    text=text.replace(exact,row['previous']+'  '+row['path']+'\n')
 # Reverse only the three recorded ZIP substitutions when checking older manifests.
 # The active lookups keep the current masked downloads.
 assert sha256(text.encode()).hexdigest()=='e9365b06ce60aff850d2154b3aaa0d2a9e1d5802f9f8479f776e53c6ff322a74'

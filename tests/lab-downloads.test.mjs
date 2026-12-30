@@ -34,8 +34,8 @@ test('only the four exact earlier downloads receive the missing notice guidance'
   }
 })
 
-test('both previous application ZIPs resolve to the right replacement, not its contents',()=>{
-  assert.equal(updates.length,2)
+test('all three previous application ZIPs resolve to their replacements, not their contents',()=>{
+  assert.equal(updates.length,3)
   for(const row of updates){
     const {name}=byHash.get(row.current)
     assert.equal(row.path.split('/').at(-1),name)
@@ -51,6 +51,23 @@ test('both previous application ZIPs resolve to the right replacement, not its c
       assert.equal(prior.pkg.hash,row.current)
       assert.equal(noticeScope(prior),'comparison')
     }
+  }
+})
+
+test('only the immediate predecessors have unchanged installers and missing browser notices',()=>{
+  const browser=updates.filter(row=>row.browserMember)
+  assert.deepEqual(browser.map(row=>row.browserMember),['assistant-workbook/dist/browser-MIT.txt','browser-MIT.txt'])
+  assert.equal(packs.filter(p=>p.beforeBrowser).length,2)
+  for(const row of browser){
+    const old=find(row.previous,'renamed.zip')
+    assert.equal(old.renamed,true)
+    assert.equal(old.kind,'retired')
+    assert.equal(old.hash,old.pkg.beforeBrowser)
+    assert.equal(old.pkg,find(row.current).pkg)
+    assert.equal(old.pkg.browserMember,row.browserMember)
+    assert.ok(old.pkg.notes.includes('另见  '+row.browserMember))
+    for(const earlier of row.retired??[]) assert.notEqual(find(earlier).hash,old.pkg.beforeBrowser)
+    for(const item of old.pkg.inside) assert.equal(find(item.hash).pkg,old.pkg)
   }
 })
 
