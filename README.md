@@ -4,7 +4,7 @@
 
 **当前处于制作阶段。这个私有仓库用于持续备份进度，尚未完成首版验收。** 仓库公开和 GitHub Pages 上线将在整套内容与网站验收完成后进行。
 
-2026 年 12 月 27 日的[读者版构建和下载核对](research/first-edition-review/unified-20261227.md)覆盖 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
+2026 年 12 月 30 日的[读者版本地演练](research/first-edition-review/reader-delivery-20261230.md)覆盖 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
 
 [逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
 
@@ -50,7 +50,7 @@ python -c "from pathlib import Path; import hashlib; b=Path('first-four-labs.zip
 | `research/reading` | 阅读范围、技术笔记、草稿与验收证据 |
 | `research/implementation-log.md` | 制作进度与实际验证范围 |
 
-上游完整快照位于本地 `.references/`，不提交；来源地址、固定版本与校验值保留在研究清单中。依赖、虚拟环境、站点构建缓存和环境变量文件也不提交。
+已取得的上游快照保存在本地 `.references/`，不随书提交。来源地址、固定版本和校验值见研究清单。[逐项阅读查询](research/reading/datawhale-scope-20261227.md)将早先的登记和后来的补查分开显示。依赖、虚拟环境、站点构建缓存和环境变量文件也不提交。
 
 ## 只取少量实验源码
 
@@ -58,7 +58,17 @@ python -c "from pathlib import Path; import hashlib; b=Path('first-four-labs.zip
 
 ## 本地阅读
 
-需要 Node.js 20.19+，或 22.12 及以上版本。在项目根目录运行：
+如果你已经有本书的源码，只想核对目录和实验包，可以在安装依赖后运行下面的只读检查。它需要本地有全部课程页、课程目录、下载清单和对应的 Git 对象。
+
+```sh
+npm run catalog -- --check-sparse
+```
+
+输出中的 `current` 是现用 ZIP 总数，`fromGit` 是其中直接从本地 Git 读取的数量，`attachments` 是单独作为附件提供的数量。比如前两项均为 201，就代表 201 份都查到了，不用再把这些 ZIP 写到工作目录。只有已在 Git 索引中标为按需省略的包才能这样读取。普通检出里误删的包仍会报错。
+
+### 启动网站
+
+完整预览要先检出站点文件和下载包。请准备 Node.js 20.19+ 或 22.12 及以上版本，在项目根目录运行以下命令。
 
 ```sh
 npm ci
