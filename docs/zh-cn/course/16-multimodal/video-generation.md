@@ -162,6 +162,7 @@ sources:
 ---
 
 <script setup>
+import VideoGenerationLab from '../../../.vitepress/theme/components/VideoGenerationLab.vue'
 import VideoSplitAudit from '../../../.vitepress/theme/components/VideoSplitAudit.vue'
 import VideoMotionResults from '../../../.vitepress/theme/components/VideoMotionResults.vue'
 </script>
@@ -2045,6 +2046,17 @@ $$
 <VideoMotionResults />
 
 第 0 帧三列完全一样，因为它是复制进去的。后八帧才是考题。目标方块有 $8\times8-2\times2=60$ 个青色像素。检测器允许每个颜色通道与目标相差最多 24，要求候选像素有 30 到 90 个，外接框的宽和高还要各在 6 到 10 之间。候选点即使数量够了，散在画面各处也不能报告成一个方块。
+
+按一下「复位」，看第 1 帧。逐帧版找到 6 个颜色相近的像素，连 30 个的下限都没到。再看这个首帧组的全部结果。每一版都有 6 种运动、3 个训练种子和 4 个采样种子，合计 72 段。两版一共要检查 $2\times72\times8=1{,}152$ 个未来帧。候选像素最多的一帧也只有 15 个，所以有位置可报的帧数是 0。若表格要填平均定位误差，这个格子应写「无可用帧」。写 0 像素会让人误以为每帧都找得很准。
+
+想自己检验这个分母，可以[下载九帧视频实验包](/labs/video-motion/video-motion.zip)。解压后进入同时含有 `labs`、`research` 和 `docs` 的目录。第一条命令重画数据划分中的方块，第二条读取模型已经画出的像素。两条都只用标准库。
+
+```powershell
+python -B -S -X utf8 labs/112-video-generation/b_read_splits.py
+python -B -S -X utf8 labs/112-video-generation/b_read_motion.py
+```
+
+先核对第二条输出的 `future_frames`。再对照 `valid_total` 和 `selected.horizontal_mae`。前者数全部片段里能定位的未来帧，后者只看选中的一段。没有可用帧时，后者显示 `null`。
 
 图中固定使用测试清单的第一组首帧，保留两种架构、三个训练种子和四个采样种子的全部六种运动。速度 3 属于外推。图下的秒数是帧时间戳，第 8 帧在 2 秒处出现。若每帧都显示四分之一秒，9 帧共显示 2.25 秒。
 

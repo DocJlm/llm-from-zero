@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import { causalVideoBudget, pipelineCost, timelineEvidence, ratingDistribution, jointBounds, originalOverlap, VIDEO_REPORT } from '../docs/.vitepress/theme/utils/seed-video.mjs'
 
 test('causal first-frame scalar accounting across 257 legal lengths', () => {
@@ -52,7 +52,8 @@ test('joint success requires matched populations and preserves the six marginal 
   assert.ok(Math.abs(jointBounds(VIDEO_REPORT.i2v).lower - .4881) < 1e-12)
 })
 test('historical values match separately reviewed research table rows', () => {
-  const tables = JSON.parse(fs.readFileSync(new URL('../research/seed-video-primary-v1/tables-extracted-v3.json', import.meta.url))).tables
+  const path = 'research/seed-video-primary-v1/tables-extracted-v3.json'
+  const tables = JSON.parse(readInput(path, skippedInputs([path], key => key === path))).tables
   const values = (t, row) => tables[t].rows[row].values.map(x => Number(x.replace('%', '')))
   assert.equal(VIDEO_REPORT.aesthetic15.mean, values('1', 4)[2]); assert.equal(VIDEO_REPORT.aesthetic20.mean, values('1', 5)[2])
   const near = (a, b) => { assert.equal(a.length, b.length); a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < 1e-12)) }
