@@ -155,12 +155,15 @@ def check_blobs(hits):
         require(proc.wait() == 0, "git cat-file")
 
 
+TRACE_ROOT = "training-systems/labs/67-training-profiling/"
+TRACE_FILES = {TRACE_ROOT + "results/trace-recovery-v1/" + tag + "/recovered-S5.pt" for tag in ("T4", "T8")}
+
+
 def check_reader_trace(z, pin, name, data):
     # Only the two Lab67 S5 checkpoints rebind their recovery source identity.
     # Compare every storage member without loading or unpickling the model.
-    root = "training-systems/labs/67-training-profiling/"
-    marker = root + "results/trace-recovery-v1/"
-    require(name in {marker + tag + "/recovered-S5.pt" for tag in ("T4", "T8")}, name)
+    root = TRACE_ROOT
+    require(name in TRACE_FILES, name)
     src = name.removeprefix("training-systems/")
     driver = root + "recover_trace.py"
     previous = git("show", pin + ":" + src)
@@ -168,7 +171,12 @@ def check_reader_trace(z, pin, name, data):
     script = z.read(driver)
     original = digest(git("show", pin + ":labs/67-training-profiling/results/reference-v1/report.json")).encode()
     revised = digest(z.read(root + "results/reference-v1/report.json")).encode()
-    require(original != revised and old_script.count(original) == 1 and
+    # Match the named files in the same tree, even if a different path has an identical blob.
+    require(script.count(revised) == 1, driver)
+    if original == revised:
+        require(old_script == script and previous == data, name)
+        return "identical"
+    require(old_script.count(original) == 1 and
             old_script.replace(original, revised) == script, driver)
     old_hash, new_hash = digest(old_script).encode(), digest(script).encode()
     with ZipFile(BytesIO(previous)) as author, ZipFile(BytesIO(data)) as reader:
@@ -182,7 +190,13 @@ def check_reader_trace(z, pin, name, data):
                 require(len(a) == len(b) == 40 and a.isdigit() and b.isdigit(), name)
             else:
                 require(a == b, name + "!" + member)
-    return src
+    return "rebound"
+
+
+def check_trace_pair(traces):
+    require(set(traces) == TRACE_FILES, "expected both Lab67 S5 copies")
+    require(set(traces.values()) in ({"identical"}, {"rebound"}), "mixed Lab67 S5 identities")
+    return sorted(k.removeprefix("training-systems/") for k, mode in traces.items() if mode == "rebound")
 
 
 def scan(pin=None):
@@ -193,7 +207,7 @@ def scan(pin=None):
     catalog = {"listSHA256": digest(table.encode()), "packages": {}}
     tree = index_git(pin) if pin else set()
     hits, unique, evidence = {}, set(), sha256()
-    rebound = set()
+    traces = {}
     for expected, path in rows:
         f = ROOT / "docs/public" / path
         raw = f.read_bytes() if f.is_file() else git("show", "HEAD:docs/public/" + path)
@@ -210,11 +224,15 @@ def scan(pin=None):
                 evidence.update(json.dumps([path, name, len(data), h], ensure_ascii=False).encode() + b"\n")
                 if pin:
                     oid = sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
-                    if oid in tree:
+                    if path == "labs/training-systems/training-systems.zip" and name in TRACE_FILES:
+                        traces[name] = check_reader_trace(z, pin, name, data)
+                        if traces[name] == "identical":
+                            require(oid in tree, name)
+                            hits[oid] = (len(data), h)
+                    elif oid in tree:
                         hits[oid] = (len(data), h)
-                    elif path == "labs/training-systems/training-systems.zip":
-                        rebound.add(check_reader_trace(z, pin, name, data))
                     else:
+                        require(path != "labs/training-systems/training-systems.zip", name)
                         counts["archive_only"][f.name] += 1
             if f.name in CHECKS:
                 CHECKS[f.name](z, entries)
@@ -223,8 +241,7 @@ def scan(pin=None):
                 distinct=len(set(entries.values())), nested=sum("!" in p for p in entries))
     if pin:
         check_blobs(hits)
-        require(rebound == {"labs/67-training-profiling/results/trace-recovery-v1/" + tag + "/recovered-S5.pt"
-                            for tag in ("T4", "T8")}, "expected the two reader S5 copies")
+        rebound = check_trace_pair(traces)
         require(counts["archive_only"] == {"checkpoint-selection.zip": 2890, "answer-windows.zip": 6},
                 counts["archive_only"])
     report = dict(tree=pin, archives=len(rows), matched=len(catalog["packages"]), counts=counts,

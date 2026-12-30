@@ -89,6 +89,16 @@ python -B -X utf8 scripts/verify-records.py
 
 程序显示检查的提交号和文件数。它读取 Git 中已提交的内容，能在本地已有这些对象的情况下离线检查，不需要把文件全部展开。尚未提交的编辑不在这次检查内。只有实验 ZIP 时请按包内说明操作。详见[为什么有两种校验值](research/first-edition-review/active-records-20261227.md)。
 
+### 文件大小相同，摘要为什么变了？
+
+第 67 号实验的计时报告里还记着执行命令。整理个人目录后，计时数字没变，整份文件的 SHA-256 却变了。在仓库根目录执行下面的命令，可以同时看到原件、读者副本的完整摘要及对应的 ZIP 成员。
+
+```sh
+python -B -X utf8 scripts/verify-profile-copies.py --path labs/67-training-profiling/results/reference-v1/report.json
+```
+
+程序从本地 Git 当前提交核对[清单](research/first-edition-review/reader-path-records-v1.json)中的全部 346 个路径。缺文件、混用两套文件或遇到未知摘要都会报错。去掉 `--path` 和后面的文件名可以只看总结果。核对第 119 号实验的 PPO 存档时，将文件名换成 `research/reading/ppo-course-saved-verification-path-failure.md`。历史记录里的摘要仍指向当时的原件。这项检查不读取未提交的改动，也不重新运行实验。
+
 ### 只有一个下载包，能查到声音和图片的来处吗
 
 可以。下载[核对程序](scripts/verify-sample-origins.py)，和实验 ZIP 放进同一个文件夹。打开终端，按手里的文件选一行。Python 3.10 或更新版本即可，无需解压、联网或装模型。

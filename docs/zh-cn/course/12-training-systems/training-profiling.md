@@ -37,7 +37,7 @@ sources:
     version: 固定提交 9abf096，核对第九章 HIP 源码的两处同名启动与跟踪汇总。未复测速度。
   - title: Lab67 首次运行报告
     url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/67-training-profiling/results/reference-v1/report.json
-    version: reference-v1，文件 SHA-256 前 12 位为 260c1020baa5。首次 trace 导出失败，普通计时仍保存在 samples_ns。
+    version: reference-v1，实验原件摘要以 260c1020baa5 开头，路径整理副本以 0412ad72cdb7 开头。首次 trace 导出失败，普通计时仍保存在 samples_ns。
   - title: 第十二编读者包独立复跑记录
     url: https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/part12-archives.json
     version: part12-archives.json，文件 SHA-256 前 12 位为 be61fa942a9e。Lab67 的两组计时保存在 checks → 67 → shapes。
@@ -501,6 +501,8 @@ for label, result in report["shapes"].items():
 想追查某个区间，可以用self_interval里的parent_index进入diagnostic.events，再沿cpu_child_indices找它的直接子事件。输入shape、线程、同步标记、起止和total/self都在原始行中，不用拿显示时四舍五入的表格反推。
 
 ### 8.4 这份参考结果，真正观察到了什么
+
+假如两份报告里的十次计时完全相同，为什么文件摘要却不同？报告还保存了执行命令里的目录。去掉目录中的用户名，就改变了文件字节。这里的原件摘要以 `260c1020baa5` 开头，随包副本以 `0412ad72cdb7` 开头。先辨认你手里的版本，再对照 `samples_ns` 里的整数。只看两份表上四舍五入后的毫秒数，无法确认原始计时相同。
 
 先看[首次运行保存的普通计时](https://github.com/DocJlm/llm-from-zero/blob/main/labs/67-training-profiling/results/reference-v1/report.json)。下面保留全部十个样本，单位为毫秒：
 

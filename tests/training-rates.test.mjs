@@ -18,7 +18,11 @@ function bytes(path) {
     return git('show', ':' + path)
   }
 }
-const reference = bytes('labs/67-training-profiling/results/reference-v1/report.json')
+const refPath = 'labs/67-training-profiling/results/reference-v1/report.json'
+const reference = bytes(refPath)
+const profileTable = bytes('research/first-edition-review/reader-path-records-v1.json')
+assert.equal(createHash('sha256').update(profileTable).digest('hex'), '44be0235d9551e8d2ae8fac3d71e7a3d82ecd8e8dad6136839222327245911d7')
+const refRecord = JSON.parse(profileTable).records.find(r => r.paths.includes(refPath))
 const review = JSON.parse(bytes('research/first-edition-review/part12-archives.json'))
 const series = JSON.parse(bytes('docs/.vitepress/theme/data/training-rates.json'))
 const main = JSON.parse(reference)
@@ -36,7 +40,13 @@ test('lab 66 to 68 readers link to versioned files that match the checked report
   ]) {
     const source = bytes('docs/zh-cn/course/12-training-systems/' + lesson + '.md').toString('utf8')
     const sha = createHash('sha256').update(bytes(file)).digest('hex')
-    assert.equal(sha, expected ?? manifest.members[file])
+    if (file === refPath) {
+      assert.equal(refRecord.author, manifest.members[file])
+      assert.ok([refRecord.author, refRecord.reader].includes(sha))
+      for (const id of [refRecord.author, refRecord.reader]) assert.ok(source.includes(id.slice(0, 12)))
+    } else {
+      assert.equal(sha, expected ?? manifest.members[file])
+    }
     assert.equal(source.split(prefix + file).length - 1, count)
     if (lesson === 'training-profiling') assert.ok(source.includes(sha.slice(0, 12)))
   }
@@ -44,7 +54,8 @@ test('lab 66 to 68 readers link to versioned files that match the checked report
 
 test('the forty CPU observations retain run, shape and original order', () => {
   assert.equal(main.status, 'failed')
-  assert.equal(replay.reference_report_sha256, createHash('sha256').update(reference).digest('hex'))
+  assert.equal(replay.reference_report_sha256, refRecord.author)
+  assert.ok([refRecord.author, refRecord.reader].includes(createHash('sha256').update(reference).digest('hex')))
   assert.equal(review.archive_sha256, JSON.parse(bytes('research/first-edition-review/part12-bundle.json')).sha256)
   assert.equal(review.commands['67'][0].exit, 0)
   assert.equal(replay.checks, 8)

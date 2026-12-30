@@ -16,6 +16,21 @@ test('failure evidence UI retains exact source bytes and distinguishes authored 
   assert.equal(data.report.model_executed,false)
 })
 
+test('the PPO case keeps its source identity alongside the path-edited copy',()=>{
+  const [item]=data.archive.cases.find(c=>c.id==='saved_check_path').evidence
+  const table=fs.readFileSync('research/first-edition-review/reader-path-records-v1.json')
+  const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
+  assert.equal(hash(table),'44be0235d9551e8d2ae8fac3d71e7a3d82ecd8e8dad6136839222327245911d7')
+  const record=JSON.parse(table).records.find(r=>r.paths.includes(item.path))
+  assert.equal(item.sha256,record.author)
+  const note=fs.readFileSync(item.path)
+  assert.equal(note.length,item.bytes)
+  assert.ok([record.author,record.reader].includes(hash(note)))
+  assert.match(note.toString('utf8'),/ValueError/)
+  const lesson=fs.readFileSync('docs/zh-cn/labs/failure-evidence.md','utf8')
+  for(const id of [record.author,record.reader]) assert.ok(lesson.includes(id.slice(0,12)))
+})
+
 const precision=JSON.parse(fs.readFileSync('research/first-edition-review/part17-lab119-precision.json'))
 const display=JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/failure-intervals-v2.json'))
 test('level-specific intervals retain 33 independent checks and their generating sources',()=>{

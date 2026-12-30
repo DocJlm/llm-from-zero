@@ -10,9 +10,13 @@ from matplotlib.font_manager import FontProperties
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "labs/67-training-profiling/results/trace-recovery-v1/report.json"
-EXPECTED = "4b5afd7680331bd71e18df8ede6c2188f6ee97ee817aa6d16264bf63057bd387"
+EXPECTED = {
+    "4b5afd7680331bd71e18df8ede6c2188f6ee97ee817aa6d16264bf63057bd387",  # experiment archive
+    "29482cb313b25cafb83a55f54a03ee0b3c712a07e56847a0a5222929ca59b14c",  # reader copy
+}
 raw = SOURCE.read_bytes()
-if hashlib.sha256(raw).hexdigest() != EXPECTED:
+actual = hashlib.sha256(raw).hexdigest()
+if actual not in EXPECTED:
     raise ValueError("fixed trace report changed")
 events = json.loads(raw)["shapes"]["T4"]["diagnostic"]["events"]
 parent = events[1]
@@ -54,4 +58,4 @@ fig.savefig(svg, metadata={"Date": None, "Description": "Saved T4 CPU diagnostic
 svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
 fig.savefig(png)
 plt.close(fig)
-print(json.dumps({"source_sha256": EXPECTED, "svg_sha256": hashlib.sha256(svg.read_bytes()).hexdigest(), "rows": len(rows)}))
+print(json.dumps({"source_sha256": actual, "svg_sha256": hashlib.sha256(svg.read_bytes()).hexdigest(), "rows": len(rows)}))
