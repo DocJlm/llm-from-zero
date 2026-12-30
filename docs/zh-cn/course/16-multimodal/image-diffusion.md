@@ -147,6 +147,8 @@ sources:
 ---
 
 <script setup>
+import ImageDiffusionLab from '../../../.vitepress/theme/components/ImageDiffusionLab.vue'
+import AdamComparison from '../../../.vitepress/theme/components/AdamComparison.vue'
 import LearnedDenoisingLab from '../../../.vitepress/theme/components/LearnedDenoisingLab.vue'
 import CifarChainsLab from '../../../.vitepress/theme/components/CifarChainsLab.vue'
 </script>
@@ -2139,7 +2141,13 @@ B每个最终EMA运行DDPM256、DDIM64和DDIM16，各配采样种子11、22。�
 
 用条纹网络从头训练 20 步，再重新开始，在第 7 步保存并退出。新进程读回原始权重、EMA、Adam、更新号和随机流后，第 8 步抽到的样本、时间与噪声全部重现，损失为 0.804978。一直比到第 20 步，梯度、两份权重、优化器状态和固定输入的输出都与连续运行相同。
 
+先在下面选“条纹”，逐行看“更新前”的两列。再点“更新后”，看原始权重和滑动平均权重的记录。切到“八峰点”，结果还一样吗？
+
+<AdamComparison />
+
 再从同一个第 7 步检查点出发，只清空 Adam 的状态。第 8 步仍得到同一批数据、同一个损失、同一份梯度，但执行更新后，已有权重元素相差约 0.000374。原因是 Adam 还要用前几步积累的一阶矩、二阶矩和步数来决定这一脚迈多大。只比较恢复后的第一次损失，会放过这处错误。
+
+八峰点也出现了分歧，最大的参数差约为 0.001838。要查某一行，在相应任务的实验包里找 `adam-control.json`。`correct` 是完整恢复的记录，`reset_adam` 是清空状态的记录。两个摘要不同能说明记录的字节变了，不能告诉你参数改了多少。上面的差值来自逐个比较更新后的参数。
 
 两个实验包都能单独运行。从包里的 `START.txt` 可复查已有结果，也可以重新做 7+13 步对照，再选择一个完整训练种子重跑。[八峰去噪网络实验包](/labs/denoising-points/denoising-points.zip) · [条纹去噪网络实验包](/labs/denoising-stripes/denoising-stripes.zip)
 

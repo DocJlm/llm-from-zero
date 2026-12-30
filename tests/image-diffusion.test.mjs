@@ -1,13 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { skippedInputs, readInput } from './support/sparse-inputs.mjs'
 import crypto from 'node:crypto'
 import {forwardChain,twoPointPosterior,pixelProbability,samplingStep,moments,compareDistributions,resourcePlan,gradientCounterexample,teachingRecord} from '../docs/.vitepress/theme/utils/image-diffusion.mjs'
 const data=JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/image-diffusion-examples.json','utf8'))
 const close=(a,b,e=1e-11)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`)
 test('saved browser export binds eleven unchanged source files',()=>{
  assert.equal(data.sources.length,11)
- for(const s of data.sources){const b=fs.readFileSync(s.path);assert.equal(b.length,s.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),s.sha256)}
+ const skipped=skippedInputs(data.sources.map(r=>r.path),name=>data.sources.some(r=>r.path===name))
+ for(const s of data.sources){const b=readInput(s.path,skipped);assert.equal(b.length,s.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),s.sha256)}
  assert.equal(data.unet.parameters,35746307);assert.equal(data.unet.parameter_tensors,328)
  assert.equal(data.unet.skips.length,12);assert.equal(data.unet.trace.length,9)
  assert.equal(data.unet.skips.reduce((s,r)=>s+r.elements_per_sample,0),618496)

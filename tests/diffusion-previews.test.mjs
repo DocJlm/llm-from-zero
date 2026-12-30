@@ -2,14 +2,16 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import media from '../docs/.vitepress/theme/data/media-index.data.js'
+import { buildMediaIndex } from '../docs/.vitepress/theme/data/media-index.data.js'
+import { skippedInputs, readInput } from './support/sparse-inputs.mjs'
 import { chainRoot, galleryRoot, describeFrame, compareTile, examples } from '../docs/.vitepress/theme/utils/diffusion-previews.mjs'
 
 const read = key => JSON.parse(readFileSync('docs/.vitepress/diffusion-'+key+'.json'))
 const summary = read('images')
 const scores = read('scores')
-const lookup = media.load()
-const digest = path => createHash('sha256').update(readFileSync('docs/public/'+path)).digest('hex')
+const skipped = skippedInputs(['docs/public/'], path=>/\.(png|svg|wav|flac|mp4|rgb|f32)$/i.test(path))
+const lookup = buildMediaIndex(new Map([...skipped].map(([path,bytes])=>[path.slice('docs/public/'.length),bytes])))
+const digest = path => createHash('sha256').update(readInput('docs/public/'+path,skipped)).digest('hex')
 const frame = name => describeFrame(galleryRoot + name, summary)
 
 test('156 张过程图、24 张模板条图、864 张输出条图和 2 张对照图按位置核对', () => {

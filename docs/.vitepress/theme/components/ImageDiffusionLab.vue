@@ -16,11 +16,13 @@ const forwardPlot=computed(()=>{
   return {values,points:values.map((v,i)=>`${40+i*170},${y(v)}`).join(' '),means:means.map((v,i)=>`${40+i*170},${y(v)}`).join(' '),y}
 })
 const observation=ref(0), prediction=ref(0), posterior=computed(()=>twoPointPosterior(observation.value,prediction.value))
-const densityLine=center=>Array.from({length:121},(_,i)=>{const x=-2+i/30;return `${24+(x+2)*100},${125-normalDensity((x-center)/.6)/.6*110}`}).join(' ')
+// Round only SVG coordinates. Server and browser exp() may differ in their last bit.
+const point=(x,y)=>x.toFixed(5)+','+y.toFixed(5)
+const densityLine=center=>Array.from({length:121},(_,i)=>{const x=-2+i/30;return point(24+(x+2)*100,125-normalDensity((x-center)/.6)/.6*110)}).join(' ')
 const pixel=ref(128), mu=ref(0), sigma=ref(1), decoder=computed(()=>pixelProbability(pixel.value,mu.value,sigma.value))
 const pixelPlot=computed(()=>{
   const d=decoder.value, sx=x=>24+(x+3)*64
-  return {points:Array.from({length:241},(_,i)=>{const x=-3+i/40;return `${sx(x)},${130-100*Math.exp(-.5*((x-mu.value)/sigma.value)**2)}`}).join(' '),
+  return {points:Array.from({length:241},(_,i)=>{const x=-3+i/40;return point(sx(x),130-100*Math.exp(-.5*((x-mu.value)/sigma.value)**2))}).join(' '),
     left:sx(d.lower==='-inf'?-3:clamp(d.lower,-3,3)),right:sx(d.upper==='+inf'?3:clamp(d.upper,-3,3))}
 })
 const stage=ref(0), batch=ref(1), stageScroller=ref(null)

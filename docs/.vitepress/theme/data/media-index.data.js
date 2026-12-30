@@ -113,15 +113,21 @@ function sources(index) {
 }
 
 function load() {
+  return buildMediaIndex(new Map())
+}
+
+// Allow tests to supply files deliberately left out of a sparse checkout.
+// The site itself still requires all media to be present for publication.
+export function buildMediaIndex(supplement) {
   const packs = read(origin)
   const lessons = read(catalog)
   const prefixes = Object.keys(guides).sort((a, b) => b.length - a.length)
   const routes = {}
   const index = {}
   const inventory = createHash('sha256')
-  const names = [...files()].sort()
+  const names = [...files(), ...supplement.keys()].sort()
   for (const path of names) {
-    const data = readFileSync(publicDir + path)
+    const data = supplement.get(path) ?? readFileSync(publicDir + path)
     check(data.length > 0 && data.length <= MAX_FILE_BYTES, path)
     const hash = hex(data)
     inventory.update(path + '\t' + data.length + '\t' + hash + '\n')
