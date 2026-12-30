@@ -1,17 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import crypto from 'node:crypto'
 import { schedule, pathExample, conditionalAverage, parameterization, gaussianSolve, solverBudget, couplingExample, denominatorExample, plotProjection, teachingRecord } from '../docs/.vitepress/theme/utils/flow.mjs'
 
 const close = (a, b, eps = 1e-11) => assert.ok(Math.abs(a - b) <= eps * Math.max(1, Math.abs(b)), `${a} != ${b}`)
 const vector = (a, b, eps) => { assert.equal(a.length, b.length); a.forEach((v, i) => close(v, b[i], eps)) }
 const saved = JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/flow-examples.json', 'utf8'))
+const sparse = skippedInputs(saved.sources.map(row => row.path), () => true)
 
 test('saved comparison identities remain original, without rerunning producer scripts', () => {
   assert.equal(saved.sources.length, 5)
   for (const r of saved.sources) {
-    const b = fs.readFileSync(r.path); assert.equal(b.length, r.bytes)
+    const b = readInput(r.path, sparse); assert.equal(b.length, r.bytes)
     assert.equal(crypto.createHash('sha256').update(b).digest('hex'), r.sha256)
   }
 })
@@ -70,7 +72,7 @@ test('pairing costs attain a mean-displacement lower bound, while teacher bias r
 })
 
 test('solver equations reproduce frozen Python outputs and a separate midpoint coincidence', () => {
-  const report = JSON.parse(fs.readFileSync('labs/111-flow-matching/results/reader-interface-v1/report.json'))
+  const report = JSON.parse(readInput('labs/111-flow-matching/results/reader-interface-v1/report.json', sparse))
   const rows = report.checks.find(r => r.name === 'same_NFE_different_steps_known_exact_endpoint').evidence.result.methods
   const browser = solverBudget(); assert.equal(browser.total_field_calls, 48)
   browser.rows.forEach((r, i) => { vector(r.endpoint, rows[i].numerical_endpoint); close(r.solver_error, rows[i].solver_error_L2); assert.equal(r.nfe, 16) })

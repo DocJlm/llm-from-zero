@@ -1,13 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import { validatePoints, selectedPoint, formatDistance } from '../docs/.vitepress/theme/utils/flow-points.mjs'
 
-const root = new URL('../docs/public/labs/flow-points/', import.meta.url)
-const load = (file = 'M8--linear--full--test.json') => JSON.parse(readFileSync(new URL(file, root)))
+const root = 'docs/public/labs/flow-points/'
+const sparse = skippedInputs([root], key => key.endsWith('.json'))
+const load = (file = 'M8--linear--full--test.json') => JSON.parse(readInput(root + file, sparse))
 
 test('all twelve Lab111 previews support both the full-set maximum and arbitrary visible slots', () => {
-  const files = readdirSync(root).filter(k => k.endsWith('.json'))
+  const local = existsSync(root) ? readdirSync(root).filter(k => k.endsWith('.json')) : []
+  const files = [...local, ...Array.from(sparse.keys(), key => key.slice(root.length))].sort()
   assert.equal(files.length, 12)
   const routes = new Set()
   let outside = 0
