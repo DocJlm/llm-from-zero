@@ -9,6 +9,7 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from record_sets import TABLES, inspect_records
 from site_release import ASSETS, REPO, ROOT, anchors, archive_name, contract, digest, inspect_site, need, public_tag, safe_name
 
 sys.path.insert(0, str(ROOT/"research/first-edition-review"))
@@ -112,7 +113,8 @@ def inspect_stage(stage, commit):
     need(__debug__, "Do not disable Python assertions")
     name = archive_name(commit)
     need(git("rev-parse", commit+"^{commit}") == commit, "Unknown source commit")
-    inputs = [*SOURCES, "publishing/site_release.py", ".github/workflows/pages.yml"]
+    inputs = [*SOURCES, *TABLES, "publishing/prepare.py", "publishing/record_sets.py",
+              "publishing/site_release.py", ".github/workflows/pages.yml"]
     objects = dict(zip(inputs,git("rev-parse",*[commit+":"+s for s in inputs]).splitlines(),strict=True))
     need(not git("diff","--name-only",commit,"--",*inputs), "Source changed since selected commit")
     need(not git("ls-files","--others","--exclude-standard","--",*inputs), "Untracked build input")
@@ -149,12 +151,14 @@ def inspect_stage(stage, commit):
          "Inconsistent staged manifest")
     staged = {**files,**ignored}
     public = verify_public(commit, stage, staged, spec["release"], history)
+    records = inspect_records(commit, stage, spec["release"], rehearsal)
     trees = dict(pages=tree(staged),release=tree(assets))
     need(all(trees["pages"][k] == manifest[k] for k in ("bytes","files")), "Unexpected stage size")
     need(trees["release"]["bytes"] == manifest["releaseBytes"], "Unexpected release size")
     stamp = digest(stage/"manifest.json")
     inventory = dict(commit=commit, tag=tag, rehearsal=rehearsal, uploaded=False, git_objects=objects, public=public,
                      manifest_sha256=stamp, trees=trees, site=site, excluded=ignored, repository=targets,
+                     records=records,
                      tree_deployed=tree(files), package=name, driver=digest(Path(__file__)),
                      consumer=digest(ROOT/"publishing/site_release.py"), packer=digest(Path(payload.__file__)))
     return inventory, files

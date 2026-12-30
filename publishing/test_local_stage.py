@@ -57,11 +57,17 @@ class LocalStage(unittest.TestCase):
         for mod,attr,value in [
                 (prepare,"ROOT",self.root), (prepare,"git",self.git),
                 (prepare,"contract",lambda:spec), (site,"contract",lambda:spec),
+                (prepare,"inspect_records",self.records),
                 (prepare.subprocess,"check_output",self.tree_output)]:
             scoped = patch.object(mod,attr,value)
             scoped.start()
             self.addCleanup(scoped.stop)
         self.make_fixture(self.tag)
+
+    def records(self, commit, stage, release, rehearsal):
+        self.assertEqual((commit,stage,release),(self.head,self.stage,self.spec["release"]))
+        self.assertEqual(rehearsal,json.loads(self.manifest.read_bytes())["tag"] == self.tag)
+        return dict(version="reader",fixture=True)
 
     def tree_output(self,cmd,cwd):
         self.assertEqual(cmd,["git","ls-tree","-rz",self.head+":docs/public"])
