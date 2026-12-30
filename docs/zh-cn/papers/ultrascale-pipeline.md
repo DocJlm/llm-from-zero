@@ -92,7 +92,7 @@ sources:
 
 <details class="check-question"><summary>梯度放大四倍，为什么两次 AdamW 的结果到第九位小数才分开？</summary>
 
-第一步做完偏差修正，两个矩在这一项上变成 $g$ 与 $g^2$。除去两边相同的权重衰减，用于更新的比例是 $g/(|g|+\epsilon)$。这里 $\epsilon=10^{-8}$，两份正梯度都比它大很多。把梯度放大四倍，分母里的绝对值也放大四倍，所得比例仍接近 1。用未舍入的结果相减，权重差约为 $1.99\times10^{-9}$。[第四编的首步推导](../course/04-neural-networks/optimizers-and-learning-rate#first-adam-step)
+第一步做完偏差修正，两个矩在这一项上变成 $g$ 与 $g^2$。除去两边相同的权重衰减，用于更新的比例是 $g/(|g|+\epsilon)$。这里 $\epsilon=10^{-8}$，两份正梯度都比它大很多。把梯度放大四倍，分母里的绝对值也放大四倍，所得比例仍接近 1。用未舍入的结果相减，权重差约为 $1.99\times10^{-9}$。可以[对照首步推导](../course/04-neural-networks/optimizers-and-learning-rate#first-adam-step)，再把[对照实验的梯度调到 10⁻⁸](../course/04-neural-networks/optimizers-and-learning-rate#adam-epsilon)，检查小量加在修正前后有多大差别。
 
 </details>
 

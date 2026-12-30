@@ -33,7 +33,20 @@ sources:
   - title: StepLR
     url: https://docs.pytorch.org/docs/2.8/generated/torch.optim.lr_scheduler.StepLR.html
     version: PyTorch 2.8，调度定义、示例与本地调度实现
+  - title: CS336 作业一的 AdamW 算法
+    url: https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf
+    version: Spring 2026，26.0.3，第 31–32 页，§4.3 与算法 1 第 7–11 行
+  - title: CS336 的优化器测试
+    url: https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/tests/test_optimizer.py#L7-L48
+    version: a158843，线性层输入、更新次数和两种比较途径
+  - title: Adam 单张量更新的分母
+    url: https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adam.py#L516-L535
+    version: PyTorch 2.8.0，普通单张量分支，第 533 行在偏差修正后加 eps
 ---
+
+<script setup>
+import AdamEpsilon from '../../../.vitepress/theme/components/AdamEpsilon.vue'
+</script>
 
 # 梯度之后怎样走：优化器、学习率与梯度累积
 
@@ -291,6 +304,76 @@ $$
 $$
 
 两份梯度都为正，后面的分数都接近 1。因此两次的权重都约为 0.28997。若 $g$ 与 $\epsilon$ 大小相近，分数就不一定接近 1。到了下一步，还要把已有的矩带进去。可以[比较第一步乘四、第二步改乘三的结果](../../papers/ultrascale-pipeline#change-the-scale)。
+
+</details>
+
+### 同样填入 10⁻⁸，第一步为什么差了五倍多？ {#adam-epsilon}
+
+把梯度换成 $10^{-8}$，学习率取 $0.1$，关闭权重衰减。沿用本章的 $\beta_1=0.9$、$\beta_2=0.99$。照上面的式子，第一步应该减去
+
+$$
+0.1\frac{10^{-8}}{10^{-8}+10^{-8}}=0.05.
+$$
+
+再翻到 [CS336 作业一第 32 页](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf)的算法 1。第 7 行把偏差修正写进学习率。第一步，$\sqrt{1-0.99}$ 和 $1-0.9$ 都是 $0.1$，相除得到 1，调整后的学习率仍是 $0.1$。第 11 行用的是还没修正的矩。此时 $m_1=10^{-9}$，$\sqrt{v_1}=10^{-9}$。两处都把小量加在根号外，这次却只减去
+
+$$
+0.1\frac{10^{-9}}{10^{-9}+10^{-8}}=\frac{0.1}{11}\approx0.009091.
+$$
+
+**先看加法左边的数。** [PyTorch 的这段代码](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adam.py#L516-L535)先把二阶矩的平方根除以修正系数，再加小量。讲义把同一个小量加到原来的平方根上。一个加在 $10^{-8}$ 上，另一个加在 $10^{-9}$ 上，影响自然不同。
+
+先把梯度切到 2，看看差距缩小了多少。再切回 $10^{-8}$，选「沿用首步换算值」，从第 1 步切到第 10 步。条形的满格代表单步减去 0.1。图里的 `e-8` 表示乘以 $10^{-8}$。
+
+<AdamEpsilon />
+
+<details><summary>怎样每一步都对齐？试着把修正系数移到分母里</summary>
+
+把 $q_t=\sqrt{1-\beta_2^t}$ 记在纸边。令 $\epsilon_P$ 是 PyTorch 收到的数，$\epsilon_C$ 是填进讲义的数。讲义一步中由梯度产生的减量为
+
+$$
+\begin{aligned}
+\eta_t\frac{q_t}{1-\beta_1^t}
+       \frac{m_t}{\sqrt{v_t}+\epsilon_C}
+&=\eta_t\frac{m_t/(1-\beta_1^t)}
+                  {\sqrt{v_t}/q_t+\epsilon_C/q_t} \\
+&=\eta_t\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon_C/q_t}.
+\end{aligned}
+$$
+
+所以要让两边对同一组矩给出相同减量，可以用 $\epsilon_C=q_t\epsilon_P$。第一步换算得 $10^{-9}$。第十步 $q_t$ 已增至约 $0.30922$，需要约 $3.0922\times10^{-9}$。若还填首步的数，讲义公式会减去约 $0.07556$。选「每步重新换算」可以看到差距消失。
+
+这里为了单独看清分母，每步都给相同的正梯度 $g$。所以 $\hat m_t=g$、$\hat v_t=g^2$，PyTorch 一边的减量保持不变。上面的等式本身只要求两边用同一组矩，梯度可以随步数变化。若恢复权重衰减，讲义第 8 行用原学习率做衰减，别把第 7 行调整过的学习率也用在那一项上。
+
+</details>
+
+<details><summary>用同一份矩状态复算第 1 步和第 10 步</summary>
+
+每行依次打印步号、PyTorch 实际减量、讲义直接填原值的结果、讲义逐步换算的结果。两种手算都读取这一次更新刚写回的矩，避免比较时偷偷换了历史。
+
+```python
+import math
+import torch
+
+p = torch.nn.Parameter(torch.zeros(1, dtype=torch.float64))
+opt = torch.optim.AdamW([p], lr=0.1, betas=(0.9, 0.99), eps=1e-8,
+                        weight_decay=0, foreach=False, fused=False)
+for t in range(1, 11):
+    old = p.item()
+    p.grad = torch.full_like(p, 1e-8)
+    opt.step()
+    m = opt.state[p]["exp_avg"].item()
+    v = opt.state[p]["exp_avg_sq"].item()
+    q = math.sqrt(1 - 0.99**t)
+    rate = 0.1 * q / (1 - 0.9**t)
+    if t in (1, 10):
+        print(t, old - p.item(), rate * m / (math.sqrt(v) + 1e-8),
+              rate * m / (math.sqrt(v) + 1e-8 * q))
+```
+
+保留六位小数，第一行是 `1  0.050000  0.009091  0.050000`，第二行是 `10  0.050000  0.023619  0.050000`。这里只比较该步的减量。把第十步的参数值直接当成第十步减量，会把前九步也算进去。
+
+[同版作业的测试](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/tests/test_optimizer.py#L7-L48)用一个三输入、两输出的线性层更新 1,000 次。它先按容差和 PyTorch 比较，未通过再比保存的参考值。按这个输入设计，本书分别用 PyTorch 和按讲义公式写的更新做了对照，六个权重最后的最大绝对差约为 $5.96\times10^{-8}$，能通过绝对容差 $10^{-4}$ 的比较。若只看这次比较，能推断两种写法对任何梯度都相同吗？回到开头的 $10^{-8}$ 就有一个反例。[核对程序与结果](https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/adam-epsilon-20261230.md)
 
 </details>
 
