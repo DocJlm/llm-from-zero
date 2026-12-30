@@ -148,6 +148,8 @@ sources:
 ---
 
 <script setup>
+import LatentImageLab from '../../../.vitepress/theme/components/LatentImageLab.vue'
+import VQPositions from '../../../.vitepress/theme/components/VQPositions.vue'
 import FirstStageReconstruction from '../../../.vitepress/theme/components/FirstStageReconstruction.vue'
 import DenoisingDiagnostics from '../../../.vitepress/theme/components/DenoisingDiagnostics.vue'
 import DenoisingRepeats from '../../../.vitepress/theme/components/DenoisingRepeats.vue'
@@ -2344,6 +2346,14 @@ AE直接重建；KL输出每个潜坐标的均值与对数方差，重建时重�
 ![两张原创输入图与初始化 VQ 编码器实际输出的编号。编号 55 在两张图都出现 26 次。](/labs/latent-construction/vq-codes.png)
 
 在两张图共 128 个位置上，64 个码共用到了 18 个。单独让重建误差反向传播，码本参数收不到这条梯度；打开码本损失后，只有被选中的码才可能移动。换到像素或潜去噪器，第一次反传时，70 个参数张量都有梯度张量，但仅输出卷积的权重和偏置范数大于零。输出卷积从全零开始，对前一层的导数也随之为零。可以在包内分别查到每个参数的梯度范数，五个作业的优化器更新数均为零。[算术报告与五个网络的读者实验包](/labs/latent-construction/latent-construction.zip)
+
+两边都是 26 次，会不会恰好落在相同的 26 个格子里？先查编号 55，再点第 2 行第 3 列（从 0 数起）。甲图在这里用了 1，乙图用了 55。逐格对齐后，只有 18 格都用了 55。甲图独有 8 格，乙图也独有 8 格。如果问“至少有一张图用了 55 的位置有多少”，答案是 $18+8+8=34$ 格。
+
+<VQPositions />
+
+上面两幅图的其他编号也有差别。要单独考察位置，可以只取甲图，把两个格子对调。这样做能保证**每个编号的出现次数都不变**。先交换两个 55，送进解码器的向量没有变化。再把 55 和 63 对调，只有两个格子变了，解码器输出也跟着变了。
+
+两次比较都固定同一份初始权重，用编号直接查表。把交换前后两张输出按通道和位置一一相减，取绝对值，再对 $3\times32\times32=3072$ 个数求平均。第二次约为 0.01646。这里比较的是解码器取值在 $[-1,1]$ 的两份输出，参照物是交换前的结果。它能说明这个网络对排列有反应。要判断训练后能否保住原图中的线条，下一节会把参照物换回输入图。
 
 ### 8.7 先检查细线，再宣布表示够用
 

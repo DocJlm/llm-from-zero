@@ -44,7 +44,15 @@ assert len(set(jobs['noise']['baseline']['receipts']))==2
 browser=read(HERE/'part16-latent-panel-20261230.json')
 assert record['supplement']==browser['script']['sha256']==digest(ROOT/'labs/109-latent-image-generation/b_saved_diagnostics.py')
 assert browser['released'] and not browser['errors'] and browser['pin']==pin
-assert all(digest(ROOT/k)==h for k,h in browser['inputs'].items())
+# The diagnostic section was tested before the VQ comparison was added elsewhere.
+page='docs/zh-cn/course/16-multimodal/latent-image-generation.md'
+original=git('655b7638b5d2c2c6d7dd746c420040c63e52b1e6',page)
+assert sha(original)==browser['inputs'][page]
+def section(text):
+    start=text.index('<DenoisingDiagnostics />')
+    return text[start:text.index('#### 同一张图，给了条件',start)]
+assert section(original.decode('utf8'))==section((ROOT/page).read_text('utf8'))
+assert all(digest(ROOT/k)==h for k,h in browser['inputs'].items() if k!=page)
 assert all(record['archive'][k]==v for k,v in browser['archive'].items())
 table=read(ROOT/'docs/.vitepress/theme/data/denoising-diagnostics.json')
 expected=set()

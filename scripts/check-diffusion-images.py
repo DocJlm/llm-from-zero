@@ -43,12 +43,28 @@ def rgb(raw):
         return np.asarray(im)
 
 
+def read_input(path):
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        rel = path.relative_to(ROOT).as_posix()
+        # A tracked file deliberately excluded in the author's sparse checkout.
+        # Never substitute another version for a deleted or modified working file.
+        if not (ROOT/'.git').exists() or path.is_symlink():
+            raise
+        marker = subprocess.check_output(['git','ls-files','-t','-z','--',rel],cwd=ROOT)
+        if marker != ('S '+rel+'\0').encode():
+            raise
+        return subprocess.check_output(['git','cat-file','blob',':'+rel],cwd=ROOT)
+
+
 def pack(name, stack):
     folder = NAMES[1] if name == NAMES[2] else name
     path = WEB/'labs'/folder/(name+'.zip')
-    digest = sha(path.read_bytes())
+    raw = read_input(path)
+    digest = sha(raw)
     assert digest+'  '+path.relative_to(WEB).as_posix() in (WEB/'labs/archive-checksums.txt').read_text('utf8').splitlines()
-    z = stack.enter_context(ZipFile(path))
+    z = stack.enter_context(ZipFile(BytesIO(raw)))
     assert len(z.namelist()) == len(set(z.namelist()))
     assert all(k.startswith(name+'/') for k in z.namelist())
     return z, digest
@@ -228,8 +244,8 @@ def galleries(bundles,index):
     lesson=json.loads(get(base+'lesson.json'))
     steps=json.loads(other(base+'steps.json'))
     assert lesson['radius']==radius and steps['conditions']==lesson['conditions']
-    assert get(base+'lesson.json')==(ROOT/base/'lesson.json').read_bytes()
-    assert other(base+'steps.json')==(ROOT/base/'steps.json').read_bytes()
+    assert get(base+'lesson.json')==read_input(ROOT/base/'lesson.json')
+    assert other(base+'steps.json')==read_input(ROOT/base/'steps.json')
     conditions=[c['id']for c in lesson['conditions']]
     assert conditions==[row['condition_id']for row in refs[::16]]
     assert len(set(conditions))==24
