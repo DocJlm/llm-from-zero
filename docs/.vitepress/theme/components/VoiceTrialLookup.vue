@@ -70,9 +70,11 @@ async function inspect(event) {
         <div>{{ group.voice }}　速度 {{ group.speed.toFixed(1) }}　{{ group.samples.toLocaleString('en-US') }} 点　{{ (group.samples / 24000).toFixed(3) }} 秒</div>
         <div v-if="formats === 'FLAC'">这份 FLAC 选自 {{ group.selected }}。下方按压缩前的 WAV 合并请求。</div>
         <div class="caption">原 WAV 完全相同的请求共 {{ group.runs.length }} 条</div>
+        <p class="clock-note">每行从处理原文开始计时，到整份 WAV 在内存中准备好为止。未计写盘或播放时间。</p>
         <div class="runs">
           <div v-for="run in group.runs" :key="run.id">
-            <span>{{ run.id }}</span> {{ run.cold ? '冷启动' : '预热后' }}
+            <span>{{ run.id }}</span><span>{{ run.cold ? '冷启动' : '预热后' }}</span>
+            <span class="ready">{{ run.readySeconds.toFixed(3) }} 秒</span>
             <b v-if="run.id === group.selected">课文选用</b>
           </div>
         </div>
@@ -91,6 +93,10 @@ async function inspect(event) {
 </template>
 
 <style scoped>
+.clock-note { font-size:.94em; color:var(--vp-c-text-2); }
+.runs > div { display:grid; grid-template-columns:1fr auto; gap:3px 8px; align-items:baseline;
+  padding:8px 10px; background:var(--vp-c-bg-soft); border-radius:7px; }
+.runs .ready { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; color:var(--vp-c-brand-1); }
 .wave-lookup {
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
@@ -122,7 +128,7 @@ small { display: block; color: var(--vp-c-text-2); font-size: 0.9em; }
 .result { border-top: 1px solid var(--vp-c-divider); padding-top: 12px; margin-top: 14px; }
 .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 4px 12px; }
 .runs span { font: 0.97em var(--vp-font-family-mono); }
-.runs b { color: var(--vp-c-brand-1); font-size: 0.9em; }
+.runs b { text-align:right; color: var(--vp-c-brand-1); font-size: 0.9em; }
 .caption, details, details div { margin-top: 0.65em; }
 summary { color: var(--vp-c-brand-1); cursor: pointer; }
 .wave-lookup code { display: block; white-space: normal; word-break: break-all; }

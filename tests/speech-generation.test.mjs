@@ -1,18 +1,32 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import { conditionalMean, recurrenceExample, stopDecision, expandDurations, durationBatch,
   codecPlan, playbackAt, cancellationParts, ratingSummary, rankObjective, recordJson } from '../docs/.vitepress/theme/utils/speech-generation.mjs'
 
 const data = JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/speech-generation-examples.json', 'utf8'))
+const root = new URL('../', import.meta.url)
+function fixture(path) {
+  try {
+    return fs.readFileSync(new URL(path, root))
+  } catch (err) {
+    // Keep the normal missing-file failure unless Git deliberately omitted this input.
+    if (err.code !== 'ENOENT') throw err
+    const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 })
+    if (git('ls-files', '-t', '--', path).toString().trim() !== 'S ' + path) throw err
+    return git('show', ':' + path)
+  }
+}
+
 const near = (a, b, tolerance = 1e-10) => assert.ok(Math.abs(a - b) < tolerance, String(a) + ' != ' + String(b))
 const ratio = s => { const [a, b = 1] = s.split('/').map(Number); return a / b }
 
 test('UI sources match nine frozen files; no model results relabeled', () => {
   assert.equal(data.sources.length, 9)
   for (const item of data.sources) {
-    const bytes = fs.readFileSync(item.path)
+    const bytes = fixture(item.path)
     assert.equal(bytes.length, item.bytes)
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), item.sha256)
   }

@@ -1,4 +1,4 @@
-// Only the digest groups and request identifiers go into this lesson's bundle.
+// Export digest groups, request IDs, and each observed time to the in-memory WAV.
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { normalizedSHA256 } from '../utils/lab-downloads.mjs'
@@ -36,7 +36,8 @@ export function groups({ plan, trials }, lesson, roundtrip) {
     const group = waves.get(wav)
     check(group.material === material && group.speed === speed && group.threads === threads &&
       group.voice === voice && group.samples === samples && group.pcm === pcm, id)
-    group.runs.push({ id, cold: phase === 'cold_process' })
+    check(Number.isFinite(row.pcm_ready_seconds) && row.pcm_ready_seconds >= 0, id)
+    group.runs.push({ id, cold: phase === 'cold_process', readySeconds: row.pcm_ready_seconds })
   }
   for (const sample of lesson.samples) {
     for (const v of sample.variants) {
