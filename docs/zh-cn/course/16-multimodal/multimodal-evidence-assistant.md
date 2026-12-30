@@ -60,6 +60,7 @@ sources:
 ---
 
 <script setup>
+import EvidenceNotebookLab from '../../../.vitepress/theme/components/EvidenceNotebookLab.vue'
 import EvidenceTranscript from '../../../.vitepress/theme/components/EvidenceTranscript.vue'
 </script>
 
@@ -684,7 +685,16 @@ T1备注关联的依据是audio-01-clip整段，对应原文件样本$[8000,2400
 
 第一项在谈一段文字写了什么，第二项在谈原讲解表达了什么。第二项即使正确，也不能把来源填成那段识别错的文字。原录音的采样率是 16,000 Hz，更正段有 219,840 个采样帧。你能算出这段有 13.74 秒，却不能从字符位置算出“七”在第几秒。
 
-这两段使用本书原创脚本和本地合成讲解。人工已完整对照脚本试听，模型从音频独立转写，未提供脚本作提示。面板保留了模型原样返回的字形。两段讲解只用于分析引用错误。[下载并复算这两次引用](/zh-cn/labs/multimodal-evidence-assistant#transcript-reader)。
+这道题只需读文字。材料来自两次历史转写。原始录音用本书脚本合成，当时由人完整对照脚本听核。模型独立转写，没有拿到脚本提示。面板保留了模型返回的字形。
+
+[下载转写核对练习包](/labs/evidence-transcripts/evidence-transcripts.zip)，在能看到 `labs`、`docs` 和 `research` 的目录试下面两次查找。包里有原始返回和核对文字，不含讲解录音。
+
+~~~powershell
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B5 --quote "6除以9"
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B6 --quote "6改為七"
+~~~
+
+第一条找到了字符。多看紧跟着的字，就能发现截断后的短引文掩盖了错误。第二条没有找到逐字相同的片段。此时应把意思相符的说法写成转述，给出[更正材料和核对依据](/zh-cn/labs/multimodal-evidence-assistant#transcript-reader)。
 
 ### 5.5 一个可以通过机械检查的错误回答
 
@@ -1066,6 +1076,8 @@ CUDA测量边界需要同步，否则计到的可能只是提交任务所花的�
 
 这一节从一张图页开始。完成以后，你应能打开一份笔记，指出它引用哪一版原件、哪一块区域，以及保存时有没有经过审核。关闭程序再打开，回答、注释和当时的审核状态仍应对应。
 
+只想练习坐标和样本编号时，可以单独[下载多模态定位练习](/labs/multimodal-plan-inputs/multimodal-plan-inputs.zip)，按其中 Lab114 的说明用两张表格和两段纯音复核。定位程序使用 Pillow 12.0.0，和下文笔记应用的安装环境分开。
+
 先下载分母小课的[page-summary.png](/labs/114-evidence/page-summary.png)练习，也可以使用你自己有权使用的PNG讲义。第一次选择内容简单、你能独立判断的页面。例如，页面写着“全部问题12，有回答9，有充分依据6”，就问这三个数之间的关系。暂时不需要先证明模型有多聪明，先把一次判断从原件连到保存结果。
 
 材料、问题、回答和审核各有自己的位置。你在“我的注释”中补充的理解，不会变成原件中的句子；你点了保存，也不意味着原回答自动获得“支持”的结论。
@@ -1176,7 +1188,7 @@ python -m venv .venv-evidence
 
 同一逻辑资料换版时，保留稳定资产ID，登记新的原件摘要，再明确更新这个资产当前采用的版本。旧笔记仍绑定旧摘要，所以它变成“历史资料”，而不是悄悄指向新图。
 
-[版本带做练习包](/labs/114-evidence/version-walkthrough-v2.zip)用已经安装的程序走这条进阶流程。它另建指定的新目录，使用分母小课原图与更正图，所有候选明确是作者控制文本，不调用模型。解压练习包并保持labs目录结构，在解压根目录运行时，将`--python`替换为你实际安装证据笔记的Python路径：
+[版本带做练习包](/labs/114-evidence/version-walkthrough-v2.zip)用已经安装的程序走这条进阶流程。它另建指定的新目录，使用分母小课原图与更正图，所有候选明确是作者控制文本，不调用模型。解压练习包并保持labs目录结构，在解压根目录运行时，把 `--python` 后面引号里的示例路径换成安装证据笔记时使用的 Python 完整路径。
 
 ~~~powershell
 python -X utf8 labs/114-multimodal-evidence/version_walkthrough_v2.py --python "你的安装环境/Scripts/python.exe" --output labs/114-multimodal-evidence/results/my-version-walkthrough
