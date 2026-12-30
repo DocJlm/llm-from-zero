@@ -1,10 +1,23 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { collapse, ctcExample, enumeratePaths, greedyPath, unionSeconds, timestampSeconds, recordJson } from '../docs/.vitepress/theme/utils/speech-recognition.mjs'
 const root = new URL('../', import.meta.url)
 const saved = JSON.parse(fs.readFileSync(new URL('docs/.vitepress/theme/data/speech-recognition-examples.json', root)))
+function fixture(path) {
+  try {
+    return fs.readFileSync(new URL(path, root))
+  } catch (err) {
+    // Keep the normal missing-file failure unless Git deliberately omitted this input.
+    if (err.code !== 'ENOENT') throw err
+    const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 })
+    if (git('ls-files', '-t', '--', path).toString().trim() !== 'S ' + path) throw err
+    return git('show', ':' + path)
+  }
+}
+
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-12, a + ' != ' + b)
 
 test('computed record text is stable for observed Node/Chrome log difference; saved evidence is unrounded', () => {
@@ -17,7 +30,7 @@ test('computed record text is stable for observed Node/Chrome log difference; sa
 
 test('every exported source still matches the frozen artifact identity', () => {
   for (const source of saved.sources) {
-    const bytes = fs.readFileSync(new URL(source.path, root))
+    const bytes = fixture(source.path)
     assert.equal(bytes.length, source.bytes)
     assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256)
   }

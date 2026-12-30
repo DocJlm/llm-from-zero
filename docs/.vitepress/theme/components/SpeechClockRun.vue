@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import SignalDeltas from './SignalDeltas.vue'
+import WordEdits from './WordEdits.vue'
 import results from '../../../../research/first-edition-review/part16-audio-record/lesson.json'
 
 defineProps({ mode: { type: String, required: true } })
@@ -55,6 +56,7 @@ const rate=s=>s.N ? s.distance+' / '+s.N : s.I+' 次插入，参考为空'
       <tbody><tr><td>Whisper tiny</td><td class="transcript">{{ raw(current.whisper.raw) }}</td><td>{{ rate(current.whisper.scores.normalized) }}</td></tr>
       <tr><td>wav2vec 2.0 CTC</td><td class="transcript">{{ raw(current.ctc.text) }}</td><td>{{ rate(current.ctc.score) }}</td></tr></tbody>
     </table>
+    <WordEdits :sample="item.id" :condition="condition" />
     <label>查看 CTC 帧（从 0 数）
       <input v-model.number="frame" type="range" min="0" :max="current.ctc.frames-1" step="1">
     </label>
@@ -64,6 +66,16 @@ const rate=s=>s.N ? s.distance+' / '+s.N : s.I+' 次插入，参考为空'
 </template>
 
 <style scoped>
+.speech-reading select { font-size:1em; min-width:0; min-height:44px; text-overflow:ellipsis; }
+.speech-reading { container-type:inline-size; }
+@container (max-width:34em) {
+  .speech-reading table,.speech-reading tbody { display:block; width:100%; }
+  .speech-reading thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .speech-reading tbody tr { display:block; margin:.6em 0; border:1px solid var(--vp-c-divider); }
+  .speech-reading tbody td { display:block; padding:.45em; border:none; overflow-wrap:anywhere; }
+  .speech-reading tbody td:first-child { font-weight:600; }
+  .speech-reading tbody td:last-child::before { content:"规范化词错误 "; }
+}
 .selectors,.players { display:flex; align-items:start; flex-wrap:wrap; gap:.8rem 1.2rem; }
 label { display:grid; grid-template-columns:minmax(0,1fr); min-width:0; gap:.25rem; max-width:100%; font-weight:600; }
 select { max-width:100%; padding:.4rem; border:1px solid var(--vp-c-divider); border-radius:5px; color:var(--vp-c-text-1); background:var(--vp-c-bg-soft); }
