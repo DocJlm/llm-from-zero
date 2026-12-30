@@ -2,10 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
+import {readInput,skippedInputs} from './support/sparse-inputs.mjs'
 import {timeRange,releaseView,packetView,variants,evidenceKinds} from '../docs/.vitepress/theme/utils/record-evidence.mjs'
 
 const read=file=>JSON.parse(readFileSync(file))
-const digest=file=>createHash('sha256').update(readFileSync(file)).digest('hex')
+const archive='docs/public/labs/record-evidence/record-evidence.zip'
+const skipped=skippedInputs([archive], path=>path===archive)
+const digest=file=>createHash('sha256').update(readInput(file,skipped)).digest('hex')
 const data=read('docs/.vitepress/theme/data/record-evidence.json')
 const resource=read('labs/120-research-records/author-resources-v1.json')
 const audit=read('research/first-edition-review/part17-lab120-audit.json')
@@ -13,7 +16,7 @@ const original=read('docs/.vitepress/theme/data/research-records-examples.json')
 
 test('record supplement still refers to the tested source files and reader ZIP',()=>{
   assert.equal(digest('research/first-edition-review/part17-lab120-audit.json'),data.audit_sha256)
-  assert.equal(digest('docs/public/labs/record-evidence/record-evidence.zip'),data.archive_sha256)
+  assert.equal(digest(archive),data.archive_sha256)
   assert.equal(read('research/first-edition-review/part17-lab120-offline.json').data,digest('docs/.vitepress/theme/data/record-evidence.json'))
   assert.deepEqual(original.resource_states[0].fixture,resource)
   for(const [name,h] of Object.entries(data.sources))assert.equal(digest(name),h,name)

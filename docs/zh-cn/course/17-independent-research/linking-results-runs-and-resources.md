@@ -43,6 +43,7 @@ sources:
 ---
 
 <script setup>
+import ResearchRecordsLab from '../../../.vitepress/theme/components/ResearchRecordsLab.vue'
 import RecordEvidence from '../../../.vitepress/theme/components/RecordEvidence.vue'
 </script>
 
@@ -491,7 +492,7 @@ Lab120将自己生成的包复制到另一个新目录，再用包内执行器�
 
 ### 8.3 运行Lab120，先看它实际承诺的东西
 
-从项目根目录运行：
+如果刚才在写 `check_groups.py` 的目录，先回到完整练习包中能看到 `labs` 的那一层，再执行下面的建包命令。
 
 ~~~powershell
 python -X utf8 labs/120-research-records/record_packet_v1.py build --spec labs/120-research-records/record-spec-v1.json --resources labs/120-research-records/author-resources-v1.json --output labs/120-research-records/results/my-packet
@@ -500,6 +501,17 @@ python -X utf8 labs/120-research-records/record_packet_v1.py build --spec labs/1
 输出目录必须不存在。程序核旧文件与声明的依赖，计算作者表，写入新包并读回。它会打印清单摘要；另行保留这个值，再按Lab README中的verify命令作独立预期值检查。
 
 程序实际保存了十项检查、一次建包、一次隔离目录读回、已有输出拒绝和故意损坏副本拒绝。当前原件与终端输出在reference-v2中，首次reference-v1保留。这里没有训练、模型生成或检查点恢复，资源表也不是这些文件操作的性能测量。
+
+再[下载设备时间与文件对照包](/labs/record-evidence/record-evidence.zip)，在它自己的解压根目录里做两个检查。
+
+~~~powershell
+python -B -X utf8 labs/120-research-records/vary_release.py --second 170
+python -B -X utf8 labs/120-research-records/exercise_packets.py --output five-packets
+~~~
+
+先读两行里的 `known_device_seconds`，它们都是 520。再找 `complete_for_observed_segments`。只看见设备仍在使用时，这个数字是下界。拿到释放记录时，这些已经发生的分配才可以合计。计划中的扩展仍然不计入。
+
+打开第二条命令生成的 `five-packets`，找到 `first-sha256.txt` 和五个子目录。对照 `content_and_updated_hash` 与 `substitute_name` 两行。前者说明文件与一同改过的清单可以自洽。后者提醒你，即使数量相同，也要逐个比文件名。
 
 ### 8.4 把模板补成别人能继续工作的交接
 
