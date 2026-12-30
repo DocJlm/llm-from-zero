@@ -42,6 +42,10 @@ sources:
     version: 三项既有记录的定位和SHA，以及分开的作者解释；原模型/旧实验没有在本章重跑
 ---
 
+<script setup>
+import FailureEvidenceLab from '../../../.vitepress/theme/components/FailureEvidenceLab.vue'
+</script>
+
 # 实验没有达到预期，下一步查什么
 
 你已经为学习助手安排好对照，跑完后却没有得到期待的提升。终端里可能有一段异常，也可能全部显示完成；新旧分数可能一样，也可能差一点，但区间很宽。这些情况都容易被一句“实验失败了”带过。
@@ -387,13 +391,16 @@ Lab119的`archived-cases-v1.json`整理了三项既有记录：PPO保存检查�
 
 ### 8.2 运行条件算术，检查自己的理解
 
-从项目根目录执行，输出目录应尚不存在：
+下载[第二版区间练习包](/labs/failure-intervals/failure-intervals.zip)，进入解压后能看到 `labs` 的目录。第一条命令计算五个例子，第二条专门检查靠近切点的六个例子。两次用不同的新目录保存结果。
 
 ~~~powershell
 python -X utf8 labs/119-failure-evidence/interpret_v2.py --input labs/119-failure-evidence/normal-scenarios-v1.json --output labs/119-failure-evidence/results/my-interpretation-v2
+python -B -X utf8 labs/119-failure-evidence/interpret_v2.py --input labs/119-failure-evidence/boundary-scenarios-v2.json --output labs/119-failure-evidence/results/my-boundary-v2
 ~~~
 
-使用[新版练习包](/zh-cn/labs/failure-evidence#rounding-reader)或本书仓库中的入口。程序保存输入原件、两份脚本、环境、完整报告和终端摘要。每种检验都单列实际区间水平。它只需要标准库，不会抽取新模型样本。
+对照第二次的 `summary.json`，找到 `inside` 和 `outside`。先遮住决定，只读保留四位小数的上界。两次看起来都等于 0.2000。再把[区间图的显示精度](/zh-cn/labs/failure-evidence#rounding-reader)调到八位，看看哪一个上界真正落在 0.2 以内。
+
+需要对照[初版脚本和测试](/labs/119-failure-evidence/failure-evidence-v1.zip)时，另解压一份。初版命令行把区间名称写死为 95% 和 90%，只在这里默认的显著性水平 0.05 下刚好合适。第二版沿用原计算，按输入写出实际区间水平。程序保存输入原件、两份脚本、环境、完整报告和终端摘要。每种检验都单列实际区间水平。它只需要标准库，不会抽取新模型样本。
 
 先用表中第二行手算：$1.959964\times0.05\approx0.097998$，$1.644854\times0.05\approx0.082243$。再核第三行为什么同时非零与等效。只看程序输出“通过”，不能替代理解它在什么假设下计算。
 
