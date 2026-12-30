@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { configPath, verifyVideoExport } from '../scripts/verify-video-export.mjs'
+import { configPath, verifyVideoExport, readVideoSource } from '../scripts/verify-video-export.mjs'
 import { fractionNumber, fractionString, normalizeTimeline, sampleTimeline, alignClocks, videoLayout, videoBudget,
   intervalMetric, recallAtK, nmsCounterexample, denominatorScores, strictChoice, accumulatedGradient, recordJson } from '../docs/.vitepress/theme/utils/video-time.mjs'
 
@@ -23,27 +23,27 @@ test('only an absent upstream config has a manifest-only mode, and strict checks
   const missing = Object.assign(new Error('missing fixture'),{code:'ENOENT'})
   const load = p=>{
     if (p===configPath) throw missing
-    return fs.readFileSync(p)
+    return readVideoSource(p)
   }
   assert.equal(verifyVideoExport({load}).configBytesVerified,false)
   assert.throws(()=>verifyVideoExport({load,requireOriginal:true}),err=>err===missing)
   const absentLab = p=>{
     if (p===data.sources[0].path) throw missing
-    return fs.readFileSync(p)
+    return readVideoSource(p)
   }
   assert.throws(()=>verifyVideoExport({load:absentLab}),err=>err===missing)
 })
 
 test('bad upstream bytes, access errors and a changed export cannot pass as an offline copy',()=>{
-  const load = p=>p===configPath ? Buffer.alloc(1505) : fs.readFileSync(p)
+  const load = p=>p===configPath ? Buffer.alloc(1505) : readVideoSource(p)
   assert.throws(()=>verifyVideoExport({load}),/SHA-256/)
   const denied=Object.assign(new Error('read failed'),{code:'EACCES'})
   assert.throws(()=>verifyVideoExport({load:p=>{
     if (p===configPath) throw denied
-    return fs.readFileSync(p)
+    return readVideoSource(p)
   }}),err=>err===denied)
   assert.throws(()=>verifyVideoExport({load:p=>{
-    const raw=fs.readFileSync(p)
+    const raw=readVideoSource(p)
     if (p.endsWith('/video-time-examples.json')) raw[0]^=1
     return raw
   }}),/SHA-256/)

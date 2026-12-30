@@ -136,6 +136,7 @@ sources:
 ---
 
 <script setup>
+import VideoTimeLab from '../../../.vitepress/theme/components/VideoTimeLab.vue'
 import VideoFrameEvidence from '../../../.vitepress/theme/components/VideoFrameEvidence.vue'
 </script>
 
@@ -306,7 +307,10 @@ pts = 1120
 origin = 1000
 time_base = Fraction(1, 1000)
 relative = (pts - origin) * time_base
+print(relative, relative * 1000)
 ```
+
+运行后是 `3/25 120`，前一个数用秒，后一个数用毫秒。
 
 这里`relative`是$3/25$。要在界面显示“0.120秒”时，再决定显示几位小数；显示格式不应反过来成为后续计算的原始值。
 
@@ -373,7 +377,9 @@ $$
 ffprobe -v error -select_streams v:0 -show_streams -show_frames -show_entries "stream=index,time_base,start_pts,avg_frame_rate,r_frame_rate:frame=pts,pkt_dts,best_effort_timestamp,duration" -of json clip.mp4
 ```
 
-这条命令用于检查自己的输入，不是本章的预制实验日志。实际字段可能缺失，解析器要按键名取值，不能假定每行都有同样字段，也不能依赖请求参数中字段的排列顺序。[FFprobe的show_entries说明](https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/doc/ffprobe.texi#L149)明确说输出不照请求顺序排列。
+也可以直接拿第 3 节实验包里的短片试一次。解压后进入 `docs/public/labs/video-selection`，把命令末尾的 `clip.mp4` 换成 `B01-preview.mp4`。在 `streams` 里找视频流的 `time_base`，再到 `frames` 里看第 4 条记录（帧号从 0 开始）。这个预览文件里，时间单位是 $1/12800$ 秒，帧 3 的 `pts` 是 1536，换算后是 $1536/12800=0.12$ 秒。每帧的 `duration` 是 512，恰好占 40 毫秒。后面换成模型所用的原片时，记得重新查它的时间单位。
+
+换用自己的文件时，实际字段可能缺失，解析器要按键名取值，不能假定每行都有同样字段，也不能依赖请求参数中字段的排列顺序。[FFprobe的show_entries说明](https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/doc/ffprobe.texi#L149)明确说输出不照请求顺序排列。
 
 如果只想快速看一小段，`read_intervals`可以减少读取范围，但它的seek起点不保证精确；相对时长还从实际找到的起点算起。`%+#N`表示读取一定数量的包，也不能将N直接当成最后得到的画面数。
 
@@ -511,6 +517,10 @@ F1  F2  F3  F3  F4  F4  F6  F6
 题目只问“灯先亮，还是蓝卡先进入框内”，允许回答“画面证据不足”。逐张看完原片的人可以选 B。只拿到四帧或八帧的人应当选 C。固定的 Qwen3-VL-2B-Instruct 三次都回答了 B。第一份回答有画面支持，后两份都在没见到灯亮的情况下给出了先后顺序。如果三次都拿整段原片的答案评分，会记成 3/3；按各次输入实际保留的证据评分，是 1/3。这三个输入都来自同一段短片。
 
 画面下方的毫秒数来自原片。提示里的时间文字来自另一步计算：处理器把两张相邻输入合成一组，取组内时间的平均值，再写到小数点后一位。全部 13 帧的条件会复制最后一张凑成一对。翻到最后一张时，模型有七组视觉输入，原片仍只有 13 张。可以在[视频时间证据实验包](/labs/video-time-evidence/video-time-evidence.zip)里核对每个输入位置和生成 token；解压后从 `START.txt` 开始。
+
+把选项切回“全部 13 帧”，移动到源帧 6。第 4 组把帧 6 和帧 7 放在一起，中心时刻是 $(240+280)/2=260$ 毫秒。再点“第 5 组”，蓝卡已经到了框右侧。这一组的中心是 $(320+360)/2=340$ 毫秒。两组写进提示的却都是 `<0.3 seconds>`。如果答案只说“在 0.3 秒”，你会把读者带回哪一张画面？
+
+实际做引用时，把抽帧条件、组号和源帧号一起留下来。这里写“全部 13 帧，第 4 组，源帧 6、7”，就能回到蓝卡还在框内的两张图。换成八帧输入后，组号与源帧的对应关系也会改变。
 
 ### 3.8 截取片段：看帧开始点，还是看显示区间相交
 

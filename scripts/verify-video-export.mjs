@@ -2,11 +2,22 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const project = new URL('../',import.meta.url)
-const read = path => readFileSync(new URL(path,project))
+export function readVideoSource(path) {
+  try { return readFileSync(new URL(path,project)) }
+  catch (error) {
+    // This saved run can be deliberately absent from the sparse author checkout.
+    if (error.code !== 'ENOENT' || path !== 'labs/107-video-time-evidence/results/first-run-v1/results.json') throw error
+    const git = args => execFileSync('git',args,{cwd:project})
+    if (git(['ls-files','-t','--',path]).toString().trim() !== 'S ' + path) throw error
+    return git(['cat-file','blob',':'+path])
+  }
+}
+const read = readVideoSource
 const hash = data => createHash('sha256').update(data).digest('hex')
 export const configPath = '.references/multimodal-video/qwen3vl-contract-v1/model/config.json'
 const model = 'Qwen/Qwen3-VL-2B-Instruct'
