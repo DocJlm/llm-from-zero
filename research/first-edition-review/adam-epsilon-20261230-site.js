@@ -84,11 +84,15 @@ async page=>{
           }
         }
         ensure(overflow<=1,[width,font,'overflow',overflow])
-        for(const term of ['怎样每一步都对齐','用同一份矩状态复算']){
+        for(const term of ['怎样每一步都对齐','用同一份矩状态复算','把分母对齐以后']){
           const trigger=main.locator('summary').filter({hasText:term})
           if(!await trigger.evaluate(e=>e.parentElement.open)) await press(trigger)
           ensure(await trigger.evaluate(e=>e.parentElement.open),term)
         }
+        const comparison=main.locator('details').filter({hasText:'把分母对齐以后'})
+        ensure(await comparison.locator('a[href$="optimizer.py#L55-L84"]').isVisible(),'order source')
+        ensure(await comparison.locator('a[href$="optimizer-order-20261230.md"]').isVisible(),'order report')
+        ensure((await comparison.innerText()).includes('1.029'),'opposite sign')
         const status=await main.evaluate(e=>({
           formulas:e.querySelectorAll('.katex-html').length,errors:e.querySelectorAll('.katex-error').length,
           overflow:document.documentElement.scrollWidth-innerWidth, code:e.textContent.includes('0.023619'),

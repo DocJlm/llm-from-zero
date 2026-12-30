@@ -42,6 +42,9 @@ sources:
   - title: Adam 单张量更新的分母
     url: https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adam.py#L516-L535
     version: PyTorch 2.8.0，普通单张量分支，第 533 行在偏差修正后加 eps
+  - title: diy-llm 系统作业中的 AdamW
+    url: https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/src/cs336_basics/optimizer.py#L55-L84
+    version: 3afe8d3，核第 56、78、80 行的梯度跳过条件、参数更新和衰减次序
 ---
 
 <script setup>
@@ -374,6 +377,19 @@ for t in range(1, 11):
 保留六位小数，第一行是 `1  0.050000  0.009091  0.050000`，第二行是 `10  0.050000  0.023619  0.050000`。这里只比较该步的减量。把第十步的参数值直接当成第十步减量，会把前九步也算进去。
 
 [同版作业的测试](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/tests/test_optimizer.py#L7-L48)用一个三输入、两输出的线性层更新 1,000 次。它先按容差和 PyTorch 比较，未通过再比保存的参考值。按这个输入设计，本书分别用 PyTorch 和按讲义公式写的更新做了对照，六个权重最后的最大绝对差约为 $5.96\times10^{-8}$，能通过绝对容差 $10^{-4}$ 的比较。若只看这次比较，能推断两种写法对任何梯度都相同吗？回到开头的 $10^{-8}$ 就有一个反例。[核对程序与结果](https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/adam-epsilon-20261230.md)
+
+</details>
+
+<details><summary>把分母对齐以后，为什么一步得到 0.930，另一步得到 0.931？</summary>
+
+还要查**衰减乘在谁身上**。把参数初值改为 1，学习率仍是 0.1，衰减系数设为 0.2。这样，每做一次衰减，就要乘 $1-0.1\times0.2=0.98$。沿用刚才的微小正梯度，按第一步的系数换算小量，让两边由梯度产生的减量都为 0.05。
+
+- 先衰减旧权重，再减去 0.05，结果是 $1\times0.98-0.05=0.930$。
+- 先减去 0.05，再对新权重做衰减，结果是 $(1-0.05)\times0.98=0.931$。
+
+[PyTorch 的单张量实现](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adam.py#L405-L411)先做衰减。[这份练习代码](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/src/cs336_basics/optimizer.py#L55-L84)在第 78 行减去更新量，第 80 行又把改过的参数用于衰减。后一种写法把刚减去的 0.05 也缩小了 2%，正好多留下 0.001。即使完全没有舍入误差，也会有这项差。
+
+试着把梯度反号。现在梯度带来的动作是加上 0.05。先衰减会得到 1.030，后衰减会得到 1.029，大小关系也反过来了。若给出零梯度且两个矩都从零开始，两边都得到 0.98，只试这个输入就看不出先后顺序。[查看八组逐项对照](https://github.com/DocJlm/llm-from-zero/blob/main/research/reading/optimizer-order-20261230.md)
 
 </details>
 
