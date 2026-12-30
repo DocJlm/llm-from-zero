@@ -39,12 +39,28 @@ def negative():
     return rejected
 
 def verify(report):
-    assert report['driver']==sha(Path(__file__).read_bytes())
+    # The full three-page run predates the clarification of the Lab114 error paths.
+    # Bind it to its own immutable driver and receipt. Check the later answer separately.
+    edition='a13e7379350b8a92729d393fad7025615faeb953'
+    proof=archive.read_at(edition,OUTPUT.relative_to(ROOT).as_posix())
+    assert sha(proof)=='65103232547cc77508a930e736ac7273996d7ff39870b9adc97132f201db9483'
+    assert proof==OUTPUT.read_bytes() and json.loads(proof)==report
+    assert report['driver']==sha(archive.read_at(edition,Path(__file__).resolve().relative_to(ROOT).as_posix()))
+    render=HERE/'evidence-buttons-20261230-render.json'
+    change=read(render)
+    assert change['pin']==edition and change['file']=='docs/zh-cn/labs/multimodal-evidence-assistant.md'
+    assert change['before']==report['inputs'][change['file']]
+    assert change['after']==sha(pkg.current(change['file']))
+    assert change['driver']==sha(render.with_suffix('.mjs').read_bytes())
+    assert change['evidence']==sha((HERE/'evidence-buttons-20261230.json').read_bytes())
     assert report['provenance']==sha((HERE/(NAME+'.json')).read_bytes())
     assert report['packageDriver']==sha(Path(pkg.__file__).read_bytes())
     assert report['mutations']==negative()
     for name,value in report['inputs'].items():
-        assert sha(pkg.current(name))==value,name
+        if name==change['file']:
+            assert sha(archive.read_at(edition,name))==value
+        else:
+            assert sha(pkg.current(name))==value,name
     evidence=report['site']
     visit=evidence['browser']
     assert not visit['errors'] and len(visit['events'])==20
@@ -71,36 +87,8 @@ def verify(report):
     assert summary==dict(tests=1212,passed=1212,failed=0,cancelled=0,skipped=0,todo=0)
     print('verified',len(report['inputs']),'changed inputs, 6 mutations, 20 browser cases, 16 downloads')
 
-def collect(work):
-    assert not OUTPUT.exists()
-    assert (work/'check-ready').is_file()
-    inputs=read(work/'check-ready')
-    assert len(inputs)==len(set(inputs))==19
-    assert set(inputs)==set(archive.git('diff','--name-only').decode().splitlines())
-    for name in inputs:
-        assert (work/name).read_bytes()==pkg.current(name)
-    content=(work/'complete.log').read_text('utf8').splitlines()
-    parsed={row.split()[1]:int(row.split()[2]) for row in content if row.startswith(
-            ('# tests ','# pass ','# fail ','# cancelled ','# skipped ','# todo '))}
-    assert not any(line.startswith('not ok ') for line in content)
-    assert sum(line.startswith('ok ') for line in content)==parsed['pass']
-    parsed['passed']=parsed.pop('pass')
-    parsed['failed']=parsed.pop('fail')
-    site=read(work/'local/checked.json')
-    for f,h in {**site['screens'],**site['verified']}.items():
-        assert Path(f).name==f and sha((work/'local/checks/saved'/f).read_bytes())==h
-    for f,h in site['render']['html'].items():
-        assert sha((work/'local/llm-from-zero'/Path(f).with_suffix('.html')).read_bytes())==h
-    result=dict(driver=sha(Path(__file__).read_bytes()),provenance=sha((HERE/(NAME+'.json')).read_bytes()),
-                packageDriver=sha(Path(pkg.__file__).read_bytes()),mutations=negative(),
-                inputs={name:sha(pkg.current(name)) for name in inputs},tests=parsed,site=site)
-    verify(result)
-    raw=pkg.encode(result)
-    assert str(work.name).encode() not in raw and str(ROOT).encode() not in raw
-    with OUTPUT.open('xb') as stream:stream.write(raw)
-
 if __name__=='__main__':
     if not __debug__:raise ValueError('Enable assertions')
+    if len(sys.argv)!=1:raise ValueError('For historical collection, use the original driver at a13e73793')
     pkg.main()
-    if len(sys.argv)==1:verify(read(OUTPUT))
-    else:collect(Path(sys.argv[1]).resolve(strict=True))
+    verify(read(OUTPUT))
