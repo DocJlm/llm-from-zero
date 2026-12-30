@@ -12,6 +12,22 @@ const render = config.themeConfig.search.options._render
 const env = () => ({ relativePath: 'zh-cn/test.md', cleanUrls: true })
 const renderer = () => createMarkdownRenderer(root, config.markdown, config.base)
 
+test('Lab114 的断开连接说明保留两种检索词，第 506 课能按分批练习的标题定位', async () => {
+  const md = await renderer()
+  const split = config.themeConfig.search.options.miniSearch.options.tokenize
+  for (const [path,heading,queries] of [
+    ['labs/multimodal-evidence-assistant','安装后先检查自己的工作库',['连接失效 按钮','连接已失效 按钮']],
+    ['course/05-text-language/perplexity','last-batch-rank',['难样本 权重','把难样本放在最后']]
+  ]) {
+    const relativePath='zh-cn/'+path+'.md'
+    const body=await render(readFileSync(join(root,relativePath),'utf8'),{...env(),relativePath},md)
+    const part=body.split(/(?=<h[1-6]\b)/).find(section=>section.startsWith('<h')&&section.split('</h')[0].includes(heading))
+    assert.ok(part,heading)
+    const words=new Set(split(part.replace(/<[^>]+>/g,''),'text'))
+    for (const query of queries) for(const token of split(query)) assert.ok(words.has(token),query+' 缺少 '+token)
+  }
+})
+
 test('第 1510 课的交互问题在搜索和阅读两种渲染中都有直达标题', async () => {
   const md = await renderer()
   const relativePath = 'zh-cn/course/15-applications/retrieval-answer-evaluation.md'
