@@ -5,17 +5,17 @@ import { createReadStream } from 'node:fs'
 import { lstat, readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
-function indexed(root) {
+function indexed(root, sums = false) {
   const entries = new Map()
   const list = execFileSync('git', ['ls-files', '-t', '--stage', '-z', '--', 'docs/public/labs'],
     { cwd: root, encoding: 'utf8', maxBuffer: 32 << 20 })
   for (const line of list.split('\0')) {
-    if (!/\.zip$/i.test(line)) continue
+    if (sums ? !line.endsWith('/SHA256SUMS.txt') : !/\.zip$/i.test(line)) continue
     const match = /^([HS]) 100644 ([0-9a-f]{40}) 0\tdocs\/public\/(labs\/[^\t\n\r]+)$/.exec(line)
     if (!match || entries.has(match[3])) throw new Error('请检查 ZIP 的 Git 索引、冲突和文件类型')
     entries.set(match[3], { omitted: match[1] === 'S', oid: match[2] })
   }
-  if (!entries.size) throw new Error('当前仓库没有登记实验 ZIP')
+  if (!entries.size && !sums) throw new Error('当前仓库没有登记实验 ZIP')
   return entries
 }
 
@@ -55,7 +55,7 @@ async function inspect(root, path, entry) {
   }
   if (!entry.omitted) throw new Error('未标为按需省略的 ZIP 缺失 ' + path)
   const child = spawn('git',['--no-replace-objects','cat-file','blob',entry.oid],{
-    cwd:root, stdio:['ignore','pipe','ignore'], windowsHide:true, env:{...process.env,GIT_NO_LAZY_FETCH:'1'}
+    cwd:root, stdio:['ignore','pipe','ignore'], windowsHide:true, env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_ALLOW_PROTOCOL:'file'}
   })
   const ended = new Promise((resolve,reject)=>{
     child.once('error',reject)
@@ -63,6 +63,44 @@ async function inspect(root, path, entry) {
   })
   const [data] = await Promise.all([measure(child.stdout), ended])
   return {...data, fromGit:true}
+}
+
+async function singleEntry(root, path, sums) {
+  const entry = indexed(root,sums).get(path)
+  if (!entry) throw new Error((sums?'没有登记此校验文件 ':'没有登记此 ZIP ') + path)
+  let dir = root
+  for (const part of ['docs','public',...path.split('/').slice(0,-1)]) {
+    dir = join(dir,part)
+    const info = await lstat(dir).catch(error=>{
+      if (error.code !== 'ENOENT') throw error
+      return null
+    })
+    if (!info) break
+    if (!info.isDirectory()) throw new Error('实验目录必须是本地目录 ' + path)
+  }
+  return entry
+}
+
+export async function indexedDownload(root, path) {
+  return inspect(root,path,await singleEntry(root,path,false))
+}
+
+// Keep the small adjacent checksum file in memory. Large ZIPs still use streaming.
+export async function indexedSums(root, path) {
+  const entry = await singleEntry(root,path,true)
+  const file = join(root,'docs/public',path)
+  const info = await lstat(file).catch(error=>{
+    if (error.code !== 'ENOENT') throw error
+    return null
+  })
+  if (info && !info.isFile()) throw new Error('不是普通文件 ' + path)
+  if (!info && !entry.omitted) throw new Error('未标为按需省略的校验文件缺失 ' + path)
+  const data = info ? await readFile(file) : execFileSync('git',
+    ['--no-replace-objects','cat-file','blob',entry.oid],
+    {cwd:root,windowsHide:true,env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_ALLOW_PROTOCOL:'file'}})
+  const oid = createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex')
+  if (oid!==entry.oid) throw new Error('校验文件与 Git 索引不同 ' + path)
+  return data
 }
 
 export async function verifySparseDownloads(root) {

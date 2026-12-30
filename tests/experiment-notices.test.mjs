@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path/posix'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { indexedDownload, indexedSums } from '../scripts/check-sparse-downloads.mjs'
 
 const read = name => readFileSync(new URL('../'+name,import.meta.url))
 const hash = buf => createHash('sha256').update(buf).digest('hex')
@@ -36,21 +38,31 @@ test('public experiment index covers the active checksum list once, with the sam
   for(const {path} of history)assert.ok(!found.some(([key])=>key===path))
 })
 
-test('offline additions match release bytes, companion locations and sidecars',()=>{
+test('offline additions match release bytes, companion locations and sidecars',async()=>{
+  const root = fileURLToPath(new URL('../',import.meta.url))
+  const checkout = existsSync(new URL('../.git',import.meta.url))
   const raw=read('docs/.vitepress/notice-versions.json')
   assert.equal(hash(raw),'0e68614437218d2eb7881efec4b911a76b1e9f42f6ac571a8b267034ff23a6e1')
   const {release}=JSON.parse(read('scripts/pages-downloads.json'))
   for(const {path,member,previous,current,bytes} of JSON.parse(raw)){
-    const data=read('docs/public/'+path)
-    assert.equal(hash(data),current)
-    assert.equal(data.length,bytes)
+    if(checkout){
+      const data=await indexedDownload(root,path)
+      assert.equal(data.sha256,current)
+      assert.equal(data.bytes,bytes)
+    }else{
+      const data=read('docs/public/'+path)
+      assert.equal(hash(data),current)
+      assert.equal(data.length,bytes)
+    }
     assert.deepEqual(release.filter(r=>r.path===path),[{path,bytes,sha256:current}])
     const name=basename(path)
     const block=blocks.find(b=>b.startsWith(name+'\n'))
     assert.ok(block.includes('  另见  '+member+'\n'))
     assert.ok(block.includes('  补入来源说明前的 SHA-256  '+previous))
     if(!path.startsWith('labs/156-')){
-      const sums=read('docs/public/'+path.replace(name,'SHA256SUMS.txt')).toString().split(/\r?\n/)
+      const sidecar=path.replace(name,'SHA256SUMS.txt')
+      const contents=checkout ? await indexedSums(root,sidecar) : read('docs/public/'+sidecar)
+      const sums=contents.toString().split(/\r?\n/)
       assert.deepEqual(sums.filter(x=>x.endsWith('  '+name)),[current+'  '+name])
     }
   }

@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { verifySparseDownloads } from '../scripts/check-sparse-downloads.mjs'
+import { indexedDownload, indexedSums, verifySparseDownloads } from '../scripts/check-sparse-downloads.mjs'
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const A='labs/a/train.zip', B='labs/b/train.zip', C='labs/b/retired.zip'
@@ -50,6 +50,39 @@ test('read-only ZIP check gives identical results for local, mixed and sparse in
   assert.equal(await readFile(sums,'utf8'),chart)
   assert.deepEqual(git('ls-files','-t','--stage'),old)
   for(const n of [A,B,C])await assert.rejects(readFile(path(n)),{code:'ENOENT'})
+})
+
+test('one indexed download distinguishes deleted, omitted and changed files',async t=>{
+  const {root,path,first,hide}=await setup(t)
+  const desired={bytes:first.length,sha256:sha(first)}
+  assert.deepEqual(await indexedDownload(root,A),{...desired,fromGit:false})
+  await rm(path(A))
+  await assert.rejects(indexedDownload(root,A),/未标为按需省略/)
+  await writeFile(path(A),first)
+  await hide(A)
+  assert.deepEqual(await indexedDownload(root,A),{...desired,fromGit:true})
+  await assert.rejects(readFile(path(A)),{code:'ENOENT'})
+  await writeFile(path(A),'different')
+  await assert.rejects(indexedDownload(root,A),/与 Git 索引不同/)
+  await assert.rejects(indexedDownload(root,'labs/a/unknown.zip'),/没有登记/)
+})
+
+test('read the matching small checksum file without restoring it or accepting another copy',async t=>{
+  const {root,path,git,hide,first}=await setup(t)
+  const name='labs/a/SHA256SUMS.txt'
+  const bytes=Buffer.from(sha(first)+'  train.zip\n')
+  await writeFile(path(name),bytes)
+  git('add','--','docs/public/'+name)
+  assert.deepEqual(await indexedSums(root,name),bytes)
+  await rm(path(name))
+  await assert.rejects(indexedSums(root,name),/未标为按需省略/)
+  await writeFile(path(name),bytes)
+  await hide(name)
+  assert.deepEqual(await indexedSums(root,name),bytes)
+  await assert.rejects(readFile(path(name)),{code:'ENOENT'})
+  await writeFile(path(name),'other')
+  await assert.rejects(indexedSums(root,name),/与 Git 索引不同/)
+  await assert.rejects(indexedSums(root,'labs/b/SHA256SUMS.txt'),/没有登记/)
 })
 
 test('a missing normal file, extra ZIP or locally altered ZIP is not silently read from Git',async t=>{

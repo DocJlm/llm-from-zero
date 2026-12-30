@@ -8,13 +8,15 @@ from argparse import ArgumentParser
 from base64 import urlsafe_b64encode
 from collections import Counter
 import csv
-from hashlib import sha256
+from hashlib import sha1, sha256
 from io import BytesIO, StringIO
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import re
 import tarfile
+from typing import NamedTuple
 from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -99,11 +101,18 @@ def sha(data):
     return sha256(data).hexdigest()
 
 
-def file_sha(path):
+def file_sha(path, oid=None):
     h=sha256()
     with path.open("rb") as f:
+        if oid is not None:
+            size=os.fstat(f.fileno()).st_size
+            blob=sha1(f"blob {size}\0".encode("ascii"),usedforsecurity=False)
         for block in iter(lambda:f.read(1<<20),b""):
             h.update(block)
+            if oid is not None:
+                blob.update(block)
+    if oid is not None:
+        need(blob.hexdigest()==oid,path.name+" differs from the Git index")
     return h.hexdigest()
 
 
@@ -166,31 +175,43 @@ def policy(z,paths,filename,book):
     return "source",list(SOURCE_ONLY[filename])
 
 
+class IndexedZip(NamedTuple):
+    oid: str
+    omitted: bool
+
+
 def indexed_archives():
     """List staged and unchanged archives, including those not materialized in sparse checkout."""
     entries={}
-    output=subprocess.check_output(['git','ls-files','--stage','-z','--','docs/public/labs'],cwd=ROOT)
+    output=subprocess.check_output(['git','ls-files','-t','--stage','-z','--','docs/public/labs'],cwd=ROOT)
     for item in output.split(b'\0'):
         if not item.lower().endswith(b'.zip'):
             continue
         info,raw=item.split(b'\t',1)
-        mode,oid,stage=info.split()
+        flag,mode,oid,stage=info.split()
         name=raw.decode('utf8').removeprefix('docs/public/')
         need(mode==b'100644' and stage==b'0' and name not in entries,name+" conflicting ZIP index")
-        entries[name]=oid.decode('ascii')
+        need(flag in (b'H',b'S') and re.fullmatch(rb'[a-f0-9]{40}',oid),name+" unexpected ZIP index state")
+        entries[name]=IndexedZip(oid.decode('ascii'),flag==b'S')
     return entries
 
 
 def inspect(name,expected,book,wheels,index=None):
     path=PUBLIC/name
     filename=path.name
-    if index is not None and not path.exists():
-        # Read just this missing ZIP, directly from the object in the Git index.
-        raw=subprocess.check_output(['git','cat-file','blob',index[name]],cwd=ROOT)
+    entry=None if index is None else index[name]
+    if entry is not None:
+        need(not path.is_symlink() and path.resolve()==path,name+" unexpected link in archive path")
+    if entry is not None and not path.exists():
+        need(entry.omitted,name+" is missing and not marked skip-worktree in the Git index")
+        # Only an intentional omission may use the staged object, and only if available locally.
+        raw=subprocess.check_output(['git','--no-replace-objects','cat-file','blob',entry.oid],
+                                    cwd=ROOT,env=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file'))
         need(sha(raw)==expected,name+" checksum changed")
         source,size=BytesIO(raw),len(raw)
     else:
-        need(file_sha(path)==expected,name+" checksum changed")
+        need(path.is_file(),name+" must be a regular file")
+        need(file_sha(path,entry.oid if entry is not None else None)==expected,name+" checksum changed")
         source,size=path,path.stat().st_size
     with ZipFile(source) as z:
         members=z.namelist()
@@ -408,7 +429,7 @@ def main():
     args.add_argument("--write",action="store_true")
     args.add_argument("--report",type=Path)
     args.add_argument("--git-archives",action="store_true",
-                      help="read missing ZIPs from the Git index, checking on-disk files when present")
+                      help="use local Git objects for skip-worktree omissions and compare present ZIPs with the index")
     options=args.parse_args()
     report=generate(indexed_archives() if options.git_archives else None)
     outputs={"experiment-packages.txt":present(report),"THIRD_PARTY_NOTICES.txt":NOTICE.read_bytes(),
