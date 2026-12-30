@@ -33,7 +33,7 @@ def tracked(path, reference, flag, index):
     return raw, False
 
 
-def collect():
+def collect(files=None):
     tree = git('ls-files','-t','--stage','-z','--','research/datawhale-repos.json',
                'research/reading/datawhale-*.json','research/manifests/datawhale*.json')
     items = {}
@@ -56,7 +56,11 @@ def collect():
         return raw
 
     def frozen(name):
-        return json.loads(load(name,scope.PIN))
+        value=json.loads(load(name,scope.PIN))
+        if files is not None and name.startswith('research/manifests/datawhalechina--'):
+            for item in value['files']:
+                files[value['repository'],item['path']]=item
+        return value
 
     with patch.object(scope.B,'frozen',frozen),patch.object(scope.B,'PIN',scope.PIN),patch.dict(os.environ,ENV):
         summary, status, lines, extra = scope.collect()
@@ -106,19 +110,32 @@ def main():
         raise ValueError('Enable assertions')
     parser = argparse.ArgumentParser(description='用本地 Git 固定提交查阅读笔记，可重复指定 --find')
     parser.add_argument('--find',action='append',nargs=2,metavar=('REPOSITORY','PATH'))
+    parser.add_argument('--partial', action='store_true', help='展开历史表中只有部分阅读记录的 15 个路径')
+    parser.add_argument('--verify-sources', action='append', type=Path, metavar='ROOT',
+                        help='逐件校验补查原件，可重复给出包含 datawhalechina 的本地目录')
     args = parser.parse_args()
-    summary, status, lines, extra, validated = collect()
+    files = {}
+    summary, status, lines, extra, validated = collect(files)
+    follow = import_module('datawhale-followups-20261230')
+    records, later = follow.collect(git,scope.PIN,summary,status,files,validated['summarySHA256'])
+    if args.verify_sources:
+        roots=list(dict.fromkeys(p.resolve(strict=True) for p in args.verify_sources))
+        later['verifiedSources']=follow.verify_sources(records,roots,scope.B.blob)
     result = {k:summary[k] for k in ('author','pathCount','matchedLines','directPaths','assignedReading')}
     result['verified'] = validated
     result['found'] = []
-    for repository, path in args.find or []:
+    result['followups'] = later
+    requested = [tuple(k) for k in args.find or []]
+    if args.partial:
+        requested.extend((r,p) for r,p,_ in summary['partialOnly'] if (r,p) not in requested)
+    for repository, path in requested:
         key = (repository,path)
         if key not in status:
             parser.error('固定版本中没有这个路径 '+path)
         result['found'].append(dict(repository=repository,path=path,
             upstream=summary['repositories'][repository]['commit'],status=status[key],
             notes=[[file,n,rec['status'],rec['read_scope']] for rec,file,n in lines.get(key,())],
-            additional=extra.get(key),
+            additional=extra.get(key),later=records.get(key),
             companion=companion(repository,summary['repositories'][repository]['commit'],path)))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

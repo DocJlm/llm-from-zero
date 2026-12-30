@@ -47,5 +47,52 @@ class InputChecks(TestCase):
         p.read_bytes.assert_not_called()
 
 
+class FollowupChecks(TestCase):
+    follow = import_module('datawhale-followups-20261230')
+    entry = dict(repository='owner/source',commit='c'*40,path='book/a.md',
+                 sha256=audit.scope.B.sha(BODY),blob_sha=OID,bytes=len(BODY))
+    key = ('owner/source','book/a.md')
+
+    def test_composite_identity(self):
+        args=({self.key:self.entry},{self.key[0]:self.entry['commit']})
+        self.assertEqual(self.follow.verify_record(self.entry,*args),self.key)
+        for field in self.entry:
+            with self.subTest(field),self.assertRaises(ValueError):
+                self.follow.verify_record(dict(self.entry,**{field:0}),*args)
+
+    def test_moved_or_regraded_record(self):
+        note=dict(self.entry,status='partial')
+        item=dict(self.entry,location='line 1')
+        for change in ({},{'status':'full_text_read'},{'path':'other'}):
+            raw=audit.json.dumps({**note,**change}).encode()
+            item['followup_sha256']=audit.scope.B.sha(raw)
+            if change:
+                with self.assertRaises(ValueError):
+                    self.follow.verify_media(item,raw)
+            else:
+                self.assertIsNone(self.follow.verify_media(item,raw))
+                with self.assertRaises(ValueError):
+                    self.follow.verify_media(dict(item,location='line 0'),raw)
+                with self.assertRaises(ValueError):
+                    self.follow.verify_media(item,raw+b' ')
+
+    def test_sources_require_identical_copies(self):
+        with TemporaryDirectory() as tmp:
+            roots=[Path(tmp).resolve()/s for s in ('a','b')]
+            records={self.key:{'source':self.entry}}
+            def check():
+                return self.follow.verify_sources(records,roots,audit.scope.B.blob)
+            with self.assertRaises(FileNotFoundError):
+                check()
+            for root in roots:
+                dest=root.joinpath(*self.key)
+                dest.parent.mkdir(parents=True)
+                dest.write_bytes(BODY)
+            self.assertEqual(check(),dict(paths=1,copies=2,bytes=len(BODY)))
+            dest.write_bytes(BODY.replace(b'1',b'2'))
+            with self.assertRaises(ValueError):
+                check()
+
+
 if __name__ == '__main__':
     main()
