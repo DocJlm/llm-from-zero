@@ -238,6 +238,18 @@ assert math.isclose(left, right)
 
 先检查量纲。记录里的计算量按 $C=6ND$ 估算；$D$ 是名义 token 位置数。逐行反算 $C/(6D)$，3,556 行全都给出 **61,830,912**。这与[上一节对第一档模型的逐项计数](./architecture-budgets#count-output-head)相符：该口径扣除了输入词嵌入和位置嵌入，仍计入独立输出头。可以沿横轴观察同一规模训练得更久时损失怎样变化。记录中相邻两点有 1,738 次上升，单步训练损失本来就会波动。
 
+<details class="check-question"><summary>有 40,960 个编号，跑七轮为什么还等不到第一个点？</summary>
+
+先假定已经有这样一份数据文件，其他参数用[同版训练脚本](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/train.py#L199-L267)的默认值。每行用 128 个输入预测右移一位的 128 个目标。最多能切出 319 个互不重叠的输入块，还能为每块取到最后一个目标。[脚本的计数式](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/train.py#L91-L127)又少算了一个，实际选了 318 块。
+
+训练用前 254 块，每批 16 块，剩下的 14 块不够一批，训练加载器会丢掉它们。每轮只有 15 次更新，七轮共 105 次。程序[每到 200 步才追加一条训练记录](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/train.py#L347-L381)。即使每轮都把列表写到文件里，文件存在也不能证明列表已经有一个点。要解释那 3,556 行，仍需查当时实际用的数据和启动参数。
+
+如果没有数据文件，程序能自动补齐这一步吗？第 222 行算出的模拟长度确实是 40,960，但下一行读取了参数表里没有声明的 `args.vocab_size`。只运行这段缺文件分支就会遇到 `AttributeError`。后面从分词器取得的局部变量 `vocab_size` 此时还没赋值。上面的 105 步是给定文件后的算术，不能当成自动生成数据后完成训练的记录。
+
+最后回到纵轴。这里保存的是那一步的训练损失，验证集还没开始打分。如果要改用验证损失比较不同规模的模型，先做一次[只移动难样本的练习](/zh-cn/course/05-text-language/perplexity#last-batch-rank)，确认换批次没有改变不同目标的权重。
+
+</details>
+
 再看拟合函数。它的两个输入约定为参数个数和训练 token 数，作业的调用却把累计 FLOPs 传到参数个数的位置。即使修正了单位，这批记录仍只给出一个 $N_0$。当 $N=N_0$ 时，损失函数中的 $E+A/N_0^\alpha$ 在所有行里都是同一个常数。要从数据中区分这些项，需要引入不同规模的观测或额外假设。[拟合调用原文](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/fit_scaling.py)
 
 <details>

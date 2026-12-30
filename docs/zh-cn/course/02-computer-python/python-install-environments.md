@@ -385,6 +385,24 @@ macOS/Linux 把开头替换成 `./.venv/bin/python`。这份输出可能还包�
 
 </details>
 
+<details class="check-question"><summary>同一份 82 行的旧清单，为什么 Windows 上只有 61 行适用？</summary>
+
+打开[清单的第 127 行](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/requirements.txt#L127-L130)。分号前写着包名和版本，后面的 `sys_platform == 'win32'` 表示这条要求在 Windows 上才生效。这里的 `win32` 也包括 64 位 Windows。
+
+旧清单有 60 条固定版本不带条件。假设使用常见的 CPython，在下面三种环境里分别算一次。
+
+| 环境 | 再选哪些行 | 合计 |
+| --- | --- | ---: |
+| Windows，AMD64 | 加上 colorama | 61 |
+| Linux，aarch64 | 加上 pexpect 和 ptyprocess | 62 |
+| Linux，x86_64 | 在上一行的基础上，再加 15 个 NVIDIA 包和 triton | 78 |
+
+最后两行都写着 Linux，为什么相差 16？看[第 359 行](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/requirements.txt#L359)。那里用 `and` 连接两个条件，操作系统和处理器类型都要符合。再往下看，一条声明后面可能列了多行 `--hash`。这些值用来核对备选文件，不是要求安装这么多次。
+
+这里只筛选有固定版本的行。还没检查哪些文件能装到对应的 Python 版本上，也没把第 3 行要求的本地项目算进去。下面来看这一行为什么重要。
+
+</details>
+
 还有一个容易混淆的地方。作业清单第 3 行写着 `-e .`，要求使用当前目录里的项目。后面还有用来核对下载文件的哈希值。只把项目声明和清单放进一个空目录，用 pip 25.3 离线试算安装步骤，旧清单和新清单都先停在第 3 行。pip 此时需要核对文件，而这个目录没有单个安装文件供它比对。排错时先核对项目指定的工具、命令和文件版本，保留原校验信息。前面只有一行包名和版本的练习可以照常做。[pip 的哈希校验说明](https://pip.pypa.io/en/stable/topics/secure-installs/)
 
 ## 接上上一章：从 Python 读出笔记
