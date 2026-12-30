@@ -1,5 +1,7 @@
 # 基础组外部入口核查
 
+2026-12-30。用[先前记录的六个 Hydro 作业地址](foundations-hydro-20261213.json)逐个请求，当前路径均返回 HTTP 403。[CSDN 原文](https://blog.csdn.net/limafang/article/details/133146469)本次返回 521。[课堂 Colab](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO)的普通页面请求返回 200，但 100,125 字节页面只有网页框架，未见 Notebook 的单元或格式字段。用同一文件号查已连接的 Drive，元数据请求仍返回 404 notFound。网页检索可定位到[当期课程公告](https://github.com/datawhalechina/learn-python-the-smart-way-v2/discussions/10)，未据公告补写作业题干。以上只描述本次访问，八份原件均未计入通读。
+
 2026-12-29。按[六个原作业地址](foundations-hydro-20261213.json)、[指定调试文章](https://blog.csdn.net/limafang/article/details/133146469)与[课堂文件](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO)再次从网页读取，当前途径均未取得正文。对课堂文件号另从连接的 Drive 查元数据，返回 404 notFound。不能据此断言文件已被删除。本周的[生成小节](greedy-rounding-20261229.md)与[仓库内 20 幅 WebP](llms-chapter-figures-20261229.md)另记范围，不抵作此处原件。
 
 2026-12-27 再从网络入口检查课表中的六个 Hydro 作业、[调试文章](https://blog.csdn.net/limafang/article/details/133146469)和[课堂 Colab](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO)，未取得可供逐项核对的正文。另按同一文件号从已连接的 Google Drive 查元数据，返回 404。这个结果限于当前访问途径，不能据此断定文件已删除。原有[两份学习记录](p2s-assignment-witnesses-20261212.md)、[讲者博客](p2s-talk2-20261213.md)和[同题的三个 Notebook](leedl-axis-20261227.md)保留各自范围，未改记为这些课表原件。
