@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-30 第 409 课的公式和实测，按需检出的阅读查询
+
+[第 409 课的两种分母](research/first-edition-review/adam-epsilon-20261230.md)和流水线带读加入小梯度对照，另核[原论文记号与衰减倍率](research/reading/adam-notation-20261230.md)。[第四编 62 段程序](research/first-edition-review/part04-examples-20261230.md)在 `9c3aab35a` 的 CPU 环境独立执行，最终改稿的 62 段代码仍逐字节相同。内容提交 `0da102a6c` 核 24 项测试、560 项目录与 314 个代码目标，两页渲染后在 320 和 1280 像素各查两套字号及明暗设置，共 216 个交互状态。没有运行全书构建。临时预览、截图与三文件复算目录已撤去。
+
+[两份同名 Python 与 17 格 Notebook](research/reading/optimizer-order-20261230.md)沿旧笔记重读并实际验证，未增加通读篇数。收起大清单后的作者库可运行 `python -B -X utf8 research/reading/datawhale-sparse-20261230.py`，见[按需阅读查询](research/reading/datawhale-scope-20261227.md)。本次 34 份输入和对照表中 15 份从收起的文件对象直接读取，复算的汇总与原件逐字节一致。
+
+继续时沿下方 `d8cf8f225` 的读者基线复核作者差异。对第 409 课和流水线带读须使用本次改稿及新来源。保留[八份外站原件](research/reading/foundations-external-access.md)的实际访问范围，继续技术、来源与发布验收。原仓库仍作私有备份，未上线。
+
 ## 2026-12-30 读者历史复查及已备份的逐课记录按需取用
 
 [读者路径与两版实测](research/first-edition-review/reader-profile-20261230.md)接作者 `d8cf8f225` 到临时读者 `d0c8689d0`。复查 2,271 次提交、140,281 个对象和 487,523 处包内成员。宽规则最后六个命中均逐项复核。两套 346 个路径的实验记录分别通过检查，第 1204 课和 Lab119 改稿已核。另有[来源对照](research/first-edition-review/reader-attribution-20261230.md)的 41 项输入。旧整站测试仍对应 `314ca06e4`。新候选库没有上传，临时目录 26,733 个文件共 1,415,074,830 字节，退出时确认目录已撤去。原私有库保持私有。
