@@ -1,5 +1,13 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-30 读者历史复查及已备份的逐课记录按需取用
+
+[读者路径与两版实测](first-edition-review/reader-profile-20261230.md)接作者 `d8cf8f225` 到临时读者 `d0c8689d0`。复查 2,271 次提交、140,281 个对象和 487,523 处包内成员。宽规则最后六个命中均逐项复核。两套 346 个路径的实验记录分别通过检查，第 1204 课和 Lab119 改稿已核。另有[来源对照](first-edition-review/reader-attribution-20261230.md)的 41 项输入。旧整站测试仍对应 `314ca06e4`。新候选库没有上传，临时目录 26,733 个文件共 1,415,074,830 字节，退出时确认目录已撤去。原私有库保持私有。
+
+[146 份逐课检查记录](first-edition-review/reader-space-20261230.txt)已推送并收起，文件长度 13,703,540 字节，原分配 4,247,552 字节。运行 `python -B -X utf8 research/first-edition-review/reader-space-20261230.py check` 核对，按目录直接读取对应记录前把 `check` 换成 `open`，使用后在干净且推送完毕的工作区用 `close` 收回。此前[旧恢复库](first-edition-review/restore-inventory-20261229.md)移除操作被自动审批拦截，本轮只读核验原包与清单，核到原备份摘要及 132,042 个对象标识，随机逐项读取中止后由作者库七份索引覆盖检查完成。该库仍在，未计作节省空间。
+
+后续从作者 `d8cf8f225` 继续核对差异。使用[重建入口](first-edition-review/reader-object-view-20261230.py)与路径复核流程恢复临时视图。继续落实[阅读范围](reading/visible-and-sent-20261228.md)、[八份外部原件](reading/foundations-external-access.md)、全书技术与授权核查，最终版整站和浏览器需复验。尚未公开或线上验收。
+
 ## 2026-12-30 十七编进入同一份读者版后的本地整站复验
 
 [读者版整站记录](first-edition-review/reader-seventeen-20261230.md)从作者 `c987d2f06` 得到读者 `314ca06e4`。1,203 项站点测试、28 项发布工具测试和 49 组浏览器检查通过，覆盖 560 页的静态核对、180 课的双宽度操作与 201 份 ZIP。临时读者树已释放，未上传。另核[模型专题新增来源](first-edition-review/model-citations-20261230.md)。本次只独立接收新增的 3,324 个对象。下一轮沿该版本核对作者后续差异，继续按[原阅读范围](reading/visible-and-sent-20261228.md)及[外部入口](reading/foundations-external-access.md)复核原件、全书技术与授权依据。正式发布和线上核查仍未执行。
