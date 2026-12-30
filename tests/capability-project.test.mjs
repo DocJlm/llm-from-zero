@@ -1,13 +1,15 @@
-import fs from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import crypto from 'node:crypto'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import data from '../docs/.vitepress/theme/data/capability-project-examples.json' with {type:'json'}
 import {outcomeView,retentionView,retentionText,answerText,cellNames} from '../docs/.vitepress/theme/utils/capability-project.mjs'
-const read=p=>JSON.parse(fs.readFileSync(p))
+const sparse=skippedInputs([...data.sources.map(s=>s.path),'labs/122-capability-project/results/generation-stage-v1/scored'],p=>p.endsWith('.json') || p.endsWith('.jsonl'))
+const bytes=p=>readInput(p,sparse)
+const read=p=>JSON.parse(bytes(p))
 const root='labs/122-capability-project/results/generation-stage-v1/scored'
 test('capability viewer binds byte-identical saved sources',()=>{
-  for(const s of data.sources){const b=fs.readFileSync(s.path);assert.equal(b.length,s.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),s.sha256)}
+  for(const s of data.sources){const b=bytes(s.path);assert.equal(b.length,s.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),s.sha256)}
 })
 test('all fourteen result views use content NLL and complete actual score denominators',()=>{
   const source=read(root+'/report.json')
@@ -25,7 +27,7 @@ test('all fourteen result views use content NLL and complete actual score denomi
 test('all 560 displayed old outputs are exact projections of original saved records',()=>{
   let n=0
   for(const model of data.model_order)for(const split of ['train','validation','confirmation']){
-    const role=`cpu-old-${split}`,original=fs.readFileSync(`${root}/${model}/${role}.jsonl`,'utf8').trim().split('\n').map(JSON.parse)
+    const role=`cpu-old-${split}`,original=bytes(`${root}/${model}/${role}.jsonl`).toString('utf8').trim().split('\n').map(JSON.parse)
     assert.equal(data.old_records[model][role].length,original.length)
     for(const row of data.old_records[model][role]){
       const expected=original.find(r=>r.id===row.id)

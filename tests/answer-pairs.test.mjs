@@ -1,10 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import { createHash } from 'node:crypto'
 import { makeGroups, countPairs, frequentAnswers, modes } from '../docs/.vitepress/theme/utils/answer-pairs.mjs'
 
-const bytes = path=>readFileSync(new URL('../'+path,import.meta.url))
+const sparse=skippedInputs([
+  'docs/public/labs/122-capability-project/capability-project-v2.zip',
+  'docs/public/labs/answer-pairs/answer-pairs.zip',
+  ...['pairs','audit','bundle'].map(name=>'research/first-edition-review/part17-lab122-'+name+'.json'),
+  'research/first-edition-review/lab122-reader-revision-20261214.json'
+],()=>true)
+const bytes = path=>readInput(path,sparse)
 const read = path=>JSON.parse(bytes(path))
 const digest = path=>createHash('sha256').update(bytes(path)).digest('hex')
 const prefix = 'research/first-edition-review/part17-lab122-'

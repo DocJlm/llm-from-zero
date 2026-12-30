@@ -56,6 +56,7 @@ sources:
 ---
 
 <script setup>
+import CapabilityProjectLab from '../../../.vitepress/theme/components/CapabilityProjectLab.vue'
 import AnswerPairs from '../../../.vitepress/theme/components/AnswerPairs.vue'
 </script>
 
@@ -501,6 +502,14 @@ $$
 公开模型下载与GPU运行是显式扩展。microbatch已经1仍无法容纳时，不能悄悄截短题目、改精度或改模型继续沿用同一研究身份；先保存失败，再提出新的资源方案。完整实验设计可以交给具备相应资源的人执行，未知结果不会因此变成已知。
 
 要判断旧题保住了多少，可以把[两个模型各自答对的两道题](/zh-cn/labs/capability-project#copy-overlap)按编号排列。切换到“两种都对”，留意保持率为什么突然没有定义。
+
+想亲手核对这两道题，先解压[同题配对练习包](/labs/answer-pairs/answer-pairs.zip)。把[能力改进主包](/labs/122-capability-project/capability-project-v2.zip)原样放在练习包的 `START.txt` 旁边，保留 ZIP 格式。在这个目录打开终端，运行下面这行即可，不需要训练模型。
+
+```powershell
+python -B -X utf8 labs/122-capability-project/pair_answers.py capability-project-v2.zip
+```
+
+先读 `question`。把 `kept` 里的题号和 `lost` 里的题号合起来，就是基座答对的两道题。再把 `kept` 和 `gained` 合起来，看看适配后换掉了哪一道。接着读 `both`，这里要求同一组的两种问法都对。基座连一组也没达到，因而没有可计算保持率的分母。
 
 ### 8.3 练习一和二：分区与标签到底保留什么
 
