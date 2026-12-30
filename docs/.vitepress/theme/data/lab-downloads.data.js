@@ -36,6 +36,11 @@ function lessonLinks() {
 }
 
 function load() {
+  return buildDownloadIndex(path=>statSync(resolve('docs/public',path)).size)
+}
+
+// A separate size reader allows checks against a sparse index without changing the site build.
+export function buildDownloadIndex(sizeOf) {
   const lessons = lessonLinks()
   const active = new Map()
   const owners = new Map()
@@ -49,7 +54,7 @@ function load() {
     const [hash,path] = line.split('  ')
     register(hash,path)
     check(path?.startsWith('labs/') && path.endsWith('.zip') && !active.has(path),path)
-    check(statSync(resolve('docs/public',path)).size <= MAX_FILE_BYTES, 'size limit: '+path)
+    check(sizeOf(path) <= MAX_FILE_BYTES, 'size limit: '+path)
     const lesson = lessons.get(path)
     check(lesson,'no lesson for '+path)
     const item = {name:basename(path),hash,lesson,inside:[],older:[]}
@@ -130,7 +135,7 @@ function load() {
     ...applications, JSON.parse(read('docs/.vitepress/voice-version.json')), ...supplements
   ]) {
     const item = active.get(path)
-    check(item && item.hash===current && statSync(resolve('docs/public/'+path)).size===bytes,path)
+    check(item && item.hash===current && sizeOf(path)===bytes,path)
     if (browserMember || item.beforeBrowser) {
       check(browserMember && item.beforeBrowser===previous && item.notes.includes('另见  '+browserMember),
         'browser notice mismatch for '+path)

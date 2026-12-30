@@ -82,6 +82,17 @@ const builtSite = import.meta.env.PROD
 
 **查到文件后，再看它是哪类材料。** 朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。Lab106 保留[声线与生成说明](/labs/generated-speech/CREDITS.txt)，不附合成录音。要查本地生成的 WAV 或旧 FLAC 对应哪几次请求，请用[语音课的文件核对工具](/zh-cn/course/16-multimodal/speech-generation-dialogue#wave-requests)。
 
+<details class="check-question">
+<summary>提示音能查到，为什么在实验包里找不到 WAV？</summary>
+
+先打开[单声道提示音的来源说明](/labs/chime-blocks/chime-blocks-origin.txt)，复制第一个文件名下面一整行 64 个字符。回到[核对工具](#check-lab-zip)，选“粘贴摘要”。再拿[双声道提示音的来源说明](/labs/study-controls/study-controls-origin.txt)里 `B.wav` 的摘要做一次。两次都能匹配网页素材，哪一次还会列出含有同一份文件的 ZIP？
+
+[单声道实验](/zh-cn/labs/chime-blocks)把制作提示音的程序和检查记录放进 `chime-blocks.zip`，声音文件单独放在网页上。想核对输入时，打开包里的 `processor-results.json`，在 `wav_sha256` 里找这串摘要。第一声低铃既能单独提交，也能和高铃分成两个附件提交，所以同一段声音会在两个例子里出现。
+
+[双声道实验](/zh-cn/models/gpt4-to-omni)则把三份 WAV 一起放进 `study-controls.zip`。解压后从 `study-controls` 进入 `docs/public/labs/study-controls`，里面的 `B.wav` 与网页文件逐字节相同。核对工具查的是包里的文件内容。把摘要写在记录里，并不会把声音文件也装进去。
+
+</details>
+
 ### 图上三个 0.398，能用来核对同一份文件吗？ {#plot-labels}
 
 点[核对工具](#check-lab-zip)里的“分组检索图”。工具会显示图的说明、对应实验和含有相同 SVG 的下载包。另存[矢量图](/labs/133-index-pool/gate-results.svg)，用浏览器单独打开，可以选择图里的标签。换成[同一实验的 PNG](/labs/133-index-pool/gate-results.png)再核对，三根柱子仍然写着 0.398，文件摘要却不同。

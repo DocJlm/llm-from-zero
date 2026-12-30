@@ -1,0 +1,24 @@
+﻿《零基础入门大模型》双声道提示音　两边同时响了多久
+
+本书实验用的三段原创信号，未使用人声。每段长 1.5 秒，16,000 Hz，16 位整数 PCM，双声道。
+每个声道有 24,000 个采样点，每个采样时刻的左右两点合成一帧。三个文件的低音位置相同，改变的是高音起点。
+生成与核对程序见 study-controls.zip 的 study-controls/labs/104-audio-inputs/overlap.py。
+包内 study-controls/docs/public/labs/study-controls/ 的三个 WAV 与网页文件逐字节相同。
+
+下列时间用毫秒表示。区间含起点、不含终点。摘要按完整 WAV 文件计算 SHA-256。
+低音在 100 到 600、1,200 到 1,400 两段内出现。
+
+A.wav　高音从 700 到 1,100　重合 0 毫秒
+bffdd856e9a3fc8aa4a1f0d1abac4477ba1b93755bff37ac9cc45c9c0f27512c
+B.wav　高音从 400 到 800　重合 200 毫秒
+201695212d6c59995f7c1d5f997bc41a5195733cdd8fbdfa8b0c4e3b9e544cd2
+C.wav　高音从 600 到 1,000　重合 0 毫秒
+4071b65b5c6a32d8736ddd99ddfcff200802322c12d45838c3998f4813f02cee
+
+B 的重合区间是 400 到 600，共 20 个十毫秒小段，覆盖 3,200 个采样帧。
+C 的高音恰好接在低音之后，两个区间没有共同的一帧。
+这里只检查每个声道在每个小段里是否有非零样本。该规则针对这组设计好的信号，不能直接当作人声检测器。
+
+本书原创信号随教材采用 CC BY-NC-SA 4.0。来源和改编说明见包内 LICENSE.md、THIRD_PARTY_NOTICES.md 和 START.txt。
+教材仓库 https://github.com/DocJlm/llm-from-zero
+许可文本 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans

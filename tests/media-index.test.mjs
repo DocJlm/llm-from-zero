@@ -2,17 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash, webcrypto } from 'node:crypto'
-import lookup from '../docs/.vitepress/theme/data/lab-downloads.data.js'
-import files from '../docs/.vitepress/theme/data/media-index.data.js'
+import { packs, media, data } from './support/media-data.mjs'
 import { lookupMaterial } from '../docs/.vitepress/theme/utils/media-index.mjs'
 import { fileSHA256, recordedPath } from '../docs/.vitepress/theme/utils/lab-downloads.mjs'
 
-const packs = lookup.load()
-const media = files.load()
 const root = 'docs/public/'
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const select = (code, name) => lookupMaterial(packs, media, code, name)
-const data = name => readFileSync(root + name)
 const credit = name => data(name).toString('utf8')
 
 test('each public teaching file has a readable destination, and no ZIP can mask its digest', () => {
@@ -107,6 +103,60 @@ test('21 份独立 SVG 各自有可读说明，旧布局与当前导出按字节
   const gate = pick('labs/133-index-pool/gate-results.svg')
   assert.match(gate.detail, /0\.398、0\.396、0\.398/)
   assert.deepEqual(gate.packages.map(p => p.name), ['indexpool-v1.zip'])
+})
+
+test('113 份网页 WAV 均能另存说明，两个提示音实验按各自记录追到文件', () => {
+  const names=new Set()
+  for(const [hash,item] of Object.entries(media.index)){
+    for(const path of item.paths.filter(p=>p.endsWith('.wav'))){
+      const match=select(hash,'unnamed.wav')
+      const group=match.groups.find(g=>g.paths.includes(path))
+      assert.ok(group?.credit?.startsWith('/labs/'),path)
+      assert.ok(credit(group.credit.slice(1)).trim().length>0,group.credit)
+      names.add(path)
+    }
+  }
+  assert.equal(names.size,113)
+  const json=name=>JSON.parse(readFileSync(name,'utf8'))
+  const clips=json('docs/.vitepress/theme/data/study-controls.json').clips
+  const records=json('labs/169-chime-blocks/processor-results.json').cases
+  const reference=json('labs/169-chime-blocks/reference.json')
+  const tested=new Set()
+  function check(family,file,hash,channels,frames){
+    const name='labs/'+family+'/'+file
+    const note='labs/'+family+'/'+family+'-origin.txt'
+    assert.ok(names.has(name))
+    const bytes=data(name)
+    assert.equal(sha(bytes),hash)
+    assert.equal(bytes.toString('ascii',0,4),'RIFF')
+    assert.equal(bytes.toString('ascii',8,16),'WAVEfmt ')
+    assert.equal(bytes.readUInt32LE(16),16)
+    assert.equal(bytes.readUInt16LE(20),1)
+    assert.equal(bytes.readUInt16LE(22),channels)
+    assert.equal(bytes.readUInt32LE(24),16000)
+    assert.equal(bytes.readUInt16LE(34),16)
+    assert.equal(bytes.toString('ascii',36,40),'data')
+    assert.equal(bytes.readUInt32LE(40),frames*channels*2)
+    assert.equal(bytes.length,44+frames*channels*2)
+    const item=select(hash)
+    assert.equal(item.groups.find(g=>g.paths.includes(name)).credit,'/'+note)
+    assert.equal(item.packages.some(p=>p.name===family+'.zip'),family==='study-controls')
+    const lines=credit(note).split(/\r?\n/)
+    const i=lines.findIndex(row=>row.startsWith(file+'　'))
+    assert.ok(i>=0)
+    assert.equal(lines[i+1],hash)
+    if(channels===1) assert.ok(lines[i].includes(frames.toLocaleString('en-US')+' 个采样点'))
+    tested.add(name)
+  }
+  assert.deepEqual(clips.map(c=>c.ms),[0,200,0])
+  for(const c of clips)check('study-controls',c.clip+'.wav',c.sha256,2,24000)
+  assert.equal(records.length,8)
+  for(const record of records){
+    const row=reference.find(item=>item.case===record.case)
+    assert.equal(record.wav_sha256.length,row.files.length)
+    record.wav_sha256.forEach((h,i)=>check('chime-blocks',h.slice(0,16)+'.wav',h,1,row.files[i].samples))
+  }
+  assert.equal(tested.size,11)
 })
 
 test('identify recorded readings and keep generated voice files out of public media', () => {

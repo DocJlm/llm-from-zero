@@ -57,7 +57,7 @@ const guides = {
   'labs/153-beat-preservation/': ['lab-beat-preservation', '节拍保留实验', 'SOURCES.md.txt'],
   'labs/154-star-surface/': ['lab-star-surface', '多视角表面实验'],
   'labs/155-doorway-world/': ['lab-doorway-world', '门口场景实验'],
-  'labs/chime-blocks/': ['lab-chime-blocks', '提示音分块实验'],
+  'labs/chime-blocks/': ['lab-chime-blocks', '提示音分块实验', 'chime-blocks-origin.txt'],
   'labs/cifar-chains/': [1612, 'CIFAR 扩散采样过程', 'CREDITS.txt'],
   'labs/clock-asr-samples/': [1609, 'LibriSpeech 朗读片段与采样对照', 'CREDITS.txt'],
   'labs/conditional-ddim/': [1613, '条件采样与中间状态', 'CREDITS.txt'],
@@ -66,7 +66,7 @@ const guides = {
   'labs/first-reconstruction/': [1613, '第一阶段重建对照'],
   'labs/latent-construction/': [1613, '向量量化的编码'],
   'labs/learned-denoising/': [1612, '去噪实验输出与数组'],
-  'labs/study-controls/': ['model-gpt4-to-omni', '双声道提示信号'],
+  'labs/study-controls/': ['model-gpt4-to-omni', '双声道提示信号', 'study-controls-origin.txt'],
   'labs/training-repeats/': [1613, '自编码器训练重复实验'],
   'labs/video-motion/': [1616, '视频运动实验的像素数组'],
   'labs/video-selection/': [1611, '取帧练习与视频预览', 'CREDITS.txt'],
@@ -180,7 +180,7 @@ export function buildMediaIndex(supplement) {
 
 export default {
   watch: ['./catalog.json','../../media-packs.json','../../../public/labs/archive-checksums.txt',
-    '../../diffusion-images.json','../../diffusion-scores.json','../../../public/labs/*/CREDITS.txt',
+    '../../diffusion-images.json','../../diffusion-scores.json','../../../public/labs/*/CREDITS.txt','../../../public/labs/*/*-origin.txt',
     '../../../public/labs/clock-asr-samples/samples.json','../../../public/**/*.{png,svg,wav,flac,mp4,rgb,f32}'],
   load
 }
