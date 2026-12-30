@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { resolve, relative } from 'node:path'
 import { writeZipChecksums } from './build-zip-checksums.mjs'
 import { collectPages } from '../docs/.vitepress/content.mjs'
@@ -57,8 +57,19 @@ function visit(id, stack = []) {
   visited.add(id)
 }
 for (const id of ids) visit(id)
-mkdirSync('docs/.vitepress/theme/data', { recursive: true })
-// Check the downloads before writing either catalog.
-await writeZipChecksums()
-writeFileSync('docs/.vitepress/theme/data/catalog.json', JSON.stringify(pages, null, 2) + '\n')
+const target = 'docs/.vitepress/theme/data/catalog.json'
+const expected = JSON.stringify(pages, null, 2) + '\n'
+const options = process.argv.slice(2)
+if (options.length === 1 && options[0] === '--check-sparse') {
+  if (readFileSync(target, 'utf8') !== expected) throw new Error('课程目录已有变化，校对模式不会修改文件')
+  const { verifySparseDownloads } = await import('./check-sparse-downloads.mjs')
+  const stats = await verifySparseDownloads(process.cwd())
+  console.log('Read-only ZIP check:', JSON.stringify(stats))
+} else {
+  if (options.length) throw new Error('可用参数为 --check-sparse，省略参数执行常规生成')
+  mkdirSync('docs/.vitepress/theme/data', { recursive: true })
+  // Building a site still requires the actual downloads, including all release attachments.
+  await writeZipChecksums()
+  writeFileSync(target, expected)
+}
 console.log(`Catalog: ${pages.filter(page => page.kind !== 'navigation').length} articles, ${pages.filter(page => page.kind === 'navigation').length} navigation pages; ids, related pages and prerequisite graph checked.`)
