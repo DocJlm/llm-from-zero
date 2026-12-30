@@ -59,10 +59,44 @@ test('固定依赖下旧卡多占一个位置的记录和小实验脚本一致',
   assert.deepEqual(rebind[2].top.slice(0,2), [['A',8,1],['A',8,1]])
 })
 
+test('第 1510 课独立重查与截取同一张榜单的差别可从页号手算', () => {
+  const result=JSON.parse(read('research/reading/rag-prefix-20261230.json'))
+  assert.equal(result.earlier,createHash('sha256').update(readFileSync('research/manifests/rag-chunk-order-20261228.json')).digest('hex'))
+  assert.deepEqual(result.totals,saved.counts['chunk_mode_recall.csv'].recursive_chunk.slice(0,2))
+  assert.equal(result.upstreamExecuted,false)
+  assert.equal(result.observedIndividualRankings,false)
+  assert.equal(result.possible.length,35)
+  for(const [lost,row] of result.possible.entries()){
+    assert.equal(lost,row.lost)
+    assert.equal(row.both+lost,69)
+    assert.equal(row.both+row.gained,76)
+    assert.equal(row.gained-lost,7)
+    assert.equal(row.neither+row.both+lost+row.gained,110)
+  }
+  const page=read('docs/zh-cn/course/15-applications/retrieval-answer-evaluation.md')
+  const steps=[0,0,0,0]
+  for(const [i,pageNumber,first,later] of result.example){
+    assert.ok(page.includes('甲乙丙'[i-1]+'要找第 '+pageNumber+' 页。** 只取一条得到 '+first[0]+'，重查三条得到 '+later.join('、')+'。'))
+    steps[0]+=Number(first.includes(pageNumber))
+    steps[1]+=Number(later.includes(pageNumber))
+    steps[2]+=Number(later[0]===pageNumber)
+    steps[3]+=Number(first.includes(pageNumber)&&!later.includes(pageNumber))
+  }
+  assert.deepEqual(steps,[1,2,0,1])
+  assert.equal(result.rerun.gained,2)
+  assert.equal(result.rerun.lost,1)
+  assert.equal(result.prefix.gained,2)
+  assert.equal(result.prefix.lost,0)
+  assert.deepEqual(result.possible[5],{both:64,lost:5,gained:12,neither:29})
+  assert.match(page,/留下.*榜单/)
+  assert.match(page,/新命中 2 题，丢失 1 题/)
+  assert.match(page,/只保住 64 题。要到 76 题，需要新命中 12 题/)
+})
+
 test('第 1505、1510 课在站内搜索和正文都能沿锚点来回核对', async () => {
   for (const [name, ids, targets] of [
     ['traceable-index',['chunk-comparison'],['paired-hits','fresh-index']],
-    ['retrieval-answer-evaluation',['paired-hits','fresh-index'],['chunk-comparison']]
+    ['retrieval-answer-evaluation',['paired-hits','prefix-or-rerun','fresh-index'],['chunk-comparison']]
   ]) {
     const relativePath = 'zh-cn/course/15-applications/' + name + '.md'
     const src = read('docs/' + relativePath)
