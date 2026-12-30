@@ -35,6 +35,7 @@ sources:
 ---
 
 <script setup>
+import ResearchQuestionLab from '../../../.vitepress/theme/components/ResearchQuestionLab.vue'
 import WeightReversal from '../../../.vitepress/theme/components/WeightReversal.vue'
 </script>
 
@@ -339,13 +340,22 @@ Pineau等人的[JMLR报告](https://jmlr.org/papers/v22/20-303.html)也区分了
 
 ### 7.3 用Lab115核你是否偷偷换了问题
 
-Lab115只需Python标准库。在仓库根目录运行：
+[下载八题计数包](/labs/115-research-question/research-question-v1.zip)。解压后进入能看到 `labs` 的目录。下面的程序只需要 Python 标准库。
 
 ~~~powershell
 python -X utf8 labs/115-research-question/summarize_v1.py --input labs/115-research-question/author-cases-v1.json --output labs/115-research-question/results/my-count
 ~~~
 
 它保存原输入、程序副本与精确分数。查看`question_weighted_difference`与`equal_parent_difference`，分别与3/8和1/3对照。再在新输入副本中把Q6的B由`timeout`改成`not_run`，观察点估计怎样变成未定义、差值上下界怎样保留。
+
+再用[可编辑的反转实验包](/labs/weight-reversal/weight-reversal.zip)核对第 3 节的班级例子。换到这个包的解压目录，执行下面两条命令。
+
+~~~powershell
+python -B -X utf8 labs/115-research-question/compare_weights.py --a 11000000 --b 00001110
+python -B -X utf8 labs/115-research-question/compare_weights.py --a 11000000 --b 00001111
+~~~
+
+先猜第二条会让哪一方领先。它只把 B 的最后一道从 0 改成 1。按题等权的差从 1/8 增到 1/4，按材料等权的差从 −1/12 变为 0。两条命令都把八题当作已完成，和上面的超时练习分开算。
 
 这次运行验证的是计数和状态合同。`study-question-v1.json`中的真实材料、模型身份、输入装包与停止条件仍需在实际模型研究前补齐。不要把作者题表的报告放到`actual_results`字段里，仿佛已经完成了那项模型比较。
 
