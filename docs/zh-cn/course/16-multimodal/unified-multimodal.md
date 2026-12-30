@@ -156,6 +156,7 @@ sources:
 ---
 
 <script setup>
+import UnifiedMultimodalLab from '../../../.vitepress/theme/components/UnifiedMultimodalLab.vue'
 import UnifiedResults from '../../../.vitepress/theme/components/UnifiedResults.vue'
 </script>
 
@@ -1585,19 +1586,25 @@ Lab113的数据与基础评价器覆盖Q/R/G/E四类单任务请求，B还提供
 
 Lab113将场景、请求、RGB身份和评价程序分别保存。任何人都可以先重建小图，再确认每个任务的目标和计分方式。数据生成与评价使用Python标准库；有限归约检查额外使用PyTorch CPU，但不训练模型。
 
-从项目根目录生成一份新数据：
+先[下载十个检查点与验证预测](/labs/checkpoint-selection/checkpoint-selection.zip)。解压后进入能看到 `labs` 和 `observed` 的目录。下面两步只需要 Python 标准库。第一步重建场景和请求。
 
 ```powershell
 python -X utf8 labs/113-unified-multimodal/data_eval_v1.py build --output labs/113-unified-multimodal/results/my-data
 ```
 
-有了符合合同的模型输出JSONL后，评价入口为：
+第二步用第 200 次更新后保存的真实预测给这份新数据打分。先猜一猜，验证集有 672 个请求，为什么模型只回答了 384 道文字题？
 
 ```powershell
-python -X utf8 labs/113-unified-multimodal/data_eval_v1.py evaluate --data labs/113-unified-multimodal/results/my-data --predictions path/to/predictions.jsonl --split validation --output labs/113-unified-multimodal/results/my-evaluation
+python -X utf8 labs/113-unified-multimodal/data_eval_v1.py evaluate --data labs/113-unified-multimodal/results/my-data --predictions observed/val-0200/predictions.jsonl --split validation --output labs/113-unified-multimodal/results/my-evaluation
 ```
 
-第二条命令中的输出文件需要由模型适配器实际产生。已有的`oracle-predictions.jsonl`使用已知标签和绘图规则构造，只能用来检查评价器，不是模型训练后的成绩。
+打开 `results/my-evaluation/report.json`（在 `labs/113-unified-multimodal` 下）。找到 `tasks` 里的 `Q`。这一项有 384 个请求，其中 86 个答对。其余三项分别是重建、生成和编辑，各有 96 个请求。合计 $384+3\times96=672$。接着运行包内的检查点读取程序。沿着问答列看，第 1,800 步答对 346 道，第 2,000 步答对 332 道。多训练 200 步没有让这组验证题的分数继续升高。选择程序还要同时检查生成、编辑和重建，不能只按问答列挑选。
+
+```powershell
+python -X utf8 labs/113-unified-multimodal/read_selection_curve.py
+```
+
+换成自己的预测时，替换 `--predictions` 后面的文件名，再给 `--output` 一个新目录。用已知标签和绘图规则构造的答案可以检查评分程序，不能拿来报告模型成绩。
 
 每条输出要有唯一请求ID；缺失请求仍保留在分母中，重复、陌生或跨split ID会被拒绝。错形状、非整数RGB或非有限值不会被评价器自动修成合法图片。这样的接口让后面接入模型时，可以把模型质量、数据错误和输出格式错误分开诊断。
 
@@ -1738,6 +1745,12 @@ shared配置让G和Q调用同一核心；separate配置保留各自核心。无�
 
 <UnifiedResults />
 
+可以[下载四任务实测包](/labs/unified-results/unified-results.zip)，在这个包的解压目录里运行下面的命令。程序按保存的输出重新计分。先找到 `shared-full-seed11`，核对下表的问答列。这里读的是选定检查点之后的测试结果，和前面第 200 步的验证题分开记。
+
+```powershell
+python -B -X utf8 labs/113-unified-multimodal/check_outputs.py
+```
+
 默认用共享主干和训练种子 11。消去亮度的模型对两张图都答“暗”。保留亮度的模型分别答“暗”和“亮”。再把种子换成 29。即使输入保留了两档亮度，这一对的答案也变成了两次“亮”。
 
 **如果只剩同一份输入，最多能答对几题？** 测试集有 48 对图，每对的问题相同，正确答案相反。消去亮度后，送进模型的图块逐个相等，选得分最高一项的规则也相同。每对最多答对一次。若它回答了“红色”之类的其他类别，两次都会错。因此 48 是这 96 道亮度题的上限，不能直接把这个分数解释成随机猜测。
@@ -1819,7 +1832,7 @@ C运行器先核本地源码和资产，再核依赖环境，最后才加载模�
 
 Lab113的B提供真实的小模型与训练、采样、恢复接口，C提供固定公开模型的采用与运行接口，D说明CPU至多GPU的分工、状态和测量。每批计划、源码、配置、请求、输出与失败都能回到具体文件；大型作业未运行时保持未运行状态。
 
-从项目根目录生成C请求计划的入口是：
+[下载多模态实验计划包](/labs/multimodal-plan-inputs/multimodal-plan-inputs.zip)，进入能看到 `START.txt` 和 `labs` 的目录。按[实验手册](/zh-cn/labs/unified-multimodal)准备包含 NumPy 和 Pillow 的环境。这次只生成 C 的请求计划。
 
 ~~~powershell
 python -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py plan --output labs/113-unified-multimodal/results/my-c-plan
