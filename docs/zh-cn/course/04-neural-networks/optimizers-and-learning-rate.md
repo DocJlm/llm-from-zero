@@ -45,6 +45,12 @@ sources:
   - title: diy-llm 系统作业中的 AdamW
     url: https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/src/cs336_basics/optimizer.py#L55-L84
     version: 3afe8d3，核第 56、78、80 行的梯度跳过条件、参数更新和衰减次序
+  - title: Adam 的两种分母写法
+    url: https://arxiv.org/pdf/1412.6980v9#page=2
+    version: Kingma 与 Ba，v9，第 2 页算法 1 和第 2.1 节前的重排
+  - title: AdamW 如何把衰减写在矩更新之外
+    url: https://arxiv.org/pdf/1711.05101v3#page=3
+    version: Loshchilov 与 Hutter，v3，第 3 页算法 2，学习率、调度倍率与衰减系数
 ---
 
 <script setup>
@@ -344,6 +350,8 @@ $$
 \end{aligned}
 $$
 
+再看 [Adam 原论文第 2 页](https://arxiv.org/pdf/1412.6980v9#page=2)。算法 1 的分母写作 $\sqrt{\hat v_t}+\epsilon$，第 2.1 节前面的重排式却写作 $\sqrt{v_t}+\hat\epsilon$。看清小帽子从哪个量上移到了哪个量上。若要求同一步的减量严格相等，上面的代数就给出了这两个小量的换算关系。
+
 所以要让两边对同一组矩给出相同减量，可以用 $\epsilon_C=q_t\epsilon_P$。第一步换算得 $10^{-9}$。第十步 $q_t$ 已增至约 $0.30922$，需要约 $3.0922\times10^{-9}$。若还填首步的数，讲义公式会减去约 $0.07556$。选「每步重新换算」可以看到差距消失。
 
 这里为了单独看清分母，每步都给相同的正梯度 $g$。所以 $\hat m_t=g$、$\hat v_t=g^2$，PyTorch 一边的减量保持不变。上面的等式本身只要求两边用同一组矩，梯度可以随步数变化。若恢复权重衰减，讲义第 8 行用原学习率做衰减，别把第 7 行调整过的学习率也用在那一项上。
@@ -390,6 +398,14 @@ for t in range(1, 11):
 [PyTorch 的单张量实现](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adam.py#L405-L411)先做衰减。[这份练习代码](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/src/cs336_basics/optimizer.py#L55-L84)在第 78 行减去更新量，第 80 行又把改过的参数用于衰减。后一种写法把刚减去的 0.05 也缩小了 2%，正好多留下 0.001。即使完全没有舍入误差，也会有这项差。
 
 试着把梯度反号。现在梯度带来的动作是加上 0.05。先衰减会得到 1.030，后衰减会得到 1.029，大小关系也反过来了。若给出零梯度且两个矩都从零开始，两边都得到 0.98，只试这个输入就看不出先后顺序。[查看八组逐项对照](https://github.com/DocJlm/llm-from-zero/blob/main/research/reading/optimizer-order-20261230.md)
+
+</details>
+
+<details><summary>原论文里也写着 λ，能把数值直接抄进优化器吗？</summary>
+
+在 [AdamW 原论文第 3 页算法 2](https://arxiv.org/pdf/1711.05101v3#page=3)里，$\alpha$ 是基础学习率，$\eta_t$ 是调度器给的倍率。读解耦衰减这一支，参数每步因衰减而缩小的比例是 $\eta_t\lambda$。本章的 $\eta_t$ 已经是实际学习率。为了不混用两个记号，暂把论文里的倍率叫 $s_t$，实际学习率就写成 $s_t\alpha$。
+
+按本文的 PyTorch 设置，衰减比例是实际学习率乘 `weight_decay`。要和论文的 $s_t\lambda$ 对上，取 $\alpha>0$，令 `weight_decay` 等于 $\lambda/\alpha$。例如倍率为 1、基础学习率为 0.1、论文里的衰减系数为 0.02，想保留旧权重的 98%，这里应填 0.2。若照抄 0.02，就会保留 99.8%。换实现时，先算它究竟拿哪个数去乘旧权重。
 
 </details>
 

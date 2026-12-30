@@ -84,7 +84,7 @@ async page=>{
           }
         }
         ensure(overflow<=1,[width,font,'overflow',overflow])
-        for(const term of ['怎样每一步都对齐','用同一份矩状态复算','把分母对齐以后']){
+        for(const term of ['怎样每一步都对齐','用同一份矩状态复算','把分母对齐以后','原论文里也写着']){
           const trigger=main.locator('summary').filter({hasText:term})
           if(!await trigger.evaluate(e=>e.parentElement.open)) await press(trigger)
           ensure(await trigger.evaluate(e=>e.parentElement.open),term)
@@ -93,6 +93,12 @@ async page=>{
         ensure(await comparison.locator('a[href$="optimizer.py#L55-L84"]').isVisible(),'order source')
         ensure(await comparison.locator('a[href$="optimizer-order-20261230.md"]').isVisible(),'order report')
         ensure((await comparison.innerText()).includes('1.029'),'opposite sign')
+        const notation=main.locator('details').filter({hasText:'原论文里也写着'})
+        ensure(await notation.locator('a[href$="1711.05101v3#page=3"]').isVisible(),'decay paper')
+        ensure(await main.locator('a[href$="1412.6980v9#page=2"]').isVisible(),'Adam paper')
+        ensure((await notation.innerText()).includes('99.8%'),'literal weight decay')
+        const proof=main.locator('details').filter({hasText:'怎样每一步都对齐'})
+        ensure(await proof.locator('annotation').evaluateAll(list=>list.some(e=>e.textContent.includes('\\hat\\epsilon'))),'hat on epsilon')
         const status=await main.evaluate(e=>({
           formulas:e.querySelectorAll('.katex-html').length,errors:e.querySelectorAll('.katex-error').length,
           overflow:document.documentElement.scrollWidth-innerWidth, code:e.textContent.includes('0.023619'),

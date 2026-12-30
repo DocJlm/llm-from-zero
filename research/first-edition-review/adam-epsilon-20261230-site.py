@@ -65,7 +65,8 @@ def run(work, cli):
                 del row['image']
         assert not Path(temp).exists()
         files=[SELF,js,CASE,pre.SELF,ROOT/'docs/.vitepress/config.mjs',ROOT/'research/reading/optimizer-order-20261230.json',
-               ROOT/'tests/adam-order.test.mjs', *[ROOT/k for k in inputs]]
+               ROOT/'tests/adam-order.test.mjs',ROOT/'research/reading/adam-notation-20261230.json',
+               *[ROOT/k for k in inputs]]
         return dict(files={p.relative_to(ROOT).as_posix():digest(p) for p in files},math=math,**data)
 
 
@@ -80,7 +81,7 @@ if __name__=='__main__':
         result['temporaryRemoved']=True
         print(json.dumps(result,ensure_ascii=False))
         if '--record' in sys.argv:
-            dest=SELF.with_name(SELF.stem+'-order.json')
+            dest=SELF.with_name(SELF.stem+'-notation.json')
             with dest.open('x',encoding='utf8',newline='\n') as record:
                 json.dump(result,record,ensure_ascii=False,indent=2)
                 record.write('\n')
