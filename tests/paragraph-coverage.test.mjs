@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import {createHash} from 'node:crypto'
 import {totals,admission,policies} from '../docs/.vitepress/theme/utils/paragraph-coverage.mjs'
-const bytes=p=>readFileSync(new URL('../'+p,import.meta.url))
+const sparse=skippedInputs(["docs/public/labs/paragraph-coverage/paragraph-coverage.zip"],()=>true)
+const bytes=p=>readInput(p,sparse)
 const digest=p=>createHash('sha256').update(bytes(p)).digest('hex')
 const read=p=>JSON.parse(bytes(p))
 const data=read('docs/.vitepress/theme/data/assistant-research-examples.json')

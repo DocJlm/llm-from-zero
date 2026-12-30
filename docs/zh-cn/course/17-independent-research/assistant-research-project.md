@@ -44,6 +44,7 @@ sources:
 ---
 
 <script setup>
+import AssistantResearchLab from '../../../.vitepress/theme/components/AssistantResearchLab.vue'
 import ParagraphCoverage from '../../../.vitepress/theme/components/ParagraphCoverage.vue'
 </script>
 
@@ -134,6 +135,15 @@ P05照度与P06排队则各补回一段指定证据。P04纸船与P01纸桥各�
 看纸桥的数值段 `p01a:r2:c2`。先确认直接题和比较题各自有没有拿到它，再依次切换下面的四种计数方式。
 
 <ParagraphCoverage />
+
+想看同一段话究竟交给了哪道题，解压[段落覆盖练习包](/labs/paragraph-coverage/paragraph-coverage.zip)，在能看到 `labs` 的目录运行下面两行。这里只需要 Python 标准库。
+
+```powershell
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --paragraph p01a:r2:c2
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --question P01-comparison
+```
+
+第一行列出用到这段话的题号和每次有没有送到。第二行列出比较题的六步装入过程。找到第一次超限的位置，再看它后面的段落还有没有机会进入这道题。
 
 如果把所有题的包混在一起找，24 个指定段号在两种方法下都能找到。只要有一道需要这段的题拿到了它，这种算法就算找到了。可是带相邻段时，纸桥数值只进了直接题的包。比较题不能借用它。于是我们还要逐题查，每道题每需要一段，就给它一次单独的检查机会。两种方法各有 32/36 次满足要求。
 
@@ -247,7 +257,13 @@ FP32、BF16和切分要单列条件，不在失败后偷偷替换。每请求新
 
 下一步可以取得固定模型回答并明确评审，研究输入增益是否转化成答案与保存交集变化；也可以迁移到更多自然父材料。不能看过这批确认题后微调，再沿用“未参与开发的确认集”名称。
 
-在[Lab123实验页](/zh-cn/labs/assistant-research)下载完整读者包，按需要在新目录完成有限复查。先读综合报告与资源指南，再决定是否取得实际模型结果；包不自动下载模型或运行收费任务。
+如果你还想查笔记能否重开，可以按[Lab123 实验页](/zh-cn/labs/assistant-research)准备 Python、Pillow 和 jsonschema。解压[学习助手研究主包](/labs/123-assistant-research/assistant-research-v1.zip)，在主包的根目录执行下面的命令，输出目录要用新名字。
+
+```powershell
+python -B -X utf8 labs/123-assistant-research/reader_check_v1.py --output labs/123-assistant-research/results/my-reader-check
+```
+
+请在输出的 `report.json` 里对照每组记录的写入进程和重开进程，再查两条笔记的审阅状态。这一步用预先给定的引文检查保存与读取，模型调用数应为零。
 
 把[四处缺口画回对应的题目](/zh-cn/labs/assistant-research#missing-places)，再从全体切到确认部分。写报告前，用自己的话解释为什么同样增加两道完整题，增加的百分点数却不同。
 
