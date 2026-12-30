@@ -44,6 +44,7 @@ sources:
 ---
 
 <script setup>
+import ResearchReportingLab from '../../../.vitepress/theme/components/ResearchReportingLab.vue'
 import ClaimEdits from '../../../.vitepress/theme/components/ClaimEdits.vue'
 </script>
 
@@ -139,10 +140,10 @@ $$
 3. 固定来源、代码版本、环境与实际命令，让人知道用什么重做。
 4. 原输出、失败记录和新旧版本关系，让人能够查明结果为何不同。
 
-Lab124冻结9份前序记录，只用标准库检查声明数值。在实验目录执行：
+Lab124 冻结了 9 份前序记录。解压[研究报告练习包](/labs/124-research-reporting/research-reporting-v2.zip)，在能看到 `labs` 的目录运行下面这行。只用 Python 3.10 或更新版本的标准库，输出目录要用新名字。
 
-```sh
-python reporting_v1.py --out results/my-report-check
+```powershell
+python -B -X utf8 labs/124-research-reporting/reporting_v1.py --out labs/runs/my-report-check
 ```
 
 新输出中的`facts.all_evidence_pp`列出源文件ID、文件内位置、采用值和算式。`/metrics/4/all_required_count`是一个JSON Pointer：依次进入`metrics`、第5个列表元素和`all_required_count`。`source-lock-v1.json`再把文件ID接到原目录、父提交和SHA。这样，改错一个表格时能回到具体记录，而不是重新猜数据从哪来。
@@ -199,6 +200,15 @@ C06 和 C12 都提到约 11.11 个百分点。打开原题的 `probes`，也就�
 先看下面的 C06 副本。中文里的数字变成了 16.67 附近，交给程序的四个数还没改。猜一猜结果，再选“只改最后一项的期望值”，看看是哪一处变动让程序判成数值不符。
 
 <ClaimEdits />
+
+想让程序重做这些对照，单独解压[改句练习包](/labs/claim-edits/claim-edits.zip)。在这个包的根目录依次跑两行，两个输出目录都要用新名字。
+
+```powershell
+python -B -X utf8 labs/124-research-reporting/compare_claims.py --out my-edits
+python -B -X utf8 labs/124-research-reporting/check_claims.py --cases my-edits/fix_both/input.json --out my-check
+```
+
+在 `my-edits/comparison.json` 里找 `fix_probe_only` 和 `fix_both`。两次都把检查表里的期望值改成了 `null`，只有后者也改正了中文。再看 `my-check/report.json` 的语义栏，程序有给这段中文打过分吗？
 
 还有一种更难发现的错法。选“最后一项改用确认分区”。前三项用全部 18 题，最后一项却用确认分区的 12 题算出 16.67 个百分点。每一项都能在原表里找到依据，四项仍然不能拼成同一个比较。复核报告时，要把每个数字旁边的分区、单位和分母一起读出来。
 

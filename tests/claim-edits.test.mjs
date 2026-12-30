@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import { createHash } from 'node:crypto'
 import { edits,labels,facts,feedback } from '../docs/.vitepress/theme/utils/claim-edits.mjs'
-const raw=p=>readFileSync(new URL('../'+p,import.meta.url))
+const sparse=skippedInputs(["docs/public/labs/124-research-reporting/research-reporting-v2.zip","docs/public/labs/claim-edits/claim-edits.zip",
+  "labs/124-research-reporting/evidence-v1"],()=>true)
+const raw=p=>readInput(p,sparse)
 const read=p=>JSON.parse(raw(p))
 const sha=p=>createHash('sha256').update(raw(p)).digest('hex')
 const prefix='research/first-edition-review/part17-lab124-'
