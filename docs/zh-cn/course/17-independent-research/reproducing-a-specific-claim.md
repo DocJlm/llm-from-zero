@@ -42,6 +42,10 @@ sources:
     version: v2.9.1源文采用seed、环境和确定性边界；不将跨平台位级一致当保证
 ---
 
+<script setup>
+import ReplicationTargetLab from '../../../.vitepress/theme/components/ReplicationTargetLab.vue'
+</script>
+
 # 复现之前，先固定要检查的那条结论
 
 你已经读过LoRA论文，也找到了作者仓库。接下来打算“复现LoRA”，于是运行一个脚本。终端没有报错，程序生成了一份文件。这时到底完成了什么？
@@ -273,7 +277,7 @@ $$
 
 ### 5.4 实际运行时保持原源码不动
 
-按Lab117 README准备解释器后，从项目根目录先获取固定源码与许可，再执行：
+从[主练习包](/labs/117-replication-target/replication-target-v1.zip)开始，按包内 README 准备解释器，进入解压后能看到 `labs` 的目录。第一条命令取回固定的源码与许可，第二条运行线性层对照。
 
 ~~~powershell
 python -X utf8 labs/117-replication-target/fetch_source_v1.py --output-dir .references/lab117-reader-v1
@@ -283,6 +287,14 @@ python -X utf8 labs/117-replication-target/replicate_v1.py --layers .references/
 下载步骤不执行源码；运行步骤先核原字节身份，再加载已核过的文件。输出目录必须是新路径。你可以在运行前先执行附带的六项标准库检查，核手算值、容差边界、错误参考和源码身份拒绝规则。
 
 本书运行器没有把上游的类改写成“更方便通过”的版本。对实现的使用方式、额外比较程序和运行环境，均在本次协议与源文件中另行保留。
+
+如果只想核对上面三行输入的区别，另取[抵消与扰动练习包](/labs/linear-directions/linear-directions.zip)。在这个包的解压目录执行下面的命令，只需标准库。
+
+~~~powershell
+python -B -X utf8 labs/117-replication-target/inspect_rows.py --report research/first-edition-review/part17-lab117/challenge.json
+~~~
+
+读到 `missing=001` 时，按输入的行号从左往右读。这里的 1 表示这一行至少有一个坐标发现了错误。第二行的 0 表示这道题漏掉了错误。把最后一个输入数从 2 改成 3，第三行才把错误找出来。切到 `zero_B True` 再看，为什么这次连第三行也找不出来？
 
 ## 6 一份结果要能回答“到底通过了什么”
 

@@ -1,13 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {readInput,skippedInputs} from './support/sparse-inputs.mjs'
 import crypto from 'node:crypto'
 import {sensitivityRecord,traceRecord,displayValue} from '../docs/.vitepress/theme/utils/replication-target.mjs'
 const data=JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/replication-target-examples.json'))
-const report=JSON.parse(fs.readFileSync('labs/117-replication-target/results/reference-v1/execution/report.json'))
+const sparse=skippedInputs(data.sources.map(row=>row.path),()=>true)
+const report=JSON.parse(readInput('labs/117-replication-target/results/reference-v1/execution/report.json',sparse))
 test('replication viewer preserves all nine real recorded cases and source identities',()=>{
   assert.deepEqual(data.cases,report.cases);assert.equal(data.cases.length,9)
-  for(const s of data.sources){const bytes=fs.readFileSync(s.path);assert.equal(bytes.length,s.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),s.sha256)}
+  for(const s of data.sources){const bytes=readInput(s.path,sparse);assert.equal(bytes.length,s.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),s.sha256)}
 })
 for(const reference of ['declared','missing','double'])test('replication sensitivity '+reference+' keeps genuine zero/nonzero outcomes',()=>{
   for(const zero of [false,true]){
