@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-30 第十六编 1612 收尾与 1613 实验复跑
+
+[1611](research/first-edition-review/part16k-goals-20261230.md)和[1612](research/first-edition-review/part16l-goals-20261230.md)累计逐课复核 164/180 课、823/906 项。两课共 3,496 个页面状态，联合重跑 92 项前端测试通过。当前接 1613 潜空间图像生成，尚未完成整课复核。
+
+[Lab109 构建、第一阶段和去噪训练恢复](research/first-edition-review/part16-latent-replay-20261230.md)及[配对、评估和采样恢复](research/first-edition-review/part16-latent-measures-20261230.md)固定至 `655b7638b`。七份包及七条恢复路线回执可运行 `python -B -X utf8 research/first-edition-review/part16-latent-eval-20261230-check.py` 核对。原实验包按训练环境做严格身份检查，本次 CPython 3.12.14 通过独立评估入口复算四条路线并以包内脚本检查，保留原 3.12.16 训练身份。八点诊断小节单独核 384 个组合和下载字节，不能代替全课页面。
+
+继续时核 1613 全文五项目标、其余控件、插图和七个实验包的页面下载。按需用 Git 取已收起内容，参见 [1612 的多包检查](research/first-edition-review/part16_packages.py)。完整读者构建另查两份页面内嵌脚本是否保留，分别为 1610 的 training_pipe.py 和 1613 的 b_saved_diagnostics.py。
+
+本批临时预览、实验包展开目录、临时检查点和独立 CPU 环境（含 13 个 wheel）均已释放。确认 `655b7638b` 与私有 main 一致后无损压缩 12 份回执，少分配 745,472 字节。核 128 个对象进入增量 Git 包后只清理同内容散件，少分配 3,334,144 字节。两项合计 4,079,616 字节，不代表含新文件的整盘净变化。
+
 ## 2026-12-30 第十六编 1612 的加噪、七步恢复和反向轨迹
 
 [第十六编 1612 的加噪、七步恢复和反向轨迹](research/first-edition-review/part16l-goals-20261230.md)固定至 `58db70674`。复算 256 个灰度格，逐张核 156 份过程图。浏览器 1,972 个状态通过，累计逐课复核 164/180 课、823/906 项。接 1613 与 Lab109。
