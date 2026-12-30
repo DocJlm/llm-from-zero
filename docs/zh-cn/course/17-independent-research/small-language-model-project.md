@@ -67,6 +67,7 @@ sources:
 ---
 
 <script setup>
+import SmallLmProjectLab from '../../../.vitepress/theme/components/SmallLmProjectLab.vue'
 import CpuPairTrace from '../../../.vitepress/theme/components/CpuPairTrace.vue'
 </script>
 
@@ -381,6 +382,14 @@ BOS和PAD没有观察计数，但仍分得平滑概率。它不使用验证或te
 
 <CpuPairTrace />
 
+想看两条路径是否真的接上，可以[下载双进程练习包](/labs/cpu-pair/cpu-pair.zip)。只看记录时，打开包内的 `labs/121-small-lm-project/trace.json` 即可。要重跑，按 `CPU-PAIR.md` 准备支持 Gloo 的 CPU 环境，在能看到 `labs` 的目录运行。
+
+~~~powershell
+python -E -B -X utf8 labs/121-small-lm-project/run_cpu_pair.py --output my-pair
+~~~
+
+先查 `my-pair/boundaries.json`，把第 2 步与第 4 步各自的九个字段对一遍。如果程序在通信组建立时失败，先保留两个进程的错误信息。此时没有新的训练轨迹，不能把通信失败填成模型的损失。
+
 读回状态时，第一批从 2258 和 2668 开始，和连续训练的第 3 步吻合。重设种子后，第一批却从 2013 和 1981 开始。翻回第 1 步就能找到这两个数。种子给的是出发点，中断处的抽样状态才记住已经走到哪儿。换到 rank 1 也试一次。两个进程抽到不同位置很正常，应该把同一进程的两条路径放在一起比较。
 
 如果只看曲线的最后一行，可能看不出哪里接错了。实际恢复时，我们还比较了模型、优化器、步数、目标数、训练和验证历史、每个进程的随机状态，以及记录格式和配置身份。两条路径在第 2 步和第 4 步逐项相同。另在内存副本里只改优化器步数，模型权重仍相同，完整检查就能发现差异。
@@ -459,6 +468,15 @@ Lab121的主README说明全局状态。CPU说明给出准备、连续/前缀/恢
 遇到两个检查点的文件摘要不同时，先去[对照第 2 步和第 4 步](/zh-cn/labs/small-lm-project#two-saves)。把核对原件和读回状态各做一遍，再决定哪一种差异会影响下一步训练。
 
 ### 8.3 作业一和二：先核材料与标签
+
+[下载小语言模型主练习包](/labs/121-small-lm-project/small-lm-project-v3.zip)，进入能看到 `labs` 的目录。用下面两条命令先重建材料，再独立检查。两个输出路径都要用新名字。
+
+~~~powershell
+python -X utf8 labs/121-small-lm-project/prepare_v1.py --index labs/121-small-lm-project/data/author-v1/records.jsonl --output labs/121-small-lm-project/results/my-data
+python -I -X utf8 labs/121-small-lm-project/verify_prepared_v1.py --index labs/121-small-lm-project/data/author-v1/records.jsonl --prepared labs/121-small-lm-project/results/my-data --output labs/121-small-lm-project/results/my-data-audit.json
+~~~
+
+从第二条命令的结果中找 `raw_records`，再比较 `train-retain` 和 `train-dedup`。总记录有 30 条，去掉验证和测试角色后，训练剩 22 条。再去掉两组各 3 个多出来的副本，训练只剩 16 条。把这三个数写在纸上，分别标明它们在数什么。
 
 **练习1：** 原始记录A使用NFC重音字母与LF，记录B使用组合重音与CRLF，两者规范正文相同。若它们在同一训练角色，retain/dedup如何处理？如果A在训练、B在确认角色，又该怎样记录？原SHA是否可以只留一个？
 

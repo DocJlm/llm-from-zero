@@ -1,9 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readInput,skippedInputs} from './support/sparse-inputs.mjs'
 import {createHash} from 'node:crypto'
 
-const read = file => readFileSync(new URL('../'+file,import.meta.url))
+const sparse = skippedInputs([
+  'labs/121-small-lm-project/results/ddp-cpu-v2',
+  'docs/public/labs/121-small-lm-project/small-lm-project-v3.zip',
+  'docs/public/labs/cpu-pair/cpu-pair.zip'
+], path => path.endsWith('.pt') || path.endsWith('.zip'))
+const read = file => readInput(file,sparse)
 const json = file => JSON.parse(read(file))
 const digest = file => createHash('sha256').update(read(file)).digest('hex')
 const lab = 'labs/121-small-lm-project/'

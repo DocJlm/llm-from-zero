@@ -4,11 +4,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import examples from '../docs/.vitepress/theme/data/small-lm-project-examples.json' with {type:'json'}
 import {materialRecord,generationRecord,tokenLabel,tokenHex,probabilityText} from '../docs/.vitepress/theme/utils/small-lm-project.mjs'
-const read=p=>JSON.parse(fs.readFileSync(p))
+import {readInput,skippedInputs} from './support/sparse-inputs.mjs'
+const sparse=skippedInputs(examples.sources.map(v=>v.path),()=>true)
+const read=p=>JSON.parse(readInput(p,sparse))
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
 test('small LM viewer retains byte-identical declared evidence sources',()=>{
   for(const source of examples.sources){
-    const raw=fs.readFileSync(source.path)
+    const raw=readInput(source.path,sparse)
     assert.equal(raw.length,source.bytes);assert.equal(sha(raw),source.sha256)
   }
 })
