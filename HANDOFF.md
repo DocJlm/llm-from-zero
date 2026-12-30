@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-30 十七编进入同一份读者版后的本地整站复验
+
+[读者版整站记录](research/first-edition-review/reader-seventeen-20261230.md)从作者 `c987d2f06` 得到读者 `314ca06e4`。1,203 项站点测试、28 项发布工具测试和 49 组浏览器检查通过，覆盖 560 页的静态核对、180 课的双宽度操作与 201 份 ZIP。临时读者树已释放，未上传。另核[模型专题新增来源](research/first-edition-review/model-citations-20261230.md)。本次只独立接收新增的 3,324 个对象。下一轮沿该版本核对作者后续差异，继续按[原阅读范围](research/reading/visible-and-sent-20261228.md)及[外部入口](research/reading/foundations-external-access.md)复核原件、全书技术与授权依据。正式发布和线上核查仍未执行。
+
 ## 2026-12-30 第十一至十七编进独立读者版前的变更检查
 
 [读者版输入核查](research/first-edition-review/reader-parts11-17-20261230.md)从前十编整站检查的作者版本 `74c70ea11` 接到 `795d1b7b4`，核了 242 次提交及三个有变化的 ZIP。未生成或上传新读者站点。下轮仍从读者 `160ef73cc` 接入。另查[八个外部入口](research/reading/foundations-external-access.md)，原件仍未取回。已推送文件的无损压缩与 Git 重复散件清理合计少分配约 72.5 MiB。
