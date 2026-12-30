@@ -97,6 +97,7 @@ sources:
 ---
 
 <script setup>
+import DiffusionTransformerLab from '../../../.vitepress/theme/components/DiffusionTransformerLab.vue'
 import DiTGradientProbe from '../../../.vitepress/theme/components/DiTGradientProbe.vue'
 import DiTResume from '../../../.vitepress/theme/components/DiTResume.vue'
 </script>
@@ -1382,6 +1383,8 @@ $$
 原种子公式包含进程总数。改变进程数或每进程batch后，噪声、类别和中间采样噪声的组合通常随之改变；相同总seed不能保证每个最终编号还是同一张样本。
 
 原入口随机抽类别，也不保证每个类别恰好生成相同数量。若实验需要严格逐类分母或跨进程数一致的样本身份，应在协议中预先安排类别与随机输入，再明确这是对原入口的哪项改造。
+
+先只盯住第四个数。下面的例子给它的条件值是 4，空条件值是 −2。把强度设为 1.5，选「全部四通道」，手算会得到 $-2+1.5\times(4+2)=7$。这时看最右一列。作者批量入口调用的原版函数只混合前三个通道，所以第四个数仍是 4。把入口切到「教学比较」，让刚才的四通道规则真正参与计算，第四个数才会变成 7。
 
 <DiffusionTransformerLab mode="guidance" />
 

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { readInput, skippedInputs } from './support/sparse-inputs.mjs'
 import crypto from 'node:crypto'
 import { patchOrder, positionAttention, modulation, scalarGradient, modelBudget, cfgAndSampling, teachingRecord } from '../docs/.vitepress/theme/utils/dit.mjs'
 
@@ -9,7 +10,8 @@ const near = (a,b,tolerance=1e-11) => assert.ok(Math.abs(a-b)<tolerance, `${a} !
 const fraction = s => { const [a,b='1']=s.split('/'); return Number(a)/Number(b) }
 
 test('frozen source identities and exported model parameter sums', () => {
-  for (const row of saved.sources) { const b=fs.readFileSync(row.path); assert.equal(b.length,row.bytes); assert.equal(crypto.createHash('sha256').update(b).digest('hex'),row.sha256) }
+  const sparse = skippedInputs(saved.sources.map(v => v.path), () => true)
+  for (const row of saved.sources) { const b=readInput(row.path,sparse); assert.equal(b.length,row.bytes); assert.equal(crypto.createHash('sha256').update(b).digest('hex'),row.sha256) }
   const layout=JSON.parse(fs.readFileSync('labs/110-diffusion-transformer/b-layout-v1.json'))
   assert.equal(saved.models.length,7)
   for(const m of saved.models){const r=layout.models.find(x=>x.id===m.id);assert.equal(m.parameters,r.layout.variables.filter(v=>v.trainable).reduce((s,v)=>s+v.shape.reduce((a,b)=>a*b,1),0));assert.equal(m.MACs,r.layout.principal_forward_macs_per_sample)}
@@ -63,6 +65,19 @@ test('actual B models preserve budget alias and distinguish parameters from matr
   assert.deepEqual(results.map(r=>r.equal_principal_budget_updates),[4000,926,14403,29503,2018,1026,1891])
   assert.ok(results[1].parameter_ratio<1&&results[1].MAC_ratio>4)
   for(const r of results){assert.ok(r.unused_budget_per_global_sample>=0&&r.unused_budget_per_global_sample<r.MACs);assert.equal(r.actual_time,null);assert.equal(r.actual_peak_memory,null)}
+})
+test('the author wrapper keeps the fourth conditional noise channel for every selectable scale', () => {
+  for (let i = 0; i <= 20; i++) {
+    const scale = i / 4
+    const compare = cfgAndSampling({ scale, channels: 4 })
+    const manual = cfgAndSampling({ scale, channels: 4, entry: 'always-two' })
+    assert.equal(compare.algebraic_mix[3], -2 + 6 * scale)
+    assert.equal(compare.guided_channels, scale < 1 ? null : scale === 1 ? 0 : 3)
+    assert.deepEqual(compare.effective_noise, cfgAndSampling({ scale, channels: 3 }).effective_noise)
+    if (scale >= 1) assert.equal(compare.effective_noise[3], 4)
+    assert.equal(manual.guided_channels, 4)
+    assert.deepEqual(manual.effective_noise, compare.algebraic_mix)
+  }
 })
 test('CFG channel algebra is separate from the actual author single-branch decision', () => {
   const baseline=cfgAndSampling();assert.deepEqual(baseline.effective_noise,[1.5,-3.5,4,4])

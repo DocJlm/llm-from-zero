@@ -99,11 +99,15 @@ export function cfgAndSampling({ scale = 1.5, channels = 3, entry = 'author-ddp'
   // A rejected configuration still has an algebraic mix, but no executed sampling budget.
   const validExecution = entry !== 'author-ddp' || scale >= 1
   const branches = validExecution ? (entry === 'author-ddp' && scale === 1 ? 1 : 2) : null
+  // The archived wrapper always guides the first three noise channels.
+  // The four-channel algebra is available for comparison independently of the selected entry.
+  const guided = !validExecution ? null : branches === 1 ? 0 : entry === 'author-ddp' ? 3 : channels
   const rounds = validExecution ? Math.ceil(images / (world * batch)) : null
   const actual = validExecution ? rounds * world * batch : null
   return { conditional, unconditional, algebraic_mix: mixed,
     valid_execution: validExecution, rejection_reason: validExecution ? null : 'Author sample_ddp requires cfg_scale >= 1 before sampling.',
-    effective_noise: validExecution ? (branches === 1 ? conditional : mixed) : null,
+    guided_channels: guided,
+    effective_noise: validExecution ? conditional.map((v, i) => i < guided ? mixed[i] : v) : null,
     branches, rounds, planned_images: images, actual_images: actual, extra_images: validExecution ? actual - images : null,
     network_calls: validExecution ? rounds * world * steps : null, branch_sample_evaluations: validExecution ? actual * steps * branches : null,
     author_entry_contract: { source: 'https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/sample_ddp.py#L80-L81', minimum_cfg_scale: 1, dual_branch_condition: 'cfg_scale > 1' },
