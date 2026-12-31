@@ -1,5 +1,14 @@
 # 基础组外部入口核查
 
+## 2026-12-31 七份未取得的外部材料按已确认的首版范围处理
+
+用户确认，找不到的这批外站原件可以略过。本次仅对下列七个外站原件应用这项调整。它们保留“未取得、未通读”的原始状态，不计入通读数，不作为首版发布的前置条件。仓库内的相关教程、配套练习和本书采用的材料仍逐份核查。
+
+- [六个 Hydro 链接](foundations-hydro-20261213.json)分别对应[课表](https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/schedule/)第一至六章。课程页说明进入作业域有成员要求。[当期学习规则](https://datawhalechina.github.io/learn-python-the-smart-way-v2/Schedule/team_learning/)中安装环节免编程作业，不能据此扣掉后面六章中的一章。没有注册、入域或认领作业。没有把学习者笔记写成原题。
+- [第十份课堂 Colab](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO?usp=sharing)保留原始文件号。[已读讲义和留存文件](leedl-axis-20261227.md)按实际版本与范围记录，不替代课堂文件。书中的例子不引用未取得的内容。
+
+此前各日的余项是当时的状态。若以后原件另行提供，可再核指定版本的差异。
+
 ## 2026-12-31 课表调试原文已读，仍缺七份外站原件
 
 指定的 [CSDN 调试文章](https://blog.csdn.net/limafang/article/details/133146469)已从原地址取得并通读，包含代码、输出、命令表及 16 张教学图。见[逐节阅读和两版对照](p2s-csdn-20261231.md)与[来源清单](../manifests/p2s-csdn-20261231.json)。与此前读过的讲者博客合并计一次，不增加第二套教程。没有据此确认课程视频所用的版本。

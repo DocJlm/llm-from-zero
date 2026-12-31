@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-31 首版外部原件范围与第 1112 课
+
+用户已确认，未能取得的[六组 Hydro 和 HW10 课堂原件](research/reading/foundations-external-access.md)可以略过。七项保留未通读状态，不再作为发布前置条件，不需要再索取。此调整只涉及这七项。
+
+[七十条作业版本复核](research/reading/task-variants-20261231.md)已在 `0523686ec` 推送。第 1112 课[反查验证题数](docs/zh-cn/course/11-reinforcement/evaluating-reasoning-training.md#score-counts)在 `195eeacd4`，六次受控输入、12 项测试、八组浏览器操作和 560 页内存检索的实际范围见[复核记录](research/first-edition-review/score-counts-20261231.md)。检索现有 9,910 节。读者版需在上一整站之后纳入第 504、606、206、210、1112 课和发布程序的改动。继续核所用材料与分发条件、整站和最终线上结果。
+
 ## 2026-12-31 日志顺序、新的发布检查和旧稿的本地占用
 
 补读了[课表指定的调试文章](research/reading/p2s-csdn-20261231.md)，与讲者博客核了 27 段代码、命令或输出和 16 张图，按同一份教学内容处理。[外站余项](research/reading/foundations-external-access.md)降至七份，六组 Hydro 作业和 HW10 课堂 Colab 原文件仍未读到。
