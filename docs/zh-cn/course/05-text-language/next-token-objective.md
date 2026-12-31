@@ -358,6 +358,27 @@ python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-ta
 python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-tail --lookback 2
 ```
 
+### 两批都计八次，哪个位置漏算了？ {#window-holes}
+
+只接一篇短文，把十个位置依次写成 0 到 9。每个窗口取四个输入，右移一格取四个标签。一个批次装两个窗口，先按起点排好，不打乱。**步长**是相邻窗口的起点相差几个位置。
+
+第一条都用 0、1、2、3 预测 1、2、3、4。第二条从哪里开始？
+
+| 步长 | 第二条的输入位置 | 第二条的目标位置 | 整批漏掉的目标位置 |
+| --- | --- | --- | --- |
+| 4 | 4、5、6、7 | 5、6、7、8 | 9 |
+| 5 | 5、6、7、8 | 6、7、8、9 | 5 |
+
+两批的标签形状都是 `[2,4]`。步长从 4 增到 5，原来那道“看到位置 4，猜位置 5”的题换成了“看到位置 8，猜位置 9”。位置 5 虽然还出现在输入里，却没再当过目标。这里换掉的是一个**计分位置**。另外三个共同目标看到的前文也变了。比如猜位置 6 时，第一种能看位置 4、5，第二种只能看位置 5。
+
+<details><summary>现在去掉位置 9，哪种步长还能凑满一批？</summary>
+
+只剩步长 4。步长 5 的第二个窗口仍能读到四个输入，但最后一个输入 8 已经没有右邻。若数据集只保留完整窗口，第二条就没了。若加载器还要求每批必须满两条，剩下的第一条也交不出去。看见零个批次时，要分两步查，先数完整窗口，再看是否丢弃了最后一个不满的批次。
+
+</details>
+
+对照一份[章节代码](https://github.com/datawhalechina/llms-from-scratch-cn/blob/0c6bdb805bfc7b5bd5f23b641daf81d126e16c25/Codes/ch02/01_main-chapter-code/ch02.ipynb)和它的[精简入口](https://github.com/datawhalechina/llms-from-scratch-cn/blob/0c6bdb805bfc7b5bd5f23b641daf81d126e16c25/Codes/ch02/01_main-chapter-code/dataloader.ipynb)。找到最后一次调用 `create_dataloader_v1` 的地方。前者步长为 5，按顺序取。后者步长为 4，还会按默认设置打乱。两处都把八个窗口装成一批，最后都显示 `[8,4,256]`，连用来记录位置的表也不一样大。到[第 606 课](/zh-cn/course/06-transformer/decoder-block#unused-position-rows)可以亲手查查，表里有几行真正参加了这次预测。
+
 ## 先复算一次更新 {#verify-step}
 
 Lab21把三条文档 `AI`、`AI A`、`我学AI` 放在同一批中，形状为$(3,8)$，有效目标数为$2+3+8=13$。

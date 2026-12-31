@@ -42,6 +42,10 @@ sources:
     version: v7，第3.1—3.5节；原结构与本章decoder-only选择的区别
 ---
 
+<script setup>
+import PositionRowsLab from '../../../.vitepress/theme/components/PositionRowsLab.vue'
+</script>
+
 # 把模块接起来：一个完整的微型解码器
 
 现在可以把之前分开计算的部件接到一起了。给模型 `[<bos>, 我, 学, AI]`，它要在四个位置各输出一行词表分数。位置 0 只知道句子开始，位置 1 知道“我”，位置 2 知道“我学”，位置 3 知道“我学 AI”。对应标签依次是 `[我, 学, AI, <eos>]`。
@@ -325,6 +329,30 @@ with torch.no_grad():
 两条样本的第一个输入都是 `<bos>`，位置都是 0。此处的七个分数应当一样。`targets.unsqueeze(-1)` 给每个位置放一个列号，`gather` 就取出该列的对数概率。去掉末尾大小为 1 的轴，得到两行、每行四个损失。这里八项都参加评分。
 
 第一条样本要读第 1 列“我”，第二条要读第 2 列“你”，列号从 0 开始。两项损失分别约为 **1.920814** 和 **2.051093**。先拿报告里 `batch.first_position_logits` 的这两列相减，再把两项损失反过来相减。两次都是约 **0.130279**，因为它们减去的对数归一化项相同。若你两次都读到了第 3 列“学”，回到构造标签的地方找找，是谁又往后移了一次。
+
+### 位置表里没查过的行，为什么也变了？ {#unused-position-rows}
+
+[第 504 课的两份代码](/zh-cn/course/05-text-language/next-token-objective#window-holes)都只查位置 0 至 3。每行有 256 个数，查完都拿到 `[4,256]`。可一份预先建了 4 行，另一份建了 1,024 行。后者多存了 $(1024-4)\times256=261120$ 个参数。只看查表结果的形状，看不出这笔差额。
+
+现在用 Lab28 做一组对照。把模型的位置表从 8 行缩到 4 行，逐项复制前四行和其余参数，让两版的因果遮罩在共同范围内相同。所有样本都从位置 0 开始，最长四个输入，两个模型算出的词表分数完全相同。参数数目却从 1,936 降到 1,904。试着再送入第五个位置，只有大表那一版能接住。
+
+**先猜再点。** 看大表里编号 6 的行。为了方便看变化，事先把它的第一个数写成了 8。输入四个位置时，编号 6 连一次都没查过。下面单独给整张位置表做一次 AdamW 更新。把权重衰减打开，这个 8 会动吗？
+
+<PositionRowsLab />
+
+<details><summary>第 6 号行的梯度是 0，为什么 8 变成了 7.75？</summary>
+
+这次损失只通过前四行依赖位置表。反向传播为整张表算出了一张同样大的梯度表，后四行全为 0。优化器刚创建，没有过去的更新积累，这几行从梯度得到的改变量也都是 0。
+
+但我们还让 AdamW 对整张表做[权重衰减](/zh-cn/course/04-neural-networks/optimizers-and-learning-rate)。学习率取 $1/8$，衰减系数取 $1/4$。这两个数特意放大，便于手算。每个参数先乘 $1-(1/8)\times(1/4)=31/32$。所以第 6 号行的第一个数变成 $8\times31/32=7.75$。关掉衰减再从同一起点试一次，它就停在 8。
+
+换到第 3 号行，来回切换输入长度 3 和 4。长度为 4 时，它也被查到了。此时还要看梯度，单靠乘 $31/32$ 算不出更新后的数值。
+
+</details>
+
+这里用的是一整张可训练的表。若这个参数的梯度字段整项为 `None`，本例的 PyTorch 优化器会跳过它。也有训练程序把位置表放进不衰减的参数组。读代码时可以从 [nanoGPT 的参数分组](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/model.py#L238-L258)查起，再看 [AdamW 怎样启用解耦衰减](https://github.com/pytorch/pytorch/blob/v2.9.1/torch/optim/adamw.py#L34-L55)、[怎样选出有梯度的参数](https://github.com/pytorch/pytorch/blob/v2.9.1/torch/optim/adam.py#L134-L154)和[哪一步乘了衰减因子](https://github.com/pytorch/pytorch/blob/v2.9.1/torch/optim/adam.py#L375-L393)。
+
+要复算，使用带有 PyTorch 的环境，在仓库根目录执行 `python -I -B research/first-edition-review/position-rows-20261231.py`。它读取 Lab28 的模型定义和两条短句，逐个检查长度 1 到 4 的分数、梯度和更新结果。这个附加实验单独创建优化器，原来的 Lab28 前向示例仍然不更新参数。
 
 ## 怎样对应到 nanoGPT 的真实代码
 
