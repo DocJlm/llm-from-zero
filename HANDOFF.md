@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-31 日志顺序、新的发布检查和旧稿的本地占用
+
+补读了[课表指定的调试文章](research/reading/p2s-csdn-20261231.md)，与讲者博客核了 27 段代码、命令或输出和 16 张图，按同一份教学内容处理。[外站余项](research/reading/foundations-external-access.md)降至七份，六组 Hydro 作业和 HW10 课堂 Colab 原文件仍未读到。
+
+作者 `3ae965f6d` 补写[第 206 课](docs/zh-cn/course/02-computer-python/exceptions-and-debugging.md#first-log-setting)和[第 210 课](docs/zh-cn/course/02-computer-python/notebooks-and-scripts.md#log-in-kernel)。[实验和检索](research/first-edition-review/log-settings-20261231.md)含六次脚本运行、三个实际内核、两页八组局部预览和 18 项 Node 测试。560 页内存索引共 9,909 节，六个新问题均唯一命中，236 个旧目标排名保持。没有新增讲解音频。
+
+[发布前后清单核对](research/first-edition-review/release-inventory-20261231.md)已能检出额外上传物。发布工具 41 项测试通过。后续读者版从作者 `ca3a73f2f`、读者 `2fc3c424b` 的[整站基线](research/first-edition-review/reader-receipt-20261231.md)接入其后的维护变更，含 504、606、206、210 四课和新版检查工具。旧回执未覆盖改稿。继续核所用材料、技术审校和正式分发条件，首版尚未公开。
+
+[按需取回工具](research/first-edition-review/lesson-copies-20261231.py)在核到私有 main 为 `7d818c076` 后收起 4,826 份工作区副本，含 73 份候选课稿、2,600 份条件扩散实验的计划与回执、2,153 份运行日志及输出。逐份核过 Git 字节，文件长度合计 9,946,091 字节，原分配估算为 23,826,432 字节。收起后作者索引有 71,049 个按需路径，包括 201 个现用 ZIP 和 20 个留档 ZIP。旧恢复库三份数据仍在，未计入本次节省。要按旧路径读取这一批时运行 `python -B -X utf8 research/first-edition-review/lesson-copies-20261231.py open`。用毕在干净且推送完毕的主线换成 `close`，只核状态用 `check`。
+
+在当前稀疏检出下重跑[扩散图片核对](scripts/check-diffusion-images.py)，3,456 个输出与网页评分复算完成，三份派生记录与仓库逐字节相同。另跑日志核对的六次独立进程通过。后续读者构建要保留新增的 [Notebook 映射](research/manifests/notebook-pairs-20261231.json)、[位置表脚本](research/first-edition-review/position-rows-20261231.py)和 [Lab28 源码](labs/28-transformer-block/decoder.py)，供新增测试读入。
+
 ## 2026-12-31 两个窗口的标签与位置表中没有查过的行
 
 [十一组 Notebook 映射](research/reading/notebook-pairs-20261231.md)已在作者 `7e75e0854` 按固定对象核对，涉及 21 份不同文件。只对原登记做差异检查和定向复读。看第 504、606 课时，先追同一份数据加载函数在两处的实际调用。窗口步长、是否打乱、位置表行数都不同，最后打印的形状却相同。
