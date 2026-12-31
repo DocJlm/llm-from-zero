@@ -164,6 +164,13 @@ export function buildDownloadIndex(sizeOf) {
   }
 
   // A file retired as an independent download can still be bundled inside a newer ZIP.
+  const archived = JSON.parse(read('docs/.vitepress/archived-notices.json'))
+  for (const [field,name] of [['book','BOOK-LICENSE.txt'],['notice','THIRD_PARTY_NOTICES.txt']]) {
+    const bytes=readFileSync(resolve('docs/public/notices', name))
+    check(createHash('sha256').update(bytes).digest('hex')===archived[field], 'historical notice: '+name)
+  }
+  const companions=new Map(archived.archives.map(row=>[row.sha256,row]))
+  check(companions.size===archived.archives.length && companions.size===9,'historical notice count')
   const family = path => path.replace(/-v\d+\.zip$/, '')
   for (const {path,sha256:hash,bytes,previousSha256} of JSON.parse(read(planFile)).history) {
     const matches = [...active.keys()].filter(p=>family(p)===family(path))
@@ -171,6 +178,16 @@ export function buildDownloadIndex(sizeOf) {
     const item = active.get(matches[0])
     const name=basename(path)
     const nested=owners.get(hash)
+    const record=companions.get(hash)
+    if (record) {
+      check(record.path===path && /^(?:[a-z0-9-]+\/)?(?:BOOK-LICENSE\.md|LICENSE(?:\.md)?)$/.test(record.member),
+        'historical licence location: '+path)
+      const owner=nested ? packages.find(p=>p.inside.includes(nested)) : item
+      check(owner,'historical notice owner '+path)
+      owner.archivedNotices ??= {}
+      owner.archivedNotices[hash]=record.member
+      companions.delete(hash)
+    }
     if (nested) {
       check(basename(nested.path)===name && !nested.retired,name)
       nested.retired=item.name
@@ -186,6 +203,7 @@ export function buildDownloadIndex(sizeOf) {
       item.older.push({name,hash:previousSha256})
     }
   }
+  check(!companions.size,'unmatched historical notice')
   return packages
 }
 
@@ -193,7 +211,8 @@ export default {
   watch: ['./catalog.json','../../recorded-paths.json','../../tensor-files.json',
           '../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
-          '../../application-versions.json','../../voice-version.json','../../notice-versions.json',
+          '../../archived-notices.json','../../../public/notices/BOOK-LICENSE.txt',
+          '../../../public/notices/THIRD_PARTY_NOTICES.txt','../../application-versions.json','../../voice-version.json','../../notice-versions.json',
           '../../../../scripts/pages-downloads.json'],
   load
 }

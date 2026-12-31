@@ -6,7 +6,7 @@ import { data as media } from '../data/media-index.data.js'
 import { lookupMaterial } from '../utils/media-index.mjs'
 import { galleryRoot, chainRoot } from '../utils/diffusion-previews.mjs'
 import MediaSources from './MediaSources.vue'
-import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope, tensorFiles } from '../utils/lab-downloads.mjs'
+import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope, tensorFiles, archivedLicense } from '../utils/lab-downloads.mjs'
 
 const mode = ref('file')
 const preview = ref('')
@@ -33,6 +33,7 @@ const example = computed(() => recordedPath(result.value))
 const files = computed(() => tensorFiles(result.value))
 const source = computed(() => result.value?.pkg || result.value?.sameName)
 const scope = computed(() => noticeScope(result.value))
+const oldLicense = computed(() => archivedLicense(result.value))
 const memberLabel = computed(() => {
   if (result.value?.kind !== 'member') return ''
   if (!result.value.name.endsWith('.whl')) return '匹配包内文件'
@@ -196,6 +197,13 @@ async function checkFile(files) {
             download="browser-MIT.txt">浏览器代码许可</a>，和安装文件放在一起。原 ZIP 和包内清单请照旧保留。
         </div>
         <div v-else-if="result.kind==='retired'">现用包为 {{ source.name }}。请回实验页核对版本和用法。</div>
+        <div v-if="oldLicense" class="archive-notice">
+          解压后，<span class="filename">{{ oldLicense }}</span> 里的链接指向同目录的
+          <span class="filename">THIRD_PARTY_NOTICES.md</span>。这份 ZIP 没有附上该文件。
+          <span v-if="result.kind==='member'">外层 ZIP 已附这份说明。若只保留了内层包，</span>
+          <span v-else>若手头没有这份说明，</span>可以<a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')"
+            download="THIRD_PARTY_NOTICES.md">下载与这版配套的来源与修改说明</a>，放在许可文件旁。请保留原 ZIP，不要覆盖已有的同名文件。
+        </div>
         <div v-if="result.kind==='original'">同名现用包的摘要已经改变。请先看<a href="#lab-package-revisions">版本说明</a>。</div>
       </div>
     </div>

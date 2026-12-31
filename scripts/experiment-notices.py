@@ -424,6 +424,16 @@ def size_index(report):
                              for h,row in sorted(values.items()))+"\n}\n").encode("ascii")
 
 
+def archive_notes(report):
+    # A copy of today's notice is appropriate only for these reviewed versions.
+    # Revisit the historical comparison before changing any of the identities.
+    records=[dict(path=item['path'],sha256=item['sha256'],member=key)
+             for item in report['history'] for key in item['supplement']]
+    payload=dict(book=report['book'],notice=report['notice'],archives=records)
+    need(len(records)==9 and len({r['sha256'] for r in records})==9,'review archived licence neighbours')
+    return (json.dumps(payload,ensure_ascii=False,indent=2)+'\n').encode()
+
+
 def main():
     args=ArgumentParser(description=__doc__)
     args.add_argument("--write",action="store_true")
@@ -432,6 +442,9 @@ def main():
                       help="use local Git objects for skip-worktree omissions and compare present ZIPs with the index")
     options=args.parse_args()
     report=generate(indexed_archives() if options.git_archives else None)
+    archive_file=ROOT/'docs/.vitepress/archived-notices.json'
+    need(archive_file.read_bytes()==archive_notes(report),
+         'archived-notices.json differs. Verify the matching historical notice before editing it.')
     outputs={"experiment-packages.txt":present(report),"THIRD_PARTY_NOTICES.txt":NOTICE.read_bytes(),
              "BOOK-LICENSE.txt":LICENSE.read_bytes()}
     for name,raw in outputs.items():

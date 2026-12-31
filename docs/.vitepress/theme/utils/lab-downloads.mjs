@@ -2,6 +2,7 @@
 export const MAX_FILE_BYTES = 80 * 1024 * 1024
 
 export function normalizedSHA256(value) {
+  if (typeof value !== 'string') return ''
   const hex = value.trim().toLowerCase()
   return /^[0-9a-f]{64}$/.test(hex) ? hex : ''
 }
@@ -36,6 +37,12 @@ export function recordedPath(result) {
 
 export function tensorFiles(result) {
   return isCurrent(result) ? result.pkg.inventory ?? null : null
+}
+
+// A name or the current outer package alone cannot identify a historical archive.
+export function archivedLicense(result) {
+  if (!result?.pkg || !['retired','member'].includes(result.kind)) return null
+  return result.pkg.archivedNotices?.[result.hash] ?? null
 }
 
 export function noticeScope(result) {

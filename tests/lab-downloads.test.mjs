@@ -2,11 +2,11 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {webcrypto,createHash} from 'node:crypto'
-import loader from '../docs/.vitepress/theme/data/lab-downloads.data.js'
-import {normalizedSHA256,identifyDownload,fileSHA256,MAX_FILE_BYTES,noticeScope} from '../docs/.vitepress/theme/utils/lab-downloads.mjs'
+import {packs} from './support/download-data.mjs'
+import {skippedInputs,readInput} from './support/sparse-inputs.mjs'
+import {normalizedSHA256,identifyDownload,fileSHA256,MAX_FILE_BYTES,noticeScope,archivedLicense} from '../docs/.vitepress/theme/utils/lab-downloads.mjs'
 
 const read = p=>readFileSync(new URL('../'+p,import.meta.url))
-const packs = loader.load()
 const find = (s,name)=>identifyDownload(packs,s,name)
 const sha = bytes=>createHash('sha256').update(bytes).digest('hex')
 const byHash = new Map(packs.map(p=>[p.hash,p]))
@@ -14,6 +14,30 @@ const updates=JSON.parse(read('docs/.vitepress/application-versions.json'))
 const voice=JSON.parse(read('docs/.vitepress/voice-version.json'))
 const supplements=JSON.parse(read('docs/.vitepress/notice-versions.json'))
 const previousToCurrent=new Map([...updates,voice,...supplements].map(row=>[row.previous,row.current]))
+
+test('nine exact archived ZIPs locate the notice beside their licence without matching a name alone',()=>{
+  const notes=JSON.parse(read('docs/.vitepress/archived-notices.json'))
+  assert.equal(notes.notice,sha(read('THIRD_PARTY_NOTICES.md')))
+  assert.equal(notes.book,sha(read('LICENSE.md')))
+  const expected=new Map(notes.archives.map(r=>[r.sha256,r.member]))
+  assert.equal(expected.size,9)
+  const {history}=JSON.parse(read('scripts/pages-downloads.json'))
+  const types=[]
+  for(const {path,sha256} of history){
+    const record=find(sha256.toUpperCase(),'renamed.zip')
+    assert.equal(archivedLicense(record),expected.get(sha256)??null)
+    if(expected.has(sha256))types.push(record.kind)
+    assert.equal(archivedLicense(find('0'.repeat(64),path.split('/').at(-1))),null)
+  }
+  assert.equal(types.filter(t=>t==='member').length,3)
+  assert.equal(types.filter(t=>t==='retired').length,6)
+  for(const p of packs){
+    for(const id of [p.hash,p.original,...p.inside.map(r=>r.hash),...p.older.map(r=>r.hash)]){
+      if(id)assert.equal(archivedLicense(find(id)),expected.get(id)??null)
+    }
+  }
+  for(const value of ['',null,undefined,'n/a'])assert.equal(archivedLicense(find(value)),null)
+})
 
 test('only the four exact earlier downloads receive the missing notice guidance',()=>{
   assert.equal(packs.filter(p=>p.beforeNotice).length,4)
@@ -204,7 +228,7 @@ test('both same-name wheels have distinct parent packages and installation guide
 
 test('match only the complete digest, even when a file is renamed or labelled as a different known ZIP',async()=>{
   const path='docs/public/labs/answer-windows/answer-windows.zip'
-  const bytes=read(path)
+  const bytes=readInput(path,skippedInputs([path],p=>p===path))
   const h=await fileSHA256(new Blob([bytes]),webcrypto.subtle)
   assert.equal(h,sha(bytes))
   assert.equal(find('  '+h.toUpperCase()+'\n','shop-count-v1.zip').name,'answer-windows.zip')
