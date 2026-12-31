@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-31 两个窗口的标签与位置表中没有查过的行
+
+[十一组 Notebook 映射](research/reading/notebook-pairs-20261231.md)已在作者 `7e75e0854` 按固定对象核对，涉及 21 份不同文件。只对原登记做差异检查和定向复读。看第 504、606 课时，先追同一份数据加载函数在两处的实际调用。窗口步长、是否打乱、位置表行数都不同，最后打印的形状却相同。
+
+作者 `8f67a59d2` 增补[第 504 课](docs/zh-cn/course/05-text-language/next-token-objective.md#window-holes)与[第 606 课](docs/zh-cn/course/06-transformer/decoder-block.md#unused-position-rows)。[CPU 对照和实际检查](research/first-edition-review/position-rows-20261231.md)核到 1,904 和 1,936 个参数。未查到的一行梯度为零，第一步用权重衰减时从 8 变到 7.75。两页局部预览在四个宽度和两种字号下各核 96 个状态。24 项 Lab28 自检和 11 项 Node 测试通过。560 页的内存搜索索引为 9,907 节，六条新增查询全部首项命中，230 个原目标排名保持。两次临时预览已撤去，201 个包仍按需读取。
+
+后续读者版从作者 `ca3a73f2f`、读者 `2fc3c424b` 的[整站基线](research/first-edition-review/reader-receipt-20261231.md)继续。纳入其后的维护变更和两课新内容。旧版对第 606 课整页摘要的断言不适用于改稿，现有[两课核对程序](research/first-edition-review/position-rows-20261231-check.py)先验新版，再还原旧范围复查。后续整站还要复核新增小节、练习和检索。八份外站原件、采用材料的审校和正式分发条件仍单列，未公开。
+
 ## 2026-12-31 从本机空仓库复核整站和旧下载包
 
 固定作者 `ca3a73f2f`、读者 `2fc3c424b`。[完整接收](research/first-edition-review/reader-history-20261231.md)的 2,303 次提交、140,719 个对象通过严格检查。接收端独立，发送侧重建仍用本机作者材料。[整站核对](research/first-edition-review/reader-receipt-20261231.md)含 560 个页面、17 编 180 节课、906 项学习目标、201 个下载包、9,905 个检索小节。1,225 项站点测试、8 项归档署名测试、33 项发布工具测试通过。在两种宽度逐课检查 360 次。核对 766 个回环地址和 [6,263 个部署文件](research/first-edition-review/reader-capacity-20261231.md)。已纳入第 1510 课、提示音来源和[历史包的署名文件](research/first-edition-review/archived-notices-20261231.md)，没有新增讲解音频。
