@@ -1,5 +1,11 @@
 # 基础组外部入口核查
 
+## 2026-12-31 课表调试原文已读，仍缺七份外站原件
+
+指定的 [CSDN 调试文章](https://blog.csdn.net/limafang/article/details/133146469)已从原地址取得并通读，包含代码、输出、命令表及 16 张教学图。见[逐节阅读和两版对照](p2s-csdn-20261231.md)与[来源清单](../manifests/p2s-csdn-20261231.json)。与此前读过的讲者博客合并计一次，不增加第二套教程。没有据此确认课程视频所用的版本。
+
+余项为[六组 Hydro 课表作业](foundations-hydro-20261213.json)和 [HW10 课堂 Colab](https://colab.research.google.com/drive/1BcYS4bAInDCTo4Ilsc6w4o_SEoFTuHSO?usp=sharing)。本次网页访问没有返回这七份正文，按原地址分别做公开页面抽取也未返回内容。用课堂文件号向已连接的 Drive 查询元数据，收到 404 notFound。这只说明本次未取得。[课程站的作业讲义和同题副本](leedl-axis-20261227.md)保留原范围。以下按当时状态保留，各日期的“八份”不再表示当前余项。
+
 ## Mo 课程目录能证明是同一批作业吗
 
 2026-12-31。重新核对固定版 [README 第 10 行](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/README.md#L10)和[课表第 7 至 12 行](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md#L7-L12)。本地两份原件的 Git 文件对象号、字节数与同版清单逐项吻合。前者指向 [Mo 课程](https://momodel.cn/classroom/class/659fb7610d52022658248509)，其介绍页也链接回这个 GitHub 仓库。
