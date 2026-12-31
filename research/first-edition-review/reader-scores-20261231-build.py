@@ -11,7 +11,21 @@ last=import_module('reader-delivery-20261230-build')
 change=import_module('reader-scores-20261231-history')
 driver=change.prior.driver
 prev,git,h,p=driver.prev,driver.git,driver.h,driver.p
-DECODER=change.prior.DECODER
+FIRST_DRIVER='6899265c5dc62f197d4b6ef6cabd2888be5e3cb4eca418f24db41e219d713120'
+EARLY={'install','catalog','nonwriting','tests','origins','media-packs','tensor-files','voice',
+       'messages','notices','notices-index','archive-fixtures','publish','records','profiles','greedy-rounding'}
+DECODER="""from importlib import import_module
+from pathlib import Path
+import json,sys
+root=Path.cwd()
+sys.path.insert(0,str(root/'research/first-edition-review'))
+check=import_module('position-rows-20261231-check')
+legacy=import_module('decoder-calls-20261229')
+prior=json.loads(legacy.OUT.read_bytes())
+assert prior['torch']==str(legacy.torch.__version__)
+check.verify()
+check.replay()
+"""
 revision=change
 PY=[sys.executable,'-B','-X','utf8']
 
@@ -39,6 +53,31 @@ def checked(work):
 select_inputs=last.select_inputs
 
 
+def with_lesson_sources(repo,tip,callback):
+    # The extra lesson examples need two modules beyond the files opened by the Node suite.
+    from contextlib import ExitStack
+    from hashlib import sha256
+    import os
+    paths=['labs/20-text-tokenization/text_tokenization.py','labs/21-language-objectives/language_objectives.py']
+    checked={}
+    def release(p,raw):
+        assert p.resolve(strict=True)==p and p.stat().st_nlink==1 and p.read_bytes()==raw
+        p.unlink()
+    with ExitStack() as temporary:
+        for key in paths:
+            p=repo/key
+            assert p.parent.resolve(strict=True)==p.parent and not os.path.lexists(p)
+            assert git(repo,'ls-files','-t','-z','--',key)==('S '+key+chr(0)).encode()
+            raw=git(repo,'show',tip+':'+key)
+            assert raw==git(ROOT,'show',change.PIN+':'+key)
+            with p.open('xb') as stream:stream.write(raw)
+            temporary.callback(release,p,raw)
+            checked[key]=sha256(raw).hexdigest()
+        log=callback()
+    assert all(not os.path.lexists(repo/key) for key in paths)
+    return checked,log
+
+
 def stage(work,lint,cpu):
     repo,updated,selection=checked(work)
     assert digest(lint)==h.b.step.ship.LINTER_SHA and not (work/'build.json').exists()
@@ -63,7 +102,10 @@ def stage(work,lint,cpu):
             stamp=prev.command(repo,work,name,cmd,env)
             write(receipt,dict(**stamp,tip=tip,program=digest(SELF)))
         result=read(receipt)
-        assert result['program']==digest(SELF) and result['log']==digest(log)
+        # Reuse only the exact earlier steps from this same checkout, with the old driver recorded.
+        if result['program']!=digest(SELF):
+            assert name in EARLY and result['program']==FIRST_DRIVER
+        assert result['log']==digest(log)
         assert result['exit']==0 and result['tip']==tip
         tasks[name]=result
         return log.read_text('utf8','replace')
@@ -136,7 +178,13 @@ def stage(work,lint,cpu):
     profiles=step('profiles',PY+['scripts/verify-profile-copies.py','--path','labs/67-training-profiling/results/reference-v1/report.json'])
     assert tip in profiles and '346' in profiles and '读者副本' in profiles and '0412ad72cdb7' in profiles
     step('greedy-rounding',py+['research/first-edition-review/reader-parts01-08-20261229.py','--reader-rounding','--torch'])
-    step('decoder-calls',py+['-c',DECODER])
+    assert tasks.keys()==EARLY
+    for key in ['position-rows-20261231-check.py','position-rows-20261231.py','decoder-calls-20261229.py']:
+        path=HERE/key
+        rel=path.relative_to(ROOT).as_posix()
+        assert path.read_bytes()==(repo/rel).read_bytes()==git(repo,'show',tip+':'+rel)
+    inputs,replay=with_lesson_sources(repo,tip,lambda:step('decoder-calls',py+['-c',DECODER]))
+    assert 'matched original lessons' in replay and 'plus 605/606 replay' in replay
     print('complete Node suite',total,flush=True)
     step('mistral-five',PY+['research/first-edition-review/mistral-five-20261229.py'])
     prev.verify(repo,tip)
@@ -167,7 +215,7 @@ def stage(work,lint,cpu):
     prev.verify(repo,tip)
     change.paired(work)
     result=dict(source=tip,private=revision.PIN,driver=digest(SELF),installed=len(installed),actions=tasks,
-                selection=selection,additional=extra,uploaded=False,tests=total,messages=messages,publishing=41,manifest=proof['manifest_sha256'],
+                selection=selection,additional=extra,lessonSources=inputs,uploaded=False,tests=total,messages=messages,publishing=41,manifest=proof['manifest_sha256'],
                 transport=transport,heapMiB=5760,borrowedBase=True,fullIndependent=False,independentDelta=True)
     write(work/'finished-build.json',result)
     (work/'finished-build.json').replace(work/'build.json')

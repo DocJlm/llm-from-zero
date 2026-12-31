@@ -65,6 +65,8 @@ def check_build(data):
     assert spec['source']==tip and len(spec['inputs'])==4 and spec['bytes']==43044
     assert spec['selected']==build['selection']['files']['selected']+4>11002
     assert build['driver']==digest(builder.SELF) and not build['uploaded'] and build['independentDelta']
+    assert set(build['lessonSources'])=={'labs/20-text-tokenization/text_tokenization.py','labs/21-language-objectives/language_objectives.py'}
+    assert all(sha(git(ROOT,'show',change.PIN+':'+n))==h for n,h in build['lessonSources'].items())
     assert build['tests']==1231 and build['publishing']==41 and build['installed']==249
     assert set(build['actions'])==set(change.receipt['build']['actions'])|{'archive-fixtures','notices-index'}
     msg=build['messages']
@@ -76,8 +78,10 @@ def check_build(data):
     for path,row in update['packages'].items():
         assert row['current']==sha(git(ROOT,'show',change.FIRST+':docs/public/'+path))
         assert row['current']==sha(git(ROOT,'show',change.PIN+':docs/public/'+path))
-    for row in build['actions'].values():
-        assert row['exit']==0 and row['tip']==tip and row['program']==build['driver']
+    for action,row in build['actions'].items():
+        assert row['exit']==0 and row['tip']==tip
+        if row['program']!=build['driver']:
+            assert action in builder.EARLY and row['program']==builder.FIRST_DRIVER
     checked=build['transport']
     prepared=checked['prepared']
     manifest=build['manifest']
@@ -258,6 +262,16 @@ def check_build(data):
     assert uploaded_input['excluded']==sorted(prepared['excluded']) and uploaded_input['tar']['flags']==verifier.FLAGS
     assert uploaded_input['pins']==verifier.declarations(ROOT/'.github/workflows/pages.yml',False)
     assert uploaded_input['tar']['sampleIncluded']==4 and uploaded_input['tar']['sampleExcluded']==5
+    graph=data['graph']
+    assert graph['program']==digest(SELF.with_name('reader-scores-20261231-coverage.py'))
+    assert graph['mappings']==digest(SELF.with_name('reader-scores-20261231-pairings.json'))
+    assert graph['reference']==digest(HERE/'approved-models-20261227.json')
+    assert graph['source']==tip and graph['private']==change.PIN and graph['manifest']==manifest and not graph['uploaded']
+    assert graph['groups']==read(HERE/'approved-models-20261227.json')['counts'] and len(graph['groups'])==29
+    assert all(graph['modelLinks'][kind]==103 for kind in ('paper','course','lab'))
+    assert not graph['unreachable'] and graph['depth']=={'0':180,'1':373}
+    assert graph['articles']==dict(course=180,paper=152,lab=117,model=103,resource=1)
+    assert len(graph['paperLinks'])==152 and sum(t[0]=='manual' for t in graph['paperLinks'].values())==7
     audio=data['audio']
     assert audio['source']==tip and audio['manifest']==manifest and audio['private']==change.PIN
     assert audio['program']==digest(SELF.with_name('reader-scores-20261231-audio.py'))
@@ -365,7 +379,7 @@ def finish(work):
               addresses=read(work/'addresses.json'),served=read(work/'served.json'),
               downloads=read(work/'download-check.json'),
               pages=read(work/'pages.json'),search=read(work/'delivery-search.json'),routes=read(work/'routes.json'),browser=reports,
-              uploadInput=read(work/'upload-input.json'),scores=read(work/'reader-scores.json'),audio=read(work/'checked-audio.json'),borrowedBase=True,fullIndependent=False,independentDelta=True,uploaded=False)
+              graph=read(work/'reader-coverage.json'),uploadInput=read(work/'upload-input.json'),scores=read(work/'reader-scores.json'),audio=read(work/'checked-audio.json'),borrowedBase=True,fullIndependent=False,independentDelta=True,uploaded=False)
     check(data)
     report=json.dumps(data,ensure_ascii=False)
     assert work.name not in report and work.parent.name not in report
