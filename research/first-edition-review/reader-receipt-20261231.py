@@ -1,0 +1,321 @@
+"""Join independent observations for one physical site and check the resulting receipt offline."""
+from importlib import import_module
+from hashlib import sha256
+from pathlib import Path
+import json
+import sys
+from unittest.mock import patch
+from part17_reader_zip import ROOT,HERE,read,write,digest
+
+SELF=Path(__file__).resolve()
+probes=import_module('reader-integrated-20261230-browser')
+browser,routes=probes.suite,probes.routes
+previous=import_module('reader-integrated-20261230-finish')
+current=import_module('reader-delivery-20261230-check')
+latest_suite=import_module('reader-probes-20261231')
+site=latest_suite.site
+builder,driver=site.build,site.driver
+change=builder.change
+git=driver.git
+ACTIONS=probes.ACTIONS
+OUTPUT=HERE/'reader-receipt-20261231.json'
+
+
+def sha(data):
+    return sha256(data).hexdigest()
+
+
+def check_build(data):
+    update,build=data['update'],data['build']
+    base,tip=update['start'],update['candidate']
+    recovered=data['recovery']
+    original=change.base.PROOF
+    assert data['join']==digest(SELF) and data['probe']==digest(probes.SELF)
+    assert data['program']==digest(change.base.SELF)==recovered['program']==update['source']
+    assert recovered['source']==digest(change.base.review.NOTE)
+    assert recovered==change.receipt['recovery']
+    assert recovered['reader']==original['tail']['reader']
+    assert base==change.START==change.receipt['update']['candidate']
+    assert recovered['reachable']==original['tail']['reachable']
+    assert recovered['tree']==original['tail']['tree']
+    assert recovered['matched']==1130 and recovered['replaced']==1141
+    assert not recovered['independent'] and not recovered['uploaded']
+    assert update['private']==change.PIN==build['private']
+    assert update['objects']==140719 and update['baseObjects']==change.receipt['update']['objects']==140580
+    assert update['strict'] and update['bytes']>0 and update['packed']['commit']==2303
+    assert sum(update['packed'].values())==update['received']==update['objects']
+    assert update['scan']==dict(bytes=3842169,objects=68,members=0,new_handoffs=2,mentions=76,field_files=1,statuses=68)
+    assert update['field']==dict(paths=['research/first-edition-review/reader-delivery-20261230-delta.py'],
+                                 member=[],hits=[['literal_assignment',46]])
+    assert update['additional']==2
+    for report in [data,build,update]:
+        assert not report['borrowedBase'] and not report['uploaded'] and report['fullIndependent']
+    assert build['source']==tip=='2fc3c424b77eb6e54cac2de79d3aaeddcc3473bf'
+    assert update['commits']==change.EXPECTED+len(update['pairs'])==2303
+    assert update['extended']==dict(tree=60,blob=68,commit=11)
+    assert sum(update['extended'].values())+update['baseObjects']==update['objects']
+    assert update['pairs'][-1]==[change.PIN,tip]
+    assert update['blocked']==34 and update['stillAbsent']==12262 and not update['uploaded']
+    assert update['table']==change.run.edition['update']['table']
+    assert update['program']==digest(change.SELF)==build['selection']['driver']
+    assert [a for a,b in update['pairs']]==git(ROOT,'rev-list','--reverse',change.FIRST+'..'+change.PIN).decode().splitlines()
+    assert build['selection']['records']==driver.old['build']['selection']['records']
+    spec=build['additional']
+    assert spec['source']==tip and len(spec['inputs'])==4 and spec['bytes']==43044
+    assert spec['selected']==build['selection']['files']['selected']+4>11002
+    assert build['driver']==digest(builder.SELF) and not build['uploaded'] and build['fullIndependent']
+    assert build['tests']==1225 and build['publishing']==33 and build['installed']==249
+    assert set(build['actions'])==set(change.receipt['build']['actions'])|{'archive-fixtures','notices-index'}
+    msg=build['messages']
+    assert msg['commit']==tip and msg['members']==71 and msg['fromGit']==[] and not msg['model']
+    assert msg['archive']==update['packages'][change.companion.STUDY]['current']
+    identity=read(HERE/'message-visibility-20261228.json')
+    assert msg['runs']==identity['runs'] and msg['revalidation']==identity['revalidation'] and msg['released']
+    assert sorted(v['unchanged'] for v in update['packages'].values())==[4,1057]
+    for path,row in update['packages'].items():
+        assert row['current']==sha(git(ROOT,'show',change.FIRST+':docs/public/'+path))
+        assert row['current']==sha(git(ROOT,'show',change.PIN+':docs/public/'+path))
+    for row in build['actions'].values():
+        assert row['exit']==0 and row['tip']==tip and row['program']==build['driver']
+    checked=build['transport']
+    prepared=checked['prepared']
+    manifest=build['manifest']
+    assert checked['read_back']==prepared['tree_deployed'] and checked['local_http_responses']==30
+    assert checked['transferred']==prepared['gzip_bytes']+prepared['trees']['release']['bytes'] and prepared['gzip_bytes']>0
+    assert prepared['excluded']==driver.latest['build']['transport']['prepared']['excluded']
+    assert prepared['tree_deployed']['files']+len(prepared['excluded'])==data['pages']['files']
+    assert prepared['tree_deployed']['bytes']+sum(n for n,_ in prepared['excluded'].values())==data['pages']['siteBytes']
+    assert prepared['trees']['release']['files']==29
+    assert not checked['uploaded'] and not prepared['uploaded'] and prepared['rehearsal']
+    assert prepared['commit']==tip and prepared['manifest_sha256']==manifest
+    records=prepared['records']
+    assert checked['tests']==33 and records['version']=='reader'
+    assert records['experimentPaths']==4205 and records['profilePaths']==346
+    assert [(r['location'],r['members']) for r in records['archives']]==[('pages',3),('release',6),('pages',25)]
+    assert records['profileTable']==change.base.review.CHART
+    assert records['recordTable']==driver.p.a.v.PIN
+    pages,search,route=data['pages'],data['search'],data['routes']
+    assert pages['manifest']==search['manifest']==route['manifest']==manifest
+    assert pages['source']==route['source']==tip and pages['script']==search['driver']==digest(site.SELF)
+    assert search['script']==digest(site.old.SELF)
+    assert pages['siteBytes']==prepared['trees']['pages']['bytes'] and pages['releaseBytes']==prepared['trees']['release']['bytes']
+    assert pages['zipCRC']==201 and pages['placements']==dict(site=383,release=67) and len(pages['new'])==12 and not pages['catalogChanges']
+    assert pages['links']['links']>=334811 and pages['links']['with_fragment']>=12044 and pages['nav']['courses']==180
+    assert pages['zipBytes']==882863663 and pages['releaseBytes']==738928433
+    assert prepared['repository']['routes']>=825 and not prepared['repository']['fixed_revisions']
+    assert manifest!=change.receipt['build']['manifest'] and manifest==checked['prepared']['manifest_sha256']
+    tests=data['policies']
+    assert tests['script']==digest(SELF.with_name('reader-integrated-20261230-policies.py'))
+    assert tests['manifest']==manifest and tests['commit']==tip and tests['private']==change.PIN
+    assert not tests['uploaded'] and tests['checks']['reader']==dict(rehearsal=records,release=records)
+    assert tests['checks']['author']==dict(rehearsal=dict(records,version='author'),release='reader-required')
+    audit=data['coverage']
+    assert audit['program']==digest(SELF.with_name('reader-goals-20261231.py'))
+    assert audit['manifest']==manifest and audit['source']==tip
+    assert audit['review']['table']==digest(HERE/'course-goals-20261230.json')
+    assert audit['review']['ledgers']==110 and audit['review']['evidence']==220
+    assert audit['review']['courses']==180 and audit['review']['goals']==906
+    assert len(audit['review']['changed'])==11 and audit['review']['changedGoals']==32
+    assert audit['profile']['states']==108 and len(audit['profile']['links'])==2 and len(audit['profile']['visits'])==4
+    assert all(row['author']!=row['reader'] for row in audit['identities'].values()) and len(audit['identities'])==2
+    addresses=data['addresses']
+    assert addresses['manifest']==manifest and addresses['driver']==digest(SELF.with_name('reader-delivery-20261230-http.py'))
+    local=addresses['result']
+    assert local['commit']==tip and local['transport']==prepared['gzip_sha256'] and not local['online']
+    assert local['checks']==sum(local['counts'].values())>=560 and sum(local['bytes'].values())>0
+    assert local['counts']['search_part']==search['rebuilt']['parts'] and local['checker']==sha(git(ROOT,'show',change.PIN+':publishing/check_site.py'))
+    access=data['served']
+    assert access['driver']==digest(SELF.with_name('reader-delivery-20261230-http.py'))
+    assert access['source']==tip and access['manifest']==manifest and not access['online']
+    assert access['tree']==checked['read_back'] and access['clean']==561
+    assert access['paths']==sum(access['files'].values())==prepared['tree_deployed']['files'] and access['files']['.zip']==172
+    sizes=data['sizes']
+    assert sizes['manifest']==manifest and sizes['source']==tip and not sizes['uploaded']
+    assert sizes['program']==digest(SELF.with_name('reader-integrated-20261230-sizes.py'))
+    assert sizes['script']==digest(SELF.with_name('reader-integrated-20261230-sizes.js'))
+    assert sizes['scripts']==access['files']['.js'] and sizes['over500000']>0
+    assert len(sizes['visits'])==8 and {(q['width'],q['slug']) for q in sizes['visits']}=={
+        (w,slug) for w in (320,1280) for slug in sizes['pages']}
+    assert all(not q['fullRequest'] and q['pageChunks']==[sizes['pages'][q['slug']]['lean']]
+               and q['overflow']<=1 for q in sizes['visits'])
+    transitions=[q['change'] for q in sizes['visits'] if q['change']]
+    assert len(transitions)==2 and all(not c['initialFetch'] and sizes['pages'][c['to']]['full'] in c['loaded'] for c in transitions)
+    assert route['counts']==dict(related=2515,prerequisite=870,code=314)
+    assert pages['pages']==prepared['site']['pages']==search['titles']['pages']==560
+    assert sum(pages['sources'].values())==2309 and sum(v['authored'] for v in pages['panels']['categories'].values())==2990
+    assert len(pages['revised'])==92 and len(pages['widgets'])==17
+    assert {k:r['anchors'] for k,r in pages['revised'].items()}==site.additions()
+    assert pages['checksums']==sha(git(ROOT,'show',change.PIN+':docs/public/labs/archive-checksums.txt'))==site.BASE['checksums'] and pages['catalog']==sha(git(ROOT,'show',change.PIN+':'+site.earlier.CATALOG))
+    assert pages['signature']==site.BASE['signature']!=driver.latest['pages']['signature']
+    assert route['entry']==digest(routes.SELF) and route['program']==digest(routes.prior.SELF) and route['metadataGoals']==906
+    assert len(route['groups'])==17 and sum(r['lessons'] for r in route['groups'].values())==180
+    real=data['downloads']
+    assert real['source']==tip and real['manifest']==manifest and not real['uploaded'] and real['released']
+    assert real['driver']==digest(SELF.with_name('reader-seventeen-20261230-downloads.py'))
+    assert real['script']==digest(SELF.with_name('reader-seventeen-20261230-downloads.js'))
+    assert len(real['events'])==6 and sum(e[3] for e in real['events'])==2
+    assert {(w,path) for w,path,*_ in real['events']}=={(w,path) for w in (320,1280) for path in change.run.edition['update']['downloads']}
+    assert real['received']=={str(w)+'-'+Path(path).name:spec['sha256'] for w in (320,1280) for path,spec in change.run.edition['update']['downloads'].items()}
+    assert search['extra']['script']==digest(site.old.EXTRA) and search['extra']['commit']==tip
+    assert search['queries']['first']==search['queries']['targets']==92 and not search['titles']['exceptions']
+    assert search['rebuilt']['sourceSHA256']==search['semantic']['received']['sha256']
+    assert len(search['extra']['seen'])==169 and len(search['extra']['fresh'])==46
+    assert all(r['rank']>0 for r in search['extra']['seen'])
+    assert all(r['rank']==1 and r['target']==r['first'] for r in search['extra']['fresh'])
+    assert {(r['query'],r['first']) for r in search['extra']['fresh']}=={
+        (title,'/llm-from-zero/zh-cn/'+slug+'#'+tag) for slug,row in site.additions().items() for tag,title in row.items()} | {('同样填入 10⁻⁸，第一步为什么差了五倍多？','/llm-from-zero/zh-cn/'+probes.LESSON+'#adam-epsilon')}
+    current_inputs=read(HERE/'signal-sources-20261230-search.json')['after']
+    assert search['semantic']['serial']['sha256']==current_inputs['serial']
+    assert search['semantic']['sections']==current_inputs['documents']==9905
+    latest=search['latest']
+    assert latest['commit']==tip and latest['manifest']==manifest and latest['script']==digest(site.EXTRA)
+    assert latest['fresh'][-4:]==current_inputs['fresh'] and all(r['rank']==1 for r in latest['fresh'])
+    assert len(latest['fresh'])==15 and latest['index']==search['rebuilt']['entry']
+    assert pages['notice']==sha(git(ROOT,'show',change.PIN+':docs/public/notices/browser-MIT.txt'))
+    extra=data['additional']
+    assert extra.keys()==set(current.extra)
+    for action,row in extra.items():
+        assert row['action']==action and row['manifest']==manifest and row['source']==tip
+        assert row['driver']==digest(current.SELF) and not row['uploaded'] and not row['visits']['errors']
+        js='browser-notices-20261230-site.js' if action=='versions' else 'batch-perplexity-20261230.js'
+        assert row['script']==digest(HERE/js)
+        assert all(h==sha(git(ROOT,'show',change.PIN+':'+p)) for p,h in row['inputs'].items())
+    versions=extra['versions']
+    assert len(versions['visits']['events'])==20 and len(versions['visits']['views'])==26
+    assert len(versions['screens'])==4 and len(versions['verified'])==16
+    sources={Path(p).name:r['current'] for p,r in update['packages'].items()}
+    sources['browser-MIT.txt']=pages['notice']
+    assert versions['verified']=={path:sources[key] for _,_,key,path in versions['visits']['downloads']}
+    assert sum(h==pages['notice'] for h in versions['verified'].values())==12
+    trials=extra['rankings']['visits']['checks']
+    assert len(trials)==4 and len(extra['rankings']['screens'])==8
+    assert {(r['width'],r['font']) for r in trials}=={(w,f) for w in (320,1280) for f in (17,22)}
+    assert all(r['states']==390 and r['swaps']==3 and r['overflow']<=1 for r in trials)
+    other=data['laterSizes']
+    assert other['program']==digest(SELF.with_name('reader-delivery-20261230-sizes.py'))
+    assert all(other[k]==sizes[k] for k in ('source','manifest','private','script','largest','over500000','scripts','uploaded'))
+    names={p['path'][5:-3] for p in read(HERE/'batch-perplexity-20261230-search.json')['after']['files']}
+    assert set(other['pages'])==names and len(other['visits'])==12
+    assert {(v['width'],v['slug']) for v in other['visits']}=={(w,n) for n in names for w in (320,1280)}
+    assert all(not q['fullRequest'] and q['pageChunks']==[other['pages'][q['slug']]['lean']]
+               and q['overflow']<=1 for q in other['visits'])
+    assert set(data['exercises'])=={'prefix','signals','archive'}
+    def checked_action(name,js):
+        item=data['exercises'][name]
+        assert not item['uploaded'] and item['source']==tip and item['manifest']==manifest and item['private']==change.PIN
+        assert item['program']==digest(latest_suite.SELF)
+        assert item['script']==sha(git(ROOT,'show',change.PIN+':research/first-edition-review/'+js))
+        assert not item['data']['errors']
+        return item['data']
+    prefix=checked_action('prefix','rag-prefix-20261230.js')
+    assert len(prefix['checks'])==4 and len(prefix['screens'])==4
+    for test in prefix['checks']:
+        assert test['returned'] and test['depths']==[1,3] and test['prompt']['visible']
+        assert test['prompt']['count']==3 and test['state']['formulas']==44
+        assert max(test['prompt']['overflow'],test['state']['page'],test['state']['overflow'])<=1
+    signals=checked_action('signals','signal-sources-20261230.js')
+    reference=read(HERE/'signal-sources-20261230.json')
+    assert all(signals[k]==reference[k] for k in ('visits','exercises','downloads'))
+    assert len(signals['visits'])==22 and len(signals['downloads'])==4
+    for p in site.ORIGINS:
+        assert pages['credits'][p]==sha(git(ROOT,'show',change.PIN+':docs/public/'+p))
+    archive=checked_action('archive','archived-notices-20261231.js')
+    reference=read(HERE/'archived-notices-20261231.json')
+    assert archive['rows']==reference['rows'] and archive['saved']==reference['saved']
+    assert len(archive['visits'])==82 and len(archive['saved'])==18
+    assert len(archive['screens'])==4
+    for obs,prev in zip(archive['visits'],reference['visits'],strict=True):
+        assert obs['overflow']<=1 and all(obs[k]==prev[k] for k in ('width','font','mode','name','kind','visible'))
+    return tip,manifest
+
+
+
+def check(data):
+    # Run the unchanged 52 browser assertions, with this edition's build preconditions.
+    assert data['browserBasis']==digest(previous.SELF)==change.receipt['browserBasis']
+    with patch.multiple(previous,check_build=check_build,site=site,change=change):
+        previous.check(data)
+
+
+def finish(work):
+    repo,build,stage=site.locate(work,True)
+    update=read(work/'update.json')
+    extra=read(work/'additional.json')
+    for path,value in extra['inputs'].items():
+        assert digest(repo/path)==value==sha(git(repo,'show',build['source']+':'+path))
+    assert extra==build['additional']
+    driver.prev.verify(repo,build['source'])
+    assert not git(repo,'remote') and not git(work/'view.git','remote')
+    assert driver.trial.summary(driver.p.repo.reachable(repo,build['source']))==update['reachable']
+    change.isolation(work/'incoming.git')
+    packs={builder.h.b.stream_digest(p):p for p in (work/'incoming.git/objects/pack').glob('*.pack')}
+    assert set(packs)=={update['pack']}
+    assert digest(packs[update['pack']].with_suffix('.idx'))==update['index']
+    assert packs[update['pack']].stat().st_size==update['bytes']
+    assert read(work/'previous.json')==driver.prior
+    assert not git(work/'delta.git','remote')
+    for key,row in build['actions'].items():
+        assert row['log']==digest(work/(key+'.log'))
+    for f in [stage/'manifest.json']:
+        assert digest(f)==build['manifest']
+    reports={}
+    for name in ACTIONS:
+        item=read(work/('browser-'+name+'.json'))
+        folder=work/'output/playwright'/name
+        assert item['screens']=={p.name:digest(p) for p in folder.glob('*.png')}
+        if name=='lessons':
+            for pic in item['visits']['answers']['pictures']:
+                assert digest(work/pic['file'])==pic['sha256']
+        reports[name]=item
+    assert not git(work/'screened.git','remote')
+    for name,checksum in read(work/'current-goals.json')['profile']['screens'].items():
+        assert digest(work/'output/playwright/profile-rates'/name)==checksum
+    extras={}
+    for action in current.extra:
+        row=read(work/('additional-'+action+'.json'))
+        folder=work/'output/playwright'/action
+        assert row['screens']=={f.name:digest(f) for f in folder.glob('*.png')}
+        assert all(digest(folder/k)==h for k,h in row['verified'].items())
+        extras[action]=row
+    assert read(work/'continuation.json')=={k:change.receipt['update'][k] for k in read(work/'continuation.json')}
+    cases={}
+    for name in ('archive','prefix','signals'):
+        row=read(work/('exercise-'+name+'.json'))
+        folder=work/('check-'+name)/'output/playwright'
+        detail=row['data']
+        if name!='signals':
+            assert detail['screens']=={p.name:digest(p) for p in folder.glob('*.png')}
+        if name=='archive':
+            assert all((folder/key).read_bytes()==(repo/'THIRD_PARTY_NOTICES.md').read_bytes() for key in detail['saved'])
+        if name=='signals':
+            assert all(digest(folder/key)==h for key,h in detail['downloads'].items())
+        cases[name]=row
+    data=dict(exercises=cases,additional=extras,laterSizes=read(work/'updated-sizes.json'),browserBasis=digest(previous.SELF),
+              program=digest(change.base.SELF),probe=digest(probes.SELF),join=digest(SELF),update=update,
+              recovery=read(work/'screened.json'),build=build,sizes=read(work/'sizes.json'),
+              policies=read(work/'policies.json'),coverage=read(work/'current-goals.json'),
+              addresses=read(work/'addresses.json'),served=read(work/'served.json'),
+              downloads=read(work/'download-check.json'),
+              pages=read(work/'pages.json'),search=read(work/'delivery-search.json'),routes=read(work/'routes.json'),browser=reports,
+              borrowedBase=False,fullIndependent=True,uploaded=False)
+    check(data)
+    report=json.dumps(data,ensure_ascii=False)
+    assert work.name not in report and work.parent.name not in report
+    assert not change.base.m.fields.matches(report.encode(),change.base.m.fields.patterns(work/'view.git'))
+    return data
+
+
+if __name__=='__main__':
+    if not __debug__:raise ValueError('Enable assertions')
+    if len(sys.argv)==1:
+        data=read(OUTPUT)
+        assert data['released'] and data['removedBytes']>0 and data['removedFiles']>0
+        check(data)
+    else:
+        view,_=change.base.reopen(sys.argv[1])
+        data=finish(view.parent)
+        assert not OUTPUT.exists()
+        with OUTPUT.open('x',encoding='utf8',newline='\n') as archive:
+            json.dump(dict(data,released=False),archive,ensure_ascii=False,indent=2,allow_nan=False)
+            archive.write('\n')
+        print('held',digest(OUTPUT),flush=True)
