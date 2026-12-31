@@ -149,6 +149,19 @@ def check_build(data):
     assert pages['signature']==site.BASE['signature']!=driver.latest['pages']['signature']
     assert route['entry']==digest(routes.SELF) and route['program']==digest(routes.prior.SELF) and route['metadataGoals']==906
     assert len(route['groups'])==17 and sum(r['lessons'] for r in route['groups'].values())==180
+    viewport=data['viewport']
+    import_module('reader-viewport-20261231').check(viewport)
+    assert viewport['manifest']==manifest and viewport['source']==tip and viewport['private']==change.PIN
+    assert all(row['initial']['visible'] for row in viewport['ui']['checks'])
+    assert {row['sha'] for row in viewport['items']}=={r['sha256'] for r in data['exercises']['archive']['data']['rows']
+              if Path(r['path']).name in ('beat-preservation-workflow-v1.zip','two-counter-score-v2.zip')}
+    origin=data['companion']
+    assert origin['author']==change.PIN and origin['reader']==tip and origin['manifest']==manifest
+    assert origin['program']==digest(SELF.with_name('reader-companion-20261231.py'))
+    assert origin['before']=='bae4bb8ab38e84f3afa087773b0d5f029d5d6796'
+    assert origin['after']=='b026ff9b59fe5a508deaa720fdb66d1ca133c6aa'
+    table=json.loads(git(ROOT,'show',change.PIN+':docs/.vitepress/notice-versions.json'))
+    assert (origin['path'],origin['previous'],origin['latest'])==tuple(table[1][k] for k in ('path','previous','current'))
     real=data['downloads']
     assert real['source']==tip and real['manifest']==manifest and not real['uploaded'] and real['released']
     assert real['driver']==digest(SELF.with_name('reader-seventeen-20261230-downloads.py'))
@@ -223,9 +236,19 @@ def check_build(data):
     reference=read(HERE/'archived-notices-20261231.json')
     assert archive['rows']==reference['rows'] and archive['saved']==reference['saved']
     assert len(archive['visits'])==82 and len(archive['saved'])==18
-    assert len(archive['screens'])==4
-    for obs,prev in zip(archive['visits'],reference['visits'],strict=True):
-        assert obs['overflow']<=1 and all(obs[k]==prev[k] for k in ('width','font','mode','name','kind','visible'))
+    plan=latest_suite.archive.PLAN
+    chart=latest_suite.archive.CHART
+    author_plan=git(ROOT,'show',change.PIN+':'+plan)
+    assert sha(author_plan)==reference['inputs'][plan]
+    before=json.loads(author_plan)
+    after=archive['readerPlan']
+    assert archive['changes']==latest_suite.compare_plans(before,after,json.loads(git(ROOT,'show',change.PIN+':'+chart)))
+    assert archive['planDigest']==update['table']==sha((json.dumps(after,ensure_ascii=False,indent=2)+'\n').encode())
+    for alt in [archive,archive['alternate']]:
+        assert len(alt['screens'])==4 and not alt['errors']
+        assert alt['saved']==reference['saved'] and alt['rows']==reference['rows']
+        for obs,prev in zip(alt['visits'],reference['visits'],strict=True):
+            assert obs['overflow']<=1 and all(obs[k]==prev[k] for k in ('width','font','mode','name','kind','visible'))
     return tip,manifest
 
 
@@ -280,17 +303,29 @@ def finish(work):
     assert read(work/'continuation.json')=={k:change.receipt['update'][k] for k in read(work/'continuation.json')}
     cases={}
     for name in ('archive','prefix','signals'):
-        row=read(work/('exercise-'+name+'.json'))
-        folder=work/('check-'+name)/'output/playwright'
+        row=read(work/('checked-'+name+'.json'))
+        folder=work/('checked-'+name)/'output/playwright'
         detail=row['data']
         if name!='signals':
             assert detail['screens']=={p.name:digest(p) for p in folder.glob('*.png')}
         if name=='archive':
-            assert all((folder/key).read_bytes()==(repo/'THIRD_PARTY_NOTICES.md').read_bytes() for key in detail['saved'])
+            plan=repo/latest_suite.archive.PLAN
+            assert detail['planDigest']==digest(plan)==update['table'] and detail['readerPlan']==read(plan)
+            for root,obs in [(folder,detail),(work/'checked-archive/reader/output/playwright',detail['alternate'])]:
+                assert obs['screens']=={p.name:digest(p) for p in root.glob('*.png')}
+                assert all((root/key).read_bytes()==(repo/'THIRD_PARTY_NOTICES.md').read_bytes() for key in obs['saved'])
         if name=='signals':
             assert all(digest(folder/key)==h for key,h in detail['downloads'].items())
         cases[name]=row
-    data=dict(exercises=cases,additional=extras,laterSizes=read(work/'updated-sizes.json'),browserBasis=digest(previous.SELF),
+    companion=read(work/'reader-companion.json')
+    assert digest(work/'output/playwright/notices/renamed.zip')==companion['previous']
+    assert digest(stage/'release'/Path(companion['path']).name)==companion['latest']
+    viewport=read(work/'viewport.json')
+    for prop in ('pictures','files'):
+        for k,h in viewport[prop].items():
+            assert Path(k).name==k and digest(work/'full-viewport/output/playwright'/k)==h
+    data=dict(exercises=cases,companion=companion,viewport=viewport,additional=extras,
+              laterSizes=read(work/'updated-sizes.json'),browserBasis=digest(previous.SELF),
               program=digest(change.base.SELF),probe=digest(probes.SELF),join=digest(SELF),update=update,
               recovery=read(work/'screened.json'),build=build,sizes=read(work/'sizes.json'),
               policies=read(work/'policies.json'),coverage=read(work/'current-goals.json'),

@@ -28,9 +28,60 @@ def requests(work):
         print('local download tree',result['tree'],flush=True)
 
 
+def compare_plans(author,reader,table):
+    assert set(author)==set(reader)=={'history','release'}
+    assert author['release']==reader['release'] and len(reader['release'])==29
+    assert len(reader['history'])==20
+    notices={v['path'] for v in table['archives']}
+    changed={}
+    for old,new in zip(author['history'],reader['history'],strict=True):
+        path=old['path']
+        assert new['path']==path
+        if old==new:continue
+        assert set(old)=={'path','sha256','bytes'} and set(new)==set(old)|{'previousSha256'}
+        assert old['sha256']==new['previousSha256']!=new['sha256'] and new['bytes']>0
+        assert path not in changed and path not in notices
+        changed[path]=dict(before=old['sha256'],after=new['sha256'],bytes=new['bytes'])
+    assert set(changed)=={'labs/121-small-lm-project/small-lm-project-v1.zip',
+                          'labs/121-small-lm-project/small-lm-project-v2.zip',
+                          'labs/122-capability-project/capability-project-v1.zip',
+                          'labs/157-warehouse-route/warehouse-source-v1.zip'}
+    return changed
+
+
+def review_both(work,repo,mark,holder,cli,output,route,port):
+    # Four historical packages have a reader-specific revision. Check both identifiers against the same UI.
+    path=archive.PLAN
+    original=ROOT/path
+    book=repo/path
+    assert original.read_bytes()==site.git(ROOT,'show',mark['private']+':'+path)
+    assert book.read_bytes()==site.git(repo,'show',mark['source']+':'+path)
+    assert digest(book)==read(work/'update.json')['table']==site.build.change.receipt['update']['table']
+    changes=compare_plans(read(original),read(book),read(repo/archive.CHART))
+    for path,item in changes.items():
+        p=repo/'docs/public'/path
+        assert p.stat().st_size==item['bytes'] and digest(p)==item['after']
+        assert p.read_bytes()==site.git(repo,'show',mark['source']+':docs/public/'+path)
+    earlier=archive.review
+    def updated(folder):
+        items,uploads,rows=earlier(folder)
+        for change in changes.values():
+            old,=[i for i in items if i['sha']==change['before']]
+            assert old['kind']=='retired' and old['member'] is None
+            old['sha']=change['after']
+        return items,uploads,rows
+    with patch.object(http,'PORT',port):
+        first=archive.exercise(holder,cli,output,route)
+        with patch.object(archive,'review',updated):
+            second=archive.exercise(holder/'reader',cli,output,route)
+    for key in ('rows','saved'):
+        assert first[key]==second[key]
+    return dict(**first,alternate=second,changes=changes,planDigest=digest(book),readerPlan=read(book))
+
+
 def exercise(work,cli,action):
     repo,mark,stage=site.locate(work)
-    holder=work/('check-'+action)
+    holder=work/('checked-'+action)
     holder.mkdir(exist_ok=True)
     output=stage/'pages'
     port=http.PORT+dict(archive=24,signals=25,prefix=26)[action]
@@ -40,11 +91,12 @@ def exercise(work,cli,action):
         assert file.read_bytes()==site.git(repo,'show',mark['source']+':'+rel)
         return digest(file)
     if action=='archive':
-        with patch.object(http,'PORT',port):
-            data=archive.exercise(holder,cli,output,route)
+        data=review_both(work,repo,mark,holder,cli,output,route,port)
         assert data['rows']==read(archive.SELF.with_suffix('.json'))['rows']
         for name,h in archive.inputs().items():
-            assert proof(ROOT/name)==h
+            if name==archive.PLAN:
+                assert digest(ROOT/name)==h==read(archive.SELF.with_suffix('.json'))['inputs'][name]
+            else:assert proof(ROOT/name)==h
         script=archive.JS
     else:
         folder=holder/'output/playwright'
@@ -88,7 +140,7 @@ def exercise(work,cli,action):
             data['screens']={p.name:digest(p) for p in folder.glob('*.png')}
             assert len(data['screens'])==4
     assert digest(stage/'manifest.json')==mark['manifest']
-    write(work/('exercise-'+action+'.json'),dict(**mark,script=proof(script),program=digest(SELF),data=data))
+    write(work/('checked-'+action+'.json'),dict(**mark,script=proof(script),program=digest(SELF),data=data))
     print('confirmed',action,flush=True)
 
 
@@ -103,6 +155,15 @@ def run(work,cli,commands):
             # Revisit exactly the six pages from the preceding edition.
             with patch.object(check.site,'build',site.build):
                 check.sample(work,cli)
+        elif command=='rankings':
+            # Preserve the three original routes. The retrieval controls have their own probe.
+            prior=site.last.ANCHORS
+            assert site.ANCHORS=={**prior,site.LESSON:['prefix-or-rerun']} and site.LESSON not in prior
+            assert set(prior)-set(site.old.ANCHORS)=={'course/02-computer-python/python-install-environments',
+                                                       'course/05-text-language/perplexity',
+                                                       'course/09-modern-architectures/scaling-laws'}
+            with patch.object(site,'ANCHORS',prior),patch.object(past,'site',site):
+                past.run(work,cli,[command])
         elif command in ('signals','prefix','archive'):
             exercise(work,cli,command)
         else:
