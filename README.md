@@ -2,11 +2,11 @@
 
 一套从零编程、零 AI 基础出发的中文教程，逐步讲到模型训练、现代架构、后训练、推理与研究实践。
 
-**当前处于制作阶段。这个私有仓库用于持续备份进度，尚未完成首版验收。** 仓库公开和 GitHub Pages 上线将在整套内容与网站验收完成后进行。
+**先从[第一课](docs/zh-cn/course/01-understanding-models/model-parameters-training.md)读起。** 没写过代码也能先用纸笔练习。想动手运行程序，可以从下面的[第一个实验](#先试一个只需要-python-的实验)开始。
 
-2026 年 12 月 30 日的[读者版本地演练](research/first-edition-review/reader-delivery-20261230.md)覆盖 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
+全书有 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
 
-[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
+[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。[2027 年 1 月 1 日的本地验收记录](research/first-edition-review/reader-scores-20261231.md)对应 560 个页面，该次检查时首版仍在制作。研究与实验目录保留过程稿，实际验证范围见各项记录。
 
 easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
 
@@ -54,7 +54,7 @@ python -c "from pathlib import Path; import hashlib; b=Path('first-four-labs.zip
 
 ## 只取少量实验源码
 
-只运行前四个实验可以用上面的小包。想保留 Git 版本信息和本地修改记录，可按[第 208 课的按需检出步骤](docs/zh-cn/course/02-computer-python/git-and-reading-projects.md#selected-labs)先取实验 04，再加实验 01。首次增加目录可能还要联网。下方的网站构建和全库测试需要更多文件，请在具备完整输入的工作区执行。
+只运行前四个实验可以用上面的小包。想保留 Git 版本信息和本地修改记录，请看[第 208 课](docs/zh-cn/course/02-computer-python/git-and-reading-projects.md)的「只取两个实验，为什么还会有别的文件？」一节。按其中的步骤先取实验 04，再加实验 01。首次增加目录可能还要联网。下方的网站构建和全库测试需要更多文件，请在具备完整输入的工作区执行。
 
 ## 本地阅读
 
@@ -134,4 +134,4 @@ python -B -X utf8 verify-sample-origins.py cifar-native-sampling.zip
 
 ## 进度备份
 
-每批写作、实验或审校成果完成后创建提交并推送。备份允许保存尚未验收的工作，提交说明与研究记录应明确其状态；不通过自动部署发布半成品站点。
+写作、实验和审校分批保存在私有作者库，记录中标明实际完成范围。正式分发使用单独核对的读者版本。普通提交不会触发教材发布。维护者可查[交接记录](HANDOFF.md)和[发布说明](publishing/README.md)。
