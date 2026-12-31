@@ -513,6 +513,26 @@ print(json.dumps(summarize(selected), ensure_ascii=False))
 
 </details>
 
+### 改回 INFO，怎么还只有警告？ {#first-log-setting}
+
+筛选“小齐”，保留原来的 `INFO` 设置。现在把 `report_log.py` 另存成 `two_settings.py`，在原来的 `logging.basicConfig(...)` **正上方**加一行：
+
+~~~python
+logging.basicConfig(level=logging.WARNING, format="先设置 %(levelname)s %(message)s")
+~~~
+
+用新进程运行 `python -X utf8 two_settings.py`。如果后写的设置能覆盖前面的设置，就应该重新看到两条事件。实际会看到几条？哪一行设置生效了？
+
+<details><summary>用消息的开头认出哪一次设置生效</summary>
+
+只有一条事件，开头是“先设置”，整行是 `先设置 WARNING 筛选命中 0 条`。标准输出里的 JSON 仍然是零条记录，准确率仍然是 `null`。少的是一行日志，输入校验照常执行。
+
+原因藏在第一次调用里。它给总管日志的**根记录器**装上了一个负责输出消息的处理器。等到第二次调用，处理器已经在了，`basicConfig` 按默认规则保留原来的设置。这里既保留了只显示警告及更高级别的门槛，也保留了带“先设置”的格式。[Python 对 basicConfig 的说明](https://docs.python.org/3.13/library/logging.html#logging.basicConfig)
+
+交换两行设置的位置，保存，再开一个进程。这一次先配置 `INFO`，两条事件都会出现，开头也都没有“先设置”。如果只是在 [Notebook 里重新执行同一格](./notebooks-and-scripts#log-in-kernel)，还得看这个内核以前运行过什么。
+
+</details>
+
 [第 204 节的纯函数例子](./functions-and-dictionaries#repeat-calculation)把计算和显示分开。这里沿用同一做法，`summarize` 负责算报告，调用它的脚本决定记录哪些事件。
 
 接着在[类与对象](./classes-and-objects)中为两位学习者分别维护记录，也用这些检查办法确认他们的数据没有混在一起。

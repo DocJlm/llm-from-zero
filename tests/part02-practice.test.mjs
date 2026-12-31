@@ -16,6 +16,8 @@ test('every new Part II answer is visible in the regular and search renderers', 
     ['python-install-environments','script-or-cwd','read_here.py'],
     ['variables-branches-loops','retry-score','第三次也填'],
     ['text-files-and-json','check-copy','检查程序只读它'],
+    ['exceptions-and-debugging','first-log-setting','先设置 WARNING 筛选命中 0 条'],
+    ['notebooks-and-scripts','log-in-kernel','刚才装好的处理器仍在'],
     ['command-line-and-config','audit-directory','筛选后只统计小林的两行'],
     ['command-line-and-config','exit-code','依次应该得到']
   ]) {
