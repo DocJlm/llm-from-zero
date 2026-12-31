@@ -51,6 +51,7 @@ sources:
 
 <script setup>
 import EquationPairs from '../../../.vitepress/theme/components/EquationPairs.vue'
+import ScoreCounts from '../../../.vitepress/theme/components/ScoreCounts.vue'
 </script>
 
 # 怎样相信一次推理训练的改进
@@ -131,6 +132,46 @@ $$
 $w$是简单题在这次采样中的比例，两个$r$是两类题各自的平均奖励。改变$w$就能改变总值。因此应同时保留训练实际采样构成，以及按固定题单、固定解码测到的验证结果。两条曲线回答不同问题。
 
 [组相对目标一章](/zh-cn/course/11-reinforcement/group-relative-objectives)还提醒我们：筛掉无变化的组以后，保留下来的组已经是条件化样本。过滤前多少题、多少组被丢弃、重新补采了多少回答，都要有记录。只给留下来的困难组取平均，不能把它直接与过滤前均值连成一条质量曲线。
+
+### 写着 256 题，怎么会得到 63.38%？ {#score-counts}
+
+一份记录列出两次验证的准确率，分别是 **63.38%** 和 **69.37%**。同一份配置里，验证题数上限写着 256。有人把这三项抄在一起，写成“两次都评了 256 题”。先别管模型有多大，拿整数试一试。
+
+假设每道题只答一次，答对记 1，答错记 0，每题同样重要，最后把百分数四舍五入到小数点后两位。256 题答对 162 题，得到 63.28%。多答对一道就到了 63.67%。要停在中间的 63.38%，难道还能多答对零点几道题？
+
+把题数改成 284，再试 1319。每张卡片都把目标换算成答对的题数，再试它两旁的整数。能不能凭这两个百分数确定实际评了多少题？
+
+<ScoreCounts />
+
+<details><summary>为什么两个数都对得上，还不能确定分母？</summary>
+
+在 284 题上答对 180 和 197 题，能得到这两个显示值。在 1319 题上答对 836 和 915 题，也能得到它们。只查 1 到 1319 题就有 9 种可能。这里的上界取自这份作业里另一个评测示例，真实题数仍要查逐题记录。
+
+用纸笔也能查。若显示 63.38%，舍入前的百分数至少是 63.375%，而且小于 63.385%。把两端换成小数再乘题数，看中间能不能放进一个整数。假如报告先对不同批次分别求准确率再平均，或给题目不同权重，这个检查的前提就变了。
+
+</details>
+
+**从配置一路找到评分函数**
+
+这些数字来自[一份对齐作业的长度归一化对照](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/README.ipynb)。[准备题单的循环](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/cs336_alignment/grpo_experiments.py#L222-L230)凑够 256 条就停了。但到[启动验证](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/cs336_alignment/grpo_experiments.py#L432-L440)时，传过去的是原文件的路径。[评分函数](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/cs336_alignment/evaluate_math.py#L46-L114)重新打开文件，读出所有题，按交回的结果条数做除法。
+
+把这段流程缩成四道加法题。用一个固定的答题程序代替模型，它只答对前两道。先猜哪一行会得到满分。
+
+| 交给评分函数的文件 | 准备题单的上限 | 实际交回 | 答对 |
+| --- | ---: | ---: | ---: |
+| 原文件，四题 | 2 | 4 | 2 |
+| 原文件，四题 | 3 | 4 | 2 |
+| 新文件，只留前两题 | 2 | 2 | 2 |
+
+<details><summary>从 50% 到 100%，多答对了几道？</summary>
+
+三次都只做对两道。前两次改的是一张没交给评分函数的题单，最后一次换了评分函数实际打开的文件。再故意让答题程序漏交最后一题，原文件仍有四题，评分函数却报出 2/3。漏交这一项是人为安排的测试。
+
+所以先核三列题号。计划评哪些题，实际送出哪些题，最后哪些题进入分母。缺了哪一题、某题是否重复，要逐项对回去。即使三列都写着 256 条，也不保证是相同的 256 题。
+
+</details>
+
+还有一处要留心。[导出稿第 72 页](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/README.pdf#page=72)给两种方法标的分数与 Notebook 正好相反。[验证曲线](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment5-alignment/images/grpo_length_norm_eval_acc.png)末端的高低顺序跟 Notebook 一致。只看图和表，仍不能确定实际用了哪些题，更不能据此断言[换一个长度分母](./group-relative-objectives#_5-同样的负优势-长短回答怎么平均)就能提高准确率。
 
 ### 平均优势为零，可以和学得很好同时发生
 
