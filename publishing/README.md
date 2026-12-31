@@ -62,6 +62,20 @@ if ($LASTEXITCODE) { throw '本地还原或核对失败' }
 
 上述核对可以识别准备后发生的改动。第一次准备前仍须核实构建来源、审阅网页与材料并保存独立证据。本地结果不证明线上地址和权限已经可用。
 
+## 在 Release 草稿中核对待发布附件
+
+只在整书已有合格的正式分包和本地传输记录，并且已经把待发文件上传到指定 Release 草稿后使用。若采用草稿流程，可在公开前发现误传的旧版 ZIP、额外记录或缺件。工具不会创建草稿、上传、删除、改变可见性或触发部署。
+
+在通过审校的读者提交上，使用能读取该仓库草稿的 GitHub CLI。下方的 `$package` 指向含有 `receipt.json`、`transport.json` 和网页包的本地目录。`$draftId` 是 GitHub 给这份草稿的数字编号，`$reviewedSHA256` 来自独立保留的网页包审校记录。若本机传输记录使用了自选路径，另传 `--transport` 指向那一份。
+
+```powershell
+python -B -X utf8 publishing/check_draft.py $package --id $draftId --reviewed-sha256 $reviewedSHA256
+```
+
+[草稿检查](check_draft.py)先比对当前提交、读者记录、正式标签、本地传输结果、附件表和网页压缩包，再用 [gh api 的 GET 请求](https://cli.github.com/manual/gh_api)取得[指定 Release](https://docs.github.com/en/rest/releases/releases#get-a-release)和[分页附件列表](https://docs.github.com/en/rest/releases/assets#list-release-assets)。两处的附件编号、名称、上传状态、字节数与摘要都要对上。检查只涵盖查询时刻的元数据。若改了附件，应重新检查。
+
+正式工作流保留标签指向、公开状态、下载地址、匿名取回及逐件比对等检查。两次清单比对均只允许该版实验附件与一个已审网页压缩包。数量由当前分包计划决定，不写死为 30。GitHub [按标签提供的源代码下载](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)不在上传附件列表中，源码与可达历史仍需单独验收。
+
 ## 首版验收通过后的操作次序
 
 1. 确定正式版本号，使用形如 `v1.0.0` 的最终版本标签。冻结源提交，确保它包括[手动工作流](../.github/workflows/pages.yml)。先对这份提交运行普通构建、自动测试和 `npm run stage:pages -- <正式标签>`。分包会把标签写入下载地址，不能把预演包改名后直接上线。

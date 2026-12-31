@@ -93,6 +93,76 @@ class Distribution(unittest.TestCase):
             with patch.dict(self.info,assets=rows), self.assertRaises(ValueError):
                 self.verify()
 
+    def test_release_uploads_are_exactly_the_reviewed_files(self):
+        uploads = self.info["assets"]
+        extra = dict(uploads[0], name="notes.txt", browser_download_url=site.ASSETS+self.tag+"/notes.txt")
+        for bad in [uploads+[extra], uploads+[dict(extra, name=self.big.upper())],
+                    [None], {}, [dict(uploads[0], name=0)], [uploads[0], dict(uploads[1], size=True)]]:
+            with self.subTest(count=len(bad)), patch.dict(self.info, assets=bad), self.assertRaises(ValueError):
+                self.verify()
+        # GitHub's generated repository source links are outside the uploaded assets array.
+        with patch.dict(self.info, zipball_url="https://example.invalid/source.zip",
+                        tarball_url="https://example.invalid/source.tar.gz"):
+            self.assertEqual(set(self.verify()), set(self.bodies))
+
+    def test_asset_listing_pages_and_trailing_file(self):
+        for size in [1, 29, 30, 31, 99, 100, 101, 200, 201]:
+            names = list(range(size))
+            calls = []
+            def fetch(path):
+                calls.append(path)
+                self.assertEqual(path, f"releases/129/assets?per_page=100&page={len(calls)}")
+                return names[100*(len(calls)-1):100*len(calls)]
+            with self.subTest(size=size):
+                self.assertEqual(site.listed_assets(129, size, fetch), names)
+                self.assertEqual(len(calls), size//100+1)
+                with self.assertRaises(ValueError):
+                    site.listed_assets(129, size, lambda _: [])
+        with patch.object(site, "get_json", side_effect=[list(range(100)), [100]]) as fetch:
+            with self.assertRaisesRegex(ValueError, "extra"):
+                site.listed_assets(129, 100, fetch)
+            self.assertEqual(fetch.call_count, 2)
+        for response in [{}, None, list(range(101))]:
+            with self.assertRaisesRegex(ValueError, "Invalid release asset page"):
+                site.listed_assets(129, 200, lambda _: response)
+        for release_id in [None, 0, True, -1, "123"]:
+            with self.assertRaisesRegex(ValueError, "Invalid release ID"):
+                site.listed_assets(release_id, 1, lambda _: self.fail("unexpected request"))
+
+    def test_independent_asset_list_before_transfer(self):
+        entries = [dict(asset,id=j) for j,asset in enumerate(self.info["assets"], 1)]
+        info = dict(self.info, id=321, assets=entries)
+        a, b = entries
+        def run(listed, meta=info):
+            responses = {"releases/tags/"+self.tag: meta, "commits/"+self.tag: {"sha": self.head},
+                         "releases/321/assets?per_page=100&page=1": listed}
+            with patch.object(site, "get_json", side_effect=responses.__getitem__):
+                return site.checked_release(self.tag, self.head, self.digest, self.spec)
+        self.assertEqual(set(run([b, dict(a, download_count=99)])), set(self.bodies))
+        for listed in [[a], [a,b,a], [a,a], [a,dict(b,id=a["id"])], [a,dict(b,id=77)],
+                       [a,dict(b,name="other.tar.gz")], [a,dict(b,size=b["size"]+1)],
+                       [b,dict(a,digest=None)], [b,dict(a,state="new")], [b,dict(a,id=True)]]:
+            with self.subTest(names=[r["name"] for r in listed]), self.assertRaises(ValueError):
+                run(listed)
+        both = [a,dict(b,id=a["id"])]
+        with self.assertRaises(ValueError):
+            run(both,dict(info,assets=both))
+
+    def test_dispatch_with_an_extra_file_never_starts_transfer(self):
+        env = dict(GITHUB_REPOSITORY=site.REPO,GITHUB_EVENT_NAME="workflow_dispatch",
+                   GITHUB_REF_NAME=self.tag,GITHUB_SHA=self.head,GITHUB_REF="refs/tags/"+self.tag,
+                   PUBLIC_REPO="public",APPROVED_SHA256=self.digest)
+        rows = [dict(asset,id=j) for j,asset in enumerate(self.info["assets"],1)]
+        responses = [dict(self.info,id=321,assets=rows), {"sha":self.head}, [*rows,dict(rows[0],name="old.zip")]]
+        with patch.dict(site.os.environ,env), patch("sys.argv",["site_release.py",str(self.root/"out")]), \
+                patch.object(site.subprocess,"check_output",return_value=self.head), \
+                patch.object(site,"contract",return_value=self.spec), \
+                patch.object(site,"get_json",side_effect=responses), \
+                patch.object(site,"materialize") as transfer, self.assertRaisesRegex(ValueError, "extra"):
+            site.main()
+        transfer.assert_not_called()
+        self.assertFalse((self.root/"out").exists())
+
     def test_unapproved_archive_digest(self):
         self.digest = "0"*64
         with self.assertRaises(ValueError):

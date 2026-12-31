@@ -152,17 +152,30 @@ def restore(archive, expected, dest, tag, spec):
 
 def public_metadata(tag, commit, expected, spec, info, resolved):
     public_tag(tag)
-    key = archive_name(commit)
     need(valid_hash(expected) and resolved == commit, "Release tag and reviewed source differ")
     need(info.get("tag_name") == tag and info.get("draft") is False and info.get("prerelease") is False
          and info.get("published_at"), "Release must already be public and final")
-    records = {r["name"]:r for r in info["assets"]}
-    need(len(records) == len(info["assets"]), "Duplicate asset name")
-    for name, row in {**spec["release"], key:dict(sha256=expected)}.items():
-        r = records.get(name, {})
-        need(r.get("state") == "uploaded" and r.get("browser_download_url") == ASSETS+tag+"/"+name,
-             "Missing or misdirected asset: "+name)
+    records = verified_uploads(commit, expected, spec, info.get("assets"))
+    for name, item in records.items():
+        need(item.get("browser_download_url") == ASSETS+tag+"/"+name, "Misdirected asset: "+name)
+    return records
+
+
+def verified_uploads(commit, expected, spec, assets):
+    """Compare a draft or a published release with the same approved file inventory."""
+    key = archive_name(commit)
+    need(valid_hash(expected), "Invalid reviewed digest")
+    need(isinstance(assets, list) and all(isinstance(r, dict) and isinstance(r.get("name"), str)
+                                         for r in assets), "Invalid release assets")
+    records = {r["name"]: r for r in assets}
+    need(len(records) == len(assets), "Duplicate asset name")
+    approved = {**spec["release"], key: dict(sha256=expected)}
+    need(records.keys() == approved.keys(), "Release asset names differ from the reviewed inventory")
+    for name, row in approved.items():
+        r = records[name]
+        need(r.get("state") == "uploaded", "Incomplete upload: "+name)
         need(r.get("digest") == "sha256:"+row["sha256"], "Release digest mismatch: "+name)
+        need(type(r.get("size")) is int, "Invalid release size: " + name)
         if name == key:
             need(0 < r["size"] <= LIMIT, "Wrong payload size")
         else:
@@ -174,6 +187,48 @@ def get_json(path):
     req = Request(f"https://api.github.com/repos/{REPO}/"+path, headers={"Accept":"application/vnd.github+json"})
     with urlopen(req, timeout=60) as r:
         return json.load(r)
+
+
+def listed_assets(release_id, expected_count, fetch):
+    """Read the uploaded assets, including a possible extra page after a full page."""
+    need(type(release_id) is int and release_id > 0, "Invalid release ID")
+    per_page = 100
+    assets = []
+    # At most one request beyond a full inventory. Fail on excess rather than
+    # continuing through an unexpectedly large or repeating response.
+    for page in range(1, expected_count // per_page + 2):
+        batch = fetch(f"releases/{release_id}/assets?per_page={per_page}&page={page}")
+        need(isinstance(batch, list) and len(batch) <= per_page, "Invalid release asset page")
+        assets.extend(batch)
+        need(len(assets) <= expected_count, "Unexpected extra release asset")
+        if len(batch) < per_page:
+            break
+    need(len(assets) == expected_count, "Incomplete release asset list")
+    return assets
+
+
+def checked_release(tag, commit, expected, spec):
+    public_tag(tag)
+    info = get_json("releases/tags/" + tag)
+    resolved = get_json("commits/" + tag)["sha"]
+    embedded = public_metadata(tag, commit, expected, spec, info, resolved)
+    assets = listed_assets(info.get("id"), len(embedded), get_json)
+    listed = public_metadata(tag, commit, expected, spec, dict(info, assets=assets), resolved)
+    same_uploads(embedded, listed)
+    return listed
+
+
+def same_uploads(embedded, listed):
+    # Download counters and other presentation fields can change between requests.
+    need(embedded.keys() == listed.keys(), "Inconsistent release asset names")
+    identities = set()
+    for name, item in embedded.items():
+        asset_id = item.get("id")
+        other = listed[name]
+        need(type(asset_id) is int and asset_id > 0 and asset_id not in identities
+             and type(other.get("id")) is int and asset_id == other["id"] and item["size"] == other["size"],
+             "Inconsistent release asset identity: " + name)
+        identities.add(asset_id)
 
 
 def obtain(url, size, stream=None):
@@ -208,7 +263,7 @@ def main():
     need(subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip() == commit,
          "Wrong checkout")
     spec = contract()
-    records = public_metadata(tag,commit,expected,spec,get_json("releases/tags/"+tag),get_json("commits/"+tag)["sha"])
+    records = checked_release(tag,commit,expected,spec)
     report, _ = materialize(records,tag,commit,expected,args.output,spec)
     print(json.dumps(report))
 
