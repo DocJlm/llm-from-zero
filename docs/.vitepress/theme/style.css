@@ -153,6 +153,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 /* VitePress's 320px body minimum must not exceed a narrow viewport minus a classic scrollbar. */
 @media (max-width: 360px) { body { min-width: 0; } }
 
+/* The outline scrolls inside its own nav. Reserve 48px above it, and keep
+   the last link clear of the 56px progress button and its drag target. */
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .VPDocAsideOutline {
+    max-height: max(64px, calc(
+      100vh - var(--vp-nav-height, 64px) - var(--vp-layout-top-height, 0px)
+      - var(--vp-doc-top-height, 0px) - 48px - 104px
+    ));
+  }
+}
+
 /* Keep the focused control and its outline below the fixed navigation.
    On small screens the section bar can occupy another 48 pixels. */
 .vp-doc :where(a[href], button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
