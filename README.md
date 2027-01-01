@@ -1,137 +1,140 @@
-# 零基础入门大模型
+<h1 align="center">
+  <a href="https://docjlm.github.io/llm-from-zero/"><img src=".github/assets/llm-from-zero.webp" width="100%" alt="零基础入门大模型 · LLM FROM ZERO"></a>
+</h1>
 
-一套从零编程、零 AI 基础出发的中文教程，逐步讲到模型训练、现代架构、后训练、推理与研究实践。
+<p align="center"><strong>从亲手调整一个参数，到训练出能续写中文的小语言模型。</strong></p>
 
-**先从[第一课](docs/zh-cn/course/01-understanding-models/model-parameters-training.md)读起。** 没写过代码也能先用纸笔练习。想动手运行程序，可以从下面的[第一个实验](#先试一个只需要-python-的实验)开始。
+<p align="center">
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/course/"><img src=".github/assets/course.svg" alt="系统课程 180 课"></a>
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/models/"><img src=".github/assets/models.svg" alt="模型专题 103 篇"></a>
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/papers/"><img src=".github/assets/papers.svg" alt="论文带读 152 篇"></a>
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/labs/"><img src=".github/assets/labs.svg" alt="配套实验 204 项"></a>
+</p>
 
-全书有 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
+<p align="center">
+  <strong><a href="https://docjlm.github.io/llm-from-zero/">📖 在线阅读</a></strong> ·
+  <strong><a href="https://docjlm.github.io/llm-from-zero/zh-cn/course/01-understanding-models/model-parameters-training">🚀 从第一课开始</a></strong> ·
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/course/">课程目录</a> ·
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/labs/">实验手册</a> ·
+  <a href="https://docjlm.github.io/llm-from-zero/zh-cn/reading">我的阅读与收藏</a>
+</p>
 
-[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。[2027 年 1 月 1 日的本地验收记录](research/first-edition-review/reader-scores-20261231.md)对应 560 个页面，该次检查时首版仍在制作。研究与实验目录保留过程稿，实际验证范围见各项记录。
+## 🎯 项目介绍
 
-easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
+**如果把“每盒装两支笔”这条规则藏起来，只给电脑看两行数据，它能自己学出来吗？**
 
-## 先试一个只需要 Python 的实验
+《零基础入门大模型》从这个小问题讲起。你会看到电脑第一次猜错了多少，亲手改一个参数，再看它的预测怎样一步步接近答案。把“猜三盒有几支笔”换成“猜一句话接下来会出现什么”，我们就走到了语言模型的起点。
 
-[第一课](docs/zh-cn/course/01-understanding-models/model-parameters-training.md)里，每盒装几支笔是个待求的数。只知道两条记录，一盒有 2 支，两盒有 4 支。让程序先猜每盒有 0 支，改四次，再问三盒有几支。它会直接答 6 吗？
+这套中文互动教程写给第一次接触编程和 AI 的读者。读前几课只需要浏览器和纸笔。接下来，我们一起写 Python、手算注意力、搭出 Transformer，用自己的学习笔记训练一个小模型。等它能续写几句话了，再换一批它从没见过的文本，检查它究竟学到了什么。
 
-1. 只需下载[前四个实验的小包](docs/public/labs/first-four-labs/first-four-labs.zip)，约 32 KB。解压后进入能看到 `labs` 文件夹的那一层。
-2. 在这里打开终端。第一个实验使用 Python 3.10 或更新的 Python 3，只用标准库，无需 GPU。若你的系统用 `python3` 启动 Python，把命令开头换成 `python3`。
-3. 输入下面两行。两次都从同一个初始值开始，第二次只多做一次更新。
+## 🚀 快速开始
+
+### 第一次训练，打开网页就能做
+
+一盒有 **2** 支笔，两盒有 **4** 支笔。先让模型猜每盒有 **0** 支。它要改几次，才能让三盒的预测值接近 6？
+
+1. 打开[第一课的互动实验](https://docjlm.github.io/llm-from-zero/zh-cn/course/01-understanding-models/model-parameters-training#点几步-看看参数怎样改变)，保留默认设置。
+2. 点四次 **训练一步**，记下模型对三盒笔的预测。再点一次，看看它改了多少。
+3. 如果把两次预测都四舍五入到整支，你还能看出第五步有没有用吗？
+
+<details>
+<summary><strong>展开看答案，或用 Python 复算一遍</strong></summary>
+
+第四步，模型估计每盒有 1.875 支，三盒就是 **5.625** 支。第五步，每盒的估计变成 1.9375 支，三盒就是 **5.8125** 支。两次取整都是 6，但第五步把预测与答案的距离从 0.375 缩小到了 0.1875。
+
+下载[前四个实验的小包](https://docjlm.github.io/llm-from-zero/labs/first-four-labs/first-four-labs.zip)（约 32 KB），解压后进入 `first-four-labs` 文件夹，确认里面有 `labs`，再在这里打开终端。这个实验只用 Python 3.10 或更新版本的标准库，无需 GPU。若电脑上用 `python3` 启动 Python，请替换下面的 `python`。
 
 ```sh
 python labs/01-one-parameter/train.py --steps 4 --rate 0.1 --input 3
 python labs/01-one-parameter/train.py --steps 5 --rate 0.1 --input 3
 ```
 
-第一次预测 **5.625** 支，第二次是 **5.8125** 支。每盒的估计从 1.875 支变到 1.9375 支，离 2 还差一小段。程序给出的连续数值让我们能看清这段差距。要是把两次结果都四舍五入到整支，这一步的变化就看不见了。
+两次运行都从同一个初始值开始。可以对照[逐行讲解](https://docjlm.github.io/llm-from-zero/zh-cn/labs/one-parameter)和[训练源码](labs/01-one-parameter/train.py)，找出程序在哪一行改了参数。
 
-打开[实验讲解](docs/zh-cn/labs/one-parameter.md)对照每一行。还没学过终端，也可以先用纸笔复算。完整仓库包含大量实验结果和制作记录，单做这个练习不用下载整个仓库。
+</details>
 
-### 下载的文件解压不了，先查什么
+### 从哪里接着学？
 
-如果下载的是名为 `first-four-labs.zip` 的文件，在它所在的文件夹打开终端。下面这条命令只读文件，打印字节数和一串用来比对内容的字符。
+- **没写过代码**　从[认识大模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/01-understanding-models/model-parameters-training)读起。需要运行程序时，跟着[文件、路径与终端](https://docjlm.github.io/llm-from-zero/zh-cn/course/02-computer-python/files-paths-terminal)找到文件，再[安装 Python](https://docjlm.github.io/llm-from-zero/zh-cn/course/02-computer-python/python-install-environments)。
+- **会 Python，想自己训练**　先[手算一次注意力](https://docjlm.github.io/llm-from-zero/zh-cn/course/06-transformer/causal-attention)，再[拼出微型解码器](https://docjlm.github.io/llm-from-zero/zh-cn/course/06-transformer/decoder-block)，最后[在 CPU 上跑完第一次训练](https://docjlm.github.io/llm-from-zero/zh-cn/course/07-first-training/from-documents-to-training)。
+- **已经在做应用**　从[排查助手答错的原因](https://docjlm.github.io/llm-from-zero/zh-cn/course/15-applications/retrieval-answer-evaluation)入手，查清是检索没找到材料，还是回答没用好材料，再试着[交付一个能排错的助手](https://docjlm.github.io/llm-from-zero/zh-cn/course/15-applications/delivering-a-debuggable-assistant)。
+- **正在读论文**　挑一句你想验证的结论，[找回原表与脚注](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/reading-research-evidence)，再[设计一组对照](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/designing-controlled-comparisons)。
 
-```sh
-python -c "from pathlib import Path; import hashlib; b=Path('first-four-labs.zip').read_bytes(); print(len(b), hashlib.sha256(b).hexdigest())"
-```
+> **设备怎么选？** 先用浏览器做互动练习，再按实验页的要求准备环境。打算用 GPU 时，打开[显存计算器](https://docjlm.github.io/llm-from-zero/zh-cn/resources/memory-ledger#先动手改几个条件)，试着改变参数量、精度和卡数，看看哪一项先超出预算。
 
-在[随书校验表](docs/public/labs/archive-checksums.txt)里找 `labs/first-four-labs/first-four-labs.zip` 这一行，对比开头的 64 个字符。小包很容易与整个仓库的 ZIP 混淆，两个文件都有可能解压成功。先确认下载的名称和版本，再看摘要是否一致。
+## 📚 课程导航
 
-## 文件在哪里
+主线共 **17 编、180 课**。点击编名进入该编第一课，也可以在[完整目录](https://docjlm.github.io/llm-from-zero/zh-cn/course/)按课选读。
 
-| 目录 | 内容 |
+| 编名 | 课数 | 你会动手做什么 |
+| --- | ---: | --- |
+| [01 · 认识大模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/01-understanding-models/model-parameters-training) | 8 | 从两行数据看懂参数、训练和推理 |
+| [02 · 电脑与 Python](https://docjlm.github.io/llm-from-zero/zh-cn/course/02-computer-python/files-paths-terminal) | 10 | 在终端运行第一个程序，读懂报错 |
+| [03 · 数学与机器学习](https://docjlm.github.io/llm-from-zero/zh-cn/course/03-math-ml/tables-vectors-matrices-tensors) | 14 | 用梯度下降拟合一条直线 |
+| [04 · 神经网络与 PyTorch](https://docjlm.github.io/llm-from-zero/zh-cn/course/04-neural-networks/two-layer-representations) | 13 | 让神经网络自己算梯度，保存并恢复训练 |
+| [05 · 文字与语言建模](https://docjlm.github.io/llm-from-zero/zh-cn/course/05-text-language/unicode-and-utf8) | 6 | 写一个 BPE 分词器，预测下一个 token |
+| [06 · Transformer 的形成与实现](https://docjlm.github.io/llm-from-zero/zh-cn/course/06-transformer/sequence-models) | 6 | 手算注意力，搭出一个完整的解码器模块 |
+| [07 · 从零训练小模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/07-first-training/from-documents-to-training) | 4 | 用中文笔记训练模型，检查它的续写 |
+| [08 · 数据工程与预训练](https://docjlm.github.io/llm-from-zero/zh-cn/course/08-data-pretraining/data-provenance) | 6 | 清洗、去重、混合数据，检查训练集泄漏 |
+| [09 · 现代架构与规模规律](https://docjlm.github.io/llm-from-zero/zh-cn/course/09-modern-architectures/architecture-budgets) | 11 | 追踪一个 token 在 MoE 里会选中哪些专家 |
+| [10 · 微调与后训练](https://docjlm.github.io/llm-from-zero/zh-cn/course/10-finetuning/choosing-adaptation) | 10 | 动手做指令微调，比较 LoRA 和全量更新 |
+| [11 · 强化学习与推理模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/11-reinforcement/learning-from-scores) | 12 | 对同一组回答算奖励，读懂 PPO 和 GRPO |
+| [12 · 训练系统与资源核算](https://docjlm.github.io/llm-from-zero/zh-cn/course/12-training-systems/training-step-execution) | 15 | 拆开显存开销，设计多卡并行方案 |
+| [13 · 推理与端侧部署](https://docjlm.github.io/llm-from-zero/zh-cn/course/13-inference-deployment/request-lifecycle) | 11 | 用 KV 缓存减少重复计算，测首字延迟 |
+| [14 · 知道模型哪里会，哪里不会](https://docjlm.github.io/llm-from-zero/zh-cn/course/14-evaluation-reliability/designing-task-evaluation) | 12 | 设计评测题，检查幻觉、泄漏和评判偏差 |
+| [15 · 把模型接成能用的学习助手](https://docjlm.github.io/llm-from-zero/zh-cn/course/15-applications/application-client) | 14 | 接入检索和工具，定位回答出错的环节 |
+| [16 · 从图像和声音到多模态模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/16-multimodal/image-inputs) | 18 | 从图文对齐、语音识别走到扩散与视频生成 |
+| [17 · 独立研究与综合项目](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/formulating-research-questions) | 10 | 做对照实验，写出别人可以复查的研究报告 |
+
+## 🔬 模型专题、论文与实验怎么一起读？
+
+**训练得越久，每句话都预测得越准吗？** 在 [Pythia-70M 的实验](https://docjlm.github.io/llm-from-zero/zh-cn/labs/checkpoint-observer#per-item)里，我们用三句中文考了考模型。分数用「损失」表示，数值越小，说明模型对后文的预测越准。
+
+从第 3,000 步到第 143,000 步，三句话合起来的平均损失从 **4.06 降到 3.63**。但单看其中一句，损失却从 **4.20 升到 4.24**。如果你只看平均分，就会错过这次退步。
+
+选一个你感兴趣的问题，横着读完一行。先看模型做了什么，再看论文用什么证据支持它，最后动手核对其中一步。
+
+| 想弄懂的问题 | 模型专题 | 原文带读 | 动手实验 |
+| --- | --- | --- | --- |
+| 训练到哪一步，预测开始变化？ | [Pythia](https://docjlm.github.io/llm-from-zero/zh-cn/models/pythia) | [训练过程与对照](https://docjlm.github.io/llm-from-zero/zh-cn/papers/pythia) | [比较三个检查点](https://docjlm.github.io/llm-from-zero/zh-cn/labs/checkpoint-observer) |
+| 在提示里多放一个例子，要花多少空间？ | [早期 GPT](https://docjlm.github.io/llm-from-zero/zh-cn/models/gpt-early) | [GPT-3](https://docjlm.github.io/llm-from-zero/zh-cn/papers/gpt-3) | [计算提示预算](https://docjlm.github.io/llm-from-zero/zh-cn/labs/gpt-early) |
+| 怎样把一条原则变成训练信号？ | [Claude](https://docjlm.github.io/llm-from-zero/zh-cn/models/claude-constitutional) | [宪法式 AI](https://docjlm.github.io/llm-from-zero/zh-cn/papers/claude-constitutional) | [更新两个奖励分数](https://docjlm.github.io/llm-from-zero/zh-cn/labs/constitutional-feedback) |
+| 每次只用部分专家，模型为什么仍然很大？ | [DeepSeek-V3](https://docjlm.github.io/llm-from-zero/zh-cn/models/deepseek-v3) | [效率数据](https://docjlm.github.io/llm-from-zero/zh-cn/papers/deepseek-v3) | [核对路由和缓存](https://docjlm.github.io/llm-from-zero/zh-cn/labs/deepseek-mechanisms) |
+| 多试几次，怎样算答对？ | [Qwen3](https://docjlm.github.io/llm-from-zero/zh-cn/models/qwen3) | [评测条件](https://docjlm.github.io/llm-from-zero/zh-cn/papers/qwen3) | [枚举候选答案](https://docjlm.github.io/llm-from-zero/zh-cn/labs/qwen3) |
+| 优化器怎样决定矩阵更新的方向？ | [Kimi K2](https://docjlm.github.io/llm-from-zero/zh-cn/models/kimi-k2) | [训练稳定性](https://docjlm.github.io/llm-from-zero/zh-cn/papers/kimi-k2) | [复算 Muon 更新](https://docjlm.github.io/llm-from-zero/zh-cn/labs/kimi-k2) |
+| 长上下文怎样节省缓存？ | [MiMo-V2-Flash](https://docjlm.github.io/llm-from-zero/zh-cn/models/mimo-v2-flash) | [速度与实验条件](https://docjlm.github.io/llm-from-zero/zh-cn/papers/mimo-v2-flash) | [用三个 token 算注意力](https://docjlm.github.io/llm-from-zero/zh-cn/labs/mimo-v2-flash) |
+
+[全部模型专题](https://docjlm.github.io/llm-from-zero/zh-cn/models/) · [全部论文与博客带读](https://docjlm.github.io/llm-from-zero/zh-cn/papers/) · [全部实验](https://docjlm.github.io/llm-from-zero/zh-cn/labs/)
+
+## 🛠️ 用一个项目检验自己
+
+| 综合项目 | 最后交出什么 |
 | --- | --- |
-| `docs/zh-cn` | 系统课程、模型专题、论文与博客带读、实验说明 |
-| `docs/.vitepress` | VitePress / Vue 网站配置与交互组件 |
-| `labs` | 教学代码、配置和已保存的实验产物 |
-| [`publishing`](publishing/README.md) | 本地分包复核、手动发布说明和地址检查 |
-| [`research/verify-records`](research/verify-records/README.md) | 对照执行摘要核验实验 144、145 的下载包与运行记录，也可按路径和摘要检查单个文件 |
-| `research/manifests` | 来源版本与文件清单 |
-| `research/reading` | 阅读范围、技术笔记、草稿与验收证据 |
-| `research/implementation-log.md` | 制作进度与实际验证范围 |
+| [从原始短文训练小语言模型](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/small-language-model-project) | 一套支持断点续训的[训练代码与记录](https://docjlm.github.io/llm-from-zero/zh-cn/labs/small-lm-project)，附数据划分、损失和生成样例。 |
+| [改进模型的一项能力](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/capability-improvement-project) | 一份[对照报告](https://docjlm.github.io/llm-from-zero/zh-cn/labs/capability-project)，同时列出新题进步、旧题退步和额外开销。 |
+| [让学习助手读懂新材料](https://docjlm.github.io/llm-from-zero/zh-cn/course/17-independent-research/assistant-research-project) | 一组[可以回查的回答](https://docjlm.github.io/llm-from-zero/zh-cn/labs/assistant-research)，逐句指出依据来自哪份材料，哪些问题证据不足。 |
 
-已取得的上游快照保存在本地 `.references/`，不随书提交。来源地址、固定版本和校验值见研究清单。[逐项阅读查询](research/reading/datawhale-scope-20261227.md)将早先的登记和后来的补查分开显示。依赖、虚拟环境、站点构建缓存和环境变量文件也不提交。
+## 💻 本地阅读与实验
 
-## 只取少量实验源码
+只想跑一个实验时，去[实验手册](https://docjlm.github.io/llm-from-zero/zh-cn/labs/)按编号找下载包即可。204 个实验中，117 个有独立实验页，87 个随课讲解。单卡与多卡实验会列出所需资源和验证步骤，已运行的结果与实验方案分开标注。完整仓库包含实验产物和研究记录，体积较大，初学时无需克隆。
 
-只运行前四个实验可以用上面的小包。想保留 Git 版本信息和本地修改记录，请看[第 208 课](docs/zh-cn/course/02-computer-python/git-and-reading-projects.md)的「只取两个实验，为什么还会有别的文件？」一节。按其中的步骤先取实验 04，再加实验 01。首次增加目录可能还要联网。下方的网站构建和全库测试需要更多文件，请在具备完整输入的工作区执行。
-
-## 本地阅读
-
-如果你已经有本书的源码，只想核对目录和实验包，可以在安装依赖后运行下面的只读检查。它需要本地有全部课程页、课程目录、下载清单和对应的 Git 对象。
-
-```sh
-npm run catalog -- --check-sparse
-```
-
-输出中的 `current` 是现用 ZIP 总数，`fromGit` 是其中直接从本地 Git 读取的数量，`attachments` 是单独作为附件提供的数量。比如前两项均为 201，就代表 201 份都查到了，不用再把这些 ZIP 写到工作目录。只有已在 Git 索引中标为按需省略的包才能这样读取。普通检出里误删的包仍会报错。
-
-### 怎样核对下载包的来源说明
-
-如果你保留了本地 Git 历史、来源文件和各版 ZIP 对象，可以在项目根目录做一次只读核对。
-
-```sh
-python -B -X utf8 scripts/experiment-notices.py --git-archives
-```
-
-这一步还会检查历史包、包内说明的位置和现用下载大小表。磁盘上有文件时，它会同时核对 Git 暂存的版本和下载清单。比如你把 ZIP 换成新版并更新了清单，忘了把新 ZIP 加入暂存，检查就会停下来。先看 `git status --short`，查清想保留的是哪一版，再决定怎样处理。
-
-已有完整文件但没有 `.git` 目录时，去掉 `--git-archives`。没有另加写入选项时，检查不会生成新的下载表。工具能核对字节与说明位置，具体使用范围还要看各自的来源文件。
-
-### 启动网站
-
-完整预览要先检出站点文件和下载包。请准备 Node.js 20.19+ 或 22.12 及以上版本，在项目根目录运行以下命令。
+已有完整源码，想在本地启动网站？准备 Node.js 20.19+ 或 22.12 及以上版本，在项目根目录执行以下命令。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-按终端显示的本地地址打开网站。构建使用 `npm run build`，构建后用 `npm run preview` 本地查看成品；各实验的 Python 环境和命令见相应 `labs` 目录下的说明。
+[本地使用指南](LOCAL_GUIDE.md) · [实验源码](labs/) · [文件与许可查找表](docs/public/notices/experiment-packages.txt) · [版本与附件](https://github.com/DocJlm/llm-from-zero/releases/tag/v1.0.0)
 
-生产构建包含全书全文索引。[构建脚本](package.json)把 Node 的老生代内存上限设为 11 GiB（`--max-old-space-size=11264`）。实际构建峰值还受其他内存分配影响。读者浏览时的内存占用需要单独测量。
+## 🤝 反馈与贡献
 
-## 怎样检查下载的源码
+遇到看不懂的推导、失效的链接或跑不通的代码，欢迎[提交 Issue](https://github.com/DocJlm/llm-from-zero/issues/new)。请附上**页面链接、卡住的那一步、你预期看到什么和实际看到了什么**。涉及代码时，补上运行命令和报错，记得删去密钥、账号和私人路径。
 
-安装好依赖后，在仓库根目录运行 `npm test`。测试不会为 Lab107 自动下载模型资料。视频时间轴示例有十份来源，仓库里有九份原始输入，另一份是 Qwen3-VL 的配置文件。没有本地快照时，离线测试核对它的版本、文件大小和摘要记录。若本地已有这份快照，测试还会读取原件。
+想改进教材，可以从修正一个例子、补一道练习或复现一项实验开始。正文位于 [docs/zh-cn](docs/zh-cn/)，交互组件位于 [docs/.vitepress/theme](docs/.vitepress/theme/)。修改前可先看[本地构建与测试说明](LOCAL_GUIDE.md)。
 
-要在没有快照的电脑上核验配置原件，请联网运行下面一行。它只取[指定版本的配置](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/config.json)，在内存中核对文件和示例使用的七个字段，不下载权重。已有本地原件时，去掉 `--fetch` 可直接严格核验。两种严格核验都要求读到原件。
+## 🙏 致谢与许可
 
-```sh
-node scripts/verify-video-export.mjs --fetch
-```
+感谢 Datawhale 社区的 [easy-vibe](https://github.com/datawhalechina/easy-vibe) 项目。本站在其部分源码基础上改造了阅读界面和交互组件，课程、案例与实验由本项目独立组织。本项目与 Datawhale 及所讨论的模型团队没有官方隶属或背书关系。
 
-### 已经克隆了仓库，怎样核对保存的实验结果
-
-例如第 94 号实验里，同一次工作进程的输出在三处留有记录。要查这三处能否对上，在仓库根目录运行下列命令。需要 Git 和 Python 3.10 或更新版本。
-
-```sh
-python -B -X utf8 scripts/verify-records.py
-```
-
-程序显示检查的提交号和文件数。它读取 Git 中已提交的内容，能在本地已有这些对象的情况下离线检查，不需要把文件全部展开。尚未提交的编辑不在这次检查内。只有实验 ZIP 时请按包内说明操作。详见[为什么有两种校验值](research/first-edition-review/active-records-20261227.md)。
-
-### 文件大小相同，摘要为什么变了？
-
-第 67 号实验的计时报告里还记着执行命令。整理个人目录后，计时数字没变，整份文件的 SHA-256 却变了。在仓库根目录执行下面的命令，可以同时看到原件、读者副本的完整摘要及对应的 ZIP 成员。
-
-```sh
-python -B -X utf8 scripts/verify-profile-copies.py --path labs/67-training-profiling/results/reference-v1/report.json
-```
-
-程序从本地 Git 当前提交核对[清单](research/first-edition-review/reader-path-records-v1.json)中的全部 346 个路径。缺文件、混用两套文件或遇到未知摘要都会报错。去掉 `--path` 和后面的文件名可以只看总结果。核对第 119 号实验的 PPO 存档时，将文件名换成 `research/reading/ppo-course-saved-verification-path-failure.md`。历史记录里的摘要仍指向当时的原件。这项检查不读取未提交的改动，也不重新运行实验。
-
-### 只有一个下载包，能查到声音和图片的来处吗
-
-可以。下载[核对程序](scripts/verify-sample-origins.py)，和实验 ZIP 放进同一个文件夹。打开终端，按手里的文件选一行。Python 3.10 或更新版本即可，无需解压、联网或装模型。
-
-```sh
-python -B -X utf8 verify-sample-origins.py speech-generation.zip
-python -B -X utf8 verify-sample-origins.py cifar-native-sampling.zip
-```
-
-第一行会从历史记录找出同一份 WAV 对应的六次请求。语音实验包不附录音，想在本机合成可按包内 `START.txt` 操作。第二行会解释为什么包里只有 12 张 PNG，却能从数组复算 156 个展示位置。想看每组对应哪些文件，请在命令末尾加 `--json`，再对照[两个例子和来源说明](labs/SAMPLE_ORIGINS.md)。
-
-## 进度备份
-
-写作、实验和审校分批保存在私有作者库，记录中标明实际完成范围。正式分发使用单独核对的读者版本。普通提交不会触发教材发布。维护者可查[交接记录](HANDOFF.md)和[发布说明](publishing/README.md)。
+教程、原创图文及网站改编部分采用 [CC BY-NC-SA 4.0](LICENSE.md) 许可。第三方代码、数据、论文和模型各自适用原许可，详见[来源与修改说明](THIRD_PARTY_NOTICES.md)。
