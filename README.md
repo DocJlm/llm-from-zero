@@ -132,9 +132,3 @@ npm run dev
 遇到看不懂的推导、失效的链接或跑不通的代码，欢迎[提交 Issue](https://github.com/DocJlm/llm-from-zero/issues/new)。请附上**页面链接、卡住的那一步、你预期看到什么和实际看到了什么**。涉及代码时，补上运行命令和报错，记得删去密钥、账号和私人路径。
 
 想改进教材，可以从修正一个例子、补一道练习或复现一项实验开始。正文位于 [docs/zh-cn](docs/zh-cn/)，交互组件位于 [docs/.vitepress/theme](docs/.vitepress/theme/)。修改前可先看[本地构建与测试说明](LOCAL_GUIDE.md)。
-
-## 🙏 致谢与许可
-
-感谢 Datawhale 社区的 [easy-vibe](https://github.com/datawhalechina/easy-vibe) 项目。本站在其部分源码基础上改造了阅读界面和交互组件，课程、案例与实验由本项目独立组织。本项目与 Datawhale 及所讨论的模型团队没有官方隶属或背书关系。
-
-教程、原创图文及网站改编部分采用 [CC BY-NC-SA 4.0](LICENSE.md) 许可。第三方代码、数据、论文和模型各自适用原许可，详见[来源与修改说明](THIRD_PARTY_NOTICES.md)。
